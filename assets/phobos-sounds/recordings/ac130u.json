@@ -1,0 +1,530 @@
+{
+ "set": "ac130u",
+ "about": "Real recordings for the AC-130U Spooky II's own sounds (owner, 1 Jan 2027: real recordings where possible; assets/AGENTS.md). Every source is a DVIDS video marked PUBLIC DOMAIN on its page. Credit each by name, and say that the appearance of US Department of Defense visual information does not imply or constitute DoD endorsement.",
+ "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+ "sources": {
+  "387408": {
+   "page": "https://www.dvidshub.net/video/387408",
+   "title": "AFSOC AC-130 Gunship Ammo Load, Flight Formation, Weapons Fire",
+   "credit": "Staff Sgt. Cory Boatwright, 1st Combat Camera Squadron, US Air Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1501/DOD_102186504/DOD_102186504-1024x576-1769k.mp4",
+   "sha256": "77fd44075b8f7e08a786d70ce6a17adcd028706c22e5276018868031b6a1cd97"
+  },
+  "107113": {
+   "page": "https://www.dvidshub.net/video/107113",
+   "title": "AFSOC AC-130 Gunship",
+   "credit": "Staff Sgt. Cory Boatwright, US Air Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1102/DOD_100124850/DOD_100124850-720x406-800k.mp4",
+   "sha256": "0dd5ef248f2fdc0b8745b9f9b2d9957fb3b72f03699d68055e8da5411ca22506"
+  },
+  "614928": {
+   "page": "https://www.dvidshub.net/video/614928",
+   "title": "Outstanding Airman of the Year: Tech. Sgt. Brett Laswell",
+   "credit": "Senior Airman Joseph Pick, 1st Special Operations Wing, US Air Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1807/DOD_105851577/DOD_105851577-1024x576-1769k.mp4",
+   "sha256": "6d8c33e6e0627b53ffde2cba4887748b8aa054f05fb066af0d9766ed9437f968"
+  },
+  "814217": {
+   "page": "https://www.dvidshub.net/video/814217",
+   "title": "4-319th FA, 173rd AB live fire",
+   "credit": "Gertrud Zach, Training Support Activity Europe, US Army",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2109/DOD_108576373/DOD_108576373-1024x576-1769k.mp4",
+   "sha256": "cbf24c5cc408d7f52a6f7f150961e57ce3bfdbfca33aa5fe03fe8999e3100bff"
+  },
+  "960809": {
+   "page": "https://www.dvidshub.net/video/960809",
+   "title": "B-Roll: 173rd Airborne fires M119 Howitzer during African Lion 2025 in Tunisia",
+   "credit": "Staff Sgt. Brendon Green-Daring, US Army Southern European Task Force, Africa",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2505/DOD_110965154/DOD_110965154.mp4",
+   "sha256": "2121af584a5cce15c9b40fb65fe489724a8b27791d456797f2a7bf9092e435c1"
+  },
+  "960183": {
+   "page": "https://www.dvidshub.net/video/960183",
+   "title": "B-Roll: US paratroopers fire howitzers during African Lion 2025",
+   "credit": "Staff Sgt. Jeff Daniel, US Army Southern European Task Force, Africa",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2504/DOD_110953333/DOD_110953333.mp4",
+   "sha256": "59e51f16200063da93a2bd6c67bb6b5034d816ce6c4d5973745aadf98c3d6406"
+  },
+  "903125": {
+   "page": "https://www.dvidshub.net/video/903125",
+   "title": "11th Airborne Division howitzer fire B-roll",
+   "credit": "Airman 1st Class Johnny Diaz, US Air Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2311/DOD_109980840/DOD_109980840.mp4",
+   "sha256": "1fa89436f26eeb696efcc1eab06b1a92467571f21af8881bf6d31a492e04a1ba"
+  },
+  "929233": {
+   "page": "https://www.dvidshub.net/video/929233",
+   "title": "Cannon crewmember artillery live-fire",
+   "credit": "Sgt. 1st Class Shane Smith, Pennsylvania National Guard",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2406/DOD_110415742/DOD_110415742.mp4",
+   "sha256": "374b6738d9a6aff7bd8172528cdbea0d8c55952ede888a72a3e48c7c8f26602c"
+  },
+  "307525": {
+   "page": "https://www.dvidshub.net/video/307525",
+   "title": "1-76 FA Fire M119 Howitzer",
+   "credit": "Sgt. Bob Yarbrough, 4th Infantry Brigade Combat Team, 3rd Infantry Division, US Army",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1311/DOD_100951015/DOD_100951015-720x406-800k.mp4",
+   "sha256": "e4df0364eff2d26de226a4fa20023a3238315888a97afa0584cbdc29c1be4c03"
+  },
+  "944026": {
+   "page": "https://www.dvidshub.net/video/944026",
+   "title": "Dynamic Front 25 - M119 A3 Howitzer Live Fire",
+   "credit": "Sgt. Austin Steinborn, 5th Mobile Public Affairs Detachment, US Army",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2411/DOD_110690238/DOD_110690238.mp4",
+   "sha256": "f5f234e8d510b7611a13eaa4610d7c9683ef002d559f317928a9d34bc0a2b7c4"
+  },
+  "842045": {
+   "page": "https://www.dvidshub.net/video/842045",
+   "title": "B-Roll Stringer 14 Clips C-130 Hercules Flight line Taxi Start-up Take-off final deployment Pittsburgh 911th 2017",
+   "credit": "Richard Kaulfers, 911th Airlift Wing, US Air Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2205/DOD_108954266/DOD_108954266.mp4",
+   "sha256": "971c191bcf6d397090da13630a5ef13bacf23c60c351eb0e57ddbfc68d3734e2"
+  },
+  "953062": {
+   "page": "https://www.dvidshub.net/video/953062",
+   "title": "Exercise Joint Viking 25: LAV Gunnery",
+   "credit": "Sgt. Antonino Mazzamuto, U.S. Marine Corps Forces, Europe and Africa",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2502/DOD_110822953/DOD_110822953.mp4",
+   "sha256": "1fe01d416e7d4652e6f5f3ee0b77ef81b7a453a14ecff6fb5b83a00b9f2d7728"
+  },
+  "693656": {
+   "page": "https://www.dvidshub.net/video/693656",
+   "title": "2nd LAR Crew Gunnery",
+   "credit": "Cpl. Ashley McLaughlin, 2nd Marine Division",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1906/DOD_106962683/DOD_106962683-1024x576-1769k.mp4",
+   "sha256": "a02f5d329e75764a77f109461a2ff75c621d0a59637c37b6a996ac3f1872ceeb"
+  },
+  "1005696": {
+   "page": "https://www.dvidshub.net/video/1005696",
+   "title": "USS Mustin conducts a live-fire exercise with a Mk 38 Mod 4 machine gun",
+   "credit": "Petty Officer 2nd Class Timothy Dimal, Commander, Destroyer Squadron 15",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2605/DOD_111682257/DOD_111682257.mp4",
+   "sha256": "7e5275bd41d4642e486e70f59b01135639e800b26c0c58c5fbcde9944b169044"
+  },
+  "907100": {
+   "page": "https://www.dvidshub.net/video/907100",
+   "title": "Abraham Lincoln conducts a live-fire with a Mark-38 machine gun",
+   "credit": "Petty Officer 3rd Class Thaddeus Berry, USS Abraham Lincoln (CVN 72)",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2312/DOD_110036645/DOD_110036645.mp4",
+   "sha256": "08e0b90879f3d82fdc866f4dd09987e489bc535c1d55f5e3fa64fd2fa790ea13"
+  },
+  "806414": {
+   "page": "https://www.dvidshub.net/video/806414",
+   "title": "57mm Gun Shoot Aboard USS Charleston (LCS 18)",
+   "credit": "Petty Officer 3rd Class Adam Butler, Commander, Destroyer Squadron 7",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2107/DOD_108446223/DOD_108446223.mp4",
+   "sha256": "2809a97e8f0295bc60f7b8a9aa9347cb01f53f08d776562002b146ba8be2c44a"
+  },
+  "612573": {
+   "page": "https://www.dvidshub.net/video/612573",
+   "title": "USS Montgomery (LCS 8) Completes CSSQT",
+   "credit": "Petty Officer 1st Class Adam Ross, Commander, Littoral Combat Ship Squadron 1",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1807/DOD_105809217/DOD_105809217-1024x576-1769k.mp4",
+   "sha256": "e95299f4d39beae262fa9620d548e6c551aedd1b289326737e7f368f1e4894ed"
+  }
+ },
+ "cuts": [
+  {
+   "role": "ac130u-gun105",
+   "source": "960809",
+   "start": 79.238,
+   "seconds": 2.4,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, close beside it, seen recoiling; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "903125",
+   "start": 131.408,
+   "seconds": 2.6,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Alaska, smoke at the gun"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "903125",
+   "start": 156.092,
+   "seconds": 2.6,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Alaska"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "903125",
+   "start": 164.556,
+   "seconds": 2.2,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Alaska, smoke at the gun"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "929233",
+   "start": 77.404,
+   "seconds": 2.6,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Pennsylvania, close; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "960183",
+   "start": 60.964,
+   "seconds": 2.2,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Tunisia, smoke leaving the barrel on the same frame; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "307525",
+   "start": 43.446,
+   "seconds": 2.4,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Afghanistan; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "944026",
+   "start": 40.246,
+   "seconds": 1.8,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Romania, under its net"
+  },
+  {
+   "role": "ac130u-gun105",
+   "source": "814217",
+   "start": 67.51,
+   "seconds": 2.2,
+   "loop": false,
+   "comb": false,
+   "note": "a real 105 mm field howitzer (M119) firing, Germany, close, under its net: listen for voices; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun25",
+   "source": "953062",
+   "start": 205.56,
+   "seconds": 0.5,
+   "loop": false,
+   "comb": false,
+   "note": "a real 25 x 137 mm round, the one her Gatling fires, from the chain gun of a Marine LAV-25 in Norway's snow"
+  },
+  {
+   "role": "ac130u-gun25",
+   "source": "953062",
+   "start": 185.498,
+   "seconds": 0.28,
+   "loop": false,
+   "comb": false,
+   "note": "a real 25 x 137 mm round, the one her Gatling fires, from the chain gun of a Marine LAV-25 in Norway's snow"
+  },
+  {
+   "role": "ac130u-gun25",
+   "source": "693656",
+   "start": 50.402,
+   "seconds": 0.28,
+   "loop": false,
+   "comb": false,
+   "note": "a real 25 x 137 mm round, the one her Gatling fires, from the chain gun of a Marine LAV-25, smoke at the gun; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun25",
+   "source": "693656",
+   "start": 56.254,
+   "seconds": 0.28,
+   "loop": false,
+   "comb": false,
+   "note": "a real 25 x 137 mm round, the one her Gatling fires, from the chain gun of a Marine LAV-25; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun25",
+   "source": "907100",
+   "start": 71.89,
+   "seconds": 0.28,
+   "loop": false,
+   "comb": false,
+   "note": "a real 25 x 137 mm round, the one her Gatling fires, from the Mk 38 gun on USS Abraham Lincoln; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun25",
+   "source": "1005696",
+   "start": 6.098,
+   "seconds": 0.5,
+   "loop": false,
+   "comb": false,
+   "note": "a real 25 x 137 mm round, the one her Gatling fires, from the Mk 38 gun on USS Mustin; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun40",
+   "source": "612573",
+   "start": 50.204,
+   "seconds": 1.2,
+   "loop": false,
+   "comb": false,
+   "note": "a real 57 mm Bofors (Mk 110), the 40 mm Bofors' bigger and newer relative: no free recording of the 40 mm was found; USS Montgomery, smoke leaving the barrel; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun40",
+   "source": "612573",
+   "start": 34.786,
+   "seconds": 1.0,
+   "loop": false,
+   "comb": false,
+   "note": "a real 57 mm Bofors (Mk 110), the 40 mm Bofors' bigger and newer relative: no free recording of the 40 mm was found; USS Montgomery; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun40",
+   "source": "612573",
+   "start": 39.9,
+   "seconds": 1.0,
+   "loop": false,
+   "comb": false,
+   "note": "a real 57 mm Bofors (Mk 110), the 40 mm Bofors' bigger and newer relative: no free recording of the 40 mm was found; USS Montgomery; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-gun40",
+   "source": "806414",
+   "start": 6.822,
+   "seconds": 1.2,
+   "loop": false,
+   "comb": false,
+   "note": "a real 57 mm Bofors (Mk 110), the 40 mm Bofors' bigger and newer relative: no free recording of the 40 mm was found; USS Charleston; the microphone reached its ceiling, repaired",
+   "filter": "volume=-6dB,adeclip"
+  },
+  {
+   "role": "ac130u-start",
+   "source": "107113",
+   "start": 8,
+   "seconds": 15.5,
+   "loop": false,
+   "note": "a real AC-130U, close to one propeller turning from standstill",
+   "comb": false
+  },
+  {
+   "role": "ac130u-start",
+   "source": "107113",
+   "start": 24,
+   "seconds": 19.5,
+   "loop": false,
+   "note": "a real AC-130U, two propellers running up, close",
+   "comb": false
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "107113",
+   "start": 48,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, parked with engines running, outside"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "107113",
+   "start": 55,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, parked with engines running, outside"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "842045",
+   "start": 396,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, holding, seen from behind"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "842045",
+   "start": 408,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, holding, seen from behind"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "842045",
+   "start": 432,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing close by"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "842045",
+   "start": 440,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing close by"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "842045",
+   "start": 452,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing close by"
+  },
+  {
+   "role": "ac130u-idle",
+   "source": "842045",
+   "start": 462,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing close by"
+  },
+  {
+   "role": "ac130u-taxi",
+   "source": "614928",
+   "start": 176,
+   "seconds": 6,
+   "loop": true,
+   "note": "a real AC-130U, inside, engines running: listen for voices"
+  },
+  {
+   "role": "ac130u-taxi",
+   "source": "842045",
+   "start": 308,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing past"
+  },
+  {
+   "role": "ac130u-taxi",
+   "source": "842045",
+   "start": 446,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing past"
+  },
+  {
+   "role": "ac130u-taxi",
+   "source": "842045",
+   "start": 532,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, taxiing past"
+  },
+  {
+   "role": "ac130u-labour",
+   "source": "614928",
+   "start": 164,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, at the runway with engines up, outside"
+  },
+  {
+   "role": "ac130u-labour",
+   "source": "842045",
+   "start": 553,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, starting its take-off run"
+  },
+  {
+   "role": "ac130u-labour",
+   "source": "842045",
+   "start": 564,
+   "seconds": 8,
+   "loop": true,
+   "note": "a C-130H with the same engines and four-bladed propellers, at full power on its take-off run"
+  },
+  {
+   "role": "ac130u-labour",
+   "source": "107113",
+   "start": 72,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, its own take-off run, heard from the flight deck"
+  },
+  {
+   "role": "ac130u-pass",
+   "source": "842045",
+   "start": 553,
+   "seconds": 26,
+   "loop": false,
+   "note": "a C-130H with the same engines and four-bladed propellers, its whole take-off, passing the camera and away",
+   "comb": false
+  },
+  {
+   "role": "ac130u-cruise",
+   "source": "107113",
+   "start": 104,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, in flight, heard from inside"
+  },
+  {
+   "role": "ac130u-cruise",
+   "source": "107113",
+   "start": 136,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, in flight, heard from inside"
+  },
+  {
+   "role": "ac130u-cruise",
+   "source": "107113",
+   "start": 164,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, in flight, heard from inside"
+  },
+  {
+   "role": "ac130u-cruise",
+   "source": "387408",
+   "start": 98,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, in flight, heard from inside"
+  },
+  {
+   "role": "ac130u-cruise",
+   "source": "387408",
+   "start": 144,
+   "seconds": 8,
+   "loop": true,
+   "note": "a real AC-130U, in flight, heard from inside"
+  }
+ ],
+ "comb": {
+  "hz": 68.0,
+  "tolerance_hz": 2.0,
+  "why": "four blades at 1,020 rpm, the C-130H's propeller speed: 68 Hz; measured at 68.0 to 68.2 Hz in the AC-130U's own flight footage, 66.8 on the ground"
+ },
+ "builds": [
+  {
+   "name": "from25",
+   "role": "ac130u-gun40",
+   "loop": false,
+   "seconds": 0.9,
+   "note": "built: a real 25 mm shot lowered by a quarter, standing in for the 40 mm Bofors",
+   "layers": [
+    {
+     "source": "953062",
+     "start": 205.56,
+     "seconds": 0.55,
+     "lower": 0.75,
+     "gain_db": 0
+    }
+   ]
+  }
+ ]
+}

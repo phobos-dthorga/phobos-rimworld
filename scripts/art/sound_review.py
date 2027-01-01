@@ -717,8 +717,20 @@ def pick_try(master):
     beside = [('High notes moved down', 'lowered'), ('The whine alone', 'whine'), ('Going round', 'loop'), ('Its picture: time to the right, pitch upwards', 'spectrogram'),
               ('Played twice: a line down the middle is the join', 'seam')]
     also = [(label, paths[key]) for label, key in beside if paths[key].is_file()][:4]
-    number = master.stem.rsplit('-', 1)[-1]
-    return number, f'Try {number}', paths['review'], ', '.join(key for key, _ in flags_for(measure)) or 'no flags', also
+    number, label = try_name(master)
+    return number, label, paths['review'], ', '.join(key for key, _ in flags_for(measure)) or 'no flags', also
+
+
+def try_name(master):
+    """A try's id and label. A generated sound: its seed, "Try 73". A real recording (1 Jan 2027): its source and start, and what its cut's
+    note says it is; a repaired cut's file ends in "repaired", which several tries of one sound would share."""
+    record_path = master.with_suffix('.json')
+    record = json.loads(record_path.read_text(encoding='utf-8')) if record_path.is_file() else {}
+    if not str(record.get('kind', '')).startswith('recording'):
+        number = master.stem.rsplit('-', 1)[-1]
+        return number, f'Try {number}'
+    number = master.stem.removeprefix(f'{master.parent.name}-')
+    return number, record.get('note') or f'Try {number}'
 
 
 def offer_picks(generated, folders, names, root=None):

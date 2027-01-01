@@ -85,6 +85,15 @@ class ArtPicksTests(unittest.TestCase):
         self.assertEqual([(t['id'], t['note']) for t in picks[0]['tries']], [('11', 'no flags'), ('12', 'no flags')])
         self.assertTrue(picks[0]['tries'][0]['path'].endswith('tent-heater-11.review.ogg'))
 
+    def test_repaired_recordings_of_one_sound_keep_names_of_their_own_and_say_what_they_are(self):
+        """1 Jan 2027: every repaired cut's file ends in "repaired", so two of one sound would have been one try."""
+        generated, folders = self.sounds((('gun', ('111-00010-repaired', '222-00020-repaired')),))
+        for source in ('111-00010', '222-00020'):
+            (generated / 'gun' / f'gun-{source}-repaired.json').write_text(json.dumps({'kind': 'recording', 'note': f'shot {source}'}), encoding='utf-8')
+        sound_review.offer_picks(generated, folders, ['gun'], root=self.root)
+        self.assertEqual([(t['id'], t['label']) for t in self.read()['picks'][0]['tries']],
+                         [('111-00010-repaired', 'shot 111-00010'), ('222-00020-repaired', 'shot 222-00020')])
+
     def test_a_sound_not_named_is_never_offered_though_it_has_no_pick(self):
         """23 Nov 2026: a bare --offer swept up 25 settled sounds whose rounds were picked under another folder's name."""
         generated, folders = self.sounds((('n11-purge', (81,)), ('n11-window', (81,)), ('concentrator-hum', (12,))))

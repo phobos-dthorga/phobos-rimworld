@@ -207,10 +207,10 @@
         "mods/PhobosVehicles/Sounds/",
         "record: docs/development/aircraft/vehicle-ac130u.md"
       ],
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "We've gotta change this then, immediately."},
       "after": ["gs-s2"],
       "waits": [
-        "a go for generating sound"
+        "the owner's picks of the real recordings (Picks page)"
       ],
       "rows": ["GS35"]
     },

@@ -1,0 +1,205 @@
+{
+ "set": "osprey-3",
+ "about": "A shortlist to better the V-22 Osprey's shipped recordings (owner, 1 Jan 2027: \"Even if we can improve on the Osprey's recordings, try it\"). Sources are those of osprey.json and osprey-2.json; each role holds the shipped sound beside the newer cuts. Credit each by name, with DVIDS's no-endorsement line.",
+ "licence": "Public domain (US federal government work), per each DVIDS page; DVIDS asks for credit and the no-endorsement line",
+ "sources": {
+  "791592": {
+   "page": "https://www.dvidshub.net/video/791592",
+   "title": "MV-22B Osprey Flight Operations Aboard USNS Mercy",
+   "credit": "Mass Communication Specialist 3rd Class Luke Cunningham, US Navy",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2104/DOD_108294992/DOD_108294992-1024x576-1769k.mp4",
+   "sha256": "f46d3f1aa7d1a34117234cb1665543cf0efc327ba3c2b895655969a4bbf663e9",
+   "seen": "a night approach and landing on deck (touchdown near 58 s), then rotors turning on deck"
+  },
+  "1011671": {
+   "page": "https://www.dvidshub.net/video/1011671",
+   "title": "LCF-24: MV-22B Osprey DLQ aboard Fort Lauderdale (B-Roll)",
+   "credit": "Sgt. Daniel Childs, 24th Marine Expeditionary Unit",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2606/DOD_111787296/DOD_111787296.mp4",
+   "sha256": "da67bfde54ef5c4b8d961f9a624f3437b4c4a7eb634d1ca3566aab0480bd464b",
+   "seen": "repeated landings, hovers and take-offs on a ship; from 712 s on deck with rotors turning"
+  },
+  "403034": {
+   "page": "https://www.dvidshub.net/video/403034",
+   "title": "MV-22 Osprey Drop Off",
+   "credit": "Lance Cpl. Joshua Chacon, Marine Corps Installations Pacific",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/1505/DOD_102425183/DOD_102425183-1024x576-1769k.mp4",
+   "sha256": "5ea115e12795d0f9f3a4a7287adf5ebb2400cbe43884b167f0eaba0cac3ae257",
+   "seen": "landings and take-offs in dust; clipped from 244 s; people and talk between"
+  },
+  "903486": {
+   "page": "https://www.dvidshub.net/video/903486",
+   "title": "MV-22B Ospreys Landing on USS New York",
+   "credit": "Cpl. Eric Ramirez, II Marine Expeditionary Force",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2311/DOD_109985637/DOD_109985637.mp4",
+   "sha256": "bb302077f1a288dea8ccff11d77d0200d22dff196062b4f008f583e1b59b73f0",
+   "seen": "landing on a ship"
+  },
+  "978528": {
+   "page": "https://www.dvidshub.net/video/978528",
+   "title": "America's Air Show 2025 B-Roll Day 1: MV-22B Osprey Demo",
+   "credit": "Lance Cpl. Brooke Pedersen and Lance Cpl. Madison Luciano, US Marine Corps",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2509/DOD_111324987/DOD_111324987.mp4",
+   "sha256": "8fcdca052dcf6b620bcbd5dba89b047a69f8ac0f9be5811de250ed48ca626054",
+   "seen": "0 to 10 s a close hover pass; then the demonstration further off"
+  },
+  "945551": {
+   "page": "https://www.dvidshub.net/video/945551",
+   "title": "MV-22 Osprey lands on flight deck of USS Wasp (LHD 1)",
+   "credit": "Petty Officer 3rd Class Keresea Illenye, USS WASP (LHD 1)",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2412/DOD_110714622/DOD_110714622.mp4",
+   "sha256": "c6e50f43ddee8dd44ac6bcd3bbd48fdaaa1473b97be698a02c0bd3e5f23b7e95",
+   "seen": "landing on a ship"
+  },
+  "736106": {
+   "page": "https://www.dvidshub.net/video/736106",
+   "title": "CV-22 Osprey Take Offs at Emerald Warrior 20-1",
+   "credit": "Airman 1st Class Hannah Strobel, Air Force Special Operations Command",
+   "file_url": "https://d34w7g4gy10iej.cloudfront.net/video/2001/DOD_107614181/DOD_107614181-1024x576-1769k.mp4",
+   "sha256": "26c33fcd023a58e7dd2d50d3ec9cf787e51db6cfea1a9ee805ade9e107642097",
+   "seen": "two landing in snow, refuelling at low idle, take-off (clipped)"
+  }
+ },
+ "cuts": [
+  {
+   "role": "osprey-better-idle",
+   "source": "791592",
+   "start": 80,
+   "seconds": 8,
+   "loop": true,
+   "note": "the sound shipped since 19 Nov 2026, for comparison"
+  },
+  {
+   "role": "osprey-better-idle",
+   "source": "1011671",
+   "start": 716,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a ship's deck, rotors turning"
+  },
+  {
+   "role": "osprey-better-idle",
+   "source": "1011671",
+   "start": 724,
+   "seconds": 8,
+   "loop": true,
+   "note": "on a ship's deck, rotors turning"
+  },
+  {
+   "role": "osprey-better-idle",
+   "source": "403034",
+   "start": 124,
+   "seconds": 8,
+   "loop": true,
+   "note": "just landed in dust, close"
+  },
+  {
+   "role": "osprey-better-idle",
+   "source": "903486",
+   "start": 20,
+   "seconds": 8,
+   "loop": true,
+   "note": "on or just over a ship's deck"
+  },
+  {
+   "role": "osprey-better-labour",
+   "source": "978528",
+   "start": 0.5,
+   "seconds": 8,
+   "loop": true,
+   "note": "the sound shipped since 19 Nov 2026, for comparison; its pitch sags as it flies past"
+  },
+  {
+   "role": "osprey-better-labour",
+   "source": "1011671",
+   "start": 544,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over a deck"
+  },
+  {
+   "role": "osprey-better-labour",
+   "source": "1011671",
+   "start": 620,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over a deck"
+  },
+  {
+   "role": "osprey-better-labour",
+   "source": "1011671",
+   "start": 700,
+   "seconds": 8,
+   "loop": true,
+   "note": "hovering over a deck"
+  },
+  {
+   "role": "osprey-better-labour",
+   "source": "403034",
+   "start": 116,
+   "seconds": 8,
+   "loop": true,
+   "note": "landing in dust, close by"
+  },
+  {
+   "role": "osprey-better-labour",
+   "source": "945551",
+   "start": 24,
+   "seconds": 8,
+   "loop": true,
+   "note": "over a ship's deck"
+  },
+  {
+   "role": "osprey-better-landing",
+   "source": "791592",
+   "start": 40,
+   "seconds": 22,
+   "loop": false,
+   "note": "the sound shipped since 19 Nov 2026, for comparison",
+   "comb": false
+  },
+  {
+   "role": "osprey-better-landing",
+   "source": "736106",
+   "start": 4,
+   "seconds": 22,
+   "loop": false,
+   "note": "landing in snow",
+   "comb": false
+  },
+  {
+   "role": "osprey-better-landing",
+   "source": "903486",
+   "start": 0,
+   "seconds": 22,
+   "loop": false,
+   "note": "landing on a ship",
+   "comb": false
+  },
+  {
+   "role": "osprey-better-landing",
+   "source": "945551",
+   "start": 0,
+   "seconds": 22,
+   "loop": false,
+   "note": "landing on a ship",
+   "comb": false
+  },
+  {
+   "role": "osprey-better-landing",
+   "source": "403034",
+   "start": 100,
+   "seconds": 24,
+   "loop": false,
+   "note": "landing in dust, close by: listen for voices",
+   "comb": false
+  }
+ ],
+ "comb": {
+  "hz": 20.55,
+  "tolerance_hz": 1.2,
+  "harmonics": 6,
+  "what": "rotor comb (the proprotors' blade passes)",
+  "source": "measured 19 Nov 2026 on DVIDS recordings (sound-generation.md, Real recordings): 411 rpm, three blades; the tolerance covers a passing aircraft (Doppler) and running on the ground"
+ }
+}
