@@ -34,6 +34,12 @@
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/StandbyBlower.png" width="48" alt=""> | **Standby blower** | When the electricity fails it starts by itself and blows at half blast, so the furnace goes on making iron at half its rate and its hearth stays hot |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/FurnaceLances.png" width="48" alt=""> | **Oil and gas lances** (with Rimefeller) | They blow hot asphalt or bottled gas in with the blast, whichever is chosen in the furnace's window and piped to it, and that takes the place of about a fifth of the charcoal |
 
+## The stacker
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Stacker/Crusher.png" width="48" alt=""> | **Crusher** | A lime kiln, a rotary kiln or a blast furnace that stands against the yard makes about 15 percent more in a day on even stone, and burns no more for each load |
+
 ## The cell hall
 
 | Picture | Upgrade | What it does |

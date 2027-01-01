@@ -47,6 +47,8 @@ public enum StreamRoute
     Used,
     /// <summary>Boiled off, leaked, let out or thrown away: neither in nor out.</summary>
     Lost,
+    /// <summary>Carried by a machine: a stockyard's stacker, a hoist (Framework 0.1068.0).</summary>
+    Machine,
 }
 
 /// <summary>The way something passed, and as what good (its Def's name; "" for the substance alone).</summary>

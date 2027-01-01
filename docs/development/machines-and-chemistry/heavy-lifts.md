@@ -1,8 +1,8 @@
 # Cranes, heavy parts and the stockyard: the design of slices hm-s5 and hm-s3 (30 Dec 2026)
 
 **Status (1 Jan 2027):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), heavy parts with their gang and heavy stages (hm-s3.1 and
-hm-s3.3: Framework 0.1043.0), and the carriage on rails with the gantry crane (hm-s5.1 and hm-s5.2: Framework 0.1054.0, Chemistry 0.48.0). Rows HM230 to HM259. **Designed only:** a
-travelling hoist and a stacker over the stockyard (hm-s5.3, hm-s5.5: go 1 Jan 2027, pictures picked, code begun), and the low loader's deck (hm-s3.2). **Waits on:** the low loader (ll-s1).
+hm-s3.3: Framework 0.1043.0), the gantry crane on its rails (hm-s5.1 and hm-s5.2: Framework 0.1054.0, Chemistry 0.48.0), the travelling hoist, and the stacker with its crusher (hm-s5.3 and hm-s5.5:
+Framework 0.1068.0, Chemistry 0.52.0). Rows HM230 to HM259. **Designed only:** the low loader's deck (hm-s3.2), which waits on the low loader (ll-s1).
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are
@@ -113,6 +113,18 @@ Picture budget (picture-budget, kit 1.387.0, RimWorld's rule): 6 pieces, 6 files
 - **The player's rules for haulers are its rules too**: which goods, which levels, storage and its priority, and forbidden or reserved things. It brings nothing from outside its hall.
 - **The generator hall's hoist** (HM251) is an upgrade of the hall that shortens the main bearings' work.
 
+### The hoist as built (hm-s5.3, 1 Jan 2027)
+
+- **The Amortis TH-9** is D'thorga Chemistry's: one cell, 160 steel, 6 components, Construction 6, with the gantry crane's research. 1.5 kW moving, 50 W standing. Every figure is the agent's.
+- **Pace**: 30 ticks a cell and 150 to lower or raise. A move of 10 cells there and back takes about 1,200 ticks, half an in-game hour.
+- **Differs from the plan**: it also charges a furnace that melts scrap, by that furnace's own list, as a real melt shop's crane does. Scrap comes after what other machines want and before emptying them.
+- **Left to people**: dead mechanoids for the furnace (they are bodies, which it never lifts), a store that is being emptied out, and a workbench's ingredients. The forging press is a workbench, so its billets wait on a shelf beside it.
+- **Two stores that go both ways** never feed each other, or goods would go round for ever.
+- **What holds a beam** is anything that fills its cell and holds a roof: walls, doors and rock. No machine of ours does, so none is taken for a wall.
+- **Cost to run**: it looks over its hall once in 250 ticks while it has nothing to do, and not at all in a hall with no power.
+- **HM251**: the overhead hoist, 60 steel and 2 components, for both generator halls; the main bearings take 7,200 work in place of 12,000. Any machine's service can name such a figure.
+- **Pictures**: its beam is one girder of the gantry's bridge, cut to the hall's width as it is drawn. The cabinet and the stacker's stand were made together for US$0.09; the owner picked number 2 for the cabinet and number 1 for the stand.
+
 ### How the stacker and the crusher are to be built (hm-s5.5) [A]
 
 - **The stacker's post**, 2 x 2, touches a stockyard's edge, not its loading end. One to a yard. It runs on the yard's own kerbs.
@@ -121,6 +133,20 @@ Picture budget (picture-budget, kit 1.387.0, RimWorld's rule): 6 pieces, 6 files
 - **It draws** 2 kW while it moves and 80 W while it stands. Without power it stops, and hands work the loading end as before. Taken down, its load goes back to the heap.
 - **The crusher is its upgrade.** What it feeds counts as crushed in the machine's store: from half of the store the machine works faster, until less than 0.4 of it is crushed.
 - **The heap still counts chunks**, so a shared bay keeps its own count for each stone, and each can still be put out as chunks.
+
+### The stacker and crusher as built (hm-s5.5, 1 Jan 2027)
+
+- **The Amortis SR-500** is D'thorga Chemistry's: a stand of 2 x 2, 280 steel, 7 components, Construction 6, with the gantry crane's research. Every figure is the agent's.
+- **As planned** for its place, its loads, its pace, coal, power and what becomes of its load when it is taken down.
+- **The crusher**: 150 steel, 4 components, 6,000 work, with lime burning researched. Its rolls draw 1.5 kW beside the stacker's 2 kW while stone goes through them.
+- **What 15% faster means**: the fires, the charge and what moves it are each rated 15% higher while the stone counts as crushed, in the lime kiln, the rotary kiln and the blast furnace. A test runs
+  each of them for two days both ways and holds the gain between 10% and 20%, and the fuel for each kilogram no higher than it was by more than 3%.
+- **Which stones share a bay** is worked out from the machines: two goods that one machine's crushed hatch takes for the same thing. A kiln from another mod counts too.
+- **A crusher taken off again**: stones that share a bay stay in it, and a third is not let in.
+- **Not shown**: what comes in at the loading end joins the heap as before, with no stacking to watch.
+- **The machines say so**: one line in the inspect text of a machine that works faster for it.
+- **Sound**: it is heard as the gantry crane is. It could have one of its own.
+- **Cost to run**: one comparison a tick. It looks once a second at work and every 250 ticks otherwise, and draws about a dozen meshes while on screen.
 
 ### The stockyard as built (hm-s5.4, 31 Dec 2026)
 
@@ -233,9 +259,9 @@ item picture**, drawn large.
 | --- | --- | --- |
 | hm-s5.1 | The carriage and its rails | -; built |
 | hm-s5.2 | The gantry crane, the wind and its pins | hm-s5.1; built |
-| hm-s5.3 | The travelling hoist | hm-s5.1 |
+| hm-s5.3 | The travelling hoist | hm-s5.1; built |
 | hm-s5.4 | The stockyard, its loading end, and coal that warms in the heap | -; built |
-| hm-s5.5 | The stacker and its crusher over the stockyard | hm-s5.1 |
+| hm-s5.5 | The stacker and its crusher over the stockyard | hm-s5.1; built |
 | hm-s3.1 | Heavy parts, the gang, other mods' lifters | -; built |
 | hm-s3.2 | Heavy parts on the low loader's deck | hm-s3.1, ll-s1 |
 | hm-s3.3 | Heavy stages in a build | hm-s3.1; useful before the crane, by jacks and timber; built |

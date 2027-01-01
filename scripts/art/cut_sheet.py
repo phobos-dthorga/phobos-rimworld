@@ -5,7 +5,7 @@
 art_plan.sheet is [columns, rows] and art_plan.pieces lists the objects left to right, top to bottom: each {"name", "ships_as", "size"} with its longer side in
 pixels, or null for one nobody wants. Colours are cut as painted_cutaway.py cuts them: white outside, and flat magenta spaces, become clear. White shut in by an object
 (a ring's hole) goes too, unless art_plan.white_goods is true, as for things that are white themselves. With "square": true a piece is centred in a square, as the
-game's items are, or in a larger one of that many pixels; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it; "turn" turns the piece that many degrees clockwise (90, 180
+game's items are, or in a larger one of that many pixels; with "canvas": [width, height] it is centred in that instead, as a long bridge is; "middle" is how far down the piece, as a share, the square's middle falls (a valve's pipe, not its lever); "clear" is a box, in shares of the piece, to leave out, where something of the machine lies over it; "turn" turns the piece that many degrees clockwise (90, 180
 or 270), where it lies on its machine another way than it was drawn. With art_plan.cut "ai" the sheet is cut as the sprite exporter cuts a master, through the
 background AI's masks, for a sheet whose background came out dark rather than white (run clean_backgrounds.py masks first). A sheet the generator made
 transparent itself (13 Dec 2026: gpt-image-2 chose it for the rocket fuel goods) is cut by its own alpha, whatever art_plan.cut says. --to writes them all in a folder for looking at, with no records. --chosen says how the try was chosen where the owner did not pick it on the Picks page,
@@ -92,10 +92,14 @@ def without(part, box):
     return part
 
 
-def sized(part, size, square, middle=0.5):
-    """Shrunk premultiplied to its longer side, so no white bleeds into an edge; in a square of that size, or of `square` pixels, if it wants one."""
+def sized(part, size, square, middle=0.5, canvas=None):
+    """Shrunk premultiplied to its longer side, so no white bleeds into an edge; in a square of that size, or of `square` pixels, or on `canvas`, if it wants one."""
     scale = min(1, size / max(part.size))
     part = part.convert('RGBa').resize([max(1, round(side * scale)) for side in part.size], Image.LANCZOS).convert('RGBA')
+    if canvas:
+        sheet = Image.new('RGBA', tuple(canvas), (0, 0, 0, 0))
+        sheet.paste(part, ((sheet.width - part.width) // 2, (sheet.height - part.height) // 2))
+        return sheet
     if not square:
         return part
     side = size if square is True else square
@@ -136,7 +140,7 @@ def main(argv=None):
             part = without(part, piece['clear'])
         if piece.get('turn'):
             part = part.rotate(-piece['turn'], expand=True)
-        picture = sized(part, piece['size'], piece.get('square', False), piece.get('middle', 0.5))
+        picture = sized(part, piece['size'], piece.get('square', False), piece.get('middle', 0.5), piece.get('canvas'))
         if args.to:
             args.to.mkdir(parents=True, exist_ok=True)
             picture.save(args.to / (piece['name'] + '.png'))

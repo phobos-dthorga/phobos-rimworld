@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.52.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1068.0. A hoist for a roofed hall, and a stacker with a crusher for the stockyard: this mod's part of slice hm-s5.3 and slice hm-s5.5 (docs/development/machines-and-chemistry/heavy-lifts.md, HM250, HM254 and HM255), on the owner's go and cards of 1 Jan 2027: that the hoist lifts heavy parts too, and that kilns work faster on crushed stone. Costs, pace, lift and every text are the agent's, for the owner to revise. The owner picked their painted parts, which are AI-generated; the hoist's beam is a girder of the gantry crane's picture, and the stacker is heard as the gantry crane is. No setting is added, removed or given a new default.
+
+### Added
+
+- **A travelling hoist feeds the machines in a hall by itself.** The Amortis TH-9 is a beam that runs along two walls, 3 to 9 clear cells apart, under a roof. Stand its cabinet against either wall and give it power.
+- **It carries up to a tonne at a time**: what a machine wants, out of another machine or off the floor; scrap for a furnace; and what a machine has made, to storage in the hall.
+- **It lifts heavy parts too**, on and off vehicles and into a building that waits for one. A heavy stage beneath it needs no jacks.
+- **It keeps to your rules for haulers**: what each machine and each storage takes, and what you forbid. It brings nothing in from outside the hall.
+- **It comes with gantry cranes** in research, and costs 160 steel and 6 components.
+- **A stacker feeds the machines beside a stockyard straight from the heap.** The Amortis SR-500 is a bridge with a bucket wheel, which runs over the whole yard. Build its stand against a side of the yard, clear of the loading end, and give it power. It costs 280 steel and 7 components, and comes with gantry cranes too.
+- **It turns brown coal that warms**, before it can smoulder. No builder is called while it works.
+- **A crusher is its upgrade**, with lime burning researched. A lime kiln, a rotary kiln or a blast furnace beside the yard makes about 15% more while most of its stone is crushed, for no more fuel a load.
+- **Limestone and marble share one bay** of a yard whose stacker has a crusher.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before going back, take down travelling hoists and stackers. What hangs from a hoist is set down in the hall, and what a stacker carries goes back to the heap. Where limestone and marble shared a bay, empty the yard of one of them first.
+
 ## [0.51.1] - 2027-01-01 - Draft
 
 Older pictures cut out again from the same paintings: 46 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.

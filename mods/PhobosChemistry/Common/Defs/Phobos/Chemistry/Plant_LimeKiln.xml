@@ -184,6 +184,13 @@
           <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
           <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
         </goods>
+        <!-- Stone a crusher broke to one size (HM255): the fire's gas goes evenly between even lumps, so it may be driven harder. The seventh more is authored; what it burns for it is not. -->
+        <sized>
+          <li><at>burner</at><figure>Rating</figure><times>1.09</times></li>
+          <li><at>wall</at><figure>Rating</figure><times>1.09</times></li>
+          <li><at>charge</at><figure>Rating</figure><times>1.09</times></li>
+          <li><at>draw</at><figure>Rating</figure><times>1.09</times></li>
+        </sized>
       </li>
       <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><gives>true</gives><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
     </hatches>

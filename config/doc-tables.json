@@ -990,7 +990,8 @@
               "PhobosUpgrade_FasterPump",
               "PhobosUpgrade_SecondRollerSet",
               "PhobosFramework_UpgradeHallRadiatorFan",
-              "PhobosFramework_UpgradeHallRadiatorFans"
+              "PhobosFramework_UpgradeHallRadiatorFans",
+              "PhobosFramework_UpgradeHallHoist"
             ]
           }
         ],
@@ -1812,6 +1813,12 @@
             "things": [
               "PhobosChemistry_UpgradeFurnaceStandby",
               "PhobosChemistry_UpgradeFurnaceLances"
+            ]
+          },
+          {
+            "title": "The stacker",
+            "things": [
+              "PhobosChemistry_UpgradeCrusher"
             ]
           },
           {

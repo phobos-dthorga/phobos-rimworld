@@ -1,7 +1,7 @@
 # A gantry crane
 
 An **Amortis GC-15 gantry crane** runs on two rails across a whole yard. It moves heavy parts, takes them off vehicles, and sets the great
-pieces of a furnace or a submarine, so nobody rolls anything on timber. It comes with **D'thorga Chemistry**. For the parts themselves, see
+pieces of a furnace or a submarine, so nobody rolls anything on timber. It comes with **D'thorga Chemistry**. Under a roof, use a [travelling hoist](travelling-hoist.md). For the parts themselves, see
 [Billets, forgings and heavy parts](steel-and-forgings.md). [Back to the guide](README.md).
 
 ## The five-minute version

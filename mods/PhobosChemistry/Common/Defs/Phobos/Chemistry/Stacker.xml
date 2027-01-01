@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A stacker over a stockyard, and its crusher (Chemistry 0.52.0, slice hm-s5.5; docs/development/machines-and-chemistry/heavy-lifts.md, HM254 and HM255). What stands on the map is
+       its stand; the bridge, its bucket wheel and the crusher are drawn over the yard by D'thorga Framework (CompPhobosStacker), which does all its work. Costs, work, pace and power are
+       authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_Stacker</defName>
+    <label>Amortis SR-500 stacker</label>
+    <description>A bridge on wheels that runs along a stockyard's kerbs with a bucket wheel beneath it, worked from this stand. Build the stand against a side of the yard, clear of its loading end, one to a yard. It digs on the heap and feeds what it digs, half a tonne at a time, to every machine that stands against the yard, and it turns coal that warms before it can smoulder. Nobody need work it. Amortis thanks your haulers for their interest.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Stacker/Post</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.1,2.1)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <drawPlaceWorkersWhileSelected>false</drawPlaceWorkersWhileSelected>
+    <techLevel>Industrial</techLevel>
+    <uiOrder>122</uiOrder>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>3500</Mass>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>280</Steel>
+      <ComponentIndustrial>7</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosResearch_GantryCranes</li>
+    </researchPrerequisites>
+    <placeWorkers Inherit="False">
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosStacker</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <!-- The whole draw while it works; the lamp and the brakes (idlePower) while it stands. -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>2000</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosStacker">
+        <loadKilograms>500</loadKilograms>
+        <ticksPerCell>30</ticksPerCell>
+        <digTicks>180</digTicks>
+        <giveTicks>120</giveTicks>
+        <idlePower>80</idlePower>
+        <bridge>
+          <texPath>Phobos/Chemistry/Things/Stacker/Bridge</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(10,2.5)</drawSize>
+        </bridge>
+        <wheel>
+          <texPath>Phobos/Chemistry/Things/Stacker/Wheel</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(2.6,2.6)</drawSize>
+        </wheel>
+        <crusher>
+          <texPath>Phobos/Chemistry/Things/Stacker/Crusher</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(2,2)</drawSize>
+        </crusher>
+        <workSound>PhobosChemistry_GantryTravel</workSound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- HM255, the owner's answer of 1 Jan 2027: "Kilns work faster on it". What the crushed stone does in each machine is that machine's own (the sized list of its stone hatch). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeCrusher</defName>
+    <label>crusher</label>
+    <description>Two toothed rolls in a hopper at the end of the stacker's bridge, which break stone to one size on its way to a machine. A lime kiln, a rotary kiln or a blast furnace that stands against the yard makes about 15 percent more in a day on even stone, and burns no more for each load. Limestone and marble then share one bay of the yard. Only what the stacker feeds is crushed: what people carry goes in whole. Keep sleeves clear. The rolls are not particular about the kind of stone.</description>
+    <buildings><li>PhobosChemistry_Stacker</li></buildings>
+    <costList><Steel>150</Steel><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <work>6000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosResearch_LimeBurning</researchPrerequisite>
+    <grants><li>CrushesStone</li></grants>
+    <!-- What its rolls draw beside the stacker itself, while stone goes through them. -->
+    <figures><li><name>crusherWatts</name><value>1500</value></li></figures>
+    <iconPath>Phobos/Chemistry/Things/Stacker/Crusher</iconPath>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

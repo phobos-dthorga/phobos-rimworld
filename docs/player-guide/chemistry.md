@@ -234,6 +234,18 @@ borate ore in great heaps, and with D'thorga Industry brown coal, briquettes and
 - **It cannot be taken down while anything lies on it.** Press **Empty out** first.
 - **A truck can tip its load there** (with D'thorga Vehicles): it backs up to the loading end.
 
+### The stacker and its crusher
+
+**Research gantry cranes.** An **Amortis SR-500 stacker** is a bridge that digs in a stockyard's heap: 280 steel, 7 components, and 2 kW while it works. Build its
+stand against a side of the yard, clear of the loading end, one to a yard.
+
+- **It feeds every machine that touches the yard**, half a tonne at a time: a kiln, a leaching tank, a boiler that burns coal.
+- **It keeps to your rules for haulers**: what each machine may be given, and how full.
+- **It turns coal that warms**, so builders need not.
+- **With a crusher**, an upgrade, a lime kiln, a rotary kiln or a blast furnace makes about 15% more while most of its stone is crushed. Limestone and marble then
+  share one bay.
+- **What people carry goes in whole**, so let only the stacker fill that kiln.
+
 ### The heated asphalt tank (with Rimefeller)
 
 **Research crude distillation.** A lagged tank, 4 by 4, of 420 steel and 3 components, for the crude column's asphalt. It is filled
@@ -538,6 +550,7 @@ Where each figure comes from is in [the design record](../development/archive/bu
 <!-- guide covers: PhobosChemistry_WorksBoiler, PhobosChemistry_BoilerDrum, PhobosChemistry_FireTubes, PhobosChemistry_BoilerBurner, PhobosChemistry_FeedPump at the-works-boiler -->
 <!-- guide covers: PhobosResearch_SteamPower, PhobosChemistry_BoilerHouse, PhobosChemistry_TurbineHouse, PhobosChemistry_CoolingTower, PhobosChemistry_Turbine* at electricity-from-steam -->
 <!-- guide covers: PhobosChemistry_Stockyard at the-stockyard -->
+<!-- guide covers: PhobosChemistry_Stacker, PhobosChemistry_UpgradeCrusher at the-stacker-and-its-crusher -->
 <!-- guide covers: PhobosChemistry_LimeKiln, PhobosQuicklime at burning-lime -->
 <!-- guide covers: PhobosChemistry_HydrogenCell, PhobosChemistry_AirSeparator, PhobosChemistry_AmmoniaConverter, PhobosChemistry_UreaWorks, PhobosUrea, PhobosChemistry_GasPipe*, PhobosChemistry_PipeHydrogen*, PhobosChemistry_PipeNitrogen*, PhobosChemistry_PipeCarbonDioxide*, PhobosChemistry_PipeAmmonia* at making-fertiliser -->
 <!-- guide covers: PhobosChemistry_GasHolder, PhobosChemistry_GasValve at a-gas-holder-and-a-valve -->

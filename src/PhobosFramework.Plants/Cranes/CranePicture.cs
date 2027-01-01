@@ -17,21 +17,25 @@ public partial class CompPhobosGantryCrane
     const float RingAside = 2.8f;
     /// <summary>How far south of the winch the hook hangs while it is up, bare and with a load.</summary>
     const float BareUp = 1.7f, LoadUp = 2.3f;
-    const float LampPeriod = 50f, LampSize = 0.35f;
+    private protected const float LampPeriod = 50f, LampSize = 0.35f;
 
     static readonly Color Cable = new(0.2f, 0.2f, 0.22f), Shade = new(0f, 0f, 0f, 0.16f), LampColour = new(1f, 0.6f, 0.05f, 0.9f);
 
-    Vector3 aim; // where on the map its hook goes down
+    private protected Vector3 aim; // where on the map its hook goes down
 
     [Unsaved] Mesh? ringMesh;
     [Unsaved] int ringMeshOf = -1;
 
     static Material? shadow;
-    static Material Shadow => shadow ??= MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowCircle", ShaderDatabase.Transparent, new Color(1f, 1f, 1f, 0.45f));
+    private protected static Material Shadow => shadow ??= MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowCircle", ShaderDatabase.Transparent, new Color(1f, 1f, 1f, 0.45f));
 
-    Vector3 HookAt(int now)
+    /// <summary>What hangs from its hook, or null.</summary>
+    private protected virtual Thing? Hanging => Load;
+    private protected virtual float HangsUp(bool loaded) => loaded ? LoadUp : BareUp;
+
+    private protected Vector3 HookAt(int now)
     {
-        Vector3 up = At(along.At(now), across.At(now)) - new Vector3(0f, 0f, load.Count > 0 ? LoadUp : BareUp);
+        Vector3 up = At(along.At(now), across.At(now)) - new Vector3(0f, 0f, HangsUp(Hanging != null));
         return Vector3.Lerp(up, new Vector3(aim.x, 0f, aim.z), (float)hook.At(now));
     }
 
@@ -41,19 +45,19 @@ public partial class CompPhobosGantryCrane
         {
             if (track.Length == 0) return CellRect.SingleCell(parent.Position);
             int now = Now;
-            CellRect low = CellRect.CenteredOn(At(along.At(now), 0).ToIntVec3(), 5), high = CellRect.CenteredOn(At(along.At(now), CraneTrack.Gauge).ToIntVec3(), 5);
+            CellRect low = CellRect.CenteredOn(At(along.At(now), 0).ToIntVec3(), 5), high = CellRect.CenteredOn(At(along.At(now), track.Gauge).ToIntVec3(), 5);
             return low.Encapsulate(high);
         }
     }
 
     public void Emit(Map map, int ticks) { }
 
-    static void Plane(Vector3 at, float height, Vector2 size, float turned, Material material) =>
+    private protected static void Plane(Vector3 at, float height, Vector2 size, float turned, Material material) =>
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(at.x, height, at.z), Quaternion.AngleAxis(turned, Vector3.up), new Vector3(size.x, 1f, size.y)), material, 0);
 
-    static void Picture(GraphicData picture, Vector3 at, float height, float turned, float grown = 1f) => Plane(at, height, picture.drawSize * grown, turned, picture.Graphic.MatSingle);
+    private protected static void Picture(GraphicData picture, Vector3 at, float height, float turned, float grown = 1f) => Plane(at, height, picture.drawSize * grown, turned, picture.Graphic.MatSingle);
 
-    static void Rope(Vector3 a, Vector3 b, float height)
+    private protected static void Rope(Vector3 a, Vector3 b, float height)
     {
         a.y = b.y = height;
         GenDraw.DrawLineBetween(a, b, SolidColorMaterials.SimpleSolidColorMaterial(Cable), 0.09f);
@@ -62,14 +66,18 @@ public partial class CompPhobosGantryCrane
     public void Draw(Map map)
     {
         if (!looked) LookAtRails(Now);
-        if (track.Length == 0 || Props.bridge == null || Props.trolley == null || Props.carriage == null || Props.hook == null) return;
-        int now = Now;
+        if (track.Length > 0) DrawNow(Now);
+    }
+
+    private protected virtual void DrawNow(int now)
+    {
+        if (Props.bridge == null || Props.trolley == null || Props.carriage == null || Props.hook == null) return;
         float high = AltitudeLayer.Skyfaller.AltitudeFor(), turned = track.AlongX ? 90f : 0f, down = (float)hook.At(now);
         double place = along.At(now);
-        Vector3 winch = At(place, across.At(now)), middle = At(place, CraneTrack.Gauge / 2.0), low = At(place, 0), far = At(place, CraneTrack.Gauge);
+        Vector3 winch = At(place, across.At(now)), middle = At(place, track.Gauge / 2.0), low = At(place, 0), far = At(place, track.Gauge);
         Vector3 fall = new(0.5f, 0f, -0.7f), ropes = winch - new Vector3(0f, 0f, 0.9f);
 
-        Plane(middle + fall, high, new Vector2(CraneTrack.Gauge + 1f, 2.4f), turned, SolidColorMaterials.SimpleSolidColorMaterial(Shade));
+        Plane(middle + fall, high, new Vector2(track.Gauge + 1f, 2.4f), turned, SolidColorMaterials.SimpleSolidColorMaterial(Shade));
         Picture(Props.carriage, low, high + 0.01f, turned);
         Picture(Props.carriage, far, high + 0.01f, turned);
         bool ring = RingHangs(now, high + 0.02f, ropes);
@@ -93,7 +101,7 @@ public partial class CompPhobosGantryCrane
         if (Moving(now)) Lamps(low, far, now);
     }
 
-    static readonly float[] Sides = { -1f, 1f };
+    private protected static readonly float[] Sides = { -1f, 1f };
 
     /// <summary>An amber lamp at each end of each carriage, in turn, while anything of it moves.</summary>
     void Lamps(Vector3 low, Vector3 far, int now)
@@ -106,11 +114,15 @@ public partial class CompPhobosGantryCrane
             if (!FxRule.LampLit(true, now, LampPeriod, i * 0.5, 0.4)) continue;
             foreach (Vector3 rail in new[] { low, far })
             {
-                Vector3 at = i == 0 ? rail + end : rail - end;
-                PhobosGlow.DrawHalo(at, LampSize * 3f, new Color(LampColour.r, LampColour.g, LampColour.b, LampColour.a * 0.45f));
-                PhobosGlow.DrawCore(at, LampSize, LampColour);
+                Lamp(i == 0 ? rail + end : rail - end, LampSize);
             }
         }
+    }
+
+    private protected static void Lamp(Vector3 at, float size)
+    {
+        PhobosGlow.DrawHalo(at, size * 3f, new Color(LampColour.r, LampColour.g, LampColour.b, LampColour.a * 0.45f));
+        PhobosGlow.DrawCore(at, size, LampColour);
     }
 
     /// <summary>The next ring of a build it stands by, over its place and coming down as the builders' work on it goes on (slice dl-s5, DL30).</summary>
@@ -132,10 +144,12 @@ public partial class CompPhobosGantryCrane
         return true;
     }
 
-    static Mesh Cut(ComingRing ring)
+    static Mesh Cut(ComingRing ring) => Cut(ring.Size, ring.Region);
+
+    /// <summary>A flat piece of this size that shows a part of a picture.</summary>
+    private protected static Mesh Cut(Vector2 size, Rect r)
     {
-        float x = ring.Size.x / 2f, z = ring.Size.y / 2f;
-        Rect r = ring.Region;
+        float x = size.x / 2f, z = size.y / 2f;
         var mesh = new Mesh
         {
             name = "PhobosCraneRing",

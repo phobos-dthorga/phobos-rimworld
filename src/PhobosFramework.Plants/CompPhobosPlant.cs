@@ -144,12 +144,15 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     public readonly PlantTending Tending;
     /// <summary>Its turnaround (Framework 0.1027.0).</summary>
     public readonly PlantTurnaround Turnaround;
+    /// <summary>How much of its stone was broken to one size (Framework 0.1068.0).</summary>
+    public readonly PlantSizing Sizing;
 
     public CompPhobosPlant()
     {
         Mending = new PlantMending(this);
         Tending = new PlantTending(this);
         Turnaround = new PlantTurnaround(this);
+        Sizing = new PlantSizing(this);
     }
 
     /// <summary>How fast parts wear, as the player has it (Framework 0.438.0).</summary>
@@ -474,7 +477,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
     }
 
     /// <summary>Gives the plant what the fitted upgrades change, all together.</summary>
-    void Refit()
+    internal void Refit()
     {
         OpenPortsAgain();
         if (run == null) return;
@@ -483,6 +486,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         {
             if (def?.GetModExtension<PhobosPlantChangesExtension>() is { } extension && extension.plants.Contains(Props.plant!)) changes.AddRange(extension.changes);
         }
+        changes.AddRange(Sizing.Changes);
         run.Fit(changes);
         KeepAllowed();
     }
@@ -811,6 +815,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         bool stopped = StoppedByStage() || plant.Stopped;
         bool hasPower = HasPower && !stopped;
         LookAtBatteries(plant, stopped);
+        Sizing.Look();
         foreach (PlantWell well in Props.plant!.wells)
         {
             if (!hasPower && !well.unpowered || well.needs != "" && !Fitted(well.needs)) continue;
@@ -1162,6 +1167,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
         if (EasedLineNow() is { } eased) text.AppendLine(eased);
+        if (Sizing.On) text.AppendLine("PhobosStacker_Sized".Translate().Resolve());
         // A works that goes in batches says where its batch stands, and the one thing it waits for (Framework 0.1022.0).
         if (plant.Batch is { } batch)
         {
@@ -1235,6 +1241,7 @@ public partial class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine,
         Mending.ExposeData();
         Tending.ExposeData();
         Turnaround.ExposeData();
+        Sizing.ExposeData();
         // The one log (Framework 0.812.0): saved where a machine on the model saves its own, by the machine where the building has one, else by the works.
         // The old key is only ever read, once, and the lines it held go into the one log after the load.
         if (Scribe.mode != LoadSaveMode.Saving) Scribe_Collections.Look(ref oldLog, "PhobosPlant_log", LookMode.Value);

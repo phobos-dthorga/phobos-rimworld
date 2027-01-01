@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1068.0] - 2027-01-01 - Draft
+
+What a travelling hoist does, a hoist inside the generator hall, and what a stacker and its crusher do over a stockyard: this mod's part of slice hm-s5.3 and slice hm-s5.5 (docs/development/machines-and-chemistry/heavy-lifts.md, HM250, HM251, HM254 and HM255), on the owner's go and cards of 1 Jan 2027, for D'thorga Chemistry 0.52.0. Costs, pace, how much work the hall's hoist saves, and how much faster each machine works on crushed stone are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A hoist can run between the walls of a hall** and carry goods between the machines beneath it, as well as heavy parts. D'thorga Chemistry has one.
+- **A stacker can run over a stockyard**, digging in the heap to feed the machines beside it, and turning coal that warms. D'thorga Chemistry has one.
+- **Stone can be crushed on its way to a machine**, which then works faster while most of its stone is crushed. The machine's own text says so.
+- **A generator hall can have an overhead hoist**, with Vehicle Framework. Changing its main bearings then takes two fifths less work. It costs 60 steel and 2 components, and suits both sizes of hall.
+
+### Changed
+
+- **What a heavy part and a heavy stage say** now names a crane or a hoist, since either can do the lifting.
+- **Two stones can share a bay of a stockyard** while its stacker has a crusher, if a machine takes both for the same thing, as limestone and marble. The Heap tab lists each, and each keeps its own count.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back once any overhead hoist is taken off its generator hall, and the stacker and the second stone are gone from every shared bay.
+
+### For modders
+
+- **CompProperties_PhobosTravellingHoist** makes a building of one cell the cabinet of a hoist: a gantry crane's pictures and pace, and how much it lifts. It needs no rails, wind figures or operator.
+- **savedByFigure** on a machine's service names an upgrade's figure, the share of that work it saves.
+- **CompProperties_PhobosStacker** makes a building the stand of a stacker: its pictures, its pace, and how much it digs at a time. An upgrade that grants CrushesStone gives it a crusher.
+- **sized** on a plant's hatch lists what changes while most of its store is crushed stone. Goods of one such hatch may share a bay.
+
 ## [0.1067.1] - 2027-01-01 - Draft
 
 Older pictures cut out again from the same paintings: 40 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.

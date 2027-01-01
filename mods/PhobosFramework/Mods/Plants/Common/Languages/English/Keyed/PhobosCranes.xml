@@ -33,4 +33,30 @@
   <PhobosCrane_NoGround>There is no clear ground in the crane's reach to set {PART} down on.</PhobosCrane_NoGround>
   <PhobosCrane_WindMessage>{CRANE}: too much wind to lift in. It goes on when the wind drops.</PhobosCrane_WindMessage>
   <PhobosCrane_StormMessage>{CRANE}: a gale is rising, so it goes to its pins.</PhobosCrane_StormMessage>
+
+  <!-- A travelling hoist's cabinet, where it differs from a crane's post. -->
+  <PhobosHoist_StateNoWall>Hoist: none yet. Stand this cabinet against a wall of the hall.</PhobosHoist_StateNoWall>
+  <PhobosHoist_StateNoRoof>Hoist: none yet. It works only under a roof.</PhobosHoist_StateNoRoof>
+  <PhobosHoist_StateNoSpan>Hoist: none yet. The wall opposite must be {NARROWEST} to {WIDEST} clear cells away, with a roof all the way.</PhobosHoist_StateNoSpan>
+  <PhobosHoist_StateShort>Hoist: none yet. Both walls must run side by side for {SHORTEST} cells or more.</PhobosHoist_StateShort>
+  <PhobosHoist_StateTaken>Hoist: none of its own. Another hoist works part of this hall already.</PhobosHoist_StateTaken>
+  <PhobosHoist_StateNoPower>Hoist: no power. It holds where it stopped.</PhobosHoist_StateNoPower>
+  <PhobosHoist_StateResting>Hoist: waits for its machinery.</PhobosHoist_StateResting>
+  <PhobosHoist_StatePinned>Hoist: going to the end wall, as you asked.</PhobosHoist_StatePinned>
+  <PhobosHoist_StatePinnedThere>Hoist: parked, as you asked. It lifts nothing until you let it go.</PhobosHoist_StatePinnedThere>
+  <PhobosHoist_StateReady>Hoist: ready. No machine beneath it wants anything that is here.</PhobosHoist_StateReady>
+  <PhobosHoist_StateAlone>Hoist: working.</PhobosHoist_StateAlone>
+  <PhobosHoist_OrdersCarries>Orders: takes {GOODS} to {GOAL}</PhobosHoist_OrdersCarries>
+  <PhobosHoist_OrdersFetches>Orders: goes to lift {GOODS}, for {GOAL}</PhobosHoist_OrdersFetches>
+  <PhobosHoist_OrdersEmpties>Orders: goes to empty {MACHINE}, for {GOAL}</PhobosHoist_OrdersEmpties>
+  <PhobosHoist_Ground>clear ground</PhobosHoist_Ground>
+  <PhobosHoist_Storage>storage in the hall</PhobosHoist_Storage>
+  <PhobosHoist_Pin>Park the hoist</PhobosHoist_Pin>
+  <PhobosHoist_PinDesc>It sets down what it carries, goes to the end of its hall and stays there. Haulers then carry everything, as if there were no hoist. Press again to let it work.</PhobosHoist_PinDesc>
+  <PhobosHoist_UnloadDesc>Choose a vehicle standing in the hall. The hoist lifts every heavy part off it, straight into a building that waits for one, or onto clear ground near by.</PhobosHoist_UnloadDesc>
+  <PhobosHoist_StopUnloadingDesc>The hoist finishes the lift it has begun and leaves the rest aboard {CARRIER}.</PhobosHoist_StopUnloadingDesc>
+  <PhobosHoist_WillUnload>{CARRIER}: the hoist will take the heavy parts off.</PhobosHoist_WillUnload>
+  <PhobosHoist_NoHallYet>It has no hall to run in yet.</PhobosHoist_NoHallYet>
+  <PhobosHoist_OutOfReach>{CARRIER} does not stand in the hoist's hall, under its roof.</PhobosHoist_OutOfReach>
+  <PhobosHoist_NoGround>There is no clear ground in the hoist's reach to set {PART} down on.</PhobosHoist_NoGround>
 </LanguageData>

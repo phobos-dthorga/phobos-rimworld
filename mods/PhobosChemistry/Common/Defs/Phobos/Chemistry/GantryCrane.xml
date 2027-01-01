@@ -6,7 +6,7 @@
   <ResearchProjectDef>
     <defName>PhobosResearch_GantryCranes</defName>
     <label>gantry cranes</label>
-    <description>A crane on rails across a whole yard: it sets furnace rings and a ship's great sections in one lift, moves heavy parts, and takes them off vehicles, so no gang need roll them on timber.</description>
+    <description>A crane on rails across a whole yard: it sets furnace rings and a ship's great sections in one lift, moves heavy parts, and takes them off vehicles, so no gang need roll them on timber. Also a smaller hoist between the walls of a hall, and a stacker over a stockyard, which both feed machines by themselves.</description>
     <tab>PhobosDthorga</tab>
     <techLevel>Industrial</techLevel>
     <baseCost>1500</baseCost>

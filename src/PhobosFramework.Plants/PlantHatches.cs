@@ -62,6 +62,8 @@ public class PlantHatch
     public float askBelow = 0.6f;
     /// <summary>An outlet is emptied once this many are ready, or it is full.</summary>
     public int load = 10;
+    /// <summary>What is changed in the plant while most of what this store holds was broken to one size by a crusher (Framework 0.1068.0, HM255): even lumps heat through evenly.</summary>
+    public List<PlantChange> sized = new();
     /// <summary>The sound of goods going in or coming out here; none, and they sound as they do set down anywhere.</summary>
     public SoundDef? sound;
 
@@ -76,6 +78,13 @@ public class PlantHatch
         if (gives && both) yield return who + " gives and is both ways: a hatch both ways gives already";
         if ((control != "" || option != "") && (plant.Control(control) is not (>= 0 and var by) || !plant.controls[by].options.Exists(each => each.key == option)))
             yield return who + " is filled only with " + option + " of " + control + ", which is no option of a control of the plant";
+        if (sized.Count > 0)
+        {
+            if (gives || both) yield return who + " changes something for crushed goods, and is no inlet";
+            var wrong = new List<string>();
+            PlantCheck.CheckChanges(plant, sized, who, wrong);
+            foreach (string each in wrong) yield return each;
+        }
         if (both && keepOut < 0) yield return who + " keeps fewer than none out";
         if (goods.Any(good => good.thing != null && good.Kilograms <= 0)) yield return who + " has goods that weigh nothing";
         foreach (string other in with.Where(other => !plant.substances.Contains(other))) yield return who + " counts " + other + ", which the plant has not";

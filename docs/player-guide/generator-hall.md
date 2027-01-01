@@ -144,6 +144,8 @@ The jobs are offered by themselves once a reading passes its mark; builders take
 
 The job keeps its progress when people come and go, and through a save and load.
 
+**An overhead hoist makes new bearings two fifths less work.** Select the hall, press **Upgrades** and fit it: 60 steel and 2 components.
+
 - **Right-click the hall** and choose **Go inside the generator hall** to send someone in.
 - **Right-click the hatch inside** and choose **Leave, out beside the generator hall** to bring them out.
 - **Inside a running hall the noise is deafening**: colonists there get the deafening-machine memory, less if they hear poorly.

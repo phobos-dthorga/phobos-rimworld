@@ -348,6 +348,12 @@
           <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
           <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
         </goods>
+        <!-- Stone a crusher broke to one size (HM255): an even burden lets the blast through evenly, so it may be blown and charged harder. -->
+        <sized>
+          <li><at>blower</at><figure>Rating</figure><times>1.15</times></li>
+          <li><at>charge</at><figure>Rating</figure><times>1.15</times></li>
+          <li><at>stoveFire</at><figure>Rating</figure><times>1.15</times></li>
+        </sized>
       </li>
       <li>
         <vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><sound>PhobosChemistry_KilnCharge</sound>

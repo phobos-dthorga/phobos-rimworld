@@ -3,7 +3,7 @@ using Verse;
 
 namespace Phobos.Framework.Plants;
 
-/// <summary>One good of a heap: a count of pieces in a place of its own. A good whose mod is gone keeps its bay, by name.</summary>
+/// <summary>One good of a heap: a count of pieces in a bay, which stones of one kind may share. A good whose mod is gone keeps its bay, by name.</summary>
 public class HeapBay : IExposable
 {
     /// <summary>Null while its mod is not loaded.</summary>
@@ -19,6 +19,8 @@ public class HeapBay : IExposable
     public float burning;
     /// <summary>Stacks of it at the loading end, at the last look.</summary>
     [Unsaved] public int outside;
+    /// <summary>Where it stands among the heaps, at the last look.</summary>
+    [Unsaved] internal int row;
 
     public double Kilograms => good == null ? 0 : (double)count * good.BaseMass;
     public double Tonnes => Kilograms / 1000.0;

@@ -57,4 +57,22 @@
   <PhobosYard_AlertWarmDesc>Brown coal left lying in a great heap warms from inside. Builders turn it when they have time, and nobody has yet. Fresh coal cools it, and so does taking some out.</PhobosYard_AlertWarmDesc>
   <PhobosYard_AlertWarmLine>{YARD}: {TROUBLE}</PhobosYard_AlertWarmLine>
   <PhobosYard_AlertNoBuilders>Nobody here is assigned to construction.</PhobosYard_AlertNoBuilders>
+  <PhobosYard_StateShares>Taken in. Shares this bay with {GOOD}.</PhobosYard_StateShares>
+  <PhobosYard_WarmLineStacker>The {GOOD} is warm, and smoulders in about {DAYS} days. The stacker will turn it.</PhobosYard_WarmLineStacker>
+  <PhobosYard_SmoulderLineStacker>The {GOOD} smoulders, and burns away until the stacker has turned it.</PhobosYard_SmoulderLineStacker>
+  <PhobosStacker_StateNoYard>Stacker: no yard. Its stand must touch the side of a stockyard.</PhobosStacker_StateNoYard>
+  <PhobosStacker_StateAtLoadingEnd>Stacker: its stand is in the way of the yard's loading end. Build it against another side.</PhobosStacker_StateAtLoadingEnd>
+  <PhobosStacker_StateTaken>Stacker: another one works this yard already.</PhobosStacker_StateTaken>
+  <PhobosStacker_StateNoPower>Stacker: no power. It holds what it carries, and people work the loading end.</PhobosStacker_StateNoPower>
+  <PhobosStacker_StateReady>Stacker: ready. Nothing beside the yard wants what lies on the heap.</PhobosStacker_StateReady>
+  <PhobosStacker_StateWorking>Stacker: working.</PhobosStacker_StateWorking>
+  <PhobosStacker_OrdersDigs>Orders: digs {GOOD} for {MACHINE}</PhobosStacker_OrdersDigs>
+  <PhobosStacker_OrdersGives>Orders: takes {KILOGRAMS} kg of {GOOD} to {MACHINE}</PhobosStacker_OrdersGives>
+  <PhobosStacker_OrdersTurns>Orders: turns the {GOOD}, {TURNED} t of {TONNES} t</PhobosStacker_OrdersTurns>
+  <PhobosStacker_Beside>Feeds: {MACHINES}</PhobosStacker_Beside>
+  <PhobosStacker_NoneBeside>No machine stands against the yard, so it has nothing to feed. It still turns coal.</PhobosStacker_NoneBeside>
+  <PhobosStacker_Sized>Most of its stone is crushed: it works faster.</PhobosStacker_Sized>
+  <PhobosStacker_PlaceNoYard>It must touch the side of a stockyard.</PhobosStacker_PlaceNoYard>
+  <PhobosStacker_PlaceAtLoadingEnd>It would block the yard's loading end.</PhobosStacker_PlaceAtLoadingEnd>
+  <PhobosStacker_PlaceTaken>This yard has a stacker already.</PhobosStacker_PlaceTaken>
 </LanguageData>

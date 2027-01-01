@@ -208,6 +208,7 @@ the same way; each mod's README lists its own.
 | [Cement](cement.md) | D'thorga Framework | Making and buying it, and what takes it in place of steel |
 | [Billets, forgings and heavy parts](steel-and-forgings.md) | D'thorga Chemistry | The arc furnace, the forging press, and parts a gang must roll |
 | [A gantry crane](gantry-crane.md) | D'thorga Chemistry | Rails, heavy lifts, a crane over the dry dock |
+| [A travelling hoist](travelling-hoist.md) | D'thorga Chemistry | A beam in a roofed hall that feeds its machines |
 | [The rotary kiln, cement by the ton, and charcoal](kiln-and-charcoal.md) | D'thorga Chemistry | A great kiln, its mill, and a retort for charcoal |
 | [The blast furnace, and two ways to steel](blast-furnace-and-steel.md) | D'thorga Chemistry | Iron from ore, a hearth that must not go cold, and steel from pig iron and scrap |
 | [Salt, chlorine and caustic soda](salt-and-chlorine.md) | D'thorga Chemistry | A cell hall fed on salt, chlorine that leaks, and bleach, acid and safe water from it |

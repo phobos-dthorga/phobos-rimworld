@@ -183,6 +183,7 @@ Each service, `Phobos.Framework.Machines.MachineServiceSpec`:
 | `alsoRestores` | Other readings of the same system it sets, each a `quantity` and a `value` |
 | `label` | The work, finishing "A builder is wanted to ..." |
 | `work`, `constructionSkill` | How much work, and the least Construction skill |
+| `savedByFigure` | The name of a figure that a fitted upgrade sets: the share of this work it saves, up to 0.9 (Framework 0.1068.0) |
 | `costList` | What a builder brings |
 | `inside` | Done by a team inside, for a machine with an inside of its own (the generator hall). **An inside (`CompProperties_PhobosWalkIn`) needs Vehicle Framework active** since Framework 0.954.0: list it in your `modDependencies` |
 

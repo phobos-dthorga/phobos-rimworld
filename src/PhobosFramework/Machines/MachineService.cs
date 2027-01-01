@@ -3,6 +3,7 @@ using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
 using Phobos.VehicleSystems;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Machines;
@@ -26,8 +27,15 @@ public sealed class MachineService : MendWork, IExposable
     /// <summary>A service is the whole job: its materials as its Def lists them (<see cref="MendRule.Needs"/>, changed whole).</summary>
     static int Needs(ThingDefCountClass line) => MendRule.Needs(line.count, 0, whole: true);
 
-    /// <summary>Its work, all of it (<see cref="MendRule.Work"/>, changed whole).</summary>
-    static float WorkOf(MachineServiceSpec spec) => (float)MendRule.Work(spec.work, 0, whole: true);
+    /// <summary>Its work, all of it (<see cref="MendRule.Work"/>, changed whole), less what a fitted upgrade saves of it.</summary>
+    float WorkOf(MachineServiceSpec spec)
+    {
+        float whole = (float)MendRule.Work(spec.work, 0, whole: true);
+        return spec.savedByFigure == "" || comp.Upgrades is not { } upgrades ? whole : whole * (1f - Mathf.Clamp(upgrades.Figure(spec.savedByFigure, 0f), 0f, MostSaved));
+    }
+
+    /// <summary>The most of a repair's work that upgrades can save: somebody must still do it.</summary>
+    const float MostSaved = 0.9f;
 
     /// <summary>The service at work, and the state it serves.</summary>
     (MachineServiceSpec spec, MachineSystemState state, int quantity)? Current
@@ -157,7 +165,7 @@ public sealed class MachineService : MendWork, IExposable
         if (workDone < WorkOf(current.spec)) return false;
         if (Seen.Wants("machines.serviced", comp.parent)) Seen.Note("machines.serviced", comp.parent, current.spec.quantity + " from " + ((float)current.state.values[current.quantity]).ToStringPercent());
         if (inside && Seen.Wants("walk-in.repaired", comp.parent, current.spec.quantity))
-            Seen.Note("walk-in.repaired", comp.parent, current.spec.label, current.spec.quantity);
+            Seen.Note("walk-in.repaired", comp.parent, current.spec.label, current.spec.quantity, new[] { new KeyValuePair<string, double>("work", WorkOf(current.spec)) });
         Finished();
         comp.Serviced(current.state, current.quantity, current.spec.value);
         // Framework 0.784.0: what else the service puts right (new hoses come filled).

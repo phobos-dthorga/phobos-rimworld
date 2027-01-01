@@ -52,6 +52,9 @@ public class MachineServiceSpec
     /// <summary>What the work is called on the machine's line: "sharpen the blades".</summary>
     [MustTranslate] public string label = "";
     public float work = 600f;
+    /// <summary>A figure by this name, set by a fitted upgrade (<see cref="Upgrades.PhobosUpgradeFigure"/>), is the share of this service's work it saves (Framework 0.1068.0): lifting gear
+    /// for a heavy repair. Empty: nothing shortens it.</summary>
+    public string savedByFigure = "";
     public int constructionSkill;
     public List<ThingDefCountClass> costList = new();
     /// <summary>

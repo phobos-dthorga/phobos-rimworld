@@ -158,6 +158,7 @@ How well a part is built, chosen when it is replaced or refitted.
 | | **Second roller set** | In a service yard, the dyno bay then takes two vehicles at once from the yard's line, where it took one | Dyno bay |
 | | **Two-speed radiator fan** | The radiator then sheds about a third more heat, so the engine's coolant runs cooler | Generator hall |
 | | **Two-speed radiator fans** | The radiators then shed about a third more heat, so the engines' coolant runs cooler | Large generator hall |
+| | **Overhead hoist** | The crankshaft is lifted straight up when the main bearings are changed, not jacked and dragged, so that repair takes two fifths less work | Generator hall, Large generator hall |
 
 <!-- end generated -->
 

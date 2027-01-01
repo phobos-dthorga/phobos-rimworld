@@ -194,7 +194,7 @@ public static class PlantHands
     }
 
     /// <summary>How many of a good an inlet (a hatch that only takes) wants brought now, beside what others are already bringing; 0 for none.</summary>
-    static int Wants(Pawn pawn, CompPhobosPlant comp, PlantHatch hatch, PlantGood good, bool forced)
+    internal static int Wants(Pawn? pawn, CompPhobosPlant comp, PlantHatch hatch, PlantGood good, bool forced)
     {
         if (!comp.Uses(hatch, good) || comp.Emptying(hatch)) return 0;
         (double held, double room) = Stock(comp, hatch);
@@ -225,7 +225,7 @@ public static class PlantHands
     }
 
     /// <summary>The kilograms others are already bringing to a hatch, and how many of its goods they have still to pick up.</summary>
-    static (double kilograms, int fetching) Coming(CompPhobosPlant comp, PlantHatch hatch, Pawn except)
+    static (double kilograms, int fetching) Coming(CompPhobosPlant comp, PlantHatch hatch, Pawn? except)
     {
         double coming = 0;
         int fetching = 0;
@@ -247,31 +247,45 @@ public static class PlantHands
     public static int PutIn(Pawn pawn, CompPhobosPlant comp)
     {
         int moved = 0;
-        if (pawn.carryTracker.CarriedThing is { } carried && comp.Run is { } run)
+        if (pawn.carryTracker.CarriedThing is { } carried && Give(comp, carried.def, carried.stackCount, StreamRoute.Hands) is > 0 and var went)
         {
-            foreach (PlantHatch hatch in comp.Hatches)
-            {
-                if (hatch.gives || hatch.goods.Find(good => good.thing == carried.def) is not { } kind) continue;
-                // Ordered emptied out while this was on its way: nothing goes in.
-                if (comp.Emptying(hatch)) break;
-                // A store both ways that came to hold another good meanwhile takes none of this one.
-                if (hatch.both && (!comp.KeptFor(hatch, kind) || !OneGoodRule.Allows(comp.HeldFor(hatch), hatch.goods.IndexOf(kind)))) break;
-                moved = Math.Min(carried.stackCount, PlantGoodsRule.Whole((hatch.both ? StockOf(comp, hatch, kind) : Stock(comp, hatch)).room, kind.Kilograms));
-                if (moved <= 0) break;
-                Thing used = carried.SplitOff(moved);
-                if (!used.Destroyed) used.Destroy();
-                comp.Filled(hatch, kind);
-                var by = new Passage(StreamRoute.Hands, kind.thing!.defName);
-                if (kind.mixture.Count == 0) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms, by);
-                else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share, by);
-                PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
-                if (Seen.Wants("framework.plant-fed", comp.parent)) Seen.Note("framework.plant-fed", comp.parent, moved + " " + kind.thing!.label, comp.parent.def.defName);
-                if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "in")) Seen.Note("framework.hatch-both", comp.parent, moved + " " + kind.thing!.label, "in");
-                break;
-            }
+            moved = went;
+            Thing used = carried.SplitOff(moved);
+            if (!used.Destroyed) used.Destroy();
         }
         if (pawn.carryTracker.CarriedThing != null) pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out _);
         return moved;
+    }
+
+    /// <summary>
+    /// Writes as many of a thing into the plant's first store that takes it as there is room for, and says how many that was: the caller uses that many up. By people's hands, and by
+    /// a stacker or a hoist (Framework 0.1068.0).
+    /// </summary>
+    /// <param name="sized">It was broken to one size by a crusher on its way (HM255).</param>
+    internal static int Give(CompPhobosPlant comp, ThingDef thing, int count, StreamRoute route, bool sized = false)
+    {
+        if (comp.Run is not { } run) return 0;
+        foreach (PlantHatch hatch in comp.Hatches)
+        {
+            if (hatch.gives || hatch.goods.Find(good => good.thing == thing) is not { } kind) continue;
+            // Ordered emptied out while this was on its way: nothing goes in.
+            if (comp.Emptying(hatch)) return 0;
+            // A store both ways that came to hold another good meanwhile takes none of this one.
+            if (hatch.both && (!comp.KeptFor(hatch, kind) || !OneGoodRule.Allows(comp.HeldFor(hatch), hatch.goods.IndexOf(kind)))) return 0;
+            (double held, double room) = hatch.both ? StockOf(comp, hatch, kind) : Stock(comp, hatch);
+            int moved = Math.Min(count, PlantGoodsRule.Whole(room, kind.Kilograms));
+            if (moved <= 0) return 0;
+            comp.Filled(hatch, kind);
+            var by = new Passage(route, thing.defName);
+            if (kind.mixture.Count == 0) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms, by);
+            else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share, by);
+            comp.Sizing.Fed(hatch, held, moved * kind.Kilograms, sized);
+            PlantSounds.Play(hatch.sound ?? thing.soundDrop, comp.parent);
+            if (Seen.Wants("framework.plant-fed", comp.parent)) Seen.Note("framework.plant-fed", comp.parent, moved + " " + thing.label, comp.parent.def.defName);
+            if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "in")) Seen.Note("framework.hatch-both", comp.parent, moved + " " + thing.label, "in");
+            return moved;
+        }
+        return 0;
     }
 
     // ---- Out ----
@@ -301,24 +315,34 @@ public static class PlantHands
     /// </summary>
     public static void TakeOut(Pawn pawn, CompPhobosPlant comp, bool forced)
     {
-        if (ToEmpty(comp, forced: true) is not { } hatch || comp.Run is not { } run) return;
-        PlantGood good = hatch.both ? hatch.goods[comp.HeldFor(hatch)] : hatch.goods[0];
-        int count = Math.Min(hatch.both ? ToGive(comp, hatch, forced) : PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
-        if (count <= 0) return;
-        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.both ? hatch.MadeOf(run, good) : hatch.Substances(run), count * good.Kilograms, new Passage(StreamRoute.Hands, good.thing.defName));
-        PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
-        if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
-        if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "out")) Seen.Note("framework.hatch-both", comp.parent, count + " " + good.thing.label, "out");
+        if (ToEmpty(comp, forced: true) is not { } hatch) return;
         bool emptying = comp.Emptying(hatch);
+        if (Draw(comp, hatch, int.MaxValue, forced, StreamRoute.Hands) is not { } made) return;
         // Seen in play (Framework 0.746.0): goods carried out of a store being emptied out, once for each kind of store.
         if (emptying && Seen.Wants("framework.store-emptying", comp.parent, comp.parent.def.defName))
-            Seen.Note("framework.store-emptying", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
-        Thing made = ThingMaker.MakeThing(good.thing);
-        made.stackCount = count;
+            Seen.Note("framework.store-emptying", comp.parent, made.stackCount + " " + made.def.label, comp.parent.def.defName);
         if (!GenPlace.TryPlaceThing(made, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing placed) || placed == null) return;
         // Straight to a plant that wants it, as limestone from the silo to the kiln; else to a stockpile. What is emptied out goes to a stockpile, or stays
         // where it was set down, never into another tank: the player wants it out, to sell or to use.
         if (((emptying ? null : FeedJob(pawn, placed, comp)) ?? HaulAIUtility.HaulToStorageJob(pawn, placed, forced: false)) is { } haul) pawn.jobs.jobQueue.EnqueueFirst(haul);
+    }
+
+    /// <summary>
+    /// Takes at most so many of its goods out of a store, a stack at most, and makes them, not yet on any map; null for none. By people's hands, and by a hoist (Framework 0.1068.0).
+    /// </summary>
+    internal static Thing? Draw(CompPhobosPlant comp, PlantHatch hatch, int most, bool forced, StreamRoute route)
+    {
+        if (comp.Run is not { } run) return null;
+        PlantGood good = hatch.both ? hatch.goods[comp.HeldFor(hatch)] : hatch.goods[0];
+        int count = Math.Min(most, Math.Min(hatch.both ? ToGive(comp, hatch, forced) : PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit));
+        if (count <= 0) return null;
+        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.both ? hatch.MadeOf(run, good) : hatch.Substances(run), count * good.Kilograms, new Passage(route, good.thing.defName));
+        PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
+        if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
+        if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "out")) Seen.Note("framework.hatch-both", comp.parent, count + " " + good.thing.label, "out");
+        Thing made = ThingMaker.MakeThing(good.thing);
+        made.stackCount = count;
+        return made;
     }
 
     // ---- The fire ----

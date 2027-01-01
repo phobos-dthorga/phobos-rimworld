@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Stacker/Wheel.png",
+  "source": "assets/phobos-chemistry/generated/stacker-hoist-parts/stacker-hoist-parts-1.png",
+  "source_sha256": "f8e06b9fc08082a41ce65b71d5cc6e90467b4b2a5c6a23375af80d4afece22bf",
+  "target_sha256": "6ec532751a78b02f934e378a214b7eafc9f6a1e0c6a4a8380758ffad2cad68a9",
+  "size": [
+    512,
+    512
+  ],
+  "square": 1,
+  "date": "2027-01-01T17:53:23",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

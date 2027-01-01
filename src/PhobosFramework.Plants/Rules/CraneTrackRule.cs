@@ -7,10 +7,10 @@ namespace Phobos.Framework.Rules;
 /// A pair of crane rails, as one place to work in (Framework 0.1054.0; docs/development/machines-and-chemistry/heavy-lifts.md, HM233 and HM234): its lowest corner, which way it runs
 /// and how long it is. A place on it is so many cells along the rails and so many across from the lower one, in fractions, counted from the middle of the first cell.
 /// </summary>
-public readonly record struct CraneTrack(int X, int Z, bool AlongX, int Length)
+public readonly record struct CraneTrack(int X, int Z, bool AlongX, int Length, int Gauge = CraneTrack.Yard)
 {
-    /// <summary>From one rail to the other, cell to cell: a crane 15 cells wide, with 13 clear between its rails.</summary>
-    public const int Gauge = 14;
+    /// <summary>A gantry crane's gauge, from one rail to the other, cell to cell: 15 cells wide, with 13 clear between its rails. A hoist's is as wide as its hall.</summary>
+    public const int Yard = 14;
 
     public (int x, int z) Cell(int along, int across) => AlongX ? (X + along, Z + across) : (X + across, Z + along);
 
@@ -26,6 +26,16 @@ public readonly record struct CraneTrack(int X, int Z, bool AlongX, int Length)
 
     /// <summary>Whether all of this ground lies between the rails.</summary>
     public bool HoldsAll(int minX, int minZ, int maxX, int maxZ) => Holds(minX, minZ) && Holds(maxX, maxZ);
+
+    /// <summary>Whether two of them would work over some of the same ground.</summary>
+    public bool Crosses(CraneTrack other)
+    {
+        (int x, int z) = Cell(Length - 1, Gauge - 1);
+        (int fromX, int fromZ) = Cell(0, 1);
+        (int ox, int oz) = other.Cell(other.Length - 1, other.Gauge - 1);
+        (int fromOx, int fromOz) = other.Cell(0, 1);
+        return fromX <= ox && fromOx <= x && fromZ <= oz && fromOz <= z;
+    }
 }
 
 /// <summary>Why a control post has no crane to work.</summary>
@@ -40,6 +50,12 @@ public enum CraneTrackFault
     Short,
     /// <summary>An older post works these rails already.</summary>
     Taken,
+    /// <summary>A hoist's post stands at no wall.</summary>
+    NoWall,
+    /// <summary>A hoist's post has no roof over it.</summary>
+    NoRoof,
+    /// <summary>No wall stands opposite, at a distance a hoist's beam can span.</summary>
+    NoSpan,
 }
 
 /// <summary>Finds the pair of rails a control post stands at, game-free (HM233). Every figure is authored [A].</summary>
@@ -66,7 +82,7 @@ public static class CraneTrackRule
                 int low = 0, high = 0;
                 while (low > -Farthest && On(low - 1, 0)) low--;
                 while (high < Farthest && On(high + 1, 0)) high++;
-                foreach (int side in new[] { CraneTrack.Gauge, -CraneTrack.Gauge })
+                foreach (int side in new[] { CraneTrack.Yard, -CraneTrack.Yard })
                 {
                     if (!LongestRun(low, high, at => On(at, side), out int first, out int length)) continue;
                     if (length > Longest)
@@ -131,13 +147,13 @@ public static class CraneTrackRule
                 bool above = false, below = false;
                 for (int at = low; at <= high; at++)
                 {
-                    above |= rails.Contains(Beside(at, CraneTrack.Gauge));
-                    below |= rails.Contains(Beside(at, -CraneTrack.Gauge));
+                    above |= rails.Contains(Beside(at, CraneTrack.Yard));
+                    below |= rails.Contains(Beside(at, -CraneTrack.Yard));
                 }
                 for (int at = low; at <= high; at++)
                 {
-                    if ((above || !below) && !rails.Contains(Beside(at, CraneTrack.Gauge))) wanting.Add(Beside(at, CraneTrack.Gauge));
-                    if ((below || !above) && !rails.Contains(Beside(at, -CraneTrack.Gauge))) wanting.Add(Beside(at, -CraneTrack.Gauge));
+                    if ((above || !below) && !rails.Contains(Beside(at, CraneTrack.Yard))) wanting.Add(Beside(at, CraneTrack.Yard));
+                    if ((below || !above) && !rails.Contains(Beside(at, -CraneTrack.Yard))) wanting.Add(Beside(at, -CraneTrack.Yard));
                 }
             }
         }

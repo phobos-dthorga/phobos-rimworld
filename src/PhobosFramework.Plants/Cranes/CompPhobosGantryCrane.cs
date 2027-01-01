@@ -38,14 +38,20 @@ public class CompProperties_PhobosGantryCrane : CompProperties
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
-        if (rail == null) yield return "is a gantry crane with no rail to run on";
+        foreach (string error in OfItsOwn(parentDef)) yield return error;
         if (bridge == null || trolley == null || carriage == null || hook == null) yield return "is a gantry crane that lacks a picture: bridge, trolley, carriage and hook";
         if (ticksPerCell <= 0f || hoistTicks <= 0f) yield return "is a gantry crane that takes no time to move";
-        if (worksKnots <= 0f || standsKnots < worksKnots) yield return "is a gantry crane that must be pinned in less wind than it works in";
         if (parentDef.tickerType != TickerType.Normal) yield return "is a gantry crane, which needs tickerType Normal";
-        if (!parentDef.hasInteractionCell) yield return "is a gantry crane with no interaction cell for its operator";
         if (parentDef.GetCompProperties<CompProperties_Power>() == null) yield return "is a gantry crane with no power comp";
         if (travelSound is { sustain: false }) yield return "names a travelSound that is heard once: it needs sustain";
+    }
+
+    /// <summary>What only a crane on rails in the open must have; a hoist under a roof needs none of it.</summary>
+    protected virtual IEnumerable<string> OfItsOwn(ThingDef parentDef)
+    {
+        if (rail == null) yield return "is a gantry crane with no rail to run on";
+        if (worksKnots <= 0f || standsKnots < worksKnots) yield return "is a gantry crane that must be pinned in less wind than it works in";
+        if (!parentDef.hasInteractionCell) yield return "is a gantry crane with no interaction cell for its operator";
     }
 }
 
@@ -75,36 +81,35 @@ public enum CraneState
 /// </summary>
 public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThingHolder, IFxSource, IFxDrawn, IFxCovers
 {
-    enum Step { Idle, ToPart, Lower, Raise, ToGoal, SetDown, RaiseEmpty }
+    private protected enum Step { Idle, ToPart, Lower, Raise, ToGoal, SetDown, RaiseEmpty }
 
-    const int LookTicks = 60, TrackTicks = 250;
-    /// <summary>How far south of the winch its hook reaches the ground: a load hangs where it can be seen, not under the bridge.</summary>
-    const float Hang = 2.4f;
+    private protected const int LookTicks = 60, TrackTicks = 250;
     /// <summary>The least its hydraulics must give for it to work.</summary>
     const float LeastPowerToWork = 0.05f;
     /// <summary>How long after its last bit of work a build is still being worked at: an hour.</summary>
     const int StandByTicks = GenDate.TicksPerHour;
 
-    CarriageMove along, across, hook; // cells along its rails and from the lower one; the hook 0 up, 1 down
+    private protected CarriageMove along, across, hook; // cells along its rails and from the lower one; the hook 0 up, 1 down
     double alongTo, acrossTo, hookTo; // where each is bound, kept while it is stopped on its way
-    Step step;
+    private protected Step step;
     PhobosHeavyPart? part; // chosen, and not lifted yet
     Thing? from; // the vehicle it is lifted off, if it is
     Thing? into; // where its load goes: a build or a vehicle, or else a cell
     IntVec3 to = IntVec3.Invalid;
     Thing? unloading;
-    bool pin;
+    private protected bool pin;
     CraneWind wind;
-    CraneTrack track; // saved, so its place on the map is known again though its rails grew
-    ThingOwner<PhobosHeavyPart> load;
+    private protected CraneTrack track; // saved, so its place on the map is known again though its rails grew
+    private protected ThingOwner<Thing> load; // a heavy part, or what a hoist carries between machines
     bool setAside; // its load goes to the ground near by, since it cannot go where it was bound
     LocalTargetInfo aimedFor = LocalTargetInfo.Invalid; // and that is where it was bound
 
     [Unsaved] CraneTrackFault fault = CraneTrackFault.NoRail;
     [Unsaved] CraneState state = CraneState.NoTrack;
     [Unsaved] bool looked, hasWork;
-    [Unsaved] int lookAt, trackAt, workedTo, mannedAt = -1000, skill;
-    [Unsaved] double pace = 1;
+    [Unsaved] private protected int lookAt;
+    [Unsaved] int trackAt, workedTo, mannedAt = -1000, skill;
+    [Unsaved] private protected double pace = 1;
     [Unsaved] CompPowerTrader? power;
     [Unsaved] CompPhobosMachine? machine;
     [Unsaved] Building_PhobosStagedBuild? standsBy;
@@ -113,14 +118,41 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     [Unsaved] readonly Dictionary<Thing, (int at, bool open)> skies = new();
     [Unsaved] readonly List<IntVec3> reach = new();
 
-    public CompPhobosGantryCrane() => load = new ThingOwner<PhobosHeavyPart>(this, oneStackOnly: false);
+    public CompPhobosGantryCrane() => load = new ThingOwner<Thing>(this, oneStackOnly: false);
 
     public CompProperties_PhobosGantryCrane Props => (CompProperties_PhobosGantryCrane)props;
-    static int Now => Find.TickManager.TicksGame;
-    bool HasTrack => fault == CraneTrackFault.None;
-    bool Moving(int now) => along.Moving(now) || across.Moving(now) || hook.Moving(now);
-    PhobosHeavyPart? Load => load.Count > 0 ? load[0] : null;
+    private protected static int Now => Find.TickManager.TicksGame;
+    private protected bool HasTrack => fault == CraneTrackFault.None;
+    private protected bool Moving(int now) => along.Moving(now) || across.Moving(now) || hook.Moving(now);
+    private protected PhobosHeavyPart? Load => load.Count > 0 ? load[0] as PhobosHeavyPart : null;
     bool Manned(int now) => now - mannedAt <= LookTicks;
+
+    // ---- What a hoist under a roof does in its own way (CompPhobosTravellingHoist, HM250) ----
+
+    /// <summary>How far south of the winch its hook reaches the ground: a load hangs where it can be seen, not under the bridge. And how near a rail its winch comes, in cells.</summary>
+    private protected virtual float Hang => 2.4f;
+    private protected virtual double NearestRail => 1.5;
+    private protected virtual CraneTrackFault FindTrack(out CraneTrack found)
+    {
+        found = default;
+        return Props.rail == null ? CraneTrackFault.NoRail : CraneRails.Find(parent, Props.rail, out found);
+    }
+
+    /// <summary>Whether another works over what these rails span: one bridge to a pair.</summary>
+    private protected virtual bool Shares(CompPhobosGantryCrane other, CraneTrack rails) => other.track.X == rails.X && other.track.Z == rails.Z && other.track.AlongX == rails.AlongX;
+
+    /// <summary>Whether its hook can come down on this ground: a crane in the open works under the sky.</summary>
+    private protected virtual bool Clear(IntVec3 cell) => !cell.Roofed(parent.Map);
+    private protected virtual double WindKnots => PhobosWind.Knots(parent.Map);
+
+    /// <summary>Put before each case it notes as seen in play, so that a hoist's work is never taken for a gantry's.</summary>
+    private protected virtual string SeenAs => "";
+
+    /// <summary>Work of its own between two heavy parts. True while it is at it, or has just begun.</summary>
+    private protected virtual bool Errand(int now, bool toPins) => false;
+    private protected virtual bool OnErrand => false;
+    /// <summary>Its rails changed while it was at that work: it works out its way again from where it is.</summary>
+    private protected virtual void ErrandAgain(int now) { }
 
     /// <summary>What it does now, looked at once if nobody has since the game was loaded.</summary>
     public CraneState State
@@ -160,7 +192,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         base.PostDeSpawn(map, mode);
     }
 
-    static IntVec3 NearestOnMap(Vector3 at, Map map) => at.ToIntVec3().ClampInsideMap(map);
+    private protected static IntVec3 NearestOnMap(Vector3 at, Map map) => at.ToIntVec3().ClampInsideMap(map);
 
     public override void PostExposeData()
     {
@@ -188,20 +220,22 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         Scribe_Values.Look(ref z, "PhobosCrane_TrackZ");
         Scribe_Values.Look(ref length, "PhobosCrane_TrackLength");
         Scribe_Values.Look(ref alongX, "PhobosCrane_TrackAlongX");
-        track = new CraneTrack(x, z, alongX, length);
+        int gauge = track.Gauge;
+        Scribe_Values.Look(ref gauge, "PhobosCrane_TrackGauge", CraneTrack.Yard);
+        track = new CraneTrack(x, z, alongX, length, gauge);
         Scribe_Deep.Look(ref load, "PhobosCrane_Load", this);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) load ??= new ThingOwner<PhobosHeavyPart>(this, oneStackOnly: false);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) load ??= new ThingOwner<Thing>(this, oneStackOnly: false);
     }
 
     // ---- What it can reach ----
 
     /// <summary>The middle of a place on its rails, on the map.</summary>
-    Vector3 At(double alongIt, double acrossIt) =>
+    private protected Vector3 At(double alongIt, double acrossIt) =>
         track.AlongX ? new Vector3(track.X + 0.5f + (float)alongIt, 0f, track.Z + 0.5f + (float)acrossIt) : new Vector3(track.X + 0.5f + (float)acrossIt, 0f, track.Z + 0.5f + (float)alongIt);
 
-    bool Over(IntVec3 cell) => HasTrack && track.Holds(cell.x, cell.z) && !cell.Roofed(parent.Map);
+    private protected bool Over(IntVec3 cell) => HasTrack && track.Holds(cell.x, cell.z) && Clear(cell);
 
-    /// <summary>Whether all of a building's ground lies between its rails, under open sky.</summary>
+    /// <summary>Whether all of a building's ground lies between its rails, and its hook can come down on it.</summary>
     bool Spans(Thing site)
     {
         if (!HasTrack || !site.Spawned || site.Map != parent.Map) return false;
@@ -210,7 +244,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         int now = Now;
         if (skies.TryGetValue(site, out (int at, bool open) sky) && now - sky.at < TrackTicks && now >= sky.at) return sky.open;
         if (skies.Count > 20) skies.Clear();
-        bool open = !rect.Cells.Any(cell => cell.Roofed(parent.Map));
+        bool open = rect.Cells.All(Clear);
         skies[site] = (now, open);
         return open;
     }
@@ -240,7 +274,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         looked = true;
         trackAt = now + TrackTicks;
         CraneTrack was = track;
-        CraneTrackFault found = Props.rail == null ? CraneTrackFault.NoRail : CraneRails.Find(parent, Props.rail, out track);
+        CraneTrackFault found = FindTrack(out track);
         if (found == CraneTrackFault.None && AnotherRunsOn(track)) found = CraneTrackFault.Taken;
         if (found != CraneTrackFault.None)
         {
@@ -261,7 +295,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         {
             reach.Clear();
             for (int i = 0; i < track.Length; i++)
-                for (int j = 1; j < CraneTrack.Gauge; j++)
+                for (int j = 1; j < track.Gauge; j++)
                 {
                     (int x, int z) = track.Cell(i, j);
                     reach.Add(new IntVec3(x, 0, z));
@@ -275,8 +309,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     bool AnotherRunsOn(CraneTrack rails)
     {
         foreach (IPhobosHeavyCrane other in MapRegistry<IPhobosHeavyCrane>.On(parent.Map))
-            if (other is CompPhobosGantryCrane theirs && theirs != this && theirs.parent.thingIDNumber < parent.thingIDNumber && theirs.track.Length > 0
-                && theirs.track.X == rails.X && theirs.track.Z == rails.Z && theirs.track.AlongX == rails.AlongX) return true;
+            if (other is CompPhobosGantryCrane theirs && theirs != this && theirs.parent.thingIDNumber < parent.thingIDNumber && theirs.track.Length > 0 && Shares(theirs, rails)) return true;
         return false;
     }
 
@@ -284,13 +317,13 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     void PinAt(int end)
     {
         along = CarriageMove.Resting(end);
-        across = CarriageMove.Resting(CraneTrack.Gauge / 2.0);
+        across = CarriageMove.Resting(track.Gauge / 2.0);
         hook = CarriageMove.Resting(0);
         BoundHere(Now);
     }
 
     /// <summary>Nowhere further to go: it is bound for where it is.</summary>
-    void BoundHere(int now)
+    private protected void BoundHere(int now)
     {
         alongTo = along.At(now);
         acrossTo = across.At(now);
@@ -298,7 +331,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     }
 
     /// <summary>On to where it was bound, if it was stopped on the way there. False where it is there.</summary>
-    bool GoOn(int now)
+    private protected bool GoOn(int now)
     {
         if (Bound(now)) return false;
         along = along.Go(alongTo, now, Props.ticksPerCell / pace);
@@ -312,6 +345,12 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     /// <summary>What it was about no longer holds: the hook comes up where it is, and it works out its way again from there.</summary>
     void BeginAgain(int now)
     {
+        if (OnErrand)
+        {
+            BoundHere(now);
+            ErrandAgain(now);
+            return;
+        }
         if (step == Step.Idle && load.Count == 0 && hook.At(now) <= 0)
         {
             standsBy = null;
@@ -334,9 +373,9 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
             return;
         }
         int alongBy = was.AlongX ? was.X - track.X : was.Z - track.Z, acrossBy = was.AlongX ? was.Z - track.Z : was.X - track.X;
-        if (alongBy == 0 && acrossBy == 0 && along.To <= track.Length - 1) return;
+        if (alongBy == 0 && acrossBy == 0 && was.Gauge == track.Gauge && along.To <= track.Length - 1) return;
         along = CarriageMove.Resting(Math.Clamp(a + alongBy, 0, track.Length - 1));
-        across = CarriageMove.Resting(acrossBy == 0 ? c : CraneTrack.Gauge / 2.0);
+        across = CarriageMove.Resting(acrossBy == 0 && was.Gauge == track.Gauge ? c : track.Gauge / 2.0);
         hook = hook.Stop(now);
         BeginAgain(now);
     }
@@ -377,7 +416,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     {
         if (!looked || now >= trackAt) LookAtRails(now);
         CraneWind windWas = wind;
-        wind = CraneRule.Wind(wind, PhobosWind.Knots(parent.Map), Props.worksKnots, Props.standsKnots);
+        wind = CraneRule.Wind(wind, WindKnots, Props.worksKnots, Props.standsKnots);
         CraneState was = state;
         state = StateNow();
         if (Moving(now)) machine?.Worked(Mathf.Clamp(now - workedTo, 1, LookTicks));
@@ -402,7 +441,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
             for (int i = 0; i < 6 && !Moving(now) && Next(now, toPins); i++) { }
         }
         if (wind != windWas) TellWind(windWas);
-        hasWork = state == CraneState.Working && (step != Step.Idle || unloading != null);
+        hasWork = state == CraneState.Working && (step != Step.Idle || unloading != null || OnErrand);
         bool moving = Moving(now);
         if (power is { PowerOn: true }) power.PowerOutput = -(moving ? power.Props.PowerConsumption : Props.idlePower);
         Sound(moving, now);
@@ -415,8 +454,8 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     /// <summary>Its brakes go on. Where it was bound is kept, and it goes on there afterwards.</summary>
     void Halt(int now)
     {
-        if (Moving(now) && Load is { } hanging && Seen.Wants("framework.crane-holds", parent, state.ToString()))
-            Seen.Note("framework.crane-holds", parent, hanging.LabelShort, state.ToString());
+        if (Moving(now) && Hanging is { } hanging && Seen.Wants("framework.crane-holds", parent, SeenAs + state))
+            Seen.Note("framework.crane-holds", parent, hanging.LabelShort, SeenAs + state);
         along = along.Stop(now);
         across = across.Stop(now);
         hook = hook.Stop(now);
@@ -431,18 +470,18 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     }
 
     /// <summary>Off over a place on the map, as near as its rails let the winch come, with the bridge standing <paramref name="aside"/> cells further along.</summary>
-    void GoOver(Vector3 place, int now, float aside = 0f)
+    private protected void GoOver(Vector3 place, int now, float aside = 0f)
     {
         aim = place;
         float x = place.x - track.X - 0.5f, z = place.z + Hang - track.Z - 0.5f;
         double alongIt = (track.AlongX ? x : z) + aside, acrossIt = track.AlongX ? z : x;
         if (alongIt > track.Length - 1 && aside > 0f) alongIt -= 2f * aside;
         alongTo = Math.Clamp(alongIt, 0, track.Length - 1);
-        acrossTo = Math.Clamp(acrossIt, 1.5, CraneTrack.Gauge - 1.5);
+        acrossTo = Math.Clamp(acrossIt, NearestRail, track.Gauge - NearestRail);
         GoOn(now);
     }
 
-    void Hook(bool down, int now)
+    private protected void Hook(bool down, int now)
     {
         hookTo = down ? 1 : 0;
         hook = hook.Go(hookTo, now, Props.hoistTicks / pace);
@@ -459,6 +498,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     /// <summary>What it does once nothing of it moves. False when there is nothing more to begin now.</summary>
     bool Next(int now, bool toPins)
     {
+        if (OnErrand) return GoOn(now) || Errand(now, toPins);
         // A crane that let go too soon, or a save whose part is gone: it comes back to a state it knows.
         if (step is Step.Idle or Step.ToPart or Step.Lower or Step.RaiseEmpty ? load.Count > 0 : load.Count == 0)
         {
@@ -515,10 +555,10 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
                     BoundHere(now);
                     alongTo = PinEnd;
                     GoOn(now);
-                    if (Seen.Wants("framework.crane-pins", parent, state.ToString())) Seen.Note("framework.crane-pins", parent, null, state.ToString());
+                    if (Seen.Wants("framework.crane-pins", parent, SeenAs + state)) Seen.Note("framework.crane-pins", parent, null, SeenAs + state);
                     return true;
                 }
-                return Choose(now) || StandBy(now);
+                return Choose(now) || Errand(now, toPins: false) || StandBy(now);
         }
     }
 
@@ -621,7 +661,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
             if (site == null && !to.IsValid)
             {
                 unloading = null;
-                Messages.Message("PhobosCrane_NoGround".Translate(lifted.LabelShort.Named("PART")), parent, MessageTypeDefOf.RejectInput, historical: false);
+                Messages.Message(NoGround(lifted.LabelShort.Named("PART")), parent, MessageTypeDefOf.RejectInput, historical: false);
                 return false;
             }
             if (!load.TryAddOrTransfer(lifted, canMergeWithExistingStacks: false)) return false;
@@ -641,8 +681,9 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
             }
         }
         part = null;
-        if (Seen.Wants("framework.crane-lift", parent, from != null ? "vehicle" : "ground"))
-            Seen.Note("framework.crane-lift", parent, lifted.LabelShort, from != null ? "vehicle" : "ground", new[] { new KeyValuePair<string, double>("kilograms", HeavyParts.Kilograms(lifted.def)) });
+        string off = SeenAs + (from != null ? "vehicle" : "ground");
+        if (Seen.Wants("framework.crane-lift", parent, off))
+            Seen.Note("framework.crane-lift", parent, lifted.LabelShort, off, new[] { new KeyValuePair<string, double>("kilograms", HeavyParts.Kilograms(lifted.def)) });
         return true;
     }
 
@@ -658,12 +699,13 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         {
             how = "ground";
             IntVec3 at = to.IsValid ? to : NearestOnMap(aim, parent.Map);
-            if (!load.TryDrop(held, at, parent.Map, ThingPlaceMode.Near, out PhobosHeavyPart _)) return;
+            if (!load.TryDrop(held, at, parent.Map, ThingPlaceMode.Near, out Thing _)) return;
             // Put aside before its time, it is still bound where it was, by this crane later or by a gang now.
             if (setAside && StillStands(aimedFor) && held.Order(aimedFor).Accepted) how = "aside";
             else if (setAside) held.Stop();
             else held.HandOver(null, parent.Map);
         }
+        how = SeenAs + how;
         if (Seen.Wants("framework.crane-set", parent, how)) Seen.Note("framework.crane-set", parent, name, how);
         setAside = false;
     }
@@ -696,7 +738,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     // ---- Its operator ----
 
     /// <summary>Whether somebody at the post would make a difference now.</summary>
-    public bool WantsOperator => hasWork && parent.Faction == Faction.OfPlayer;
+    public virtual bool WantsOperator => hasWork && parent.Faction == Faction.OfPlayer;
 
     public void Operate(Pawn pawn)
     {
@@ -714,7 +756,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
     {
         if (parent.Faction != Faction.OfPlayer || !HasTrack) return;
         if (Seen.Wants("framework.crane-wind", parent, wind.ToString()))
-            Seen.Note("framework.crane-wind", parent, was.ToString(), wind.ToString(), new[] { new KeyValuePair<string, double>("knots", PhobosWind.Knots(parent.Map)) });
+            Seen.Note("framework.crane-wind", parent, was.ToString(), wind.ToString(), new[] { new KeyValuePair<string, double>("knots", WindKnots) });
         if (wind == CraneWind.Storm) Messages.Message("PhobosCrane_StormMessage".Translate(parent.LabelShort.Named("CRANE")), parent, MessageTypeDefOf.NeutralEvent, historical: false);
         else if (wind == CraneWind.Stopped && was == CraneWind.Fine && hasWork) Messages.Message("PhobosCrane_WindMessage".Translate(parent.LabelShort.Named("CRANE")), parent, MessageTypeDefOf.NeutralEvent, historical: false);
     }
@@ -731,7 +773,7 @@ public partial class CompPhobosGantryCrane : ThingComp, IPhobosHeavyCrane, IThin
         if (travel is { Ended: false }) return;
         Vector3 half = At((along.At(now) + along.To) / 2, (across.At(now) + across.To) / 2);
         travel = Props.travelSound.TrySpawnSustainer(SoundInfo.InMap(new TargetInfo(NearestOnMap(half, parent.Map), parent.Map), MaintenanceType.None));
-        if (travel != null && Seen.Wants("framework.crane-sound", parent)) Seen.Note("framework.crane-sound", parent, Props.travelSound.defName);
+        if (travel != null && Seen.Wants("framework.crane-sound", parent, SeenAs + "moves")) Seen.Note("framework.crane-sound", parent, Props.travelSound.defName, SeenAs + "moves");
     }
 }
 

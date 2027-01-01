@@ -131,6 +131,9 @@ public sealed class WorksSheet
         plant.Standing is { Cause: PlantCause.NoFeed, Vessel: >= 0 } standing && one.Stores.Contains((at, plant.Run!.Spec.vessels[standing.Vessel].key))
         && one.Stream.Ends.Exists(end => end.unit == at && end.role != PortRole.Gives);
 
+    /// <summary>What a stacker or a hoist carried is the same stream as what people do: goods from one machine to another.</summary>
+    static bool Same(StreamRoute passed, StreamRoute drawn) => passed == drawn || (drawn == StreamRoute.Hands && passed == StreamRoute.Machine);
+
     /// <summary>What passed along a stream in a day, from the books of the plants it joins.</summary>
     static (double kilograms, double moles) Amount(List<CompPhobosPlant> plants, Gathered one)
     {
@@ -140,7 +143,7 @@ public sealed class WorksSheet
             PlantBook book = plants[plant].Run!.Book;
             foreach (PlantStream stream in book.Streams)
             {
-                if (stream.Route != one.Route || stream.Vessel != vessel || stream.Good != one.Stream.Good) continue;
+                if (!Same(stream.Route, one.Route) || stream.Vessel != vessel || stream.Good != one.Stream.Good) continue;
                 if (stream.In) (kilogramsIn, molesIn) = (kilogramsIn + book.PerDay(stream, false), molesIn + book.PerDay(stream, true));
                 else (kilogramsOut, molesOut) = (kilogramsOut + book.PerDay(stream, false), molesOut + book.PerDay(stream, true));
             }

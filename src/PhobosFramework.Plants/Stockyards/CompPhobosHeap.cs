@@ -39,8 +39,9 @@ public class CompProperties_PhobosHeap : CompProperties
 }
 
 /// <summary>
-/// A stockyard's heap (HM252 to HM254 and HM256 of docs/development/machines-and-chemistry/heavy-lifts.md): at most four goods, each one count. Once each 250 ticks it takes in what
-/// is more than ready at the loading end, and lays out what is short. Hands, trucks and belts know only the loading end, which is ordinary storage.
+/// A stockyard's heap (HM252 to HM256 of docs/development/machines-and-chemistry/heavy-lifts.md): four bays, each good one count. Once each 250 ticks it takes in what is more than
+/// ready at the loading end, and lays out what is short. Hands, trucks and belts know only the loading end, which is ordinary storage; only a stacker digs in the heap itself.
+/// A bay holds one good, or, while its stacker has a crusher, all stones of one kind (<see cref="HeapGoods.KindOf"/>), each still with a count of its own.
 /// </summary>
 public class CompPhobosHeap : ThingComp
 {
@@ -59,6 +60,9 @@ public class CompPhobosHeap : ThingComp
     /// <summary>Takes nothing in: being emptied, or marked to be taken down. Worked out again as it spawns.</summary>
     [Unsaved]
     bool closed;
+    /// <summary>The stacker that runs on its kerbs, or null. It says so itself.</summary>
+    [Unsaved]
+    internal CompPhobosStacker? stacker;
     [Unsaved]
     readonly List<Thing> atEnd = new(), elsewhere = new();
 
@@ -70,7 +74,9 @@ public class CompPhobosHeap : ThingComp
     HeapEmbers Embers => embers ??= new HeapEmbers(this);
     public double Capacity => Props.tonnes * 1000.0;
     public bool Emptying => emptying;
-    public bool NoBayFree => bays.Count >= HeapRule.Bays;
+    public bool NoBayFree => LowestFree() < 0;
+    /// <summary>A stacker at work turns warm coal, so no builder is called to it.</summary>
+    public bool TurnedByStacker => stacker is { Works: true };
     public int Places => Props.loadingCells * parent.def.building.maxItemsInCell;
     public float Celsius => parent.Map.mapTemperature.OutdoorTemp;
 
@@ -117,6 +123,47 @@ public class CompPhobosHeap : ThingComp
         return null;
     }
 
+    int LowestFree()
+    {
+        for (int place = 0; place < HeapRule.Bays; place++)
+            if (BayAt(place) == null) return place;
+        return -1;
+    }
+
+    /// <summary>The place a good has or would be given: its own, one it may share, or the lowest free; -1 for none.</summary>
+    public int PlaceFor(ThingDef def) => BayOf(def)?.place ?? (Shared(def)?.place ?? LowestFree());
+
+    /// <summary>A stone of the same kind whose bay this one may join: only while a crusher breaks them to one size.</summary>
+    HeapBay? Shared(ThingDef def)
+    {
+        if (stacker is not { Crushes: true } || HeapGoods.KindOf(def) is not { } kind) return null;
+        for (int i = 0; i < bays.Count; i++)
+            if (HeapGoods.KindOf(bays[i].good) == kind) return bays[i];
+        return null;
+    }
+
+    /// <summary>The heaps as they are listed: by place, those that share one together, and null for a free place.</summary>
+    public List<HeapBay?> Rows()
+    {
+        var rows = new List<HeapBay?>();
+        for (int place = 0; place < HeapRule.Bays; place++)
+        {
+            int before = rows.Count;
+            for (int i = 0; i < bays.Count; i++)
+                if (bays[i].place == place) rows.Add(bays[i]);
+            if (rows.Count == before) rows.Add(null);
+        }
+        return rows;
+    }
+
+    /// <summary>Another good in the same bay, or null.</summary>
+    public HeapBay? SharesWith(HeapBay bay)
+    {
+        for (int i = 0; i < bays.Count; i++)
+            if (bays[i] != bay && bays[i].place == bay.place) return bays[i];
+        return null;
+    }
+
     public HeapBay? BayAt(int place)
     {
         for (int i = 0; i < bays.Count; i++)
@@ -133,7 +180,7 @@ public class CompPhobosHeap : ThingComp
     /// </summary>
     public bool Takes(Thing thing)
     {
-        if (closed || (NoBayFree && BayOf(thing.def) == null)) return false;
+        if (closed || PlaceFor(thing.def) < 0) return false;
         return !thing.Spawned || HeapRule.CallsForMore(Capacity, Held) || Yard.IsLoadingCell(thing.Position);
     }
 
@@ -188,9 +235,13 @@ public class CompPhobosHeap : ThingComp
         Gather(map);
         foreach (Thing thing in elsewhere) changed |= Take(thing, BayOf(thing.def)!, Capacity) > 0;
 
-        var goods = new GoodHere[HeapRule.Bays];
-        for (int place = 0; place < goods.Length; place++)
-            if (BayAt(place) is { good: { } good } bay) goods[place] = new GoodHere(HeapRule.Stacks(bay.count, good.stackLimit), bay.outside, bay.ready, Ticked(good));
+        var goods = new GoodHere[bays.Count];
+        for (int i = 0; i < goods.Length; i++)
+        {
+            HeapBay bay = bays[i];
+            bay.row = i;
+            if (bay.good is { } good) goods[i] = new GoodHere(HeapRule.Stacks(bay.count, good.stackLimit), bay.outside, bay.ready, Ticked(good));
+        }
         HeapMoves[] moves = HeapRule.Plan(goods, closed, Places);
 
         // The smallest stacks first, so part stacks join up.
@@ -198,7 +249,7 @@ public class CompPhobosHeap : ThingComp
         foreach (Thing thing in atEnd)
         {
             HeapBay bay = BayOf(thing.def)!;
-            if (bay.outside > moves[bay.place].Ready) changed |= Take(thing, bay, Capacity) > 0;
+            if (bay.outside > moves[bay.row].Ready) changed |= Take(thing, bay, Capacity) > 0;
         }
 
         // A full heap and an end full of one good would lock the others in: push a surplus stack up to make a place.
@@ -208,7 +259,7 @@ public class CompPhobosHeap : ThingComp
         {
             Thing thing = atEnd[i];
             HeapBay bay = BayOf(thing.def)!;
-            if (thing.Destroyed || bay.outside <= moves[bay.place].Ready || HeapRule.RoomFor(Capacity + HeapRule.OverForSwaps, Held, thing.def.BaseMass) < thing.stackCount) continue;
+            if (thing.Destroyed || bay.outside <= moves[bay.row].Ready || HeapRule.RoomFor(Capacity + HeapRule.OverForSwaps, Held, thing.def.BaseMass) < thing.stackCount) continue;
             changed |= Take(thing, bay, Capacity + HeapRule.OverForSwaps) > 0;
             toFree--;
         }
@@ -217,10 +268,10 @@ public class CompPhobosHeap : ThingComp
         for (bool put = true; put;)
         {
             put = false;
-            for (int place = 0; place < lay.Length; place++)
+            for (int i = 0; i < lay.Length; i++)
             {
-                if (lay[place] <= 0 || BayAt(place) is not { } bay || !PutOne(bay, map)) continue;
-                lay[place]--;
+                if (lay[i] <= 0 || !PutOne(bays[i], map)) continue;
+                lay[i]--;
                 put = changed = true;
             }
         }
@@ -263,10 +314,11 @@ public class CompPhobosHeap : ThingComp
 
     HeapBay? Open(ThingDef def)
     {
-        int place = HeapRule.LowestFree(bays.Select(static bay => bay.place).ToList());
+        int place = PlaceFor(def);
         if (place < 0) return null;
         var bay = new HeapBay { good = def, goodName = def.defName, place = place };
         bays.Add(bay);
+        if (SharesWith(bay) != null && Seen.Wants("framework.heap-shared", parent)) Seen.Note("framework.heap-shared", parent, parent.def.defName);
         return bay;
     }
 
@@ -340,6 +392,30 @@ public class CompPhobosHeap : ThingComp
         return pieces;
     }
 
+    // ---- What its stacker does in it (HM254) ----
+
+    /// <summary>So many of a good leave the heap for a machine beside the yard; says how many there were.</summary>
+    internal int Dig(HeapBay bay, int most)
+    {
+        int n = Math.Min(most, bay.count);
+        if (n <= 0) return 0;
+        bay.warmed = (float)HeapRule.WithTaken(bay.warmed, bay.count, n);
+        bay.count -= n;
+        return n;
+    }
+
+    /// <summary>What a machine did not take comes back. Its bay may be another good's by now: then it is put down at the yard.</summary>
+    internal void PutBack(ThingDef def, int count)
+    {
+        if (count <= 0) return;
+        if ((BayOf(def) ?? Open(def)) is { } bay)
+        {
+            bay.warmed = (float)HeapRule.WithFresh(bay.warmed, bay.count, count);
+            bay.count += count;
+        }
+        else CompPhobosStacker.PutDown(def, count, parent.Position, parent.Map);
+    }
+
     // ---- Orders, from the tab ----
 
     public void SetReady(HeapBay bay, int stacks) => bay.ready = Mathf.Clamp(stacks, 0, HeapRule.MostReady);
@@ -376,7 +452,7 @@ public class CompPhobosHeap : ThingComp
         var found = new List<Thing>();
         foreach (ThingDef def in HeapGoods.Things)
         {
-            if (!def.designateHaulable || !Ticked(def) || (NoBayFree && BayOf(def) == null)) continue;
+            if (!def.designateHaulable || !Ticked(def) || PlaceFor(def) < 0) continue;
             foreach (Thing thing in map.listerThings.ThingsOfDef(def))
             {
                 if (thing.Fogged() || thing.IsForbidden(Faction.OfPlayer) || thing.IsInAnyStorage()) continue;
@@ -389,16 +465,17 @@ public class CompPhobosHeap : ThingComp
             }
         }
         found.Sort((a, b) => a.Position.DistanceToSquared(end).CompareTo(b.Position.DistanceToSquared(end)));
-        int marked = 0, freeBays = HeapRule.Bays - bays.Count;
+        int marked = 0, freeBays = Rows().Count(static bay => bay == null);
         double tonnes = 0;
-        var newKinds = new HashSet<ThingDef>();
+        var newKinds = new HashSet<object>();
         foreach (Thing thing in found)
         {
             if (marked >= MarkedAtOnce || kilograms + thing.def.BaseMass > Capacity) break;
             // Not more new kinds than there are bays.
-            if (BayOf(thing.def) == null && !newKinds.Contains(thing.def) && newKinds.Count >= freeBays) continue;
+            object? newKind = BayOf(thing.def) != null || Shared(thing.def) != null ? null : stacker is { Crushes: true } && HeapGoods.KindOf(thing.def) is { } kind ? kind : thing.def;
+            if (newKind != null && !newKinds.Contains(newKind) && newKinds.Count >= freeBays) continue;
             if (!map.reachability.CanReach(end, thing, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors))) continue;
-            if (BayOf(thing.def) == null) newKinds.Add(thing.def);
+            if (newKind != null) newKinds.Add(newKind);
             map.designationManager.AddDesignation(new Designation(thing, DesignationDefOf.Haul));
             kilograms += thing.def.BaseMass;
             tonnes += thing.def.BaseMass / 1000.0;
@@ -487,11 +564,14 @@ public class CompPhobosHeap : ThingComp
     {
         var tonnes = new double[HeapRule.Bays];
         var looks = new HeapLook[HeapRule.Bays];
-        for (int place = 0; place < tonnes.Length; place++)
+        var largest = new double[HeapRule.Bays];
+        foreach (HeapBay bay in bays)
         {
-            if (BayAt(place) is not { good: { } good } bay) continue;
-            tonnes[place] = bay.Tonnes;
-            looks[place] = StockyardPicture.LookOf(good, HeapGoods.Of(good));
+            if (bay.good is not { } good) continue;
+            tonnes[bay.place] += bay.Tonnes;
+            if (bay.Tonnes <= largest[bay.place]) continue;   // A shared bay looks like the stone it has most of.
+            largest[bay.place] = bay.Tonnes;
+            looks[bay.place] = StockyardPicture.LookOf(good, HeapGoods.Of(good));
         }
         Picture.Look(tonnes, looks, Props.tonnes / HeapRule.Bays, redraw);
     }
@@ -523,9 +603,13 @@ public class CompPhobosHeap : ThingComp
         return HeapRule.CallsForMore(Capacity, Held) ? null : "PhobosYard_Full".Translate().Resolve();
     }
 
-    public string WarmWords(HeapBay bay) => bay.smoulders
-        ? "PhobosYard_SmoulderLine".Translate(bay.Label.Named("GOOD")).Resolve()
-        : "PhobosYard_WarmLine".Translate(bay.Label.Named("GOOD"), Math.Max(1, DaysLeft(bay)).ToString("0").Named("DAYS")).Resolve();
+    public string WarmWords(HeapBay bay)
+    {
+        NamedArgument good = bay.Label.Named("GOOD");
+        if (bay.smoulders) return (TurnedByStacker ? "PhobosYard_SmoulderLineStacker".Translate(good) : "PhobosYard_SmoulderLine".Translate(good)).Resolve();
+        NamedArgument days = Math.Max(1, DaysLeft(bay)).ToString("0").Named("DAYS");
+        return (TurnedByStacker ? "PhobosYard_WarmLineStacker".Translate(good, days) : "PhobosYard_WarmLine".Translate(good, days)).Resolve();
+    }
 
     double Worth
     {
@@ -580,13 +664,14 @@ public class CompPhobosHeap : ThingComp
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         bays ??= new List<HeapBay>();
         bays.RemoveAll(static bay => bay == null || (bay.count <= 0 && bay.good == null));
-        // A place that is missing or given twice: the next free one, so no two heaps lie on each other.
-        var taken = new HashSet<int>();
+        // A place that is missing, or given twice to goods that cannot share one: the next free one. With none free they share all the same, so nothing is ever without a bay.
+        var taken = new Dictionary<int, HeapBay>();
         foreach (HeapBay bay in bays)
         {
-            if (bay.place is >= 0 and < HeapRule.Bays && taken.Add(bay.place)) continue;
-            bay.place = HeapRule.LowestFree(taken);
-            taken.Add(bay.place);
+            if (bay.place is >= 0 and < HeapRule.Bays && (taken.TryAdd(bay.place, bay) || taken.Count >= HeapRule.Bays
+                || (HeapGoods.KindOf(bay.good) is { } kind && HeapGoods.KindOf(taken[bay.place].good) == kind))) continue;
+            bay.place = Math.Max(0, HeapRule.LowestFree(taken.Keys));
+            taken[bay.place] = bay;
         }
     }
 

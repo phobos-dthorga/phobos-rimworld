@@ -323,6 +323,12 @@
           <li><thing>ChunkMarble</thing><startOff>true</startOff></li>
           <li><thing>BlocksMarble</thing><startOff>true</startOff></li>
         </goods>
+        <!-- Stone a crusher broke to one size (HM255): none of it goes through with a raw heart, so the kiln may turn faster under a harder fire. -->
+        <sized>
+          <li><at>fires</at><figure>Rating</figure><times>1.15</times></li>
+          <li><at>moves</at><figure>Rating</figure><times>1.15</times></li>
+          <li><at>flameLight</at><figure>Rating</figure><times>1.15</times></li>
+        </sized>
       </li>
       <li>
         <vessel>sand</vessel><substance>PhobosMatter_Silica</substance><control>makes</control><option>clinker</option><sound>PhobosChemistry_KilnCharge</sound>

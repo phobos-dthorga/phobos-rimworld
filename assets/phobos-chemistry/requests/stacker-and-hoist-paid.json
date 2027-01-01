@@ -18,18 +18,26 @@
   ],
   "art_plan": {
    "item": "the stacker's bridge: a belt between two girders, seen from above, drawn over the yard at any place along its rails",
-   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Stacker/Bridge.png",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Stacker",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Bridge",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Stacker/Bridge.png",
+     "size": 2040,
+     "canvas": [
+      2048,
+      512
+     ]
+    }
+   ],
    "size": "10 by 2.5 cells; ships at 2048 x 512",
-   "pixels": 512,
-   "aspect": "4:1",
    "note": "the digging wheel's cart runs over it; the middle of the picture is the middle of the belt",
    "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card hm-hoist-stacker of 1 Jan 2027, \"Both\", out of what was left of the US$8",
-   "ai_off": [
-    1,
-    2
-   ],
-   "soft": 80,
-   "margin": 0
+   "cut_by": "its own transparency: the exporter kept faint dust outside it, so it came out a quarter too small"
   },
   "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ONE ORIGINAL game sprite: a single long, straight, level STEEL CONVEYOR BRIDGE lying from left to right, alone, seen from straight above. It fills the canvas from side to side, with a narrow white margin at each end, and is four times as long as it is high. Image 1 is our approved crane bridge of the same works: match its camera, yellow paint, outline weight and shading only; draw a different bridge. Nothing else is in the picture: no legs, no wheels, no hook, no cable, no cab, no cart, no heap of coal.\n\nIts parts:\n1. TWO STRAIGHT GIRDERS, one above the other, exactly parallel, each a flat-topped steel box painted a strong warm yellow, running unbroken from the left end to the right end, with a thin bright steel rail along its middle.\n2. BETWEEN THEM, filling the whole gap, a wide flat BLACK RUBBER CONVEYOR BELT running unbroken from end to end, with a row of thin steel rollers showing across it at even steps and a faint dusty grey streak down its middle.\n3. AT EACH END a wide yellow cross beam that joins the two girders, a little higher than both together, with a painted band of slanting black and yellow stripes, and one round steel belt drum in front of it, lying upright across the belt.\n\nThe left half and the right half are mirror images of each other. Every long edge is dead straight and level.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Worn paint, a little rust at the bolts. Not a photograph, not a 3D render, not pixel art.\n\nNo people, text, letters, numbers, logos, dials, gauges, screens or tools. No grass, ground, rails, shadow outside the object, perspective or tilt."
  },

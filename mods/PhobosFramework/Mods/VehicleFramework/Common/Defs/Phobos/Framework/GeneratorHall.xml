@@ -455,6 +455,7 @@
         <value>0</value>
         <label>replace the main bearings</label>
         <work>12000</work>
+        <savedByFigure>bearingWorkSaved</savedByFigure>
         <constructionSkill>6</constructionSkill>
         <costList><Steel>15</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
         <inside>true</inside>
@@ -577,6 +578,27 @@
         <label>radiators</label>
       </li>
     </parameterFactors>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!--
+    A chain hoist on a beam over the engines (Framework 0.1068.0, slice hm-s5.3; docs/development/machines-and-chemistry/heavy-lifts.md, HM251). Inside, so the hall looks the same with it.
+    Authored [A]: the crankshaft is lifted, not jacked and dragged, so changing the main bearings takes two fifths less work: 7,200 in place of 12,000.
+  -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosFramework_UpgradeHallHoist</defName>
+    <label>overhead hoist</label>
+    <description>A steel beam under the hall's roof, with a chain hoist that runs along it over the engines. The crankshaft is lifted straight up when the main bearings are changed, not jacked and dragged, so that repair takes two fifths less work.</description>
+    <buildings>
+      <li>PhobosFramework_GeneratorHall</li>
+      <li>PhobosFramework_GeneratorHallLarge</li>
+    </buildings>
+    <costList><Steel>60</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>3000</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosResearch_GeneratorHall</researchPrerequisite>
+    <figures>
+      <li><name>bearingWorkSaved</name><value>0.4</value></li>
+    </figures>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- What the halls are built from, by role (WR19; docs/development/parts-bills.md). The large hall has two of each set and one governor that shares their load. -->

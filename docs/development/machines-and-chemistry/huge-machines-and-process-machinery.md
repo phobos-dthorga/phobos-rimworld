@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** the survey and hub of list `hm`. **Designed in full, in twelve records of their own:** slices hm-s1 to hm-s15; what is built is in
 each record and in `config/designs/hm.json`. **Both waves [below](#the-order-to-build-in-31-dec-2026) are built.** **Asks its own go still:** hm-s3.2,
-hm-s5.3, hm-s5.5, hm-s9, hm-s10.6 and hm-s13.4. **Sketches:** hm-s16, and hm-s17 on the back bench.
+hm-s9, hm-s10.6 and hm-s13.4. **Sketches:** hm-s16, and hm-s17 on the back bench.
 
 ## The order to build in (31 Dec 2026)
 

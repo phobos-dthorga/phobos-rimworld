@@ -19,7 +19,8 @@ public sealed class HeapTurning : IBuildingWork, IBuildingWorkHands
 
     public HeapTurning(CompPhobosHeap heap) => this.heap = heap;
 
-    HeapBay? Coal => heap.ToTurn(begun);
+    /// <summary>None while a stacker sees to it.</summary>
+    HeapBay? Coal => heap.TurnedByStacker ? null : heap.ToTurn(begun);
     static float WorkOf(HeapBay bay) => StagedBuildRule.StageWork((float)HeapRule.TurningDays(bay.Tonnes), 1f);
 
     public ThingWithComps Building => heap.parent;

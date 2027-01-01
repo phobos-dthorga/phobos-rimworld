@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Hoist/Post.png",
+  "source": "assets/phobos-chemistry/generated/hoist-and-stacker-posts/hoist-and-stacker-posts-2.png",
+  "source_sha256": "90371f1e9980335448f3694f2ee6d40e6a658a872f5d5137be0b373d9b8650aa",
+  "target_sha256": "10481a981598d8cbaea1a66199ce454ef6031013aee1822ed293eab9768bd27a",
+  "size": [
+    256,
+    256
+  ],
+  "square": 1,
+  "date": "2027-01-01T18:06:51",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

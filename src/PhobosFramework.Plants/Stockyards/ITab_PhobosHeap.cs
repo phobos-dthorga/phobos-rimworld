@@ -23,12 +23,12 @@ public class ITab_PhobosHeap : KitTab
     protected override void DrawTab(Rect rect)
     {
         if (Heap is not { } heap || face == null) return;
-        HeapPane.Draw(rect, face, (place, stacks) => { if (heap.BayAt(place) is { } bay) heap.SetReady(bay, stacks); }, place => Ask(heap, place), heap.BringLooseStone, heap.SetEmptying);
+        HeapPane.Draw(rect, face, (row, stacks) => { if (heap.Rows()[row] is { } bay) heap.SetReady(bay, stacks); }, row => Ask(heap, row), heap.BringLooseStone, heap.SetEmptying);
     }
 
-    static void Ask(CompPhobosHeap heap, int place)
+    static void Ask(CompPhobosHeap heap, int row)
     {
-        if (heap.BayAt(place) is not { } bay) return;
+        if (heap.Rows()[row] is not { } bay) return;
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosYard_ClearAsk".Translate(bay.Label.Named("GOOD"), bay.count.Named("COUNT")), () => heap.ClearAway(bay), true));
     }
 }

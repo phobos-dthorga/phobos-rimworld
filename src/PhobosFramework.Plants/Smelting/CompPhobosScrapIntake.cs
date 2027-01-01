@@ -102,7 +102,7 @@ public class CompPhobosScrapIntake : ThingComp, IStoreSettingsParent
 
     public Job? JobFor(Pawn pawn, bool forced)
     {
-        if (Plant?.Run == null || Room < LeastRoom) return null;
+        if (!HasRoom) return null;
         Thing? found = GenClosest.ClosestThingReachable(parent.Position, parent.Map, ThingRequest.ForGroup(ThingRequestGroup.HaulableEver), PathEndMode.ClosestTouch,
             TraverseParms.For(pawn), 9999f, thing => !thing.IsForbidden(pawn) && Takes(thing) > 0 && pawn.CanReserve(thing, 1, -1, null, forced), null, 0, -1, false, RegionType.Set_Passable, false);
         if (found == null)
@@ -119,25 +119,33 @@ public class CompPhobosScrapIntake : ThingComp, IStoreSettingsParent
     /// <summary>Less room than this, kilograms of steel, and nobody is sent: a slag chunk is 7.5.</summary>
     const double LeastRoom = 8;
 
+    /// <summary>Whether it is worth bringing anything now.</summary>
+    public bool HasRoom => Plant?.Run != null && Room >= LeastRoom;
+
     /// <summary>Puts what somebody carries into the basket, as much as there is room for, and drops the rest.</summary>
     public void PutIn(Pawn pawn)
     {
-        if (pawn.carryTracker.CarriedThing is { } carried && Plant?.Run is { } run && Takes(carried) is > 0 and var count)
-        {
-            double kilograms = ScrapWorth.Kilograms(carried) * count;
-            string label = carried.LabelNoCount;
-            ThingDef def = carried.def;
-            // What a dead one wore or carried is not melted with it.
-            (carried as Corpse)?.Strip();
-            Thing used = carried.SplitOff(count);
-            if (!used.Destroyed) used.Destroy();
-            run.Put(run.Spec.Vessel(Props.vessel), run.SubstanceOf(Props.substance), kilograms, new Passage(StreamRoute.Hands, ThingDefOf.Steel.defName));
-            PlantSounds.Play(def.soundDrop ?? SoundDefOf.Standard_Drop, parent);
-            string variant = def.IsCorpse ? "mech" : def == ThingDefOf.Steel ? "steel" : def.IsWeapon || def.IsApparel ? "arms" : "slag";
-            if (Seen.Wants("chemistry.scrap", parent, variant))
-                Seen.Note("chemistry.scrap", parent, count + " " + label, variant, new[] { new KeyValuePair<string, double>("kilograms", kilograms), new KeyValuePair<string, double>("count", count) });
-        }
+        if (pawn.carryTracker.CarriedThing is { } carried) PutIn(carried, StreamRoute.Hands);
         if (pawn.carryTracker.CarriedThing != null) pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out _);
+    }
+
+    /// <summary>Takes as much of it as there is room for, brought by hand or by a hoist, and says how many that was. The rest is left as it is.</summary>
+    public int PutIn(Thing carried, StreamRoute route)
+    {
+        if (Plant?.Run is not { } run || Takes(carried) is not (> 0 and var count)) return 0;
+        double kilograms = ScrapWorth.Kilograms(carried) * count;
+        string label = carried.LabelNoCount;
+        ThingDef def = carried.def;
+        // What a dead one wore or carried is not melted with it.
+        (carried as Corpse)?.Strip();
+        Thing used = carried.SplitOff(count);
+        if (!used.Destroyed) used.Destroy();
+        run.Put(run.Spec.Vessel(Props.vessel), run.SubstanceOf(Props.substance), kilograms, new Passage(route, ThingDefOf.Steel.defName));
+        PlantSounds.Play(def.soundDrop ?? SoundDefOf.Standard_Drop, parent);
+        string variant = def.IsCorpse ? "mech" : def == ThingDefOf.Steel ? "steel" : def.IsWeapon || def.IsApparel ? "arms" : "slag";
+        if (route == StreamRoute.Hands && Seen.Wants("chemistry.scrap", parent, variant))
+            Seen.Note("chemistry.scrap", parent, count + " " + label, variant, new[] { new KeyValuePair<string, double>("kilograms", kilograms), new KeyValuePair<string, double>("count", count) });
+        return count;
     }
 }
 

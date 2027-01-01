@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A travelling hoist under a roof (Chemistry 0.52.0, slice hm-s5.3; docs/development/machines-and-chemistry/heavy-lifts.md, HM250). What stands on the map is its switch cabinet; the beam,
+       its winch and the truck at each wall are drawn over the hall by D'thorga Framework (CompPhobosTravellingHoist), which does all its work. It needs no rails and no operator: the walls
+       carry it. It has no hydraulics to look after, since an electric chain hoist has none. Costs, work, pace, power, lift and weights are authored. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_TravellingHoist</defName>
+    <label>Amortis TH-9 travelling hoist</label>
+    <description>A steel beam on wheels from one wall of a hall to the wall opposite, run by this cabinet. Stand the cabinet against a wall, under a roof, with the other wall 3 to 9 clear cells away. It carries up to a tonne at a time: what the machines beneath it need, out of one another or off the floor, and what they have made, to storage beneath it. It brings nothing in from outside the hall. It also moves heavy parts and sets heavy stages. Nobody need work it. Amortis lists this as a benefit to staff.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/Hoist/Post</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <drawPlaceWorkersWhileSelected>false</drawPlaceWorkersWhileSelected>
+    <techLevel>Industrial</techLevel>
+    <uiOrder>152</uiOrder>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>1200</Mass>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>160</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PhobosResearch_GantryCranes</li>
+    </researchPrerequisites>
+    <placeWorkers Inherit="False">
+      <li>Phobos.Framework.Plants.PlaceWorker_PhobosHoist</li>
+    </placeWorkers>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <!-- The whole draw while anything of it moves; the brakes and the lamp (idlePower) while it stands. -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1500</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosTravellingHoist">
+        <liftKilograms>1000</liftKilograms>
+        <ticksPerCell>30</ticksPerCell>
+        <hoistTicks>150</hoistTicks>
+        <idlePower>50</idlePower>
+        <!-- The gantry crane's own bridge, of which a hoist shows one plain girder as long as its hall is wide. -->
+        <bridge>
+          <texPath>Phobos/Chemistry/Things/GantryCrane/Bridge</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(15,3.75)</drawSize>
+        </bridge>
+        <trolley>
+          <texPath>Phobos/Chemistry/Things/Hoist/Winch</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(1.3,1.3)</drawSize>
+        </trolley>
+        <carriage>
+          <texPath>Phobos/Chemistry/Things/Hoist/WallTruck</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(2,2)</drawSize>
+        </carriage>
+        <hook>
+          <texPath>Phobos/Chemistry/Things/GantryCrane/Hook</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(0.8,0.8)</drawSize>
+        </hook>
+        <travelSound>PhobosChemistry_GantryTravel</travelSound>
+        <setSound>PhobosFramework_YardRingSet</setSound>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

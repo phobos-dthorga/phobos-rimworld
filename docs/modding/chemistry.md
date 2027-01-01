@@ -406,6 +406,8 @@ The tank farm's buildings (Chemistry's fuel tank, cold sphere, heated asphalt ta
 
 - **A hatch both ways** (`<both>true</both>`, with `keepOut`) takes goods in and gives them out by the player's levels. Its store holds one of its goods at a
   time. Goods made of the same substances (limestone blocks and chunks) are told apart by the one last put in, so what went in comes out.
+- **Crushed stone** (Framework 0.1068.0): `<sized>` on a hatch lists changes, written as an upgrade's are, that stand while most of its store was crushed by a stacker's crusher
+  (`CompProperties_PhobosStacker`, with an upgrade that grants `CrushesStone`). Goods of one such hatch may share a stockyard's bay.
 - **A store that loses by itself** gives `lossPerDay`, a share a day (the cold sphere's boil-off), and `lossOf` for a substance that goes at
   another rate (its ammonia).
 - **A store the player keeps for one good or another** (Framework 0.858.0) has a control whose options each give `keeps`, the store, and

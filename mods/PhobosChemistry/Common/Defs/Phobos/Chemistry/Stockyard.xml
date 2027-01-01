@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The stockyard (docs/development/machines-and-chemistry/heavy-lifts.md, HM252 to HM254 and HM256): one heap, counted in tonnes, with a loading end along its back that is
-       ordinary storage. Its stacker and crusher come later. Size, tonnes, cost and work are authored. Floor and heaps are drawn by scripts/art/draw_stockyard.py.
+       ordinary storage. Its stacker and crusher are in Stacker.xml. Size, tonnes, cost and work are authored. Floor and heaps are drawn by scripts/art/draw_stockyard.py.
        No hit points: a concrete floor under stone cannot be shot away, so what lies on it is never lost to a shell. It must then never be Standable with no work to build: the game
        clears such buildings away by itself. Flat, so it is no cover. No MarketValue in its statBases: the heap's worth is added to the worked-out value, and would be added twice. -->
   <ThingDef ParentName="BuildingBase">

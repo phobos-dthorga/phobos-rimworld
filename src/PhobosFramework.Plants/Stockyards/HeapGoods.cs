@@ -64,6 +64,24 @@ public static class HeapGoods
     public static IReadOnlyCollection<ThingDef> Things => All.Keys;
     public static PhobosHeapGoodsDef? Of(ThingDef? def) => def != null && All.TryGetValue(def, out PhobosHeapGoodsDef? goods) ? goods : null;
 
+    static Dictionary<ThingDef, string>? kinds;
+
+    /// <summary>
+    /// The stones a crusher breaks to one size are of one kind where a machine takes them for the same thing: limestone and marble, which both make lime. Named by what the machine
+    /// makes of them, and worked out from the machines, so a kiln another mod adds counts too. Null for every other good.
+    /// </summary>
+    public static string? KindOf(ThingDef? def) => def != null && (kinds ??= MakeKinds()).TryGetValue(def, out string? kind) ? kind : null;
+
+    static Dictionary<ThingDef, string> MakeKinds()
+    {
+        var made = new Dictionary<ThingDef, string>();
+        foreach (PhobosPlantDef plant in DefDatabase<PhobosPlantDef>.AllDefsListForReading)
+            foreach (PlantHatch hatch in plant.hatches.Where(static hatch => hatch.sized.Count > 0))
+                foreach (PlantGood good in hatch.goods)
+                    if (good.thing != null && All.ContainsKey(good.thing)) made.TryAdd(good.thing, hatch.substance);
+        return made;
+    }
+
     /// <summary>Whether it can become a number and come back the same.</summary>
     public static bool Fits(ThingDef def) => def.category == ThingCategory.Item && def.EverStorable(false) && !def.MadeFromStuff && def.BaseMass > 0f
         && !def.HasComp(typeof(CompRottable)) && !def.HasComp(typeof(CompQuality));
