@@ -507,7 +507,12 @@
       "go": {
         "date": "2026-12-28",
         "words": "Read the Defs too, report first"
-      }
+      },
+      "built": [
+        {
+          "commit": "b9b5abdde"
+        }
+      ]
     },
     {
       "id": "fh-s9",
