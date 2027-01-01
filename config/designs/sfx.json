@@ -21,7 +21,8 @@
       "go": {
         "date": "2027-01-01",
         "words": "I want SFX to be incorporated into everything where appropriate ^ ^"
-      }
+      },
+      "built": [{"commit": "cbcf216aa"}]
     },
     {
       "id": "sfx-s2",
