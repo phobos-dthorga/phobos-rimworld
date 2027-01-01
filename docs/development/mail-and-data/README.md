@@ -10,6 +10,7 @@ Letters by radio, data links, computers, research by letter and the colony's new
 
 Part is built; each status says what is left.
 
+- [Files and their sizes](files-and-sizes.md) (1 Jan 2027): DF1 to DF12: sizes shown, a Files window, quality, copies, recordings. Has its go.
 - [Mail and data connections](mail-and-data-connections.md) (8 Dec 2026): production orders, goods from towns, credit union built (MD3, MD17, MD18); ideas open.
 - [Mail and data from anywhere](remote-mail-and-data.md) (14 Dec 2026): networked desk and laptop built; patient records, terminal and phone designed.
 - [Research, letters and payback](research-letters-and-payback.md) (29 Dec 2026): RW1 to RW61. Built: `rw-s1` to `rw-s5`; `rw-s6` waits for the owner.

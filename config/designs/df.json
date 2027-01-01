@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "project": {
+  "id": "df",
+  "title": "Files and their sizes",
+  "records": [
+   "docs/development/mail-and-data/files-and-sizes.md"
+  ]
+ },
+ "slices": [
+  {
+   "id": "df-s1",
+   "name": "Every row that is data says its size and how much of it is across, and \"by in steps\" is put right",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "The owner, 1 Jan 2027: \"I want things like file sizes to be more important to the gameplay and just sizes, files, and data in general to be more prominent\""
+   },
+   "rows": [
+    "DF1-DF4"
+   ],
+   "touches": [
+    "src/PhobosRadio/UI/",
+    "src/PhobosRadio/Space/SatelliteMail.cs",
+    "src/PhobosRadio/Services/MailSteps.cs",
+    "record: docs/development/mail-and-data/files-and-sizes.md"
+   ]
+  },
+  {
+   "id": "df-s2",
+   "name": "A letter weighs its real words and what is attached",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Letters weigh what they hold\""
+   },
+   "rows": [
+    "DF5"
+   ],
+   "touches": [
+    "src/PhobosFramework/Mail/PhobosMessage.cs",
+    "src/PhobosRadio/Services/",
+    "record: docs/development/mail-and-data/files-and-sizes.md"
+   ],
+   "after": [
+    "df-s1"
+   ]
+  },
+  {
+   "id": "df-s3",
+   "name": "Small, normal or full: the quality chosen before pictures, voice, video and survey sheets are sent",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Choose the quality before you send\""
+   },
+   "rows": [
+    "DF6"
+   ],
+   "touches": [
+    "src/PhobosRadio/UI/",
+    "src/PhobosRadio/Services/",
+    "src/PhobosIndustry/Prospecting/SurveySheets.cs",
+    "record: docs/development/mail-and-data/files-and-sizes.md"
+   ],
+   "after": [
+    "df-s1"
+   ]
+  },
+  {
+   "id": "df-s4",
+   "name": "The Files window for each home, a warning before the store is full, and kinds of file open to any mod",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"A Files window for each home\""
+   },
+   "rows": [
+    "DF7-DF9",
+    "DF12"
+   ],
+   "touches": [
+    "src/PhobosFramework/Computing/",
+    "src/PhobosFramework/Kit/DataWords.cs",
+    "record: docs/development/mail-and-data/files-and-sizes.md"
+   ]
+  },
+  {
+   "id": "df-s5",
+   "name": "Copies on a second rack, on a tape or at another home, which come back by themselves after a loss",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Copies and backups\""
+   },
+   "rows": [
+    "DF10"
+   ],
+   "touches": [
+    "src/PhobosFramework/Computing/",
+    "record: docs/development/mail-and-data/files-and-sizes.md"
+   ],
+   "after": [
+    "df-s4"
+   ]
+  },
+  {
+   "id": "df-s6",
+   "name": "Big things worth recording, each useful while it is kept",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Big things worth recording\""
+   },
+   "rows": [
+    "DF11"
+   ],
+   "touches": [
+    "src/PhobosRadio/",
+    "src/PhobosFramework/Computing/",
+    "record: docs/development/mail-and-data/files-and-sizes.md"
+   ],
+   "after": [
+    "df-s4"
+   ],
+   "waits": [
+    "the owner's cards on which recordings, asked by the session that builds it"
+   ]
+  }
+ ]
+}
