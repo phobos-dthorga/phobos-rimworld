@@ -1,0 +1,53 @@
+[
+ {
+  "name": "fc-clean-hood",
+  "title": "Clean hood (loop)",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   621,
+   622,
+   623
+  ],
+  "loop": true,
+  "prompt": "A broad, soft, even flow of filtered air from a wide hood, with a low fan. Steady. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "item": "Clean hood (loop)",
+   "why": "Slice fc-s8 of the fine chemicals, a sketch with no go yet; the design may change. Candidates only"
+  }
+ },
+ {
+  "name": "fc-mechanite-vat",
+  "title": "Mechanite vat (loop)",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   624,
+   625,
+   626
+  ],
+  "loop": true,
+  "prompt": "Thick liquid in a small sealed vat, with a very faint, soft, dry shimmer moving through it. Steady. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "item": "Mechanite vat (loop)",
+   "why": "Slice fc-s9 of the fine chemicals, a sketch with no go yet; the design may change. Candidates only"
+  }
+ },
+ {
+  "name": "fc-template-assembler",
+  "title": "Template assembler (loop)",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   627,
+   628,
+   629
+  ],
+  "loop": true,
+  "prompt": "A small precise machine: soft quick ticks and a low smooth hum. Steady. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "item": "Template assembler (loop)",
+   "why": "Slice fc-s10 of the fine chemicals, a sketch with no go yet; the design may change. Candidates only"
+  }
+ }
+]

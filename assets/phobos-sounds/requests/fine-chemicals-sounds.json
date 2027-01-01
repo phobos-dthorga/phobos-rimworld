@@ -1,0 +1,92 @@
+[
+ {
+  "name": "fc-fermenter",
+  "title": "Fermenter working (loop)",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   601,
+   602,
+   603
+  ],
+  "loop": true,
+  "prompt": "A large closed steel tank of thick warm broth: slow soft bubbles rising and breaking, a slow paddle turning, a faint low air pump. Steady. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "item": "Fermenter working (loop)",
+   "why": "Slice fc-s6.1 of the fine chemicals, which has its go. Candidates only until the owner picks",
+   "ships_as": "PhobosChemistry_Fermenter"
+  }
+ },
+ {
+  "name": "fc-extractor",
+  "title": "Extractor working (loop)",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   604,
+   605,
+   606
+  ],
+  "loop": true,
+  "prompt": "A steel tank where oil and water are slowly stirred together: a low smooth motor, soft liquid swirling, and a slow drip into a metal drum. Steady. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "item": "Extractor working (loop)",
+   "why": "Slice fc-s3.1 of the fine chemicals, which has its go. Candidates only until the owner picks",
+   "ships_as": "PhobosChemistry_Extractor"
+  }
+ },
+ {
+  "name": "fc-sack-torn",
+  "title": "Seed sack torn open",
+  "engine": "sa3-sfx",
+  "seconds": 2,
+  "seeds": [
+   607,
+   608,
+   609
+  ],
+  "loop": false,
+  "prompt": "A heavy paper and cloth sack torn open by hand, then a handful of dry seed pouring out. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 2 seconds",
+  "art_plan": {
+   "item": "Seed sack torn open",
+   "why": "Slice fc-s3.2 of the fine chemicals, which has its go. Candidates only until the owner picks",
+   "ships_as": "PhobosChemistry_SackTorn"
+  }
+ },
+ {
+  "name": "fc-batch-overheats",
+  "title": "A batch getting too hot (loop)",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   610,
+   611,
+   612
+  ],
+  "loop": true,
+  "prompt": "A closed heavy steel pot getting too hot: a deep low rumble, hard boiling inside thick metal, the lid trembling softly. Even loudness throughout. Steady. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "item": "A batch getting too hot (loop)",
+   "why": "Slice fc-s11 of the fine chemicals, which has its go. Candidates only until the owner picks",
+   "ships_as": "PhobosChemistry_BatchOverheats"
+  }
+ },
+ {
+  "name": "fc-batch-drowned",
+  "title": "A batch drowned with water",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   613,
+   614,
+   615
+  ],
+  "loop": false,
+  "prompt": "A wheel valve turned, then a great rush of cold water into a hot steel pot, a burst of steam dying away to a gurgle. No music, no voices. Not harsh, no shrill high notes, no alarm. Length: 6 seconds",
+  "art_plan": {
+   "item": "A batch drowned with water",
+   "why": "Slice fc-s11 of the fine chemicals, which has its go. Candidates only until the owner picks",
+   "ships_as": "PhobosChemistry_BatchDrowned"
+  }
+ }
+]

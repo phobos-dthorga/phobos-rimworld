@@ -1,0 +1,89 @@
+[
+ {
+  "name": "fc-double-feed",
+  "title": "Double feed",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two small plain cloth sacks side by side, tipped over, white powder pouring from both onto one low heap of dark brown soil with a single pale green sprout. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two small plain cloth sacks side by side, tipped over, white powder pouring from both onto one low heap of dark brown soil with a single pale green sprout",
+  "references": [
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/Button.png",
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/LetOut.png",
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/EmptyOut.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   5001,
+   5002,
+   5003,
+   5004
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/DoubleFeed.png",
+   "slices": [
+    "fc-s3.2"
+   ],
+   "why": "Slice fc-s3.2 of the fine chemicals, which has its go. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "fc-hurry",
+  "title": "Hurry a batch",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round grey steel pot with a lid, a large orange flame under it, and two thick amber chevrons pointing right beside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round grey steel pot with a lid, a large orange flame under it, and two thick amber chevrons pointing right beside it",
+  "references": [
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/Button.png",
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/LetOut.png",
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/EmptyOut.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   5005,
+   5006,
+   5007,
+   5008
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/Hurry.png",
+   "slices": [
+    "fc-s11"
+   ],
+   "why": "Slice fc-s11 of the fine chemicals, which has its go. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "fc-drown-batch",
+  "title": "Drown a batch",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A red iron hand wheel on a short grey pipe, with a thick stream of blue water falling from the pipe into an open round steel pot, white steam rising. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a red iron hand wheel on a short grey pipe, with a thick stream of blue water falling from the pipe into an open round steel pot, white steam rising",
+  "references": [
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/Button.png",
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/LetOut.png",
+   "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/EmptyOut.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   5009,
+   5010,
+   5011,
+   5012
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Mods/Plants/Common/Textures/Phobos/Plants/DrownBatch.png",
+   "slices": [
+    "fc-s11"
+   ],
+   "why": "Slice fc-s11 of the fine chemicals, which has its go. An icon, made locally (assets/AGENTS.md). Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]
