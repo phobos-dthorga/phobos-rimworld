@@ -65,7 +65,7 @@ public static class PlantReading
                 NuclearStep step = plant.Reactions[reaction].Nuclear!;
                 return 100 * Math.Min(1, step.Turned(vessel!) / step.Turns);
             case PlantReadingKind.Step:
-                return run.Batch?.At ?? 0;
+                return run.Batch?.AtOfAll ?? 0;
             case PlantReadingKind.Fouled:
                 return 100 * FoulingRule.Dirt(run.Runs);
             default:

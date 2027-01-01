@@ -1,0 +1,546 @@
+[
+ {
+  "name": "roasting-furnace-map",
+  "title": "The roasting furnace on the map (fc-s21.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the roasting furnace, a 3 by 2 building (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67); the acid in its hopper and the glass in its tray are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/RoastingFurnace.png",
+   "size": "a 3 by 2 building; ships at 768 x 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's ROASTING FURNACE, where a white powder is heated in an electric oven until its water has gone and it runs together as clear glass. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three units wide and two high, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes: (1) CENTRE, much the largest: the flat roof of a low rectangular furnace of buff firebrick held in a frame of riveted dark brown-painted steel bars, with SIX short round ceramic plugs in two neat rows of three, each with a thick dull copper strip joining it to the next. (2) LEFT: a square open steel HOPPER with sloping inner sides going down to a dark empty square hole. (3) RIGHT: a wide shallow open steel TRAY with a low rim, completely empty, its floor plain grey. (4) TOP RIGHT CORNER of the furnace: a short round flue seen from above as a ring with a black hole in its middle.\n\nMaterials: buff firebrick, dark brown painted steel, pale cream ceramic, dull copper, worn grey steel, pale concrete.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe hopper and the tray are empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "roasting-furnace-cutaway",
+  "title": "The roasting furnace, cut open (fc-s21.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the roasting furnace's cutaway; powder, melt, heat and steam are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/RoastingFurnace.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's ROASTING FURNACE, where a white powder is heated in an electric oven until its water has gone and it runs together as clear glass, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: LEFT, high up on a dark brown steel frame: a square HOPPER with sides that slope in to a sliding gate, cut open, with one empty hollow; a short covered chute slopes down from its gate into the furnace. CENTRE, much the largest: a wide low FURNACE of thick buff firebrick in a riveted dark brown steel shell, cut open, with one large empty rectangular hollow whose floor is a shallow grey crucible pan; SIX thick straight grey heating rods hang down in a row from pale ceramic plugs in the roof to a third of the way into the hollow, drawn in front of it, and a dull copper busbar joins the plugs above the roof. At the furnace's top right a short upright steel flue. RIGHT, lower: a closed spout leads from the furnace's foot to an open-topped steel TRAY on short legs, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the hopper, the whole inside of the furnace behind its rods, and the inside of the tray. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: buff firebrick, dark brown painted steel, pale cream ceramic, dull copper, worn grey steel with bolted flanges, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "holes": {
+   "1": [
+    [328, 852]
+   ]
+  }
+ },
+ {
+  "name": "hydride-line-map",
+  "title": "The hydride line on the map (fc-s21.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the hydride line, a 3 by 3 building (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67): the one that burns and poisons",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrideLine.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's HYDRIDE LINE, the most dangerous machine of a chemical works: glass and charcoal are burnt in poison gas, and an electric discharge turns the fumes into a fuel that catches fire in air. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs with one thick painted border of faded slanting yellow and black stripes along its bottom edge. FIVE dominant shapes: (1) TOP LEFT, the largest: a round brick-lined furnace seen from straight above as a PERFECT CIRCLE, a wide ring of dull red-brown painted steel with a ring of bolts round a closed domed lid. (2) TOP RIGHT: a long upright glass-and-steel discharge tube lying flat from top to bottom, a pale grey-green cylinder between two thick round white ribbed porcelain insulators, with one thick copper cable clamped to each end. (3) BOTTOM LEFT: two small square open steel hoppers side by side, both with dark empty square holes. (4) BOTTOM RIGHT: a rack holding THREE short fat upright steel gas canisters seen from above as three equal circles in a row, each with a brass valve in its middle. (5) CENTRE: a neat loop of bolted steel pipe that joins the round furnace, the tube and the rack.\n\nMaterials: dull red-brown painted steel, pale grey-green glass, white porcelain, dull copper, brass, worn grey steel, pale concrete, faded yellow and black hazard paint.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nBoth hoppers are empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "hydride-line-cutaway",
+  "title": "The hydride line, cut open (fc-s21.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the hydride line's cutaway; the charge, the fumes, the discharge and the crystals are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/HydrideLine.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's HYDRIDE LINE, the most dangerous machine of a chemical works, where glass and charcoal are burnt in poison gas and an electric discharge turns the fumes into a fuel that catches fire in air, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right, three vessels joined by closed pipes: LEFT, a tall round FURNACE with thick buff brick walls in a dull red-brown steel shell, cut open, with one tall empty hollow standing on a flat grate near its foot; above its lid two small steel HOPPERS side by side, each cut open with its own small empty hollow and a chute down into the lid; a gas pipe with a bolted flange comes in at the left edge of the picture below the grate. MIDDLE, high up: a wide level DISCHARGE CHAMBER, a long straight box with thick pale grey-green glass walls, cut open, with one long empty hollow; a thick rounded copper electrode on a white ribbed porcelain insulator sticks into it from its left end and another from its right end, drawn in front of the hollow, with a wide gap between them. RIGHT, lower: an upright steel COOKER with a domed lid and a dished foot, cut open, with one empty hollow, with a coil of bright steel pipe wound round the OUTSIDE of its wall. UNDER the discharge chamber: a steel rack with THREE identical closed short fat grey gas canisters with brass valves.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of each of the two hoppers, the inside of the furnace, the inside of the discharge chamber behind its electrodes, and the inside of the cooker. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dull red-brown painted steel, buff firebrick, pale grey-green glass, white porcelain, dull copper, brass, bright and worn grey steel, pale concrete, one small band of faded yellow and black stripes. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "holes": {
+   "1": [
+    [602, 748],
+    [1033, 749],
+    [225, 173]
+   ]
+  },
+  "keeps": {
+   "2": [
+    [6, 800, 76, 832]
+   ]
+  }
+ },
+ {
+  "name": "cage-reactor-map",
+  "title": "The cage reactor on the map (fc-s21.3)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the cage reactor, a 3 by 2 building (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67): acetylene from carbide closes the cage",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/CageReactor.png",
+   "size": "a 3 by 2 building; ships at 768 x 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's CAGE REACTOR, where water drips on grey lumps to make a touchy gas, and the gas is led into a stirred pot behind a thick blast wall. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas, three units wide and two high, the machine filling about 92 percent of it, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FOUR dominant shapes: (1) CENTRE RIGHT, the largest: the lid of an upright round steel reactor seen from straight above as a PERFECT CIRCLE, painted dusty violet-grey, with a double ring of very big bolts round its rim and a round finned electric motor in its exact middle. (2) LEFT: a smaller round steel gas generator seen from above, painted dusty violet-grey, with an open round charging mouth in its middle that shows a plain dark empty hole, and a small square water box on its upper side. (3) BETWEEN them, from the top edge to the bottom edge: a thick straight wall of pale grey concrete seen from above as a plain bar, with one bolted steel pipe passing over it. (4) RIGHT EDGE: a narrow steel shelf with a row of FOUR small empty round sockets.\n\nMaterials: dusty violet-grey painted steel, bright steel bolts, pale grey concrete, worn grey steel, one short brass valve on the pipe.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe charging mouth and the four sockets are empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "cage-reactor-cutaway",
+  "title": "The cage reactor, cut open (fc-s21.3)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the cage reactor's cutaway; lumps, drips, gas and crystals are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CageReactor.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's CAGE REACTOR, where water drips on grey lumps to make a touchy gas, and the gas is led into a stirred pot behind a thick blast wall, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: LEFT, a round upright GAS GENERATOR of dusty violet-grey steel, cut open, with one empty hollow that has a level steel grate across it at a third of its height, drawn in front of the hollow; on its lid a small closed WATER BOX with one short thin drip pipe that ends just inside the hollow at the top. MIDDLE: a thick tall upright BLAST WALL of pale grey concrete, solid, higher than both vessels, with one bolted steel pipe with a brass valve passing straight through it. RIGHT, the largest: an upright round REACTOR with very thick dusty violet-grey steel walls and a second outer wall a little way outside the first, a domed lid held by very big bolts, and a dished foot, cut open, with one large empty hollow; a finned electric motor on its lid turns one straight thin shaft with a single flat paddle near the bottom, drawn in front of the hollow. FAR RIGHT, low: a small steel BIN under a closed spout from the reactor's foot, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the gas generator, the inside of the reactor behind its shaft and paddle, and the inside of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dusty violet-grey painted steel, bright steel bolts, pale grey concrete, brass, worn grey steel with bolted flanges. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "kettle-map",
+  "title": "The neutroamine kettle on the map (fc-s2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the jacketed kettle, a 3 by 3 building (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC7); its amination bed is an upgrade drawn over the empty plinth at its upper right",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/NeutroamineKettle.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's great JACKETED KETTLE, the heart of a fine chemical works: a polished steel pot where a medicine is made under a beam from a machine beside it. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FIVE dominant shapes: (1) CENTRE LEFT, much the largest: the wide round lid of an upright polished bright stainless steel kettle, a PERFECT CIRCLE seen from straight above, with a raised ring of bolts round its rim, a muted deep teal painted outer jacket showing as a thinner ring outside that, a small round finned motor in its exact middle and one small round bolted manhole beside it. (2) UPPER RIGHT: a plain EMPTY square concrete plinth with four bolts at its corners and nothing at all on it. (3) MIDDLE RIGHT: one small round frosted white insulated flask seen from above with a brass valve. (4) BOTTOM RIGHT: a square steel cabinet with an open top that shows a rack of NINE small empty round sockets in three rows of three. (5) LEFT EDGE, in its middle: a thick square block of pale yellow wax-like plastic built against the kettle's jacket, with a plain round dark port in its outer side.\n\nMaterials: polished bright stainless steel, muted deep teal painted steel, pale concrete, frosted white enamel, brass, pale yellow plastic, worn grey steel.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe plinth and the nine sockets are empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "kettle-cutaway",
+  "title": "The neutroamine kettle, cut open (fc-s2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the kettle's cutaway; the charge, the boil, the beam and the finished medicine are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/NeutroamineKettle.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's great JACKETED KETTLE, the heart of a fine chemical works, a polished steel pot where a medicine is made under a beam from a machine beside it, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: FAR LEFT, at half the kettle's height: a thick square BLOCK of pale yellow wax-like plastic built against the kettle's wall, with one straight narrow level channel through its middle, drawn closed and dark grey. CENTRE, much the largest: a very wide upright KETTLE of polished bright stainless steel with a second outer wall of muted deep teal steel a little way outside the first, a domed bolted lid and a deep round foot, cut open, with one very large empty hollow; a finned electric motor on the lid turns one straight thin shaft with an anchor-shaped stirrer near the bottom, drawn in front of the hollow. ABOVE, at the left of the motor: a small steel charging hopper, cut open with its own small empty hollow, with a short chute into the lid. RIGHT OF THE KETTLE, high up on a steel frame: an upright round FLASK with thick frosted white insulated walls, cut open, with one tall narrow empty hollow, joined to the lid by a thin closed pipe. RIGHT, below the flask: a square steel RECEIVER under a closed spout and a small closed round pump from the kettle's foot, cut open with its own empty hollow. Leave a clear plain white space at the far right edge, one sixth of the picture's width, with only the concrete slab under it.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the kettle behind its shaft and stirrer, the inside of the small charging hopper, the inside of the frosted flask, and the inside of the receiver. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: polished bright stainless steel, muted deep teal painted steel, frosted white enamel, pale yellow plastic, brass, worn grey steel with bolted flanges, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "holes": {
+   "2": [
+    [928, 791],
+    [1027, 453],
+    [1176, 452]
+   ],
+   "1": [
+    [792, 851]
+   ]
+  }
+ },
+ {
+  "name": "fusor-map",
+  "title": "The fusor on the map (fc-s19.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the fusor, a 3 by 3 building (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC58): a neutron source to build and feed",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Fusor.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's FUSOR, a small fusion machine that makes no power but gives off a beam of unseen rays. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of dark grey steel plate. FOUR dominant shapes: (1) CENTRE, much the largest: a polished bright steel SPHERE seen from straight above as a PERFECT CIRCLE, made of two halves with a wide bolted flange ring round its widest place, with EIGHT short round bolted ports standing out from it evenly like the points of a compass, each closed by a plain flat steel cap. (2) In the sphere's exact middle, on top: a tall white ribbed porcelain INSULATOR seen from above as four rings one inside another, with a thick dull copper cap in its centre. (3) TOP RIGHT CORNER: a square slate blue high-voltage transformer with cooling fins, joined to the copper cap by one thick black cable. (4) BOTTOM LEFT CORNER: a round steel vacuum pump and, beside it, a small round pale blue tank with a brass valve. Thick rough slabs of pale yellow wax-like plastic stand along the LEFT edge and the TOP edge.\n\nMaterials: polished bright steel, white porcelain, dull copper, slate blue painted steel, dark grey steel plate, pale blue enamel, pale yellow plastic, brass.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nEvery port is closed. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "fusor-cutaway",
+  "title": "The fusor, cut open (fc-s19.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the fusor's cutaway; the glow in the grid and the level in the tank are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/Fusor.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's FUSOR, a small fusion machine that makes no power but gives off a beam of unseen rays, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. CENTRE, much the largest: a big round steel SPHERE with thick polished walls in two halves joined by a wide bolted flange at its middle, held up by four short steel legs, cut open, with one very large PERFECTLY ROUND empty hollow; in the exact middle of the hollow hangs a small open round CAGE of a few thin bright wire hoops, about a quarter as wide as the hollow, on one straight thin rod that comes down from the top through a tall white ribbed porcelain insulator with a dull copper cap, all drawn in front of the hollow. LEFT, low: a closed steel vacuum pump joined to the sphere's foot by a bolted pipe. RIGHT, low: an upright round pale blue TANK, cut open with its own empty hollow, joined to the sphere by one thin closed pipe with a brass valve. FAR RIGHT: a closed slate blue transformer cabinet with cooling fins, and one thick black cable that runs up and over to the copper cap. AT THE FAR LEFT: a thick upright stack of pale yellow wax-like plastic slabs as high as the sphere.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the sphere behind the wire cage and its rod, and the inside of the pale blue tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: polished bright steel, white porcelain, dull copper, slate blue painted steel, pale blue enamel, pale yellow plastic, brass, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "heavy-water-plant-map",
+  "title": "The heavy water plant on the map (fc-s19.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy water plant, a 3 by 3 building (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC57): two exchange towers and a poisonous gas",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HeavyWaterPlant.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's HEAVY WATER PLANT, where water runs down two towers against a rising poison gas, and the heaviest drops are kept. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FIVE dominant shapes: (1) UPPER LEFT, large: the flat round top of a tall tower seen from straight above as a PERFECT CIRCLE, painted pale ice blue, with a ring of bolts and a small round capped pipe in its middle. (2) LOWER LEFT, the same size: a second identical round tower top, but painted dull brick red, and wrapped in a ring of quilted silver lagging. (3) RIGHT, in the middle: a long bare steel heat exchanger lying flat from top to bottom, a cylinder with a bolted flange at each end and a row of thin bands. (4) TOP RIGHT: a round blower in a snail-shaped steel casing. (5) BOTTOM RIGHT: a small square steel rack with FOUR small empty round sockets. Two thick bolted steel pipes join the towers, the exchanger and the blower in a loop, each with one narrow band of faded yellow.\n\nMaterials: pale ice blue painted steel, dull brick red painted steel, silver lagging, worn grey steel, pale concrete, faded yellow bands.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe four sockets are empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "heavy-water-plant-cutaway",
+  "title": "The heavy water plant, cut open (fc-s19.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy water plant's cutaway; falling water, rising gas and the tank's level are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/HeavyWaterPlant.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's HEAVY WATER PLANT, where water runs down two towers against a rising poison gas and the heaviest drops are kept, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right, two tall towers of equal height and a tank: LEFT, a tall narrow upright TOWER painted pale ice blue, cut open, with one tall narrow empty hollow crossed by SIX thin level steel trays at even distances, drawn in front of the hollow. MIDDLE, a second tower of the same height and width but painted dull brick red and wrapped outside in quilted silver lagging, cut open, with one tall narrow empty hollow crossed by SIX thin level steel trays in the same way. BETWEEN the two towers, low: a closed round blower; a closed pipe runs from the top of the red tower to the foot of the blue one and another from the foot of the blue tower to the top of the red one. RIGHT: a closed level heat exchanger, a long steel cylinder with bolted flanges, on a steel frame; UNDER it an upright round steel TANK, cut open with its own empty hollow, joined to the red tower's foot by one closed pipe.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the blue tower behind its trays, the inside of the red tower behind its trays, and the inside of the tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale ice blue painted steel, dull brick red painted steel, silver lagging, bright and worn grey steel with bolted flanges, pale concrete, narrow bands of faded yellow. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "holes": {
+   "2": [
+    [426, 930]
+   ],
+   "1": [
+    [475, 915]
+   ]
+  }
+ },
+ {
+  "name": "fine-goods-one",
+  "title": "Calcium carbide, boron glass and heavy water, in three sizes of stack (fc-s19, fc-s21)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_c.png",
+    "role": "our approved drums of boric acid from the same game: match their view, outline weight and shading only; do not copy the drums"
+   }
+  ],
+  "art_plan": {
+   "item": "three new goods of the fine chemicals works",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "9 on one sheet; exported as _a, _b and _c for a stack",
+   "sheet": [3, 3],
+   "pieces": [
+    {
+     "name": "CalciumCarbide/CalciumCarbide_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/CalciumCarbide/CalciumCarbide_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "CalciumCarbide/CalciumCarbide_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/CalciumCarbide/CalciumCarbide_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "CalciumCarbide/CalciumCarbide_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/CalciumCarbide/CalciumCarbide_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "BoronGlass/BoronGlass_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoronGlass/BoronGlass_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "BoronGlass/BoronGlass_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoronGlass/BoronGlass_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "BoronGlass/BoronGlass_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoronGlass/BoronGlass_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "HeavyWater/HeavyWater_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/HeavyWater/HeavyWater_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "HeavyWater/HeavyWater_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/HeavyWater/HeavyWater_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "HeavyWater/HeavyWater_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/HeavyWater/HeavyWater_c.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "white_goods": true
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved drums from the same game: match their view, outline weight and shading only; draw completely different objects.\n\nA SHEET OF 9 SEPARATE OBJECTS in 3 equal columns and 3 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. In each row the same goods: left the fewest, middle more, right the most.\nTOP ROW, GREY LUMPS IN TINS: short wide round tins of plain dark red painted steel with a wide open mouth, each heaped with sharp dark blue-grey stony lumps. Left: one tin. Middle: two tins side by side. Right: four tins standing close together.\nMIDDLE ROW, CLEAR GLASS: broken chunks of thick clear glass with a faint cool green tint, smooth curved faces and sharp edges, no container. Left: two chunks. Middle: a small heap of about five. Right: a large heap of about eleven.\nBOTTOM ROW, FLASKS OF WATER: squat round-shouldered flasks of thick clear glass held in a plain grey steel wire cage, filled to the neck with clear pale blue water, with a wide bright blue screw cap. Left: one flask. Middle: two flasks. Right: four flasks standing close together.\n\nThe three goods must be told apart at once when drawn only 64 pixels wide: dark lumps in red tins, bare pale green glass, blue-capped flasks.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "fine-goods-two",
+  "title": "The hydride and the carborane cage, in three sizes of stack (fc-s21)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_c.png",
+    "role": "our approved drums of boric acid from the same game: match their view, outline weight and shading only; do not copy the drums"
+   }
+  ],
+  "art_plan": {
+   "item": "two new goods of the fine chemicals works",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "6 on one sheet; exported as _a, _b and _c for a stack",
+   "sheet": [3, 2],
+   "pieces": [
+    {
+     "name": "Decaborane/Decaborane_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Decaborane/Decaborane_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Decaborane/Decaborane_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Decaborane/Decaborane_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Decaborane/Decaborane_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Decaborane/Decaborane_c.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Carborane/Carborane_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Carborane/Carborane_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Carborane/Carborane_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Carborane/Carborane_b.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "Carborane/Carborane_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Carborane/Carborane_c.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "white_goods": true
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved drums from the same game: match their view, outline weight and shading only; draw completely different objects.\n\nA SHEET OF 6 SEPARATE OBJECTS in 3 equal columns and 2 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. In each row the same goods: left the fewest, middle more, right the most.\nTOP ROW, DANGEROUS CANISTERS: short fat sealed steel canisters with a domed top, a brass valve under a steel guard ring, painted plain sulphur yellow with one wide black band round the middle. Left: one canister. Middle: two side by side. Right: four standing close together.\nBOTTOM ROW, WHITE CRYSTALS IN BROWN JARS: round-shouldered jars of dark amber brown glass with a wide black screw lid, about two thirds full of bright white crystals that show through the glass. Left: one jar. Middle: two jars. Right: four jars standing close together.\n\nThe two goods must be told apart at once when drawn only 64 pixels wide: yellow steel canisters with a black band, and brown glass jars with black lids.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ },
+ {
+  "name": "neutron-source-and-bed",
+  "title": "The sealed neutron source, and the kettle's amination bed from above (fc-s19.1, FC8)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 768,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "two small things on one sheet: the sealed source in its cask, a 1 by 1 building; the amination bed, an upgrade drawn over the kettle's empty plinth",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things",
+   "size": "1 by 1 cell, and about 1 by 1 cell on the kettle",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "sheet": [2, 1],
+   "note": "two on one sheet, to spend less",
+   "pieces": [
+    {
+     "name": "SealedNeutronSource",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/SealedNeutronSource.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "NeutroamineKettle_Bed",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/NeutroamineKettle_Bed.png",
+     "size": 192,
+     "square": true
+    }
+   ],
+   "gaps": "outlined",
+   "spaces": false
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate TWO ORIGINAL game sprites: TWO SEPARATE small machines on one sheet, side by side. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas in two equal halves, one object centred in each, each filling about 80 percent of its half, with wide clear white between them. Nothing joins them.\nLEFT, a SHIELDING CASK: seen from straight above as a thick-walled PERFECT CIRCLE: a wide outer ring of dull dark grey lead-painted steel with four heavy lifting lugs, inside it a wide ring of pale yellow wax-like plastic, and in the exact middle a small round bolted bright steel plug painted with one plain ring of faded magenta pink.\nRIGHT, an AMINATION BED: the top of a narrow upright packed column seen from straight above: a square grey steel frame with a round polished steel lid in it, a ring of bolts, a small round capped pipe in its middle, and one short bolted elbow pipe of muted deep teal that leaves its left side.\n\nMaterials: dull dark grey steel, pale yellow plastic, polished bright steel, muted deep teal painted steel, a thin faded pink ring.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\n No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "amination-bed-cutaway",
+  "title": "The amination bed, cut open: the kettle's upgrade (FC8)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 768,
+  "height": 1536,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the amination bed as its part of the kettle's cutaway, drawn over the clear space at the right",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/NeutroamineKettle_Bed.png",
+   "size": "about 230 x 900 px of the 1536 x 1024 cutaway",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's card of 1 Jan 2027, \"Up to US$5, all at once\", for the boron line, the neutron sources and the kettle",
+   "note": "laid over the kettle's cutaway by the upgrade",
+   "pixels": 900,
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of ONE narrow upright PACKED COLUMN of a chemical works, alone, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nPortrait canvas, twice as high as wide, the column filling about 90 percent of the height and standing on a small bolted steel foot. It is a tall straight round column about four times as high as it is wide, with thick walls of muted deep teal steel, a domed bolted lid and a dished foot. Cut open, it shows from top to bottom one straight bed of small round white ceramic beads packed tightly between two level steel grates, with a little plain dark grey space above the upper grate and below the lower one. One short closed bolted pipe of polished steel leaves its LEFT side near the top and another its LEFT side near the foot. Nothing else is in the picture.\n\nMaterials: muted deep teal painted steel, white ceramic beads, polished bright steel bolts and pipes.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo liquid, gas, glow, smoke, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No ground, slab or shadow."
+ }
+]

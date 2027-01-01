@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1067.0] - 2027-01-01 - Draft
+
+A works can make more than one kind of thing in batches: this mod's part of slice fc-s21.1, slice fc-s21.2 and slice fc-s21.3 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC71), on the owner's go of 1 Jan 2027, for D'thorga Chemistry 0.51.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **A machine that works in batches can be told what to make next**, where it can make more than one thing. Its window says what is being made, and a batch under way is finished first.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
+### For modders
+
+- **batches** in a plant takes several kinds of batch, each with a key, a label, its needs and its steps, and an option's batch names the one made next. A plant with one batch stays as it is.
+- **spares** on a step names the parts whose wear by heat that step leaves out.
+- **A glow on the map can have a colour of its own** and no heat behind it: give it a device and a colour, and no vessel.
+
 ## [0.1066.0] - 2027-01-01 - Draft
 
 A body that is promised to somebody is kept for them: this mod's part of slice sv-s24.1 and slice sv-s24.2 (docs/development/medical/the-dead-brought-back.md), on the owner's card of 1 Jan 2027, for D'thorga Medical 0.66.0. No setting is added, removed or given a new default.

@@ -36,6 +36,41 @@ class PaintedLayerTests(unittest.TestCase):
         self.assertEqual([alpha.getpixel(at) for at in ((5, 5), (90, 100), (220, 80), (182, 122), (152, 122), (140, 60))], [0, 0, 0, 0, 255, 255])
         self.assertEqual(self.painted_cutaway.shares(spaces[0], picture.size), [0.2, 0.2, 0.2, 0.6])
 
+    def test_a_gap_is_told_from_a_shine_by_the_outline_round_it(self):
+        from PIL import Image, ImageDraw
+        picture = Image.new('RGB', (600, 400), (254, 254, 253))
+        draw = ImageDraw.Draw(picture)
+        draw.rectangle((0, 100, 450, 300), fill=(150, 150, 150), outline=(10, 10, 10), width=4)
+        draw.rectangle((0, 150, 300, 158), fill='white')  # The shine along a pipe that runs off the picture's edge.
+        draw.rectangle((100, 200, 160, 212), fill='white')  # A shine in the middle of the metal.
+        draw.rectangle((250, 190, 330, 260), fill=(254, 254, 253), outline=(10, 10, 10), width=4)  # A gap onto the background.
+        picture.paste((150, 150, 150), (0, 104, 4, 150))
+        picture.paste((150, 150, 150), (0, 159, 4, 297))
+        entry = {'art_plan': {'gaps': 'outlined'}}
+        alpha = self.painted_cutaway.picture_of(picture, None, self.painted_cutaway.shut_in_of(entry))[0].getchannel('A')
+        self.assertEqual([alpha.getpixel(at) for at in ((60, 154), (130, 206), (200, 280), (290, 225), (590, 10))], [255, 255, 255, 0, 0])
+
+    def test_an_outline_loses_the_white_it_fades_into_and_keeps_what_lies_within(self):
+        from PIL import Image
+        import cut_sheet
+        # Paper, the outline's fade, the outline, and a pale body: what an enlarged edge looks like.
+        across = [254] * 10 + [220, 150, 90] + [15] * 5 + [235] * 30 + [15] * 5 + [90, 150, 220] + [254] * 10
+        picture = Image.new('RGB', (len(across), 40), 'white')
+        for x, light in enumerate(across):
+            picture.paste((light,) * 3, (x, 0, x + 1, 40))
+        cut = self.painted_cutaway.cut(picture, 'outlined')[0]
+        edge, outline, body = (cut.getpixel((x, 20)) for x in (11, 15, 30))
+        self.assertTrue(0 < edge[3] < 255 and max(edge[:3]) <= 90, edge)
+        self.assertEqual((outline, body), ((15, 15, 15, 255), (235, 235, 235, 255)))
+        # A sheet with its own transparency: the glow goes, and the soft edge takes the colour of the solid one.
+        glow = Image.new('RGBA', (60, 60), (255, 255, 255, 0))
+        glow.paste((240, 240, 240, 20), (10, 10, 50, 50))
+        glow.paste((240, 240, 240, 140), (19, 19, 41, 41))
+        glow.paste((30, 40, 50, 255), (20, 20, 40, 40))
+        mended = cut_sheet.solid_edged(glow)
+        self.assertEqual((mended.getpixel((12, 12))[3], mended.getpixel((19, 30))[:3], mended.getpixel((30, 30))), (0, (30, 40, 50), (30, 40, 50, 255)))
+        self.assertTrue(0 < mended.getpixel((19, 30))[3] < 255)
+
     def test_a_sheet_falls_apart_into_its_objects_and_a_piece_can_be_notched(self):
         from PIL import Image, ImageDraw
         import cut_sheet

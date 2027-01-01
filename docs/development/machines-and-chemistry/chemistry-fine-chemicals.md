@@ -1,9 +1,9 @@
 # The fine chemicals works: making what does not exist (24 Dec 2026)
 
-**Status (30 Dec 2026):** mostly design, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
-names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18); borate ore (fc-s20.1); batch work joined to a works (fc-s20.2); the leaching tank
-([fc-s20.3](#fc-s20-as-built-30-dec-2026)). **Has its go:** the first kettle (fc-s2), once fc-s19 and fc-s21 are built and its pictures picked. **Planned, no go:** neutrons (fc-s19),
-the other three boron buildings (fc-s21). The medicines, dealings and mech serums are sketches. No card waits.
+**Status (1 Jan 2027):** part built, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
+names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18); borate ore, batch work and the leaching tank
+([fc-s20](#fc-s20-as-built-30-dec-2026)); the other three boron machines and carbide ([fc-s21](#fc-s21-as-built-1-jan-2027)). **Has its go:** neutrons (fc-s19) and the
+first kettle (fc-s2), next. The medicines, dealings and mech serums are sketches. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -24,7 +24,7 @@ check**, and to be read at a source before any figure of it reaches a Def.
 - **The whole record is designed game first** [O, 30 Dec 2026, card `fc-game-first`]: play decides a chain's shape, chemistry names it, and no
   design waits on a figure being read at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the three newest
   plans (fc-s19, fc-s20, fc-s2) are written that way, and **every sketch below is judged by what it asks of a colony when its own plan is written**.
-- **Only `fc-s1`, `fc-s18` and `fc-s20` (borate ore, batch work, the leaching tank) are built (30 Dec 2026), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
+- **Only `fc-s1`, `fc-s18`, `fc-s20` and `fc-s21` (the whole boron line) are built (1 Jan 2027), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
   ([the owner's answers](#the-owners-answers-24-dec-2026)), and sixteen more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
@@ -954,6 +954,41 @@ corrects it. Marks as in the plan.
 | Prices | Ore 1.5 a kilogram, boric acid 3 |
 | Sounds | Borrowed from the urea works and the kiln; the tank has none of its own |
 
+## The owner's answers, 1 Jan 2027
+
+Four cards, asked in the session and answered at once. The chosen option is first in each row.
+
+| Card | The owner's choice | The others offered |
+| --- | --- | --- |
+| How far may be built today? | **"The whole road"**: the neutron sources (fc-s19), the three boron buildings (fc-s21) and the kettle (fc-s2), in one or two landings. **This is the go for fc-s19 and fc-s21** | "Boron line and neutrons only"; "Boron line only" |
+| The pictures | **"Up to US$5, all at once"** | "Up to US$5, one pilot first"; "Up to US$3, map pictures first" |
+| Acetylene for the cage | **"Carbide from the arc furnace"**: one solid good, calcium carbide, made by a new arc furnace job or bought; the cage reactor adds the water itself | "Bought cylinders only"; "A carbide furnace of its own" |
+| After the kettle, what next? | **"What goes wrong" (fc-s11)**, **"Fermenter and drugs" (fc-s3 and fc-s6, with purifying)** and **"Luciferium and glitterworld" (fc-s8 to fc-s10), a plan only for now** | "Stop and play first" |
+
+**All sixteen pictures are drawn and picked** (the same day, US$1.81): the boron line's are in the game; the kettle's, its bed's, the fusor's, the heavy water plant's and the sealed
+source's wait on `art-masters` for their machines.
+
+## fc-s21 as built (1 Jan 2027)
+
+**Built** in D'thorga Framework 0.1067.0 and D'thorga Chemistry 0.51.0, with D'thorga Signals and Society for its research's joint field. No setting is added. FC67's plan stands, except where
+this part corrects it. Marks as in the plan; **every size, time, wear and price is the agent's** [A], for the owner to revise. The heats and yields follow from the substances.
+
+| Row | What | How it is built |
+| --- | --- | --- |
+| **FC71** | **Several kinds of batch in one works** | `<batches>` in place of `<batch>`; a control's option names the kind made next, and one under way is finished first. A step may `spares` a part its heat wear. Game-free |
+| **FC72** | **The roasting furnace, and carbide from the arc furnace** | 18 kg of boric acid to 10.1 kg of boron glass: 4.6 h and 21 kWh cold, 3.2 h and 14 kWh hot. The arc furnace's second batch: 26 kg of quicklime and 23 kg of charcoal to 29.7 kg of carbide, 5.8 h and 108 kWh, its lining spared |
+| **FC73** | **The hydride line** | 6 kg of glass, 18.4 kg of chlorine, charcoal, hydrogen and water to 2.1 kg of decaborane and 59 kg of hydrochloric acid, about 23 h and 72 to 78 kWh |
+| **FC74** | **The cage reactor** | 2 kg of decaborane and 1.2 kg of carbide to 2.35 kg of carborane, about 8 h and under 1 kWh. It adds the water itself; its acetylene stays under 1.2 bar |
+
+### What building it found (fc-s21)
+
+- **A hot vessel takes more than its batch.** Tipped straight from a hopper, the hot furnace went on taking acid as it turned it, and made two batches' glass in one. Each charge into a hot
+  vessel is now measured out into a small box first. The kettle's oxygen and ammonia want the same.
+- **All the chlorine comes back out as acid.** The plan called it a waste to be got rid of. The cell hall's smiths use it, so it is the line's second product, and its tank can stop the line.
+- **Water comes from a well**, or from Dubs Bad Hygiene's plumbing, as the leaching tank's does.
+- **Decaborane is no trader's good, to buy or to sell** [A]: a colony that wants it makes it, and one that does not buys the finished cage.
+- **Two researches, not one** [A]: boron refining covers the two machines that harm nobody, and boron cages (2,600) the two that may.
+
 ## The plan for fc-s20 (30 Dec 2026)
 
 **The ore and the leaching tank have their go; the other three buildings wait for the owner's word once the tank is played** [O, 30 Dec
@@ -1610,7 +1645,7 @@ lots; goods of the game's own kind stay, plain.
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
 | **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule ([planned](#the-plan-for-fc-s1-30-dec-2026), 30 Dec 2026) | FC2 to FC5, FC52, FC56 | **The owner's go, and its four cards.** Its two older waits are answered: no measured figure for the cage exists to read, and no Benson method has boron groups |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65, FC68 to FC70 | **It has its go.** fc-s1, ms-s11, fc-s18, fc-s19, fc-s20, fc-s21; the kettle's pictures; measured after it stands, not before [O] |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65, FC68 to FC70 | **It has its go.** fc-s1, ms-s11, fc-s18, fc-s19, fc-s20, fc-s21; its pictures are picked; measured after it stands, not before [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
@@ -1628,9 +1663,9 @@ lots; goods of the game's own kind stay, plain.
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 | fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | **Built** (30 Dec 2026: [as built](#fc-s18-as-built-30-dec-2026)) |
-| fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **A go.** Its paid pictures: the fusor and the heavy water plant |
+| fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **It has its go** (1 Jan 2027), and its pictures are picked |
 | fc-s20 | Boron from the ground: borate ore in the hills and deep down, batch work joined to a works, and the leaching tank ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62, FC66, FC67 | **Built** (30 Dec 2026: [as built](#fc-s20-as-built-30-dec-2026)) |
-| fc-s21 | The rest of the boron line: the roasting furnace, the hydride line and the cage reactor, a building each | FC62, FC67 | **A go**, after the leaching tank is played. fc-s20; six paid pictures |
+| fc-s21 | The rest of the boron line: the roasting furnace, the hydride line and the cage reactor, a building each, and carbide from the arc furnace | FC62, FC67, FC71 to FC74 | **Built** (1 Jan 2027: [as built](#fc-s21-as-built-1-jan-2027)) |
 
 **What a next game would need:** its own vessels, rooms and pictures, and its own list of products. The estimator, the steps, the lots and
 the living quantities come as they are.

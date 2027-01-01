@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The boron line after the leaching tank, one machine to a stage so that the one that burns can be walled off (Chemistry 0.51.0, slice fc-s21;
+       docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67). -->
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_RoastingFurnace</defName>
+    <label>Amortis RF-10 roasting furnace</label>
+    <description>A brick box with six glowing rods in its roof, which roasts the water out of boric acid: 18 kg goes in, and 10 kg of boron glass runs out some four hours later. It takes about 5 kW while it heats, and nothing but boric acid. Everything has something in it worth keeping, once the rest has been driven off. Our pensions were designed on it.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/RoastingFurnace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.2,2.133)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>900</Mass>
+    </statBases>
+    <costList><Steel>140</Steel><PhobosCement>30</PhobosCement><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_BoronRefining</li></researchPrerequisites>
+    <uiOrder>56</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_RoastingFurnace</plant></li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_HydrideLine</defName>
+    <label>Amortis HL-2 hydride line</label>
+    <description>A furnace, a lit glass tube and a hot pot in one frame, which turn boron glass into decaborane, about 2 kg and a day to a batch. A batch takes 6 kg of glass, 18.5 kg of chlorine and a little charcoal; join it to hydrogen and, if you have it, to chlorine. All the chlorine comes out again as 59 kg of hydrochloric acid. It draws its water from its own shallow well. Holed, or with its seals worn out, it leaks chlorine, and its bin feeds any fire near it: build it where you could bear to lose it. Our own stands beside the crew canteen, and morale there has never been lower.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/HydrideLine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.3,3.3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>22000</WorkToBuild>
+      <Mass>900</Mass>
+    </statBases>
+    <costList><Steel>300</Steel><PhobosPlasticFilm>15</PhobosPlasticFilm><ComponentIndustrial>9</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_BoronCages</li></researchPrerequisites>
+    <uiOrder>57</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_HydrideLine</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_CageReactor</defName>
+    <label>Amortis CR-2 cage reactor</label>
+    <description>Closes decaborane into carborane with the gas that water brings out of carbide: 2 kg of the one and 1.2 kg of the other to a batch, for nearly five bottles in about eight hours. It draws its water from its own shallow well. Its hopper of decaborane feeds any fire near it, until it has been through the reactor; after that nothing will burn it. We recommend the same approach to staff.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/CageReactor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.2,2.133)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>700</Mass>
+    </statBases>
+    <costList><Steel>200</Steel><ComponentIndustrial>6</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_BoronCages</li></researchPrerequisites>
+    <uiOrder>58</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>20</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_CageReactor</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+    </comps>
+  </ThingDef>
+</Defs>

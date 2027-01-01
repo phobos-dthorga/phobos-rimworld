@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoronGlass/BoronGlass_a.png",
+  "source": "assets/phobos-chemistry/generated/fine-goods-one/fine-goods-one-2.png",
+  "source_sha256": "06f5bc14b10d169bd1a76e5ae025af5499ef4743159d74b39b2fdb5ca6ca2439",
+  "target_sha256": "2122f0fe68dd6724b765042afaf8baa92e22861242fe3bf9d3c0b9cd6c20ca06",
+  "size": [
+    128,
+    128
+  ],
+  "square": 4,
+  "date": "2027-01-01T17:25:59",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

@@ -239,6 +239,105 @@ public class PlantBatchTests
         Assert.Equal(10, Held(run, "bin") + Held(run, "pot") + Held(run, "hopper"), 6);
     }
 
+    /// <summary>The pot with a second kind of batch, which only warms and empties; an option asks for each.</summary>
+    static PlantSpec Two()
+    {
+        PlantSpec spec = Pot();
+        (spec.batch!.key, spec.batch.label) = ("stew", "stew");
+        spec.batches.Add(new PlantBatchSpec
+        {
+            key = "glue", label = "glue",
+            needs = { new PlantStepNeed { reading = "stone", atLeast = 2, waits = "It waits for stone for the glue." } },
+            steps =
+            {
+                new PlantStepSpec { key = "gluing", label = "make glue", hours = 1, changes = { On("fill") } },
+                new PlantStepSpec { key = "glueOut", label = "pour glue", changes = { On("empty") }, until = { new ReadingTest { reading = "charge", atMost = 0.001 } } },
+            },
+        });
+        spec.controls.Add(new ControlSpec
+        {
+            key = "makes", label = "makes", start = "stew",
+            options = { new ControlOption { key = "stew", label = "stew", batch = "stew" }, new ControlOption { key = "glue", label = "glue", batch = "glue" } },
+        });
+        return spec;
+    }
+
+    static PlantRun MakeTwo(double stone)
+    {
+        PlantRun run = PlantRun.Make(Two(), Substance, Reaction, PlantSpec.Kelvin(15), out string error)!;
+        Assert.Equal("", error);
+        run.VesselOf("hopper").Moles[run.SubstanceOf(Stone)] = stone;
+        return run;
+    }
+
+    [Fact]
+    public void A_plant_that_makes_two_things_makes_the_one_asked_for_and_finishes_what_it_began()
+    {
+        PlantRun run = MakeTwo(40);
+        Assert.Empty(Problems(Two()));
+        Assert.Equal("stew", run.Batch!.Making);
+        Until(run, 2);
+        // Asked for glue, it finishes the stew first.
+        run.Choose(1, 1);
+        Run(run, 0.5);
+        Assert.Equal(("warming", "stew"), (run.Batch.Now!.key, run.Batch.Making));
+        for (double hours = 0; run.Batch.Finished == 0 && hours < 20; hours += Look) Run(run, Look);
+        Run(run, Look);
+        Assert.Equal(("gluing", "glue"), (run.Batch.Now!.key, run.Batch.Making));
+        // The step reading counts over both, so its stages never share a number.
+        Assert.InRange(PlantReading.Read(run, run.Spec.readings[0]), 4, 5);
+        Assert.True(Held(run, "pot") > 0);
+        // A save finds it again by its step alone, whatever the control then asks for.
+        PlantRun again = MakeTwo(0);
+        PlantRecord.Read(again, PlantRecord.Write(run));
+        again.Choose(1, 0);
+        Assert.Equal(("gluing", "glue"), (again.Batch!.Now!.key, again.Batch.Making));
+    }
+
+    [Fact]
+    public void A_plant_that_makes_two_things_waits_in_the_words_of_the_one_asked_for()
+    {
+        PlantRun run = MakeTwo(0);
+        Run(run, Look);
+        Assert.Equal("It waits for stone.", run.Batch!.Waiting!.waits);
+        run.Choose(1, 1);
+        Run(run, Look);
+        Assert.Equal("It waits for stone for the glue.", run.Batch.Waiting!.waits);
+    }
+
+    [Theory]
+    [InlineData(false, 0.32)]
+    [InlineData(true, 0.01)]
+    public void A_step_may_spare_a_part_the_heat_it_would_wear_by(bool spares, double most)
+    {
+        PlantSpec spec = Pot();
+        spec.parts.Add(new PartSpec { key = "liner", label = "liner", description = "Brick.", wear = new WearSpec { perDay = 0.01, vessel = "pot", hardAbove = 40, doublesEvery = 8 }, does = { new PartEffect { at = "heater", figure = PlantFigure.Working } } });
+        if (spares) foreach (PlantStepSpec step in spec.batch!.steps) step.spares.Add("liner");
+        PlantRun run = PlantRun.Make(spec, Substance, Reaction, PlantSpec.Kelvin(15), out string error)!;
+        Assert.Equal("", error);
+        run.VesselOf("hopper").Moles[run.SubstanceOf(Stone)] = 10;
+        for (double hours = 0; run.Batch!.Finished == 0 && hours < 20; hours += Look) Run(run, Look);
+        double worn = 1 - run.HealthOf(0);
+        Assert.InRange(worn, spares ? 0 : 0.011, most);
+    }
+
+    [Fact]
+    public void What_is_wrong_with_several_kinds_of_batch_is_said()
+    {
+        Assert.Contains(Problems(With(spec => spec.batches[0].label = "")), problem => problem.Contains("a key and a label"));
+        Assert.Contains(Problems(With(spec => spec.batches[0].key = "stew")), problem => problem.Contains("two batches are called stew"));
+        Assert.Contains(Problems(With(spec => spec.controls[1].options.RemoveAt(1))), problem => problem.Contains("glue is asked for by no option"));
+        Assert.Contains(Problems(With(spec => spec.controls[1].options[1].batch = "paste")), problem => problem.Contains("makes paste"));
+        Assert.Contains(Problems(With(spec => spec.batches[0].steps[0].key = "filling")), problem => problem.Contains("filling"));
+        Assert.Contains(Problems(With(spec => spec.batches[0].steps[0].spares.Add("liner"))), problem => problem.Contains("spares liner"));
+        static PlantSpec With(Action<PlantSpec> change)
+        {
+            PlantSpec spec = Two();
+            change(spec);
+            return spec;
+        }
+    }
+
     [Fact]
     public void What_is_wrong_with_a_batch_is_said()
     {

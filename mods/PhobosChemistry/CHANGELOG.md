@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.51.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1067.0. The rest of the boron line, and carbide from the arc furnace: slice fc-s21.1, slice fc-s21.2 and slice fc-s21.3 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67 and FC71 to FC74), on the owner's go and their card on carbide of 1 Jan 2027. Costs, times, wear, prices and every text are the agent's, for the owner to revise. The owner picked the painted pictures, which are AI-generated. No setting is added, removed or given a new default.
+
+### Added
+
+- **Three machines carry boron on from acid to carborane**, a white powder in a bottle that fire, acid and time cannot touch. Each works a batch at a time and says what it waits for.
+- **The Amortis RF-10 roasting furnace** roasts boric acid to boron glass, 10 kg at a time. It harms nobody.
+- **The Amortis HL-2 hydride line** takes boron glass, chlorine, charcoal and hydrogen, and makes decaborane, about 2 kg a day. All its chlorine comes back as hydrochloric acid, 59 kg a batch.
+- **Decaborane burns hard and its smoke is a poison.** A holed hydride line, or one with worn seals, leaks chlorine too. Build it and the cage reactor apart from the rest: no setting stops either.
+- **The Amortis CR-2 cage reactor** closes decaborane into carborane with the gas that water brings out of carbide. Nearly five bottles come of a batch.
+- **An arc furnace can make calcium carbide**, about 30 kg at a time from quicklime and charcoal. Choose it under Makes in its window.
+- **Traders who deal in chemicals buy and sell** boron glass, calcium carbide and carborane. None of them will carry decaborane.
+- **A research project, boron cages**, after boron refining.
+- **With Dubs Bad Hygiene**, the hydride line and the cage reactor take their water from the plumbing.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before going back, take down roasting furnaces, hydride lines and cage reactors, set arc furnaces back to steel, and sell or use up boron glass, decaborane, carborane and calcium carbide.
+
 ## [0.50.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1056.0. The mercury hall, the last of the cell halls: this mod's part of slice hm-s7.5 (docs/development/machines-and-chemistry/cell-hall.md, HM168 to HM176), on the owner's go of 31 Dec 2026 and their two cards of 1 Jan 2027. Costs, rates, the illness and every text are the agent's, for the owner to revise. The owner picked its painted parts, which are AI-generated. Its setting is D'thorga Framework's.

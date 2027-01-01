@@ -331,6 +331,11 @@ public class ControlOption
     public bool lastBatch;
     /// <summary>For a plant that works in batches (Framework 0.1050.0): the steps it goes past at once while this is chosen, by their keys: charcoal drawn before it has cooled.</summary>
     public List<string> skips = new();
+    /// <summary>
+    /// For a plant that makes more than one kind of batch (Framework 0.1067.0): the kind that begins next while this is chosen, by its key. One under way is finished as
+    /// what it is. None, and the option says nothing of it.
+    /// </summary>
+    public string batch = "";
 }
 
 /// <summary>A setting the player chooses by a row of buttons.</summary>
@@ -451,23 +456,46 @@ public class PlantSpec
     public List<ReadingSpec> readings = new();
     /// <summary>The steps it works through, one batch after another (Framework 0.1022.0); none, and it works always.</summary>
     public PlantBatchSpec? batch;
+    /// <summary>
+    /// The other kinds of batch it can make (Framework 0.1067.0; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC71): an arc furnace's calcium carbide beside its
+    /// steel. One at a time, and a control's option says which begins next (<see cref="ControlOption.batch"/>). No two steps of a plant share a key, whichever batch they are of.
+    /// </summary>
+    public List<PlantBatchSpec> batches = new();
     /// <summary>What builds up in it as it works (Framework 0.1027.0); none, and it never fouls.</summary>
     public FoulingSpec? fouling;
 
     /// <summary>
-    /// Makes the batch's steps the stages of the step reading, so they are written once: the first from 1 to 2, the second from 2 to 3. The same steps, not
-    /// copies, so a translated step is a translated stage. It may be called again.
+    /// Makes the batch's steps the stages of the step reading, so they are written once: the first from 1 to 2, the second from 2 to 3, and another kind of batch's
+    /// after the last of the one before it. The same steps, not copies, so a translated step is a translated stage. It may be called again.
     /// </summary>
     public void NameSteps()
     {
         if (batch == null) return;
-        for (int i = 0; i < batch.steps.Count; i++) (batch.steps[i].from, batch.steps[i].to) = (i + 1, i + 2);
+        List<PlantStepSpec> steps = AllSteps();
+        for (int i = 0; i < steps.Count; i++) (steps[i].from, steps[i].to) = (i + 1, i + 2);
         foreach (ReadingSpec reading in readings)
         {
             if (reading.kind != PlantReadingKind.Step) continue;
-            reading.stages = new List<ReadingStage>(batch.steps);
-            (reading.least, reading.most) = (0, batch.steps.Count + 1);
+            reading.stages = new List<ReadingStage>(steps);
+            (reading.least, reading.most) = (0, steps.Count + 1);
         }
+    }
+
+    /// <summary>Every kind of batch it makes, the first the one it makes when no control says otherwise; none for a plant that works always.</summary>
+    public List<PlantBatchSpec> AllBatches()
+    {
+        var all = new List<PlantBatchSpec>();
+        if (batch != null) all.Add(batch);
+        all.AddRange(batches);
+        return all;
+    }
+
+    /// <summary>The steps of every kind of batch, one after another.</summary>
+    public List<PlantStepSpec> AllSteps()
+    {
+        var all = new List<PlantStepSpec>();
+        foreach (PlantBatchSpec each in AllBatches()) all.AddRange(each.steps);
+        return all;
     }
 
     public static double Kelvin(double celsius) => celsius + ZeroCelsius;

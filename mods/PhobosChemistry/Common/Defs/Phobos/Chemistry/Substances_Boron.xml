@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the boron line makes on its way from boric acid to the cage, and the carbide that gives it its gas (Chemistry 0.51.0, slice fc-s21;
+       docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67 and FC72). All of it is real chemistry; the cage and what comes of it are in Substances.xml. -->
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_BoronGlass</defName>
+    <label>boron glass</label>
+    <description>Boric acid with the last of its water roasted out: a clear glass that runs like honey when it is red hot, and clouds over in damp air.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>CODATA Key Values, 1989, by the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>CODATA Key Values, 1989, by the NIST Chemistry WebBook</source></entropy>
+      <density><kind>Authored</kind><source>The glass's usual figure</source></density>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook: the solid's below 450 °C and the liquid's above it. What melting takes is left out</source></heat>
+    </sources>
+    <colour>(214, 232, 226)</colour>
+    <figures>
+      <formula>B2O3</formula>
+      <phase>Solid</phase>
+      <formationKj>-1273.5</formationKj>
+      <entropy>53.97</entropy>
+      <density>1.8</density>
+      <heat>
+        <li><from>298</from><to>723</to><a>5.431501</a><b>272.5617</b><c>-252.4956</c><d>97.65540</d><e>-0.377274</e></li>
+        <li><from>723</from><to>3000</to><a>111.5690</a><b>23.17410</b><c>-10.32210</c><d>1.533191</d><e>3.539531</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_BoronTrichloride</defName>
+    <label>boron trichloride</label>
+    <description>A heavy gas that smokes wherever there is damp air, and turns back to boric acid and acid mist in it.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></entropy>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></heat>
+    </sources>
+    <colour>(206, 214, 176)</colour>
+    <figures>
+      <formula>BCl3</formula>
+      <phase>Gas</phase>
+      <formationKj>-402.96</formationKj>
+      <entropy>290.17</entropy>
+      <heat>
+        <li><from>298</from><to>700</to><a>35.28970</a><b>137.5072</b><c>-157.7067</c><d>66.77204</d><e>-0.146399</e></li>
+        <li><from>700</from><to>6000</to><a>82.15702</a><b>0.644587</b><c>-0.146435</c><d>0.011063</d><e>-2.805340</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Diborane</defName>
+    <label>diborane</label>
+    <description>Two boron atoms and six of hydrogen, held together by less than they should be. In air it lights itself, with a green flame.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></entropy>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></heat>
+    </sources>
+    <colour>(150, 220, 150)</colour>
+    <figures>
+      <formula>B2H6</formula>
+      <phase>Gas</phase>
+      <formationKj>41.00</formationKj>
+      <entropy>233.17</entropy>
+      <heat>
+        <li><from>298</from><to>1200</to><a>-12.42167</a><b>267.6112</b><c>-152.2612</c><d>33.15879</d><e>0.300489</e></li>
+        <li><from>1200</from><to>6000</to><a>161.6275</a><b>11.23329</b><c>-2.178187</c><d>0.146029</d><e>-36.76757</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Decaborane</defName>
+    <label>decaborane</label>
+    <description>A basket of ten boron atoms with its lid off. White crystals with a smell of bitter chocolate, which nobody has reported for long.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></entropy>
+      <density><kind>Authored</kind><source>The crystal's usual figure</source></density>
+      <heat><kind>Authored</kind><source>Near the JANAF tables' for the crystal at 25 °C and the liquid at 200 °C (Chase, 1998, by the NIST Chemistry WebBook), held level. What melting takes is left out</source></heat>
+    </sources>
+    <colour>(238, 238, 228)</colour>
+    <toxicKilogramsPerCell>0.5</toxicKilogramsPerCell>
+    <figures>
+      <formula>B10H14</formula>
+      <phase>Solid</phase>
+      <formationKj>-28.87</formationKj>
+      <entropy>176.57</entropy>
+      <density>0.94</density>
+      <heat>
+        <li><from>250</from><to>1000</to><a>300</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_CalciumCarbide</defName>
+    <label>calcium carbide</label>
+    <description>Lime and charcoal joined in the heat of an arc. It wants nothing but water, and gives a gas that burns for it.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>CRC Handbook of Chemistry and Physics, as the chemicals library has it</source></formation>
+      <entropy><kind>Measured</kind><source>CRC Handbook of Chemistry and Physics, as the chemicals library has it</source></entropy>
+      <density><kind>Authored</kind><source>The crystal's usual figure</source></density>
+      <heat><kind>Authored</kind><source>The CRC Handbook's at 25 °C, held level</source></heat>
+    </sources>
+    <colour>(104, 104, 112)</colour>
+    <figures>
+      <formula>CaC2</formula>
+      <phase>Solid</phase>
+      <formationKj>-59.8</formationKj>
+      <entropy>70.0</entropy>
+      <density>2.22</density>
+      <heat>
+        <li><from>250</from><to>2600</to><a>62.7</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Acetylene</defName>
+    <label>acetylene</label>
+    <description>The gas of old miners' lamps and of the welder's torch. It carries more heat than it has any right to, and it will let go of it with no air at all if it is squeezed.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></entropy>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></heat>
+    </sources>
+    <colour>(232, 206, 150)</colour>
+    <figures>
+      <formula>C2H2</formula>
+      <phase>Gas</phase>
+      <formationKj>226.73</formationKj>
+      <entropy>200.93</entropy>
+      <heat>
+        <li><from>298</from><to>1100</to><a>40.68697</a><b>40.73279</b><c>-16.17840</c><d>3.669741</d><e>-0.658411</e></li>
+        <li><from>1100</from><to>6000</to><a>67.47244</a><b>11.75110</b><c>-2.021470</c><d>0.136195</d><e>-9.806418</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_SlakedLime</defName>
+    <label>slaked lime</label>
+    <description>Lime that has had its drink. It is what carbide leaves behind once its gas has gone.</description>
+    <sources>
+      <formation><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></formation>
+      <entropy><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></entropy>
+      <density><kind>Authored</kind><source>The crystal's usual figure</source></density>
+      <heat><kind>Measured</kind><source>Chase, NIST-JANAF tables, 1998, by the NIST Chemistry WebBook</source></heat>
+    </sources>
+    <colour>(226, 226, 214)</colour>
+    <figures>
+      <formula>Ca(OH)2</formula>
+      <phase>Solid</phase>
+      <formationKj>-986.09</formationKj>
+      <entropy>83.36</entropy>
+      <density>2.2</density>
+      <heat>
+        <li><from>298</from><to>1000</to><a>130.8253</a><b>-82.69216</b><c>122.7690</c><d>-50.39210</d><e>-2.513146</e></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+</Defs>

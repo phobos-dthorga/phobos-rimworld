@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.50.0, built 1 January 2027 for House D'thorga.
+Version 0.51.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.1055.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.1067.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
   needs electricity, draws it off.
@@ -35,7 +35,7 @@ chapter](../../docs/player-guide/chemistry.md).
   Machines and power).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
-- **With Dubs Bad Hygiene, the hydrogen cell, the leaching tank, the works boiler, the boiler house and the cooling tower need plumbing** joined to a water tower. Without
+- **With Dubs Bad Hygiene, the hydrogen cell, the boron line, the boilers and the cooling tower need plumbing** joined to a water tower. Without
   it, each has a shallow well of its own.
 - **Heat mains carry steam and warm water** from what is hot to what wants heat: high steam, low steam and warm water, each with a pipe of
   its own. **Heat goes only from a hotter main to a cooler one, and only through a let-down valve.**
@@ -50,7 +50,7 @@ chapter](../../docs/player-guide/chemistry.md).
 - **A radiator gives about three times the heat it takes**: a kindness, not physics.
 - **Boilers, the arc furnace and the bone works smoke**: stand them 10 cells from beds, or build a stack.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
-- **Boric acid is only sold**, for now.
+- **Decaborane burns hard, and the hydride line can leak chlorine**: build it and the cage reactor apart. No setting stops either.
 - **A cell hall's worn seals always leak chlorine, a poison gas**: keep a **chlorine absorber**, with power, on its pipe.
 - **A mercury hall slowly poisons whoever works beside it.** The setting **Mercury cells may be built** takes it off the build menu.
 - **A [gantry crane](../../docs/player-guide/gantry-crane.md) needs open sky**, and stops above 11 m/s of wind.
@@ -122,6 +122,7 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **Ammonia converter** | Hydrogen and nitrogen to ammonia, over hot iron at 150 times the air's pressure | 3 by 3 | 280 steel, 8 components | Nitrogen fixing |
 | **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
 | **Leaching tank** | Borate ore and carbon dioxide to boric acid, a batch of about half a day at a time; limestone back for the kiln | 3 by 3 | 240 steel, 6 components, 20 cloth | Boron refining |
+| **[Roasting furnace, hydride line, cage reactor](../../docs/player-guide/boron-line.md)** | Boric acid to boron glass, decaborane and carborane, a batch at a time | 3 by 2, 3 by 3, 3 by 2 | 140, 300 and 200 steel, components; cement, plastic film | Boron refining, boron cages |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
 | **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia, bottled gas, town gas, furnace gas and chlorine | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Hydrogen valve**, and one for each other gas | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |

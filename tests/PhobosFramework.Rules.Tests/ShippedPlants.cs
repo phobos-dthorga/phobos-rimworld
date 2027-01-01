@@ -211,6 +211,25 @@ public static class ShippedPlants
                 Array.Clear(run.VesselOf("acid").Moles);
                 Array.Clear(run.VesselOf("lime").Moles);
                 break;
+            case "PhobosPlant_RoastingFurnace":
+                Fill("acid", "BoricAcid", 800);
+                Array.Clear(run.VesselOf("glass").Moles);
+                break;
+            case "PhobosPlant_HydrideLine":
+                Fill("glass", "BoronGlass", 250);
+                Fill("charcoal", "Charcoal", 1000);
+                Fill("chlorine", "Chlorine", 390);
+                Fill("hydrogen", "Hydrogen", 90);
+                Fill("water", "Water", 2900);
+                Array.Clear(run.VesselOf("acid").Moles);
+                Array.Clear(run.VesselOf("hydride").Moles);
+                break;
+            case "PhobosPlant_CageReactor":
+                Fill("hydride", "Decaborane", 49);
+                Fill("carbide", "CalciumCarbide", 94);
+                Fill("water", "Water", 540);
+                Array.Clear(run.VesselOf("cage").Moles);
+                break;
             case "PhobosPlant_RotaryKiln":
                 // Its hoppers and its chemfuel tank kept full, the tank split as its hatch splits it; what it makes taken away, and its steam used.
                 Fill("stone", "Limestone", 7000);

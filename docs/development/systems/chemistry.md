@@ -1,6 +1,6 @@
 # Chemistry
 
-**Status (30 Dec 2026):** living; written from the code at D'thorga Chemistry 0.36.0 and D'thorga Framework 0.1029.0. Built: borate ore to mine, and the leaching tank that turns it into boric acid in batches; the
+**Status (1 Jan 2027):** living; written from the code at D'thorga Chemistry 0.51.0 and D'thorga Framework 0.1067.0. Built: borate ore to mine, and the four machines of the boron line; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; the heat mains and the works boiler; fouling and turnarounds; leaks, fires and bursts of tanks;
 the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
@@ -49,11 +49,18 @@ and how to add a machine of your own is in [D'thorga Chemistry for modders](../.
 | Urea works (3×3) | Ammonia and carbon dioxide | About 10 kg of urea a day, for the whole works | Counted above |
 | Gas holder (3×3) | Any one gas | The same gas | None |
 | Leaching tank (3×3) | 15 kg of borate ore a batch, carbon dioxide, a little water | About 13.5 kg of boric acid and 7.3 kg of limestone a batch, each about 9.5 hours; one kiln's gas makes about two a day | About 3 kW while it warms, 0.3 kW after |
+| Roasting furnace (3×2) | 18 kg of boric acid a batch | About 10 kg of boron glass, in 4.6 hours cold and 3.2 hot | Up to 5 kW; 14 to 21 kWh a batch |
+| Hydride line (3×3) | 6 kg of boron glass, 18.4 kg of chlorine, charcoal, hydrogen and water a batch | About 2.1 kg of decaborane and 59 kg of hydrochloric acid, in about 23 hours | 72 to 78 kWh a batch |
+| Cage reactor (3×2) | 2 kg of decaborane and 1.2 kg of calcium carbide a batch | About 2.35 kg of carborane, in about 8 hours | Under 1 kWh a batch |
+| Arc furnace (5×5), set to carbide | 26 kg of quicklime and about 23 kg of charcoal a batch | About 30 kg of calcium carbide, in 5.8 hours | 108 kWh a batch |
 
 Behind each is a small set of vessels, with devices between them and parts that wear:
 
 - **The leaching tank** works in five steps (charge, leach, filter, cool, draw off), each a change to its own pumps, heater and valves
   ([batches](../../modding/chemistry.md#work-done-in-batches)). The limestone goes before the gas is let down: without its pressure the change would run back.
+- **The other three boron machines** work in batches too, and say what they wait for. A hot vessel is charged from a measuring box, or it would take more as it turned it.
+  The hydride line and the cage reactor breach as tanks do, and their decaborane bins feed a fire.
+- **The arc furnace has two kinds of batch**, steel and calcium carbide, chosen by a control. Carbide spares its lining.
 - **The kiln** burns lime where its shaft is hotter than 800 °C, and keeps burning through a power cut: the gas then leaves by a
   relief valve. Its fire is lit by hand and can be banked. Marble is a second good for the same hatch, switched off to start with.
 - **The cell** uses 51 to 55 kWh for a kilogram of hydrogen. Half current makes each kilogram a little cheaper.
@@ -317,7 +324,7 @@ All in `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/`, or `Mods/Rimefeller
 - The works boiler and its four parts, in `WorksBoiler.xml` and `Plant_WorksBoiler.xml`; a `PhobosBillDef` asks for the parts by role.
 - Goods: `PhobosRocketKerosene`, `PhobosLiquidOxygen` (loses 1.5 % a day in its flask) and `PhobosAsphalt`, for traders by the
   tag `DThorga_LabChemicals`. **Quicklime and urea are the Framework's**, in its `Soil.xml`, so they outlive this mod.
-- Research, on the D'thorga tab: lime burning (500), heat mains (1,200), boron refining (1,600), nitrogen fixing (3,200), works refinement (2,400), rocket propellants (2,400)
+- Research, on the D'thorga tab: lime burning (500), heat mains (1,200), boron refining (1,600), boron cages (2,600), nitrogen fixing (3,200), works refinement (2,400), rocket propellants (2,400)
   and, with Rimefeller, crude distillation (3,000).
 - The work givers and jobs are the part's own, in `mods/PhobosFramework/Mods/Plants/Common/Defs/`.
 - **Old pipe Defs stay, and cannot be built**, because saves name them; each old piece turns into its good's pipe at the first
@@ -357,7 +364,7 @@ The [settings reference](../settings-reference.md) has each one in full. The fir
 | With | What it does |
 | --- | --- |
 | Rimefeller | Crude column, asphalt tank and pipe, oil burner; asphalt and bottled gas for the works boiler. The fuel tank shares its chemfuel pipeline: Even out, overflow or only give |
-| Dubs Bad Hygiene | The leaching tank and the works boiler (about 75 litres a day at full fire) take their water from the plumbing. So does the hydrogen cell, about 10 litres a day; in the lite mode it keeps its well |
+| Dubs Bad Hygiene | The leaching tank, the hydride line, the cage reactor and the works boiler (about 75 litres a day at full fire) take their water from the plumbing. So does the hydrogen cell, about 10 litres a day; in the lite mode it keeps its well |
 | D'thorga Industry | Brown coal and briquettes in the works boiler, by a patch |
 | D'thorga Signals and Society | The launch silo's kerosene and liquid oxygen tanks; the world line pump draws from our pipes |
 | D'thorga Vehicles | A parked tanker fills from a run and pumps into one, without joining two runs into one |

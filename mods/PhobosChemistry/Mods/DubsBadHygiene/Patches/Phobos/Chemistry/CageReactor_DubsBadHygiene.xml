@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene the cage reactor takes its water from the plumbing in place of its own shallow well, as the leaching tank does: less than a litre to a batch. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_CageReactor"]/wells</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_CageReactor"]/description</xpath>
+    <value>
+      <description>Closes decaborane into carborane with the gas that water brings out of carbide: 2 kg of the one and 1.2 kg of the other to a batch, for nearly five bottles in about eight hours. It takes its water from the plumbing it is joined to. Its hopper of decaborane feeds any fire near it, until it has been through the reactor; after that nothing will burn it. We recommend the same approach to staff.</description>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_CageReactor"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPlantWater">
+        <vessel>water</vessel>
+        <substance>PhobosMatter_Water</substance>
+      </li>
+      <li Class="Phobos.Framework.Hygiene.CompProperties_PhobosPipeUnderlay" />
+    </value>
+  </Operation>
+</Patch>

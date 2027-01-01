@@ -71,8 +71,9 @@ public static class PlantCheck
                 CheckChanges(spec, option.changes, who, problems);
                 foreach (string skipped in option.skips)
                 {
-                    if (spec.batch?.steps.Exists(step => step.key == skipped) != true) problems.Add(who + "'s option " + option.key + " goes past " + skipped + ", which is no step of the plant's batch");
+                    if (!spec.AllSteps().Exists(step => step.key == skipped)) problems.Add(who + "'s option " + option.key + " goes past " + skipped + ", which is no step of the plant's batch");
                 }
+                if (option.batch != "" && !spec.AllBatches().Exists(each => each.key == option.batch)) problems.Add(who + "'s option " + option.key + " makes " + option.batch + ", which is no batch of the plant");
                 if (option.keeps == "" && option.keepsFor.Count == 0) continue;
                 int kept = spec.Vessel(option.keeps);
                 if (kept < 0 || !spec.vessels[kept].store || option.keepsFor.Count == 0) problems.Add(who + "'s option " + option.key + " keeps no store of the plant, or keeps it for nothing");
@@ -244,15 +245,25 @@ public static class PlantCheck
         int shown = spec.readings.FindAll(reading => reading.kind == PlantReadingKind.Step).Count;
         if (spec.batch == null)
         {
+            if (spec.batches.Count > 0) problems.Add("the plant has other kinds of batch, and no first one (batch)");
             if (shown > 0) problems.Add("a reading reads a batch's step, but the plant has no batch");
             if (spec.controls.Exists(control => control.options.Exists(option => option.lastBatch))) problems.Add("a control's option asks for a last batch, but the plant has no batch");
             return;
         }
         if (shown != 1) problems.Add("a plant with a batch has one reading of the kind Step, to show it by");
-        if (spec.batch.steps.Count == 0) problems.Add("the batch has no steps");
-        CheckNeeds(spec, spec.batch.needs, "the batch", problems);
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        foreach (PlantStepSpec step in spec.batch.steps)
+        foreach (PlantBatchSpec kind in spec.AllBatches())
+        {
+            string who = kind.key == "" ? "the batch" : "the batch " + kind.key;
+            if (kind.steps.Count == 0) problems.Add(who + " has no steps");
+            CheckNeeds(spec, kind.needs, who, problems);
+            if (spec.batches.Count == 0) continue;
+            if (kind.key == "" || kind.label == "") problems.Add("a plant that makes more than one kind of batch gives each a key and a label");
+            else if (!seen.Add(kind.key)) problems.Add("two batches are called " + kind.key);
+            if (!spec.controls.Exists(control => control.options.Exists(option => option.batch == kind.key))) problems.Add(who + " is asked for by no option of a control");
+        }
+        seen.Clear();
+        foreach (PlantStepSpec step in spec.AllSteps())
         {
             string who = "the step " + step.key;
             CheckKey(step.key, seen, problems);
@@ -262,6 +273,10 @@ public static class PlantCheck
             foreach (ReadingTest test in step.until) CheckTest(spec, test, who, problems);
             CheckNeeds(spec, step.needs, who, problems);
             CheckChanges(spec, step.changes, who, problems);
+            foreach (string spared in step.spares)
+            {
+                if (spec.Part(spared) is var part && (part < 0 || double.IsNaN(spec.parts[part].wear.hardAbove))) problems.Add(who + " spares " + spared + ", which is no part that heat wears faster");
+            }
         }
     }
 

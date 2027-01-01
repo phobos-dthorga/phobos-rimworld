@@ -18,10 +18,12 @@ public static class PlantSteps
 
     /// <param name="at">Where the batch stands, as <see cref="StepRule"/> counts.</param>
     /// <param name="waits">What it waits for, in words, or null.</param>
-    public static void Draw(Rect space, IReadOnlyList<PlantStepSpec> steps, double at, string? waits, float labelWidth)
+    /// <param name="making">What the batch makes, where the works makes more than one thing (Framework 0.1067.0), or none.</param>
+    public static void Draw(Rect space, IReadOnlyList<PlantStepSpec> steps, double at, string? waits, float labelWidth, string making = "")
     {
         var label = new Rect(space.x, space.y, labelWidth, StepHeight);
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(label, "PhobosPlant_Batch".Translate());
+        string name = making == "" ? "PhobosPlant_Batch".Translate().Resolve() : making.CapitalizeFirst();
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(label, name.Truncate(labelWidth - 4f));
         TooltipHandler.TipRegion(label, "PhobosPlant_BatchTip".Translate());
         int under = StepRule.StepOf(at, steps.Count);
         float each = (space.width - labelWidth + Between) / Mathf.Max(1, steps.Count) - Between;

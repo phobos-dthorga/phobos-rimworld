@@ -311,13 +311,20 @@ def centre_on(image, centre, margin_fraction=MARGIN):
     return canvas
 
 
+def outlined_cut(master, holes=()):
+    """A thing on white cut by the dark outline round it, as the painted cutaways are: a shine stays its own, and the outline's fade loses its white."""
+    import painted_cutaway  # It imports this folder's shippers, so it is imported only when needed.
+    return painted_cutaway.cut(master, 'outlined', holes, spaces=False)[0]
+
+
 def export(source, target, size, aspect, threshold, soft, all_white=False, as_silhouette=False, holes=(), centre=None, ai_off=False,
-           margin=MARGIN):
+           margin=MARGIN, outlined=False):
     """holes: (x, y) points of the master inside white the object encloses that is background (a tyre's middle), each cleared as
     the edge is, as far as the object's outline (white_to_alpha). The record keeps them, so a re-export clears them again.
     centre: the (x, y) point of the master that must be the sprite's middle (centre_on), else the middle of what it shows; kept too.
     ai_off: cut by the white alone, where the background AI took part of the object for background (the small dish stand's outline,
     3 Dec 2026); kept too.
+    outlined: cut by the dark outline round it (painted_cutaway.cut, 1 Jan 2027), for a pale or polished thing on white; kept too.
     margin: the clear border left round the object, as a share of its longer side; a long thin building that must reach both ends of its
     cells gives 0 (the dry dock gate, 19 Dec 2026: at the default its 11 cells shrank to about 8.5); kept when not the default."""
     centre = tuple(int(value) for value in centre) if centre else None
@@ -325,11 +332,11 @@ def export(source, target, size, aspect, threshold, soft, all_white=False, as_si
     source = Path(source); target = Path(target)
     aspect_w, aspect_h = (int(part) for part in aspect.split(':'))
     master = Image.open(source)
-    background = None if as_silhouette or all_white or ai_off else ai_background(source)
-    cut = silhouette(master, threshold, soft) if as_silhouette else white_to_alpha(master, threshold, soft, all_white, holes,
+    background = None if as_silhouette or all_white or ai_off or outlined else ai_background(source)
+    cut = silhouette(master, threshold, soft) if as_silhouette else outlined_cut(master, holes) if outlined else white_to_alpha(master, threshold, soft, all_white, holes,
                                                                                   background=background)
     # A silhouette is white on purpose, and --all-white keeps no white at all: only an ordinary cut can leave background behind.
-    left = [] if as_silhouette or all_white else white_left(master, cut, threshold)
+    left = [] if as_silhouette or all_white or outlined else white_left(master, cut, threshold)
     sprite = pad_to_aspect(centre_on(cut, centre, margin) if centre else crop_to_content(cut, margin), aspect_w, aspect_h)
     # Shrunk premultiplied, so the clear background's white never bleeds into the edge (12 Nov 2026: it left a pale rim on every icon).
     sprite = sprite.convert('RGBa').resize((size * aspect_w // min(aspect_w, aspect_h), size * aspect_h // min(aspect_w, aspect_h)),
@@ -351,6 +358,7 @@ def export(source, target, size, aspect, threshold, soft, all_white=False, as_si
         'holes': [list(point) for point in holes],
         **({'centre': list(centre)} if centre else {}),
         **({'ai_off': True} if ai_off else {}),
+        **({'outlined': True} if outlined else {}),
         **({'margin': margin} if margin != MARGIN else {}),
         'white_left': left,
         'date': _dt.datetime.now().isoformat(timespec='seconds'),
@@ -369,7 +377,7 @@ def sweep(root):
     suspects, missing, checked = [], [], 0
     for record_path in art_paths.records_under(root, '*.export.json', recursive=True):
         record = json.loads(record_path.read_text(encoding='utf-8'))
-        if record.get('silhouette') or record.get('all_white') or 'source' not in record:
+        if record.get('silhouette') or record.get('all_white') or record.get('outlined') or 'source' not in record:
             continue
         source = REPO / record['source']
         if not source.is_file():
@@ -404,6 +412,7 @@ if __name__ == '__main__':
     parser.add_argument('--hole', action='append', default=[], metavar='X,Y',
                         help='a point of the master in enclosed white that is background, cleared as far as the outline; repeatable')
     parser.add_argument('--ai-off', action='store_true', help='cut by the white alone, where the background AI ate part of the object')
+    parser.add_argument('--outlined', action='store_true', help='cut by the dark outline round it, for a pale or polished thing on white')
     parser.add_argument('--margin', type=float, default=MARGIN, help='clear border round the object, as a share of its longer side')
     parser.add_argument('--centre', metavar='X,Y', help="a point of the master that must be the sprite's middle: the hub of a part the game turns")
     args = parser.parse_args()
@@ -414,4 +423,4 @@ if __name__ == '__main__':
     else:
         export(args.source, args.target, args.size, args.aspect, args.threshold, args.soft, args.all_white, args.silhouette,
                [point.split(',') for point in args.hole], args.centre.split(',') if args.centre else None, args.ai_off,
-               args.margin)
+               args.margin, args.outlined)

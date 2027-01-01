@@ -1,0 +1,32 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/RoastingFurnace.png",
+  "source": "assets/phobos-chemistry/generated/roasting-furnace-cutaway/roasting-furnace-cutaway-2.png",
+  "source_sha256": "85bcd1a714646368d2851b2543a60ea46ab9fddec3163b2988774bb4002f8d9e",
+  "target_sha256": "6f0daa65e71be2217993dc6685f70a9d97010464d39a520827921021e1e7cae5",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.056,
+      0.0654,
+      0.1484,
+      0.1719
+    ],
+    [
+      0.2539,
+      0.4893,
+      0.418,
+      0.2725
+    ],
+    [
+      0.7826,
+      0.7617,
+      0.1751,
+      0.0625
+    ]
+  ],
+  "date": "2027-01-01T17:25:53",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The boron line's own steps after the leaching tank, and the carbide that gives the cage its two carbons (Chemistry 0.51.0, slice fc-s21;
+       docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67 and FC72). What each gives off and where it stops is worked out from the substances. -->
+
+  <!-- Charcoal is counted as the works counts it everywhere, C8H4O, so its little hydrogen and oxygen go off with the gas. -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CarbideMaking</defName>
+    <label>making calcium carbide</label>
+    <description>In the heat of an arc, charcoal takes the oxygen out of lime and stays in its place. Carbon monoxide goes off.</description>
+    <source>The balance of lime, charcoal and calcium carbide. Where it begins, some 1800 °C, follows from the substances. Its speed is authored: about an hour at 2000 °C for a hearth full of it.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Quicklime</substance><amount>7</amount></li>
+        <li><substance>PhobosMatter_Charcoal</substance><amount>3</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CalciumCarbide</substance><amount>7</amount></li>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>10</amount></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>6</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>1.2</rate>
+      <rateCelsius>2000</rateCelsius>
+      <activationKj>400</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BoricRoasting</defName>
+    <label>roasting boric acid</label>
+    <description>Heat drives the water out of boric acid, and a glass of boron is left.</description>
+    <source>The balance of boric acid, boron glass and steam. Its speed is authored: a few hours at a dull red heat.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_BoricAcid</substance><amount>2</amount></li></uses>
+      <makes>
+        <li><substance>PhobosMatter_BoronGlass</substance></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>3</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>2</rate>
+      <rateCelsius>400</rateCelsius>
+      <activationKj>90</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_BoronChlorinating</defName>
+    <label>chlorinating boron glass</label>
+    <description>At a red heat charcoal takes the oxygen from the glass while chlorine takes the boron, and both go off as gas.</description>
+    <source>The balance of boron glass, charcoal and chlorine. Its speed is authored: as fast as the chlorine is brought.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_BoronGlass</substance><amount>7</amount></li>
+        <li><substance>PhobosMatter_Charcoal</substance><amount>3</amount></li>
+        <li><substance>PhobosMatter_Chlorine</substance><amount>21</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_BoronTrichloride</substance><amount>14</amount></li>
+        <li><substance>PhobosMatter_CarbonMonoxide</substance><amount>24</amount></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>6</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0.1</rate>
+      <rateCelsius>850</rateCelsius>
+      <activationKj>150</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_HydrideSparking</defName>
+    <label>sparking boron hydride</label>
+    <description>A silent electric discharge puts hydrogen where the chlorine was. The acid it makes goes into water at once.</description>
+    <source>The balance of boron trichloride and hydrogen, with the acid counted as it is in water. Making diborane in an electric discharge is the oldest way there is (Schlesinger and Burg, 1931). It happens only where the discharge drives it.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_BoronTrichloride</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>6</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Diborane</substance></li>
+        <li><substance>PhobosMatter_HydrogenChloride</substance><amount>6</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0</rate>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_HydrideCooking</defName>
+    <label>cooking boron hydride</label>
+    <description>Kept hot with no air near it, diborane gathers itself into ten-boron baskets and lets most of its hydrogen go.</description>
+    <source>The balance of diborane and decaborane. Its speed is authored: a few hours at 190 °C. Real works get far less of the basket and more of other things.</source>
+    <figures>
+      <uses><li><substance>PhobosMatter_Diborane</substance><amount>5</amount></li></uses>
+      <makes>
+        <li><substance>PhobosMatter_Decaborane</substance></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>8</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0.002</rate>
+      <rateCelsius>190</rateCelsius>
+      <activationKj>115</activationKj>
+      <leansOn><li><substance>PhobosMatter_Diborane</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CarbideWetting</defName>
+    <label>wetting carbide</label>
+    <description>Water on carbide gives acetylene and slaked lime, and a good deal of heat.</description>
+    <source>The balance of calcium carbide and water. Its speed is authored: as fast as the water drips.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_CalciumCarbide</substance></li>
+        <li><substance>PhobosMatter_Water</substance><amount>2</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Acetylene</substance></li>
+        <li><substance>PhobosMatter_SlakedLime</substance></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>4</rate>
+      <rateCelsius>25</rateCelsius>
+      <activationKj>20</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CageClosing</defName>
+    <label>closing the cage</label>
+    <description>Acetylene sets its two carbons in the open top of the basket, and the cage is closed.</description>
+    <source>The balance of decaborane, acetylene and carborane, as the cage has been made since 1963 (Heying and others, Inorganic Chemistry 2). The sulphide that helps it along is left out, as it comes back. Its speed is authored: a few hours at 95 °C.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Decaborane</substance></li>
+        <li><substance>PhobosMatter_Acetylene</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Carborane</substance></li>
+        <li><substance>PhobosMatter_Hydrogen</substance><amount>2</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0.05</rate>
+      <rateCelsius>95</rateCelsius>
+      <activationKj>70</activationKj>
+      <leansOn><li><substance>PhobosMatter_Acetylene</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

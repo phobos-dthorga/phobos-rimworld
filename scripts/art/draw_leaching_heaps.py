@@ -19,9 +19,9 @@ sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 
 THINGS = HERE.parents[1] / 'mods' / 'PhobosChemistry' / 'Common' / 'Textures' / 'Phobos' / 'Chemistry' / 'Things'
-SIZE, SCALE = 512, 4
+SCALE = 4
 EDGE = (52, 52, 56, 255)
-# For each heap: its box in the building's picture, its piece's radius and corners, and its colours, each a shade and a face.
+# For each heap of the leaching tank, whose picture is 512 by 512: its box in the building's picture, its piece's radius and corners, and its colours, each a shade and a face.
 HEAPS = {
     'Ore': ((368, 62, 475, 172), 8.5, (5, 7), (((84, 78, 72), (112, 104, 96)), ((176, 134, 78), (222, 186, 122)), ((84, 78, 72), (104, 97, 90))), 'the borate ore in the hopper'),
     'Lime': ((293, 372, 373, 454), 7.5, (4, 5), (((178, 172, 156), (216, 211, 196)), ((168, 162, 148), (206, 200, 186))), 'the limestone in its bin'),
@@ -44,10 +44,11 @@ def piece(draw, rng, x, y, radius, corners, shade, face):
     draw.polygon(outline(0.55, -radius * 0.14, -radius * 0.16), fill=face + (255,))
 
 
-def heap(name):
-    (left, top, right, foot), radius, corners, colours, _ = HEAPS[name]
+def heap(name, spec, size=(512, 512)):
+    """One heap at its full height in its box, on a picture as large as its building's. Its name settles where each lump lies."""
+    (left, top, right, foot), radius, corners, colours, _ = spec
     rng = random.Random(name)
-    big = Image.new('RGBA', (SIZE * SCALE, SIZE * SCALE), (0, 0, 0, 0))
+    big = Image.new('RGBA', (size[0] * SCALE, size[1] * SCALE), (0, 0, 0, 0))
     draw = ImageDraw.Draw(big)
     rough = radius * 2.2
     draw.rectangle([v * SCALE for v in (left + 2, top + rough, right - 2, foot)], fill=EDGE)
@@ -71,15 +72,15 @@ def heap(name):
         shade.putalpha(ImageChops.multiply(shade.getchannel('A'), big.getchannel('A')))
         big.alpha_composite(shade)
     big.paste((0, 0, 0, 0), (0, foot * SCALE, big.width, big.height))
-    return big.convert('RGBa').resize((SIZE, SIZE), Image.LANCZOS).convert('RGBA')
+    return big.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
 
 
 def main():
-    for name, (_, _, _, _, words) in HEAPS.items():
+    for name, spec in HEAPS.items():
         out = THINGS / f'LeachingTank_{name}.png'
-        heap(name).save(out, optimize=True)
+        heap(name, spec).save(out, optimize=True)
         art_paths.record_path(out.with_name(f'LeachingTank_{name}.record.md')).write_text(
-            f'# LeachingTank_{name}\n\nDrawn by `scripts/art/draw_leaching_heaps.py`, every shape from that script: no AI and no other picture. It is {words} of the leaching tank, on the map.\n\n'
+            f'# LeachingTank_{name}\n\nDrawn by `scripts/art/draw_leaching_heaps.py`, every shape from that script: no AI and no other picture. It is {spec[-1]} of the leaching tank, on the map.\n\n'
             f'- `{out.name}`: SHA-256 `{hashlib.sha256(out.read_bytes()).hexdigest()}`\n', encoding='utf-8')
         print('drew', out)
     return 0

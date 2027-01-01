@@ -89,7 +89,7 @@ public sealed class Window_PhobosPlant : KitPanel
         float y = left.y + picture + (picture > 0f ? Gap : 0f);
         if (run.Batch is { } batch)
         {
-            PlantSteps.Draw(new Rect(left.x, y, left.width, StepsHeight), batch.Steps, batch.At, batch.Waiting?.waits ?? comp.ArcWaits, ControlLabelWidth);
+            PlantSteps.Draw(new Rect(left.x, y, left.width, StepsHeight), batch.Steps, batch.At, batch.Waiting?.waits ?? comp.ArcWaits, ControlLabelWidth, batch.Making);
             y += StepsHeight + 4f;
         }
         DrawControls(ref y, left, run);

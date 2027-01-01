@@ -29,6 +29,11 @@ import ship_picks  # noqa: E402
 KEY_FROM, KEY_FULL = 0.12, 0.72  # How magenta a pixel must be to begin clearing, and to be wholly clear.
 WHITE_FROM = 238  # Background white, in every channel.
 SHUT_IN_SHARE, SHUT_IN_WHITE = 0.00006, 249  # White the machine shuts in, as between a pump's feet, is background from this share of the picture and this pale; the rest is shine on paint.
+# A gap is told from a shine by its edge (1 Jan 2027, the boron line's pale machines: brightness alone cut their shafts and domes open and left gaps white): the outline meets a gap
+# at once, and a shine fades out through grey. Measured on twelve paintings: every true gap 0.98 or more, and everything else thinner than this or less.
+OUTLINE_BELOW, OUTLINE_REACH, GAP_EDGE, GAP_THICK, GAP_FLAT, GAP_LEAST = 95, 3, 0.95, 2.5, 0.3, 100
+# How far the outline's fade into the paper reaches, and how dark it is when it is all outline (1 Jan 2027: kept solid, that fade was a hair of white round every machine).
+FADE_REACH, FADE_SOLID = 5, 70
 SPACE_SHARE = 0.001  # A magenta patch this large is a space to draw in; less is a gap in a grate.
 DEFAULT_WIDTH = 1536  # Pixels wide a picture ships when its request names no size: the machines' windows (3 and 4 Dec 2026).
 
@@ -43,20 +48,68 @@ def spaces_in(clear, least):
     return sorted(boxes)
 
 
-def cut(master, shut_in=True, holes=()):
+def outlined(a, labels, number, box, paper):
+    """Whether a white patch is a gap onto the background: the dark outline meets it nearly all round, it is more than a hairline, and it is the paper's own flat white."""
+    reach = OUTLINE_REACH + 1
+    rows, columns = (slice(max(0, side.start - reach), side.stop + reach) for side in box)
+    patch, near = labels[rows, columns] == number, a[rows, columns]
+    if ndimage.distance_transform_edt(np.pad(patch, 1)).max() < GAP_THICK or (np.abs(near[patch] - paper).max(axis=1) <= 4).mean() < GAP_FLAT:
+        return False
+    edge = patch & ~ndimage.binary_erosion(patch, border_value=1)
+    return not edge.any() or (ndimage.minimum_filter(near.max(axis=2), 2 * OUTLINE_REACH + 1)[edge] < OUTLINE_BELOW).mean() >= GAP_EDGE
+
+
+def faded(a, outside):
+    """The alpha and the colour of the outline where it fades into the white outside: followed inward from the outside for as long as it darkens, so it ends on the outline and never
+    reaches what lies within. Each of its pixels is so much paper and so much outline: the paper is taken out of its colour, and as much of it is clear."""
+    light = a.min(axis=2)
+    alpha, rgb = np.where(outside, 0.0, 1.0), a.copy()
+    edge, before = outside, np.where(outside, 255.0, -1.0)
+    cross = ndimage.generate_binary_structure(2, 1)
+    for _ in range(FADE_REACH):
+        reached = ndimage.maximum_filter(np.where(edge, before, -1.0), footprint=cross)
+        following = (alpha == 1) & ~outside & ~edge & (reached >= 0) & (light < reached - 3) & (light > FADE_SOLID)
+        if not following.any():
+            break
+        share = (WHITE_FROM - light[following]) / (WHITE_FROM - FADE_SOLID)
+        alpha[following] = np.clip(share, 0, 0.999)
+        rgb[following] = np.clip((a[following] - 255 * (1 - share[:, None])) / np.maximum(share[:, None], 0.05), 0, FADE_SOLID)
+        edge, before = following, np.where(following, light, -1.0)
+    return alpha, rgb
+
+
+def cut(master, shut_in=True, holes=(), spaces=True, keeps=()):
     """The picture with its spaces and its outside clear, and the spaces' boxes. With shut_in False, white the thing shuts in is its own.
-    `holes` are points of the master in white it shuts in that is background all the same, though too grey or too small to tell."""
+    `holes` are points of the master in white it shuts in that is background all the same, though too grey or too small to tell.
+    With shut_in 'outlined', white is background only where the outline meets it (see `outlined`), whether it is shut in or runs off the picture's edge as a pipe's shine does.
+    With spaces False nothing magenta is cut, for a thing with no hollow in it and red or pink paint of its own.
+    `keeps` are boxes (left, top, right, bottom) whose white is the thing's own though it joins the outside, as the shine of a pipe that ends in the open does."""
     a = np.asarray(master.convert('RGB')).astype(np.float32)
     count = a.shape[0] * a.shape[1]
     magenta = np.clip((np.minimum(a[..., 0], a[..., 2]) - a[..., 1]) / 235, 0, 1)
-    space = np.clip((magenta - KEY_FROM) / (KEY_FULL - KEY_FROM), 0, 1)
+    space = np.clip((magenta - KEY_FROM) / (KEY_FULL - KEY_FROM), 0, 1) * bool(spaces)
     white = a.min(axis=2) > WHITE_FROM
+    for left, top, right, bottom in keeps:
+        white[top:bottom, left:right] = False
     labels, patches = ndimage.label(white)
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     sizes = ndimage.sum_labels(white, labels, range(patches + 1))
     pale = ndimage.mean(a.mean(axis=2), labels, range(patches + 1))
     named = {labels[y, x] for x, y in holes}
-    outside = np.isin(labels, [n for n in range(1, patches + 1) if n in edge or n in named or (shut_in and sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)])
+    if shut_in == 'outlined':
+        paper = np.median(a[np.isin(labels, list(edge))], axis=0)
+        boxes = ndimage.find_objects(labels)
+        outer = max(edge, key=lambda n: sizes[n], default=0)
+        background = [n for n in range(1, patches + 1) if n == outer or n in named or (sizes[n] >= GAP_LEAST and outlined(a, labels, n, boxes[n - 1], paper))]
+    else:
+        background = [n for n in range(1, patches + 1) if n in edge or n in named or (shut_in and sizes[n] >= SHUT_IN_SHARE * count and pale[n] >= SHUT_IN_WHITE)]
+    outside = np.isin(labels, background)
+    if shut_in == 'outlined':
+        alpha, rgb = faded(a, outside)
+        soft = space > 0
+        rgb[soft] = np.minimum(a[soft], a[soft][:, 1:2] * 1.02 + 2)
+        picture = Image.fromarray(np.dstack([rgb, alpha * (1 - space) * 255]).round().astype(np.uint8), 'RGBA')
+        return picture, spaces_in(space, SPACE_SHARE * count)
     # The rim beside white is the dark outline mixed with white: clear by how light it is, with the white taken out of what stays.
     rim = ndimage.binary_dilation(outside, iterations=2) & ~outside
     alpha = (1 - space) * np.where(outside, 0, np.where(rim, 1 - a.min(axis=2) / 255, 1))
@@ -74,10 +127,10 @@ def shares(box, size):
     return [round(left / size[0], 4), round(top / size[1], 4), round((right - left) / size[0], 4), round((bottom - top) / size[1], 4)]
 
 
-def picture_of(master, width=None, shut_in=True, holes=()):
+def picture_of(master, width=None, shut_in=True, holes=(), keeps=()):
     """The cut picture shrunk to `width` (none: as drawn), and its spaces' boxes in shares of the master. Shrunk premultiplied, so no
     magenta or white bleeds into an edge. The Picks page's card and the shipped picture are both made here, so they are one picture."""
-    picture, boxes = cut(master, shut_in, holes)
+    picture, boxes = cut(master, shut_in, holes, keeps=keeps)
     if width and width < picture.width:
         height = round(picture.height * width / picture.width)
         picture = picture.convert('RGBa').resize((width, height), Image.LANCZOS).convert('RGBA')
@@ -92,8 +145,15 @@ def width_for(entry, master_size, size=None):
 
 
 def shut_in_of(entry):
-    """Whether white the thing shuts in is background (art_plan.white_goods says it is the thing's own, as cut_sheet.py reads it)."""
-    return not (entry.get('art_plan') or {}).get('white_goods')
+    """Whether white the thing shuts in is background (art_plan.white_goods says it is the thing's own, as cut_sheet.py reads it;
+    art_plan.gaps 'outlined', that it is where the outline meets it: for pale or polished things)."""
+    plan = entry.get('art_plan') or {}
+    return plan.get('gaps') or not plan.get('white_goods')
+
+
+def named_in(entry, pick):
+    """What a request names by hand for one try: its holes and its keeps, as picture_of takes them."""
+    return {key: entry.get(key, {}).get(str(pick), ()) for key in ('holes', 'keeps')}
 
 
 def ship(entry, pick, request, source, size=None, width=None):
@@ -104,7 +164,7 @@ def ship(entry, pick, request, source, size=None, width=None):
     landed = art_paths.landing(target)
     with Image.open(source) as master:
         width = width or width_for(entry, master.size, size)
-        picture, found = picture_of(master, width, shut_in_of(entry), entry.get('holes', {}).get(str(pick), ()))
+        picture, found = picture_of(master, width, shut_in_of(entry), **named_in(entry, pick))
     landed.parent.mkdir(parents=True, exist_ok=True)
     picture.save(landed, optimize=True)
     record = {

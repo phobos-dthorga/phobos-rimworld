@@ -74,9 +74,6 @@
     "fc-s20",
     "fc-s21"
    ],
-   "waits": [
-    "paid pictures for the kettle, a map picture and a painted cutaway, a card each, and a small picture of the amination bed upgrade, on the map and in the cutaway"
-   ],
    "rows": [
     "FC6-FC8",
     "FC17",
@@ -315,13 +312,12 @@
    "id": "fc-s19",
    "name": "Neutrons of our own: three sources of rising cost and danger (a sealed source always on, a fusor to build and feed, a tie to another mod's research reactor), heavy water three ways, and the dose near a running source behind its setting, on",
    "state": "firm",
-   "go": "waits",
+   "go": {
+    "date": "2027-01-01",
+    "words": "The whole road (by card): the neutron sources, the three boron buildings and the kettle, in one or two landings"
+   },
    "after": [
     "fc-s18"
-   ],
-   "waits": [
-    "paid pictures: the fusor and the heavy water plant, a map picture and a painted cutaway each, a card each",
-    "the owner's go"
    ],
    "rows": [
     "FC57",
@@ -483,20 +479,20 @@
    "id": "fc-s21",
    "name": "The rest of the boron line, a building each: the roasting furnace, the hydride line that burns and poisons with no setting, and the cage reactor",
    "state": "firm",
-   "go": "waits",
+   "go": {
+    "date": "2027-01-01",
+    "words": "The whole road (by card): the neutron sources, the three boron buildings and the kettle, in one or two landings"
+   },
    "after": [
     "fc-s20"
    ],
-   "waits": [
-    "paid pictures for the three buildings, a map picture and a painted cutaway each, a card each",
-    "item icons for boron glass, the cage and bought acetylene and chlorine, a night's batch",
-    "the owner's go, once the leaching tank is played"
-   ],
    "rows": [
     "FC62",
-    "FC67"
+    "FC67",
+    "FC71-FC74"
    ],
    "touches": [
+    "src/PhobosFramework.Plants/",
     "mods/PhobosChemistry/Common/Defs/",
     "config/trade-stock.json",
     "docs/player-guide/",
@@ -507,9 +503,20 @@
      "id": "fc-s21.1",
      "name": "The roasting furnace: boric acid heated to boron glass",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1067.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.51.0"
+      }
+     ],
      "rows": [
       "FC62",
-      "FC67"
+      "FC67",
+      "FC72"
      ],
      "touches": [
       "mods/PhobosChemistry/Common/Defs/",
@@ -520,9 +527,20 @@
      "id": "fc-s21.2",
      "name": "The hydride line: boron glass with carbon and chlorine, then hydrogen, for the hydrides; it works anywhere, and leaks, burns and poisons where it stands, always, with no setting",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1067.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.51.0"
+      }
+     ],
      "rows": [
       "FC62",
-      "FC67"
+      "FC67",
+      "FC73"
      ],
      "touches": [
       "mods/PhobosChemistry/Common/Defs/",
@@ -533,9 +551,21 @@
      "id": "fc-s21.3",
      "name": "The cage reactor: the hydride with acetylene closes the carborane cage, which the kettle takes",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1067.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.51.0"
+      }
+     ],
      "rows": [
       "FC62",
-      "FC67"
+      "FC67",
+      "FC72",
+      "FC74"
      ],
      "touches": [
       "mods/PhobosChemistry/Common/Defs/",

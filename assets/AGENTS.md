@@ -14,6 +14,8 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   original, let the background AI look at it (`python scripts/art/clean_backgrounds.py masks --cpu --stop-at HH:MM`); the exporters then
   clear white the object encloses where the AI is sure it is background, and take the white out of soft edges. Re-exports go through
   `stage`, a review page and `apply`. The AI runs on the graphics card only with the game closed (`docs/development/art-and-sound/cut-outs-and-paint-masks.md`).
+- **Look at every cut picture at its full size, on a strong colour that is not in it, before the owner sees it** (1 Jan 2027: pale machines went to
+  them with holes in the metal and a white line round the edge). Anything pale or polished is asked for with `art_plan.gaps` `outlined`.
 - **The AI looks at every picture we ship, at every export, not only new ones** (owner, 16 Nov 2026: "so cheap to run that we may as well use
   it for everything"): run `masks` before any export, re-export, crop or overlay, and **never judge a texture from the raw file alone**: a
   vehicle's painted parts are stored grey for the game to tint, so look at it tinted on dark ground before showing it to the owner. A paint

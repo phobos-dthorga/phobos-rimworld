@@ -31,6 +31,7 @@ import painted_cutaway  # noqa: E402
 import ship_picks  # noqa: E402
 
 FAINT = 24  # Alpha under this is dust left by the cut, and no part of an object's edge.
+GLOW_BELOW, SOLID_FROM = 40, 250  # Of a sheet with its own transparency: alpha under the first is a glow round the thing, and from the second is the thing itself.
 CRUMBS = 5  # Shapes this many pixels apart, twice over, are one object.
 
 
@@ -59,7 +60,16 @@ def transparent(source):
     if picture.mode != 'RGBA':
         return None
     alpha = np.asarray(picture)[..., 3]
-    return picture.copy() if (alpha == 0).mean() > 0.2 else None
+    return solid_edged(picture) if (alpha == 0).mean() > 0.2 else None
+
+
+def solid_edged(picture):
+    """The picture without the faint glow a generator leaves round a thing, and with its soft edge in the colour of the solid edge beside it: both showed as a pale rim on dark
+    ground (1 Jan 2027)."""
+    a = np.asarray(picture).astype(np.float32)
+    alpha = np.clip((a[..., 3] - GLOW_BELOW) / (SOLID_FROM - GLOW_BELOW), 0, 1)
+    nearest = ndimage.distance_transform_edt(a[..., 3] < SOLID_FROM, return_distances=False, return_indices=True)
+    return Image.fromarray(np.dstack([a[..., :3][tuple(nearest)], alpha * 255]).round().astype(np.uint8), 'RGBA')
 
 
 def ai_cut(source):
@@ -111,7 +121,7 @@ def main(argv=None):
     plan = entry['art_plan']
     source = request_file.parent.parent / 'generated' / name / f'{name}-{pick}.png'
     own = transparent(source)
-    picture = own if own is not None else ai_cut(source) if plan.get('cut') == 'ai' else painted_cutaway.cut(Image.open(source), shut_in=not plan.get('white_goods'))[0]
+    picture = own if own is not None else ai_cut(source) if plan.get('cut') == 'ai' else painted_cutaway.cut(Image.open(source), shut_in=painted_cutaway.shut_in_of(entry), spaces=plan.get('spaces', True))[0]
     parts = objects(picture, *plan['sheet'])
     if len(plan['pieces']) != len(parts):
         raise SystemExit(f'{name} has {len(parts)} squares and art_plan.pieces names {len(plan["pieces"])}')

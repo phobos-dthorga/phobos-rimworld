@@ -98,40 +98,10 @@ Laying the pipes:
   empty or you press **Let the gas out**. Its pane names the pipes beside it that it stands apart from.
 - **A valve**, one for each gas, has a lever somebody goes and turns. Shut, it parts the pipe in two, and keeps a store for later.
 
-## Borate ore
+## Boron, and what it becomes
 
-**Dark rock with honey-coloured crystals, in the hills or deep down, about as rare as jade.** It holds boron. Mine it by hand or with the
-[excavator](excavator.md), or find a deep lump with a [survey truck](ore-trucks.md#datum-survey-truck) or the ground scanner and bring it up
-with a deep drill or the drill rig.
-
-- **A map you already had when it was added has none in its hills.** New maps may, and deep ground is worth a scan anywhere.
-- **Many hills have none.** A caravan's or a flight's ground survey names it when a tile has some.
-- **Chemical traders buy and sell it**: bulk goods caravans and ships, and our medical and parts merchants.
-
-### The leaching tank
-
-**Turns borate ore into boric acid, worth about twice as much a kilogram.** Nothing takes the acid yet, so it is a good to sell.
-
-1. **Research boron refining** (after nitrogen fixing) and build a **leaching tank**.
-2. **Lay a carbon dioxide pipe** to it from a burning lime kiln, whose blower needs electricity.
-3. **Keep borate ore in a stockpile.** Haulers fill its hopper, and a batch begins by itself.
-
-**It works a batch at a time, about half a day for each**: 15 ore gives about 13 boric acid, and limestone blocks the kiln can burn again.
-The window shows the steps in a row, with the one under way filled as far as it has come:
-
-| Step | What happens |
-| --- | --- |
-| **Charge** | Ore and water go in and are warmed to 65 °C. It draws most of its power here, about 3 kW |
-| **Leach** | Carbon dioxide is pressed in until the ore is spent |
-| **Filter** | The limestone is filtered out while the tank is hot |
-| **Cool** | The gas is let go, and the acid comes out of the water as crystals |
-| **Draw off** | The acid goes to its bin, for haulers |
-
-- **When it stands still, its window says what it waits for**: ore, water, carbon dioxide, or somebody to empty a bin.
-- **One kiln at full fire feeds about two batches a day.** The urea works draws on the same gas, so with both, burn a second kiln or keep a gas holder.
-- **Off holds a batch where it stands, and so does a power cut.** Nothing is lost. **Last batch** finishes the one under way and begins no other.
-- **Its filter cloths want changing after about two weeks of batches**, whole, for 20 cloth. Clogged, they leave limestone in the tank.
-- **With Dubs Bad Hygiene it must be on your plumbing.** It keeps its water from batch to batch and uses little.
+**Borate ore** lies in some hills and deep down. Four machines turn it into boric acid, boron glass, decaborane and carborane:
+[the boron line](boron-line.md) has a page of its own.
 
 ## Rocket propellants
 
@@ -473,7 +443,7 @@ machine**. It then reaches every machine and tank joined to that one by pipes. S
 | **Ammonia converter** | Bed heat: 400 to 550 °C | Hotter is quicker, turns less of the gas, and kills the iron, fast above 500. **450 is a good place to stay** |
 | | Purge: shut, **a little**, wide | Shut, argon gathers until it crowds out the rest. Wide, good gas is lost |
 | **Urea works** | Off, **idling**, on | Idling keeps the pans hot |
-| **Leaching tank** | Off, last batch, **on** | Off holds a batch half done |
+| **The [boron line](boron-line.md)** | Off, last batch, **on** | Off holds a batch half done |
 
 **Its smoke may be seen.** Towns within about 30 km, and parties on the road, learn that a works runs here. A machine says from how far.
 A banked or idling one shows less, rain and fog hide it, and it never brings a raid by itself.
@@ -562,8 +532,6 @@ Where each figure comes from is in [the design record](../development/archive/bu
 | One bench makes a thing from start to end | Several machines share the work, joined by a pipe for each gas and liquid |
 | Goods left in the rain spoil slowly | Rain ruins quicklime and urea quickly |
 
-<!-- guide covers: PhobosBorateOre, PhobosMineableBorate at borate-ore -->
-<!-- guide covers: PhobosChemistry_LeachingTank, PhobosBoricAcid, PhobosResearch_BoronRefining at the-leaching-tank -->
 <!-- guide covers: window works at the-whole-works-on-one-sheet -->
 <!-- guide covers: window works-desk at a-control-desk -->
 <!-- guide covers: PhobosResearch_HeatMains, PhobosHeat_*, PhobosChemistry_Pipe*Steam*, PhobosChemistry_PipeWarmWater*, PhobosChemistry_ValveHighSteam, PhobosChemistry_ValveLowSteam, PhobosChemistry_ValveWarmWater, PhobosChemistry_LetDownValve, PhobosChemistry_Radiator at heat-mains -->

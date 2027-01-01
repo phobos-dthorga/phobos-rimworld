@@ -107,7 +107,7 @@
     <defName>PhobosChemistry_ArcFurnaceFrame</defName>
     <techLevel>Industrial</techLevel>
     <label>Amortis AF-27 arc furnace</label>
-    <description>Melts scrap steel with an electric arc and pours it as billets, ten to a heat. Slag, wrecks, weapons and armour are all welcome; emptying the armour first is recommended, but not by us. It needs 40 kW to spare before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.\n\nIt is built in four stages. The second sets its shell ring, a 300 kg part made at a machining table or bought.</description>
+    <description>Melts scrap steel with an electric arc and pours it as billets, ten to a heat. Slag, wrecks, weapons and armour are all welcome; emptying the armour first is recommended, but not by us. It can burn lime and charcoal to calcium carbide instead, about 30 kg at a time. It needs 40 kW to spare before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.\n\nIt is built in four stages. The second sets its shell ring, a 300 kg part made at a machining table or bought.</description>
     <graphicData>
       <drawSize>(5,5)</drawSize>
     </graphicData>
@@ -141,7 +141,7 @@
     <defName>PhobosChemistry_ArcFurnace</defName>
     <techLevel>Industrial</techLevel>
     <label>Amortis AF-27 arc furnace</label>
-    <description>Melts scrap steel with an electric arc and pours it as billets, ten to a heat. Slag, wrecks, weapons and armour are all welcome; emptying the armour first is recommended, but not by us. It needs 40 kW to spare before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.</description>
+    <description>Melts scrap steel with an electric arc and pours it as billets, ten to a heat. Slag, wrecks, weapons and armour are all welcome; emptying the armour first is recommended, but not by us. It can burn lime and charcoal to calcium carbide instead, about 30 kg at a time. It needs 40 kW to spare before it will strike, and the lights flicker while it melts, which your people will come to find reassuring.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/ArcFurnace</texPath>
       <graphicClass>Graphic_Single</graphicClass>

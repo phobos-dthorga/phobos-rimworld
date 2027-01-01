@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The goods between boric acid and the kettle, and the carbide that closes the cage (Chemistry 0.51.0, slice fc-s21; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md,
+       FC67 and FC72 to FC74). One is a kilogram, save the carborane, which is half of one. Prices are authored: three of the cages, about 135 silver, are a kettle's batch. -->
+
+  <ThingDef ParentName="ResourceBase" Name="PhobosChemistry_BoronGoodBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_LabChemicals</li></tradeTags>
+    <graphicData>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoronGoodBase">
+    <defName>PhobosBoronGlass</defName>
+    <label>boron glass</label>
+    <description>Clear shards that cloud over in damp air. This is boric acid with its water roasted out, and a hydride line takes the boron from it.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/BoronGlass</texPath></graphicData>
+    <statBases><MarketValue>7</MarketValue></statBases>
+  </ThingDef>
+
+  <!-- Nobody sells it and nobody will take it: nothing sane ships it. A stack burns hot when it is set alight or shot to pieces. -->
+  <ThingDef ParentName="PhobosChemistry_BoronGoodBase">
+    <defName>PhobosDecaborane</defName>
+    <label>decaborane</label>
+    <tradeTags Inherit="False" />
+    <tradeability>None</tradeability>
+    <description>White crystals in a sealed tin, with a smell of bitter chocolate that nobody should go looking for. It burns fiercely and the smoke is a poison, so no trader will carry it. A cage reactor turns it into carborane, which does neither.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/Decaborane</texPath></graphicData>
+    <stackLimit>25</stackLimit>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>1.1</explosiveRadius>
+        <explosiveDamageType>Flame</explosiveDamageType>
+        <explosiveExpandPerStackcount>0.06</explosiveExpandPerStackcount>
+        <startWickOnDamageTaken><li>Flame</li></startWickOnDamageTaken>
+        <startWickHitPointsPercent>0.333</startWickHitPointsPercent>
+        <preExplosionSpawnThingDef>Filth_Ash</preExplosionSpawnThingDef>
+        <preExplosionSpawnChance>0.5</preExplosionSpawnChance>
+        <wickTicks>70~150</wickTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_BoronGoodBase">
+    <defName>PhobosCarborane</defName>
+    <label>carborane</label>
+    <description>A half-kilogram bottle of white powder: ten atoms of boron and two of carbon in a closed cage. Fire, acid and time do nothing to it, and drug makers pay well for it.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/Carborane</texPath></graphicData>
+    <statBases>
+      <MarketValue>45</MarketValue>
+      <Mass>0.5</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <!-- Rain is what carbide must never meet. What it gives off outdoors blows away: a simplification. -->
+  <ThingDef ParentName="PhobosChemistry_BoronGoodBase">
+    <defName>PhobosCalciumCarbide</defName>
+    <label>calcium carbide</label>
+    <description>Grey lumps out of an arc furnace, in a drum with a tight lid. Water turns it to acetylene and lime, so rain ruins it quickly: keep it under a roof. A cage reactor takes a little over a kilogram a batch.</description>
+    <graphicData><texPath>Phobos/Chemistry/Goods/CalciumCarbide</texPath></graphicData>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <DeteriorationRate>12</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+</Defs>

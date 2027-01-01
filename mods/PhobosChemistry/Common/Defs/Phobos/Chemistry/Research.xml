@@ -62,7 +62,7 @@
   <ResearchProjectDef>
     <defName>PhobosResearch_BoronRefining</defName>
     <label>boron refining</label>
-    <description>Boron out of borate ore: a stirred tank that takes the ore, hot water and a lime kiln's carbon dioxide, and gives boric acid a batch at a time.</description>
+    <description>Boron out of borate ore: a stirred tank that takes the ore, hot water and a lime kiln's carbon dioxide and gives boric acid, and a furnace that roasts the acid to glass.</description>
     <tab>PhobosDthorga</tab>
     <techLevel>Industrial</techLevel>
     <baseCost>1600</baseCost>
@@ -70,6 +70,25 @@
     <researchViewY>4.4</researchViewY>
     <prerequisites>
       <li>PhobosResearch_NitrogenFixing</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_BoronCages</defName>
+    <label>boron cages</label>
+    <description>The dangerous half of boron: a line that makes decaborane out of boron glass, chlorine and hydrogen, and a reactor that closes it into carborane, the cage that neutroamine is built on.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2600</baseCost>
+    <researchViewX>13</researchViewX>
+    <researchViewY>4.4</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_BoronRefining</li>
     </prerequisites>
     <modExtensions>
       <li Class="Phobos.Framework.Research.ResearchReplacesExtension">

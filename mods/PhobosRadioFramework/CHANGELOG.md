@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.636.1] - 2027-01-01 - Draft
+
+A field for D'thorga Chemistry 0.51.0's new research: toward slice fc-s21 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Boron cages can be shared in joint research**, in the same field as D'thorga Chemistry's other projects.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.636.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1065.0. Letters, friends and callsigns follow somebody's mind into a new body: this mod's part of slice sv-s2.3 (docs/development/other-mods/altered-carbon-plans.md, step 11), on the owner's cards of 28 Dec 2026. The four ways a letter explains the silence are the agent's words, for the owner to revise. No setting is added, removed or given a new default.

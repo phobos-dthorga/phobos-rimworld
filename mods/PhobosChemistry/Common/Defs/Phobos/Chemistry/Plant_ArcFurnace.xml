@@ -3,22 +3,34 @@
   <!-- The electric arc furnace (Chemistry 0.42.0, slice hm-s8.2; docs/development/machines-and-chemistry/arc-furnace-and-press.md, HM304 to HM311). A heat is 250 kg of steel: it falls
        from the basket into the hearth, the arc brings it to 1600 °C, and it is poured into water-cooled moulds and set as ten billets. The basket holds the steel that will be had from
        what is put in, so what is lost to slag and dust is gone before it is counted (ScrapRule). Its electricity is what steel takes, with what the lining lets go; sizes, wear and
-       hours are authored. A melt left without power sets in the hearth in about half a day, and is melted again from there. -->
+       hours are authored. A melt left without power sets in the hearth in about half a day, and is melted again from there.
+       It can make calcium carbide in place of steel (Chemistry 0.51.0, slice fc-s21.3; chemistry-fine-chemicals.md, FC72): lime and charcoal burnt together at 2000 °C, about 30 kg at a time. It is
+       drawn off as lumps, a simplification: a real furnace taps it molten. The steel's lining is spared that heat, since in a carbide furnace the charge's own crust stands between. -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_ArcFurnace</defName>
     <label>arc furnace</label>
-    <description>An electric arc melts steel scrap in a brick-lined hearth, and the steel is poured into water-cooled moulds as billets.</description>
+    <description>An electric arc melts steel scrap in a brick-lined hearth, and the steel is poured into water-cooled moulds as billets. It can make calcium carbide of lime and charcoal instead.</description>
     <plant>
       <substances>
         <li>PhobosMatter_Steel</li>
         <li>PhobosMatter_MoltenSteel</li>
+        <li>PhobosMatter_Quicklime</li>
+        <li>PhobosMatter_Charcoal</li>
+        <li>PhobosMatter_CalciumCarbide</li>
+        <li>PhobosMatter_CarbonMonoxide</li>
+        <li>PhobosMatter_Hydrogen</li>
       </substances>
       <reactions>
         <li>PhobosReaction_SteelMelting</li>
+        <li>PhobosReaction_CarbideMaking</li>
       </reactions>
       <vessels>
         <li><key>basket</key><label>scrap basket</label><litres>400</litres><store>true</store><room>13430</room></li>
         <li><key>billets</key><label>billet rack</label><litres>130</litres><store>true</store><room>17910</room></li>
+        <!-- Two batches of lime and of charcoal, and two of carbide. -->
+        <li><key>lime</key><label>lime bin</label><litres>40</litres><store>true</store><room>980</room></li>
+        <li><key>charcoal</key><label>charcoal bin</label><litres>130</litres><store>true</store><room>430</room></li>
+        <li><key>carbide</key><label>carbide drums</label><litres>50</litres><store>true</store><room>1000</room></li>
         <li><key>hearth</key><label>hearth</label><litres>120</litres><wallKj>15</wallKj></li>
         <li><key>mould</key><label>moulds</label><litres>45</litres><wallKj>25</wallKj></li>
       </vessels>
@@ -28,10 +40,17 @@
         <li><key>pour</key><kind>Mover</kind><from>hearth</from><to>mould</to><rating>9000</rating><working>0</working><only><li>PhobosMatter_MoltenSteel</li></only></li>
         <li><key>cooling</key><kind>Wall</kind><from>mould</from><rating>0.25</rating><working>0</working><outdoors>true</outdoors></li>
         <li><key>draw</key><kind>Mover</kind><from>mould</from><to>billets</to><rating>18000</rating><working>0</working><only><li>PhobosMatter_Steel</li></only></li>
+        <li><key>limeIn</key><kind>Mover</kind><from>lime</from><to>hearth</to><rating>2000</rating><working>0</working><only><li>PhobosMatter_Quicklime</li></only><mostMoles>464</mostMoles></li>
+        <li><key>charcoalIn</key><kind>Mover</kind><from>charcoal</from><to>hearth</to><rating>1000</rating><working>0</working><only><li>PhobosMatter_Charcoal</li></only><mostMoles>202</mostMoles></li>
+        <li><key>gasOff</key><kind>Valve</kind><from>hearth</from><rating>2000</rating></li>
+        <li><key>tap</key><kind>Mover</kind><from>hearth</from><to>mould</to><rating>2000</rating><working>0</working><only><li>PhobosMatter_CalciumCarbide</li></only></li>
+        <li><key>drawCarbide</key><kind>Mover</kind><from>mould</from><to>carbide</to><rating>2000</rating><working>0</working><only><li>PhobosMatter_CalciumCarbide</li></only></li>
         <li><key>lining</key><kind>Wall</kind><from>hearth</from><rating>0.0012</rating></li>
         <li><key>mouldWall</key><kind>Wall</kind><from>mould</from><rating>0.004</rating></li>
       </devices>
       <batch>
+        <key>steel</key>
+        <label>steel billets</label>
         <needs>
           <li><reading>charge</reading><atLeast>249.9</atLeast><waits>It waits for scrap: a heat takes 250 kg of steel.</waits></li>
           <li><reading>rack</reading><atMost>750.5</atMost><waits>It waits for somebody to take the billets away.</waits></li>
@@ -67,6 +86,49 @@
           </li>
         </steps>
       </batch>
+      <batches>
+        <li>
+          <key>carbide</key>
+          <label>calcium carbide</label>
+          <needs>
+            <li><reading>limeLeft</reading><atLeast>25.9</atLeast><waits>It waits for quicklime: a batch of carbide takes 26 kg.</waits></li>
+            <li><reading>charcoalLeft</reading><atLeast>23.4</atLeast><waits>It waits for charcoal: a batch of carbide takes about 23.5 kg.</waits></li>
+            <li><reading>carbideHeld</reading><atMost>33</atMost><waits>It waits for somebody to take the carbide away.</waits></li>
+          </needs>
+          <steps>
+            <li>
+              <key>carbideCharging</key><label>charge lime and charcoal</label><hours>0.5</hours><entered>Quicklime and charcoal go into the hearth.</entered>
+              <changes><li><at>limeIn</at><figure>Working</figure><set>1</set></li><li><at>charcoalIn</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>unburnt</reading><atLeast>25.5</atLeast></li></until>
+              <spares><li>lining</li></spares>
+            </li>
+            <li>
+              <key>carbideBurning</key><label>burn carbide</label><entered>The arc bites into lime and charcoal, and the hearth goes white.</entered>
+              <changes><li><at>arc</at><figure>Working</figure><set>1</set></li><li><at>arc</at><figure>SetCelsius</figure><set>2050</set></li></changes>
+              <until><li><reading>unburnt</reading><atMost>0.3</atMost></li></until>
+              <spares><li>lining</li></spares>
+            </li>
+            <li>
+              <key>carbideTapping</key><label>tap</label><hours>0.5</hours><entered>The furnace is tapped, and the carbide runs into the moulds.</entered>
+              <changes><li><at>tap</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>carbideHot</reading><atMost>0.3</atMost></li></until>
+              <spares><li>lining</li></spares>
+            </li>
+            <li>
+              <key>carbideSetting</key><label>cool the carbide</label><entered>The carbide cools in the moulds, well away from any water.</entered>
+              <changes><li><at>cooling</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>mould</reading><atMost>60</atMost></li></until>
+              <spares><li>lining</li></spares>
+            </li>
+            <li>
+              <key>carbideDrawing</key><label>break and draw</label><hours>0.5</hours><entered>The carbide is broken up and shut in its drums.</entered>
+              <changes><li><at>drawCarbide</at><figure>Working</figure><set>1</set></li><li><at>cooling</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>setting</reading><atMost>0.3</atMost></li></until>
+              <spares><li>lining</li></spares>
+            </li>
+          </steps>
+        </li>
+      </batches>
       <parts>
         <li>
           <key>electrodes</key><label>electrodes</label><description>Three rods of graphite, eaten by the arc they carry. They melt steel as well on the last day as on the first, and then there is nothing left to strike.</description>
@@ -95,6 +157,13 @@
           </options>
           <easesTo><li>hold</li><li>off</li></easesTo>
         </li>
+        <li>
+          <key>makes</key><label>makes</label><description>What the next batch is. One under way is finished first.</description><start>steel</start>
+          <options>
+            <li><key>steel</key><label>steel</label><batch>steel</batch></li>
+            <li><key>carbide</key><label>calcium carbide</label><batch>carbide</batch></li>
+          </options>
+        </li>
       </controls>
       <readings>
         <li><key>step</key><label>heat</label><kind>Step</kind></li>
@@ -107,8 +176,13 @@
         <li><key>molten</key><label>molten steel</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_MoltenSteel</substance><least>0</least><most>260</most></li>
         <li><key>arc</key><label>arc</label><kind>Kilowatts</kind><device>arc</device><decimals>1</decimals><least>0</least><most>30</most></li>
         <li><key>mould</key><label>moulds</label><kind>Celsius</kind><vessel>mould</vessel><least>0</least><most>1700</most></li>
-        <li><key>setting</key><label>steel in the moulds</label><kind>Kilograms</kind><vessel>mould</vessel><least>0</least><most>260</most></li>
+        <li><key>setting</key><label>in the moulds</label><kind>Kilograms</kind><vessel>mould</vessel><least>0</least><most>260</most></li>
         <li><key>rack</key><label>billets on the rack</label><kind>Kilograms</kind><vessel>billets</vessel><substance>PhobosMatter_Steel</substance><least>0</least><most>1000</most></li>
+        <li><key>unburnt</key><label>lime still to burn</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_Quicklime</substance><least>0</least><most>27</most></li>
+        <li><key>carbideHot</key><label>carbide in the hearth</label><kind>Kilograms</kind><vessel>hearth</vessel><substance>PhobosMatter_CalciumCarbide</substance><least>0</least><most>31</most></li>
+        <li><key>limeLeft</key><label>quicklime left</label><kind>Kilograms</kind><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><least>0</least><most>55</most></li>
+        <li><key>charcoalLeft</key><label>charcoal left</label><kind>Kilograms</kind><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><least>0</least><most>50</most></li>
+        <li><key>carbideHeld</key><label>carbide in the drums</label><kind>Kilograms</kind><vessel>carbide</vessel><substance>PhobosMatter_CalciumCarbide</substance><least>0</least><most>64</most></li>
       </readings>
     </plant>
     <!-- Places are pixels of the painting, from its top left. The hearth is round and these boxes are not: their corners lie under the lining. -->
@@ -173,6 +247,9 @@
     <!-- Its rack gives whole billets of 25 kg; its scrap comes by its own intake (CompProperties_PhobosScrapIntake), which takes any steel thing. -->
     <hatches>
       <li><vessel>billets</vessel><substance>PhobosMatter_Steel</substance><gives>true</gives><load>10</load><goods><li><thing>PhobosSteelBillet</thing></li></goods></li>
+      <li><vessel>lime</vessel><substance>PhobosMatter_Quicklime</substance><control>makes</control><option>carbide</option><sound>PhobosChemistry_KilnCharge</sound><goods><li><thing>PhobosQuicklime</thing></li></goods></li>
+      <li><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><control>makes</control><option>carbide</option><sound>PhobosChemistry_KilnCharge</sound><goods><li><thing>PhobosCharcoal</thing></li></goods></li>
+      <li><vessel>carbide</vessel><substance>PhobosMatter_CalciumCarbide</substance><gives>true</gives><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosCalciumCarbide</thing></li></goods></li>
     </hatches>
     <services>
       <li>

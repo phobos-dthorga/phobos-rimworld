@@ -118,6 +118,9 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
         out += ['--centre', f'{about[0]},{about[1]}']
     if pick in map(str, (entry.get('art_plan') or {}).get('ai_off', [])):
         out.append('--ai-off')
+    # A pale or polished thing on white (the boron line's machines, 1 Jan 2027): its outline says where it ends, not how bright it is.
+    if (entry.get('art_plan') or {}).get('gaps') == 'outlined':
+        out.append('--outlined')
     # A picture whose lattice and wires enclose white the background AI leaves (the first VLF station, 17 Dec 2026) names its tries in all_white.
     if pick in map(str, (entry.get('art_plan') or {}).get('all_white', [])):
         out.append('--all-white')

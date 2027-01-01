@@ -1,0 +1,38 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/CageReactor.png",
+  "source": "assets/phobos-chemistry/generated/cage-reactor-cutaway/cage-reactor-cutaway-1.png",
+  "source_sha256": "bbd419159ee8a46daea28597683e766fdbf8a2b9120f5749d0f294086b160dcb",
+  "target_sha256": "157d74d5f8940831bb0b0e6845ff17cd60bfaef6162723299a02900a249cad14",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.0898,
+      0.4531,
+      0.1758,
+      0.2373
+    ],
+    [
+      0.0898,
+      0.7305,
+      0.1758,
+      0.0977
+    ],
+    [
+      0.5182,
+      0.3369,
+      0.2826,
+      0.4688
+    ],
+    [
+      0.8548,
+      0.8057,
+      0.0924,
+      0.0781
+    ]
+  ],
+  "date": "2027-01-01T17:25:57",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

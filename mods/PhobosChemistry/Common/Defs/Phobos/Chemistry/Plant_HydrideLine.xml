@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The hydride line (Chemistry 0.51.0, slice fc-s21.2; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67 and FC73), the boron line's third machine: chlorine and
+       charcoal take boron out of its glass as a gas, an electric discharge puts hydrogen where the chlorine was, and a hot cooker gathers what comes of it into decaborane. The chlorine all
+       comes out again as hydrochloric acid, so it is the line's second product and not its waste. A batch is 6 kg of glass and about 18 kg of chlorine, for 2 kg of decaborane and 59 kg of acid.
+       Sizes, times, wear and what the discharge takes are authored; the rest follows from the substances. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_HydrideLine</defName>
+    <label>hydride line</label>
+    <description>Chlorine carries boron out of its glass, an electric discharge gives it hydrogen instead, and a hot pot gathers it into decaborane. The chlorine leaves as hydrochloric acid.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_Hydrogen</li>
+        <li>PhobosMatter_Chlorine</li>
+        <li>PhobosMatter_HydrogenChloride</li>
+        <li>PhobosMatter_Charcoal</li>
+        <li>PhobosMatter_CarbonMonoxide</li>
+        <li>PhobosMatter_BoronGlass</li>
+        <li>PhobosMatter_BoronTrichloride</li>
+        <li>PhobosMatter_Diborane</li>
+        <li>PhobosMatter_Decaborane</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_BoronChlorinating</li>
+        <li>PhobosReaction_HydrideSparking</li>
+        <li>PhobosReaction_HydrideCooking</li>
+      </reactions>
+      <vessels>
+        <!-- 18 kg of glass, 13 kg of charcoal, 28 kg of chlorine, 54 kg of water, 120 kg of acid, 8 kg of decaborane. -->
+        <li><key>glass</key><label>glass hopper</label><litres>20</litres><store>true</store><room>260</room></li>
+        <li><key>charcoal</key><label>charcoal hopper</label><litres>40</litres><store>true</store><room>115</room></li>
+        <li>
+          <key>chlorine</key><label>chlorine bottle</label><litres>25</litres><store>true</store><room>400</room>
+          <!-- As the cell hall's receiver: it leaks by blows, and by worn seals. It is a poison and feeds no fire. -->
+          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><seals>seals</seals><sealsBelow>0.4</sealsBelow><sealsPerHour>0.1</sealsPerHour><feeds><li>PhobosMatter_Hydrogen</li></feeds></breach>
+        </li>
+        <li><key>hydrogen</key><label>hydrogen inlet</label><litres>300</litres><store>true</store><room>100</room><fullBar>8</fullBar></li>
+        <li><key>water</key><label>water tank</label><litres>60</litres><store>true</store><room>3000</room></li>
+        <li><key>acid</key><label>acid tank</label><litres>110</litres><store>true</store><room>5600</room></li>
+        <li>
+          <key>hydride</key><label>decaborane bin</label><litres>10</litres><store>true</store><room>68</room>
+          <!-- Holed, it smokes out a poison that any flame near it feeds on. -->
+          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><fireKilograms>4</fireKilograms><fireRadius>3</fireRadius><fireMost>6</fireMost><fireGrowthPerTonne>200</fireGrowthPerTonne></breach>
+        </li>
+        <li><key>furnace</key><label>chlorine furnace</label><litres>40</litres><wallKj>40</wallKj></li>
+        <li><key>spark</key><label>discharge tubes</label><litres>60</litres><wallKj>20</wallKj></li>
+        <li><key>cooker</key><label>cooker</label><litres>80</litres><wallKj>30</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>glassIn</key><kind>Mover</kind><from>glass</from><to>furnace</to><rating>400</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_BoronGlass</li></only><mostMoles>86.2</mostMoles></li>
+        <li><key>charcoalIn</key><kind>Mover</kind><from>charcoal</from><to>furnace</to><rating>200</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_Charcoal</li></only><mostMoles>37.5</mostMoles></li>
+        <li><key>furnaceHeat</key><kind>Heater</kind><to>furnace</to><rating>3</rating><working>0</working><setCelsius>850</setCelsius></li>
+        <li><key>chlorineIn</key><kind>Mover</kind><from>chlorine</from><to>furnace</to><rating>22</rating><working>0</working><only><li>PhobosMatter_Chlorine</li></only><mostMoles>3</mostMoles></li>
+        <!-- A cold trap between the two holds the boron's gas back from the smoke: it goes on, and the rest goes up the stack. -->
+        <li><key>gasOn</key><kind>Mover</kind><from>furnace</from><to>spark</to><rating>120</rating><working>0</working><only><li>PhobosMatter_BoronTrichloride</li></only></li>
+        <li><key>smokeOut</key><kind>Mover</kind><from>furnace</from><rating>300</rating><working>0</working><only><li>PhobosMatter_CarbonMonoxide</li><li>PhobosMatter_Hydrogen</li></only></li>
+        <li><key>hydrogenIn</key><kind>Mover</kind><from>hydrogen</from><to>spark</to><rating>90</rating><working>0</working><only><li>PhobosMatter_Hydrogen</li></only><mostMoles>6</mostMoles></li>
+        <li>
+          <key>discharge</key><kind>Cell</kind><from>spark</from><rating>4</rating><working>0</working><reaction>PhobosReaction_HydrideSparking</reaction><kilowattHoursPerMole>0.5</kilowattHoursPerMole>
+          <outlets><li><substance>PhobosMatter_HydrogenChloride</substance><vessel>acid</vessel></li></outlets>
+        </li>
+        <li><key>waterIn</key><kind>Mover</kind><from>water</from><to>acid</to><rating>206.5</rating><working>0</working><only><li>PhobosMatter_Water</li></only><pacedBy>discharge</pacedBy></li>
+        <li><key>tubeCooler</key><kind>Wall</kind><from>spark</from><rating>0.15</rating><setCelsius>50</setCelsius></li>
+        <li><key>hydrideOn</key><kind>Mover</kind><from>spark</from><to>cooker</to><rating>60</rating><working>0</working><only><li>PhobosMatter_Diborane</li></only></li>
+        <li><key>cookerHeat</key><kind>Heater</kind><to>cooker</to><rating>1</rating><working>0</working><setCelsius>190</setCelsius></li>
+        <li><key>hydrogenOff</key><kind>Mover</kind><from>cooker</from><rating>120</rating><working>0</working><only><li>PhobosMatter_Hydrogen</li></only></li>
+        <li><key>cookerCooler</key><kind>Wall</kind><from>cooker</from><rating>0.05</rating><working>0</working></li>
+        <li><key>draw</key><kind>Mover</kind><from>cooker</from><to>hydride</to><rating>120</rating><working>0</working><only><li>PhobosMatter_Decaborane</li></only></li>
+        <li><key>furnaceWall</key><kind>Wall</kind><from>furnace</from><rating>0.0008</rating></li>
+        <li><key>tubeWall</key><kind>Wall</kind><from>spark</from><rating>0.004</rating></li>
+        <li><key>cookerWall</key><kind>Wall</kind><from>cooker</from><rating>0.0015</rating></li>
+      </devices>
+      <batch>
+        <needs>
+          <li><reading>glassLeft</reading><atLeast>5.99</atLeast><waits>It waits for boron glass: a batch takes 6 kg.</waits></li>
+          <li><reading>charcoalLeft</reading><atLeast>4.35</atLeast><waits>It waits for charcoal: a batch takes about 4.5 kg.</waits></li>
+          <li><reading>chlorineLeft</reading><atLeast>18.6</atLeast><waits>It waits for chlorine: a batch takes about 18.5 kg.</waits></li>
+          <li><reading>acidHeld</reading><atMost>60</atMost><waits>It waits for somebody to empty the acid tank.</waits></li>
+          <li><reading>hydrideHeld</reading><atMost>6.1</atMost><waits>It waits for somebody to empty the decaborane bin.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>filling</key><label>charge</label><hours>0.5</hours><entered>Boron glass and charcoal go into the hydride line's furnace.</entered>
+            <changes><li><at>glassIn</at><figure>Working</figure><set>1</set></li><li><at>charcoalIn</at><figure>Working</figure><set>1</set></li><li><at>furnaceHeat</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>unchlorinated</reading><atLeast>5.9</atLeast></li></until>
+          </li>
+          <li>
+            <key>gassing</key><label>make the gas</label><hours>1</hours><entered>Chlorine goes over the red-hot glass, and the discharge tubes begin to hum.</entered>
+            <changes><li><at>furnaceHeat</at><figure>Working</figure><set>1</set></li><li><at>chlorineIn</at><figure>Working</figure><set>1</set></li><li><at>gasOn</at><figure>Working</figure><set>1</set></li><li><at>smokeOut</at><figure>Working</figure><set>1</set></li><li><at>hydrogenIn</at><figure>Working</figure><set>1</set></li><li><at>discharge</at><figure>Working</figure><set>1</set></li><li><at>waterIn</at><figure>Working</figure><set>1</set></li><li><at>hydrideOn</at><figure>Working</figure><set>1</set></li><li><at>cookerHeat</at><figure>Working</figure><set>1</set></li><li><at>hydrogenOff</at><figure>Working</figure><set>1</set></li></changes>
+            <needs>
+              <li><reading>hydrogen</reading><atLeast>0.05</atLeast><waits>It waits for hydrogen.</waits></li>
+              <li><reading>waterLeft</reading><atLeast>0.5</atLeast><waits>It waits for water.</waits></li>
+            </needs>
+            <until><li><reading>unchlorinated</reading><atMost>0.02</atMost></li><li><reading>boronGas</reading><atMost>0.1</atMost></li></until>
+          </li>
+          <li>
+            <key>cooking</key><label>cook</label><hours>2</hours><entered>The last of the gas is in the cooker, and gathers into decaborane.</entered>
+            <changes><li><at>hydrideOn</at><figure>Working</figure><set>1</set></li><li><at>cookerHeat</at><figure>Working</figure><set>1</set></li><li><at>hydrogenOff</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>hydrideGas</reading><atMost>0.03</atMost></li></until>
+          </li>
+          <li>
+            <key>cooling</key><label>cool</label><entered>The cooker cools, so that it can be opened.</entered>
+            <changes><li><at>cookerCooler</at><figure>Working</figure><set>1</set></li><li><at>hydrogenOff</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>cooker</reading><atMost>50</atMost></li></until>
+          </li>
+          <li>
+            <key>drawing</key><label>draw</label><hours>0.5</hours><entered>Decaborane is drawn from the cooker under its own hood.</entered>
+            <changes><li><at>draw</at><figure>Working</figure><set>1</set></li><li><at>cookerCooler</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>made</reading><atMost>0.03</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <parts>
+        <li>
+          <key>seals</key><label>chlorine seals</label><description>Lead and wax round every joint that chlorine goes by. Worn through, they let it into the room.</description>
+          <wear><perDay>0.03</perDay><device>chlorineIn</device></wear>
+        </li>
+        <li>
+          <key>plates</key><label>discharge plates</label><description>Glass and aluminium, with the discharge between them. Crusted over, they make less gas in a day, and the furnace is fed less to match.</description>
+          <wear><perDay>0.04</perDay><device>discharge</device></wear>
+          <does><li><at>discharge</at><figure>Working</figure><failed>0.15</failed></li><li><at>chlorineIn</at><figure>Working</figure><failed>0.15</failed></li></does>
+        </li>
+        <li>
+          <key>retort</key><label>furnace pot</label><description>Graphite, in chlorine, at a red heat. As it is eaten, more of its heat is lost.</description>
+          <wear><perDay>0.03</perDay><device>chlorineIn</device></wear>
+          <does><li><at>furnaceWall</at><figure>Rating</figure><failed>5</failed></li></does>
+        </li>
+        <li>
+          <key>pumps</key><label>gas pumps</label><description>Carry every gas in the line from one vessel to the next, and the water to the acid. Worn, they carry less hydrogen.</description>
+          <wear><perDay>0.025</perDay><device>hydrogenIn</device></wear>
+          <does><li><at>hydrogenIn</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Batches follow one another while there is everything for them. Off holds a batch where it stands.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>last</key><label>last batch</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>batch</label><kind>Step</kind></li>
+        <li><key>furnace</key><label>chlorine furnace</label><kind>Celsius</kind><vessel>furnace</vessel><least>0</least><most>900</most></li>
+        <li><key>cooker</key><label>cooker</label><kind>Celsius</kind><vessel>cooker</vessel><least>0</least><most>220</most></li>
+        <li><key>cookerBar</key><label>cooker pressure</label><kind>Bar</kind><vessel>cooker</vessel><decimals>1</decimals><least>0</least><most>20</most></li>
+        <li><key>discharge</key><label>discharge</label><kind>Kilowatts</kind><device>discharge</device><decimals>1</decimals><least>0</least><most>5</most></li>
+        <li><key>unchlorinated</key><label>glass still to go</label><kind>Kilograms</kind><vessel>furnace</vessel><substance>PhobosMatter_BoronGlass</substance><decimals>1</decimals><least>0</least><most>7</most></li>
+        <li><key>boronGas</key><label>boron gas in the tubes</label><kind>Kilograms</kind><vessel>spark</vessel><substance>PhobosMatter_BoronTrichloride</substance><decimals>1</decimals><least>0</least><most>5</most></li>
+        <li><key>hydrideGas</key><label>hydride still to cook</label><kind>Kilograms</kind><vessel>cooker</vessel><substance>PhobosMatter_Diborane</substance><decimals>2</decimals><least>0</least><most>2</most></li>
+        <li><key>made</key><label>decaborane in the cooker</label><kind>Kilograms</kind><vessel>cooker</vessel><substance>PhobosMatter_Decaborane</substance><decimals>1</decimals><least>0</least><most>3</most></li>
+        <li>
+          <key>glassLeft</key><label>boron glass left</label><kind>Kilograms</kind><vessel>glass</vessel><substance>PhobosMatter_BoronGlass</substance><decimals>1</decimals><least>0</least><most>18</most>
+          <stages><li><to>5.99</to><label>less than a batch</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>charcoalLeft</key><label>charcoal left</label><kind>Kilograms</kind><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><decimals>1</decimals><least>0</least><most>14</most></li>
+        <li><key>chlorineLeft</key><label>chlorine left</label><kind>Kilograms</kind><vessel>chlorine</vessel><substance>PhobosMatter_Chlorine</substance><decimals>1</decimals><least>0</least><most>29</most></li>
+        <li><key>hydrogen</key><label>hydrogen at hand</label><kind>Bar</kind><vessel>hydrogen</vessel><decimals>1</decimals><least>0</least><most>8</most></li>
+        <li><key>waterLeft</key><label>water left</label><kind>Kilograms</kind><vessel>water</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>54</most></li>
+        <li><key>acidHeld</key><label>hydrochloric acid in the tank</label><kind>Kilograms</kind><vessel>acid</vessel><least>0</least><most>122</most></li>
+        <li><key>hydrideHeld</key><label>decaborane in the bin</label><kind>Kilograms</kind><vessel>hydride</vessel><substance>PhobosMatter_Decaborane</substance><decimals>1</decimals><least>0</least><most>8.3</most></li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/HydrideLine</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>glass</vessel><box><x>128</x><y>48</y><w>128</w><h>128</h></box></li>
+        <li><kind>Lumps</kind><vessel>glass</vessel><device>glassIn</device><box><x>132</x><y>54</y><w>120</w><h>120</h></box></li>
+        <li><kind>Space</kind><vessel>charcoal</vessel><box><x>290</x><y>48</y><w>128</w><h>128</h></box></li>
+        <li><kind>Lumps</kind><vessel>charcoal</vessel><device>charcoalIn</device><box><x>294</x><y>54</y><w>120</w><h>120</h></box></li>
+        <li><kind>Space</kind><vessel>furnace</vessel><box><x>194</x><y>400</y><w>250</w><h>412</h></box></li>
+        <li><kind>Lumps</kind><vessel>furnace</vessel><device>chlorineIn</device><fullMoles>140</fullMoles><box><x>204</x><y>640</y><w>230</w><h>162</h></box></li>
+        <li><kind>Smoke</kind><device>gasOn</device><substance>PhobosMatter_Chlorine</substance><box><x>204</x><y>410</y><w>230</w><h>250</h></box></li>
+        <li><kind>Cracks</kind><part>retort</part><vessel>furnace</vessel><over>true</over><box><x>168</x><y>480</y><w>34</w><h>220</h></box></li>
+        <li><kind>Cracks</kind><part>retort</part><vessel>furnace</vessel><over>true</over><box><x>438</x><y>480</y><w>34</w><h>220</h></box></li>
+        <li><kind>Space</kind><vessel>spark</vessel><box><x>630</x><y>152</y><w>472</w><h>154</h></box></li>
+        <li><kind>Smoke</kind><device>discharge</device><substance>PhobosMatter_BoronTrichloride</substance><box><x>640</x><y>158</y><w>450</w><h>140</h></box></li>
+        <li><kind>Flow</kind><device>discharge</device>
+          <path><li><x>790</x><y>229</y></li><li><x>942</x><y>229</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>discharge</device>
+          <path><li><x>790</x><y>214</y></li><li><x>866</x><y>200</y></li><li><x>942</x><y>216</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>discharge</device>
+          <path><li><x>790</x><y>244</y></li><li><x>866</x><y>258</y></li><li><x>942</x><y>242</y></li></path>
+        </li>
+        <li><kind>Space</kind><vessel>cooker</vessel><box><x>1196</x><y>466</y><w>236</w><h>370</h></box></li>
+        <li><kind>Liquid</kind><vessel>cooker</vessel><reaction>PhobosReaction_HydrideCooking</reaction><fullMoles>60</fullMoles><box><x>1204</x><y>640</y><w>220</w><h>190</h></box></li>
+        <li><kind>Lumps</kind><vessel>cooker</vessel><device>draw</device><fullMoles>40</fullMoles><box><x>1204</x><y>700</y><w>220</w><h>130</h></box></li>
+        <li><kind>Smoke</kind><device>cookerHeat</device><substance>PhobosMatter_Diborane</substance><box><x>1204</x><y>474</y><w>220</w><h>200</h></box></li>
+        <li><kind>Flow</kind><device>chlorineIn</device><substance>PhobosMatter_Chlorine</substance><over>true</over>
+          <path><li><x>0</x><y>823</y></li><li><x>160</x><y>823</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>gasOn</device><substance>PhobosMatter_BoronTrichloride</substance><over>true</over>
+          <path><li><x>426</x><y>300</y></li><li><x>432</x><y>232</y></li><li><x>520</x><y>229</y></li><li><x>600</x><y>229</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>hydrideOn</device><substance>PhobosMatter_Diborane</substance><over>true</over>
+          <path><li><x>1240</x><y>229</y></li><li><x>1306</x><y>236</y></li><li><x>1318</x><y>385</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>hydrogenOff</device><substance>PhobosMatter_Hydrogen</substance><over>true</over>
+          <path><li><x>1130</x><y>532</y></li><li><x>570</x><y>532</y></li><li><x>536</x><y>560</y></li><li><x>530</x><y>780</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>330</x><y>900</y></at><reading>furnace</reading></li>
+        <li><at><x>866</x><y>350</y></at><reading>discharge</reading></li>
+        <li><at><x>1318</x><y>960</y></at><reading>cooker</reading></li>
+        <li><at><x>200</x><y>20</y></at><reading>glassLeft</reading></li>
+        <li><at><x>130</x><y>930</y></at><reading>chlorineLeft</reading></li>
+        <li><at><x>866</x><y>420</y></at><part>plates</part></li>
+        <li><at><x>70</x><y>740</y></at><part>seals</part></li>
+        <li><at><x>560</x><y>960</y></at><part>retort</part></li>
+        <li><at><x>840</x><y>960</y></at><part>pumps</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>furnace</vessel><label>chlorine furnace</label></li>
+        <li><vessel>spark</vessel><label>discharge tubes</label></li>
+        <li><vessel>cooker</vessel><label>cooker</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>512</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Heap</kind><vessel>glass</vessel><picture>Phobos/Chemistry/Things/HydrideLine_Glass</picture><box><x>54</x><y>372</y><w>61</w><h>73</h></box></li>
+        <li><kind>Heap</kind><vessel>charcoal</vessel><picture>Phobos/Chemistry/Things/HydrideLine_Charcoal</picture><box><x>140</x><y>372</y><w>61</w><h>73</h></box></li>
+        <li><kind>Glow</kind><vessel>furnace</vessel><box><x>142</x><y>146</y><w>56</w><h>56</h></box></li>
+        <li><kind>Glow</kind><device>discharge</device><colour>(206, 130, 226)</colour><box><x>398</x><y>122</y><w>48</w><h>116</h></box></li>
+        <li><kind>Steam</kind><device>smokeOut</device><puffs>40</puffs><riseMetres>2</riseMetres><box><x>290</x><y>98</y><w>28</w><h>28</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the urea works' pumps. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>discharge</li><li>chlorineIn</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <ports>
+      <li><vessel>chlorine</vessel><gas>PhobosGas_Chlorine</gas><role>Takes</role></li>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role></li>
+    </ports>
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>120</kilogramsPerDay></li>
+    </wells>
+    <hatches>
+      <li><vessel>glass</vessel><substance>PhobosMatter_BoronGlass</substance><sound>PhobosChemistry_KilnCharge</sound><goods><li><thing>PhobosBoronGlass</thing></li></goods></li>
+      <li><vessel>charcoal</vessel><substance>PhobosMatter_Charcoal</substance><sound>PhobosChemistry_KilnCharge</sound><goods><li><thing>PhobosCharcoal</thing></li></goods></li>
+      <li><vessel>chlorine</vessel><substance>PhobosMatter_Chlorine</substance><goods><li><thing>PhobosChlorine</thing></li></goods></li>
+      <li><vessel>hydride</vessel><substance>PhobosMatter_Decaborane</substance><gives>true</gives><goods><li><thing>PhobosDecaborane</thing></li></goods></li>
+      <li>
+        <vessel>acid</vessel><substance>PhobosMatter_HydrogenChloride</substance><with><li>PhobosMatter_Water</li></with><gives>true</gives><load>20</load>
+        <goods>
+          <li>
+            <thing>PhobosHydrochloricAcid</thing>
+            <mixture>
+              <li><substance>PhobosMatter_HydrogenChloride</substance><share>0.32</share></li>
+              <li><substance>PhobosMatter_Water</substance><share>0.68</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>seals</part><costList><Steel>10</Steel><PhobosPlasticFilm>5</PhobosPlasticFilm></costList><work>1200</work><constructionSkill>7</constructionSkill><coolVessel>furnace</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>plates</part><costList><Steel>20</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>7</constructionSkill>
+      </li>
+      <li>
+        <part>retort</part><costList><PhobosCharcoal>30</PhobosCharcoal><Steel>10</Steel></costList><work>1500</work><constructionSkill>6</constructionSkill><coolVessel>furnace</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>pumps</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1500</work><constructionSkill>6</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

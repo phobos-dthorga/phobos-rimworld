@@ -272,6 +272,11 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
 - **A save holds the step's key.** What the vessels hold stays, so a step that is gone loses nothing, and the next batch begins on top of it: let your first
   step's `until` be a level, never an amount added.
 
+- **Several kinds of batch** (Framework 0.1067.0): write `<batches>`, each with a `key`, a `label`, its `needs` and `steps`, in place of `<batch>`. An option with
+  `<batch>key</batch>` chooses the next; the arc furnace makes steel or carbide so. Step keys must differ across all of them.
+- **`<spares><li>lining</li></spares>`** on a step keeps the heat wear of those parts out of it.
+- **A hot vessel needs a measuring box**: a small store filled first, or it takes more of its charge as it turns it.
+
 **Loaded by bills, smoky, or a stack**: [Stacks and bone works](stacks-and-bone-works.md).
 
 ## Heat mains

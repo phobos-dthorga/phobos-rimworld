@@ -113,6 +113,7 @@ Since Framework 0.1053.0, for a machine that is tapped by hand and never let out
 | A plant's `care` | `hands` | Basic work does it, wholly and with no skill. It needs all its own words: `keep`, `keepTip`, `tip`, `longLeft`, `done`, `report` |
 | The same | `hotVessel`, `hotAbove`, `askBelowOff` | Only while that vessel is this hot, and sooner once the plant is shut off |
 | A map `Glow` | `device` | It glows only while that device works |
+| The same, with no `vessel` | `colour` | A light no heat makes, as bright as its `device` works: a discharge tube |
 | A plant's `easesTo` | a last option that `rests` | A machine that saves the batteries by standing hot, where going off would spoil it |
 
 **`CompProperties_PhobosFurnaceHearth`** (`Phobos.Framework.Plants.`), beside the plant's comp, watches the hearth: `hearth` and `lining` are the vessel and the part, `irons` and

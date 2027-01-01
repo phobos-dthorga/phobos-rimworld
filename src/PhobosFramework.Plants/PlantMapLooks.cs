@@ -115,7 +115,7 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
                     Plane(PlantPictures.Of(ScenePicture.Frost), Middle(look.box, FrostOver), Size(look.box), Angle, Faded(Ice, shown));
                     break;
                 case MapLookKind.Glow when shown > 0f:
-                    Glow(look, shown, run.VesselOf(look.vessel).Kelvin, i);
+                    Glow(look, shown, look.Cold ? Own(look) : PlantScene.HotColour(run.VesselOf(look.vessel).Kelvin), i);
                     break;
                 case MapLookKind.Fan:
                     float turn = shown > 0f ? fans[i]!.Spin(comp.parent, 0f, FanTurns * (0.3f + 0.7f * shown)) : fans[i]!.Rest(0f);
@@ -188,9 +188,8 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turned, new Vector3(size.x, 1f, size.y)), SolidColorMaterials.SimpleSolidColorMaterial(colour), 0);
 
     /// <summary>The heat itself in the opening, seen by day too, and its light on what is round it, over the night's darkness.</summary>
-    void Glow(MapLook look, float glow, double kelvin, int seed)
+    void Glow(MapLook look, float glow, SceneColour hot, int seed)
     {
-        SceneColour hot = PlantScene.HotColour(kelvin);
         float flicker = 1f - Flicker * Mathf.PerlinNoise(Find.TickManager.TicksGame * 0.035f, comp.parent.thingIDNumber % 997 + seed * 7.3f);
         float strength = Mathf.Sqrt(glow) * flicker;
         Vector2 size = Size(look.box);
@@ -229,6 +228,11 @@ public sealed class PlantMapLooks : IFxSource, IPhobosPlume
     }
 
     static Color Colour(SceneColour own, float alpha) => new((float)own.R, (float)own.G, (float)own.B, Mathf.Clamp01(alpha));
+    static SceneColour Own(MapLook look)
+    {
+        Color own = ParseHelper.FromString<Color>(look.colour);
+        return new SceneColour(own.r, own.g, own.b);
+    }
     static Color Faded(Color own, float by) => new(own.r, own.g, own.b, own.a * by);
 
     Vector2 Size(ViewBox box) => new((float)box.w * pixel.x, (float)box.h * pixel.y);

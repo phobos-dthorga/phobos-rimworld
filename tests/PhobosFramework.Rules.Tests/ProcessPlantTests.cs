@@ -90,6 +90,16 @@ static class Chem
         new("HydrogenChloride", "HCl", MatterPhase.Liquid, -167.08, 56.60, 1.7, new HeatRange(200, 1200, 75)),
         new("Bleach", "NaOCl", MatterPhase.Liquid, -240.34 - 107.1, 100, 1.6, new HeatRange(200, 1200, 75)),
         new("Mercury", "Hg", MatterPhase.Liquid, 0, 75.90, 13.53, new HeatRange(200, 1200, 28)),
+        // The boron line (Chemistry 0.51.0): CODATA's and NIST-JANAF's figures, the carbide's from the CRC Handbook; the heats of decaborane and carbide are held level.
+        new("BoronGlass", "B2O3", MatterPhase.Solid, -1273.5, 53.97, 1.8, new HeatRange(298, 723, 5.431501, 272.5617, -252.4956, 97.65540, -0.377274),
+            new HeatRange(723, 3000, 111.5690, 23.17410, -10.32210, 1.533191, 3.539531)),
+        new("BoronTrichloride", "BCl3", MatterPhase.Gas, -402.96, 290.17, 0, new HeatRange(298, 700, 35.28970, 137.5072, -157.7067, 66.77204, -0.146399),
+            new HeatRange(700, 6000, 82.15702, 0.644587, -0.146435, 0.011063, -2.805340)),
+        new("Diborane", "B2H6", MatterPhase.Gas, 41.00, 233.17, 0, new HeatRange(298, 1200, -12.42167, 267.6112, -152.2612, 33.15879, 0.300489)),
+        new("Decaborane", "B10H14", MatterPhase.Solid, -28.87, 176.57, 0.94, new HeatRange(250, 1000, 300)),
+        new("CalciumCarbide", "CaC2", MatterPhase.Solid, -59.8, 70.0, 2.22, new HeatRange(250, 2600, 62.7)),
+        new("Acetylene", "C2H2", MatterPhase.Gas, 226.73, 200.93, 0, new HeatRange(298, 1100, 40.68697, 40.73279, -16.17840, 3.669741, -0.658411)),
+        new("SlakedLime", "Ca(OH)2", MatterPhase.Solid, -986.09, 83.36, 2.2, new HeatRange(298, 1000, 130.8253, -82.69216, 122.7690, -50.39210, -2.513146)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

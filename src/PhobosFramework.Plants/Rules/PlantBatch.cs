@@ -9,9 +9,28 @@ namespace Phobos.Framework.Rules;
 public sealed class PlantBatch
 {
     readonly PlantRun run;
-    readonly PlantBatchSpec spec;
+    /// <summary>Every kind it makes, and how many steps come before each one's first in the step reading (Framework 0.1067.0).</summary>
+    readonly List<PlantBatchSpec> kinds;
+    readonly int[] before;
+    /// <summary>The kind under way; between batches, the kind that was last.</summary>
+    int kind;
 
-    public PlantBatch(PlantRun run, PlantBatchSpec spec) => (this.run, this.spec) = (run, spec);
+    public PlantBatch(PlantRun run, List<PlantBatchSpec> kinds)
+    {
+        (this.run, this.kinds) = (run, kinds);
+        before = new int[kinds.Count];
+        for (int k = 1; k < before.Length; k++) before[k] = before[k - 1] + kinds[k - 1].steps.Count;
+    }
+
+    /// <summary>The kind under way or, between batches, the one a control asks for next.</summary>
+    public int Kind => At > 0 ? kind : run.NextBatch;
+    PlantBatchSpec spec => kinds[Kind];
+    /// <summary>Which of all the plant's steps is under way, counted over every kind from 1, or 0 for none: how its changes are found.</summary>
+    public int StepOfAll => Step is var step and > 0 ? before[kind] + step : 0;
+    /// <summary>Where it stands over every kind's steps: what the step reading shows.</summary>
+    public double AtOfAll => At > 0 ? before[kind] + At : 0;
+    /// <summary>What is being made, or would be next, where the plant makes more than one thing; else none.</summary>
+    public string Making => kinds.Count > 1 ? spec.label : "";
 
     /// <summary>Where it stands, as <see cref="StepRule"/> counts: 0 for no batch, 2.5 half-way through the second step.</summary>
     public double At { get; private set; }
@@ -30,9 +49,16 @@ public sealed class PlantBatch
     /// <summary>Puts back what a save held: a step by its key and how far through it. A step the blueprint no longer has leaves no batch under way.</summary>
     public void Restore(string step, double share)
     {
-        int found = spec.steps.FindIndex(each => each.key == step);
-        At = found < 0 ? 0 : found + 1 + System.Math.Clamp(share, 0, StepRule.AlmostDone);
+        At = 0;
         Stands = false;
+        for (int k = 0; k < kinds.Count; k++)
+        {
+            int found = kinds[k].steps.FindIndex(each => each.key == step);
+            if (found < 0) continue;
+            kind = k;
+            At = found + 1 + System.Math.Clamp(share, 0, StepRule.AlmostDone);
+            return;
+        }
     }
 
     /// <summary>
@@ -47,6 +73,7 @@ public sealed class PlantBatch
         if (Now is not { } step)
         {
             if (run.NoMoreBatches || (Waiting = Unmet(spec.needs)) != null) return;
+            kind = run.NextBatch;
             At = 1;
             Stands = false;
             return;

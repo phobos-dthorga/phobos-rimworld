@@ -55,6 +55,48 @@
       ],
       "note": "by its trade tag LabChemicals (row FC62: a colony may buy the acid and skip the tank); our merchants by the same tag"
     },
+    "PhobosBoronGlass": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (row FC67: a colony may join the boron line anywhere); our merchants by the same tag"
+    },
+    "PhobosCarborane": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (row FC67: a colony may buy the cage and skip the whole line); our merchants by the same tag"
+    },
+    "PhobosCalciumCarbide": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (owner, 1 Jan 2027, card on acetylene: made in the arc furnace or bought); our merchants by the same tag"
+    },
+    "PhobosDecaborane": {
+      "nobody": "no trader would carry it: it burns hard and its smoke is a poison (row FC67); it cannot be sold either"
+    },
     "PhobosChemistry_BoilerBurner": {
       "sellers": [
         "Base_Outlander_Standard",

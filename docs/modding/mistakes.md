@@ -109,6 +109,7 @@ still waiting to be fixed when written up here.
 | "Tried to get relation between faction ... and itself", though you only ask about towns | The colony's own home is a `Settlement` too, with the player's faction | Ask for `Faction: { IsPlayer: false }` |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
+| Holes in the bright parts of a picture, or a hair of white round its edge | It was cut from a white background by how bright each pixel is | Cut where the dark outline ends, and take the white out of the outline's fade |
 
 ## Red errors when another mod is missing
 
@@ -1624,6 +1625,28 @@ else AskOurOwn(place.Map);
 ```
 
 **Test anything that is for towns with a second home of your own.** Ours was a patient's readings sent from home to home. Fixed in Signals and Society 0.634.0.
+
+## Polished metal cut away with its white background
+
+**What you see:** a picture painted on white comes out with holes where its metal shines, real gaps that are still white, and a hair of white all the way round it. On a dark floor it shows at once; on a white page you would never
+know.
+
+**Why:** "clear every pixel that is nearly white" cannot tell a shine from the background, as both are nearly white. It works for years on dark things, and fails on the first pale or polished one. The hair of white has a cause of its own: an
+outline fades into the background over three or four pixels, and each of those is part outline and part white. Kept whole, they make a pale line.
+
+**The fix:** two rules, neither of which asks how bright a thing is.
+
+- **A gap is ringed by the outline; a shine fades out through grey.** So a white patch is background only where nearly all of its edge has something dark within three pixels. In twelve pictures every true gap came to 0.98 or more, and we cut from 0.95.
+- **Follow the outline's fade inward for as long as it darkens, and take the white out of it.** A pixel that is half white becomes half clear, in the outline's own colour. Stop where it gets lighter again: that is the thing itself.
+
+```python
+share = (WHITE - light) / (WHITE - DARK)             # How much of this pixel is outline.
+colour = (pixel - 255 * (1 - share)) / share         # The outline's own colour, with the white taken out.
+alpha = share
+```
+
+**Look at every cut picture at its full size, on a strong colour that is not in it**, such as green. White on white, or a small picture on a grey page, hides all of this. Ours were six machines of steel and white enamel, shown to the owner with holes in them;
+the paintings themselves were whole, and only the cutting had to be done again. The cutter is `scripts/art/painted_cutaway.py`, and a request asks for these rules with `art_plan.gaps` set to `outlined`.
 
 ## Catching these before players do
 

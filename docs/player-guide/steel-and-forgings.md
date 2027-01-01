@@ -57,6 +57,11 @@ The **shell ring** is 600 steel at a machining table, or bought. The **electrode
 - **The lining thins** and lets heat out, so melts take longer. New brick is 40 cement, with the hearth cold.
 - **Its arc is the loudest thing a colony can own on the radio.** Melt while nobody listens, or build it far from your antennas.
 
+### Calcium carbide
+
+**Set Makes to calcium carbide** and the next batch burns 26 quicklime and about 23 charcoal to about 30 carbide, for the [boron line](boron-line.md). It uses
+no scrap and hardly wears the lining. Set it back to steel afterwards.
+
 ## The forging press
 
 **4 by 5, with a reheating furnace of 3 by 4 against any side of it.** The press takes 450 steel, 60 cement, 8 components and 2 feed pumps, and draws

@@ -132,8 +132,8 @@ public sealed class PlantRun
         }
         if (spec.batch != null)
         {
-            Batch = new PlantBatch(this, spec.batch);
-            steps = spec.batch.steps.ConvertAll(step => Resolve(step.changes)).ToArray();
+            Batch = new PlantBatch(this, spec.AllBatches());
+            steps = spec.AllSteps().ConvertAll(step => Resolve(step.changes)).ToArray();
         }
         if (spec.fouling is { } fouling)
         {
@@ -330,6 +330,19 @@ public sealed class PlantRun
     /// <summary>Whether a control stands at an option that goes past a step of the batch (Framework 0.1050.0).</summary>
     public bool Skips(string step) => AnyChosen(option => option.skips.Contains(step));
 
+    /// <summary>The kind of batch that begins next, as the controls stand (Framework 0.1067.0): the first, unless an option names another.</summary>
+    public int NextBatch
+    {
+        get
+        {
+            for (int c = 0; c < Chosen.Length && Spec.batches.Count > 0; c++)
+            {
+                if (OptionOf(c).batch is not ("" or null) and var wanted && Spec.batches.FindIndex(each => each.key == wanted) is var found and >= 0) return found + 1;
+            }
+            return 0;
+        }
+    }
+
     bool AnyChosen(Predicate<ControlOption> test)
     {
         for (int c = 0; c < Chosen.Length; c++)
@@ -344,7 +357,7 @@ public sealed class PlantRun
     {
         foreach (Slot slot in slots) slot.Value = slot.Base;
         // A plant shut off does nothing of its step: the option's own changes stand.
-        Change[] step = Batch is { Step: var at and > 0 } && !ShutOff ? steps[at - 1] : Array.Empty<Change>();
+        Change[] step = Batch is { StepOfAll: var at and > 0 } && !ShutOff ? steps[at - 1] : Array.Empty<Change>();
         for (int c = 0; c < controls.Length; c++) Set(controls[c][Option(c)]);
         Set(step);
         Set(fitted);
@@ -568,6 +581,7 @@ public sealed class PlantRun
 
     void Wear(double hours)
     {
+        List<string>? spared = Batch?.Now?.spares;
         for (int p = 0; p < Health.Length; p++)
         {
             WearSpec wear = Spec.parts[p].wear;
@@ -575,7 +589,7 @@ public sealed class PlantRun
             if (wearVessel[p] >= 0)
             {
                 double celsius = Plant.Vessels[wearVessel[p]].Kelvin - PlantSpec.ZeroCelsius;
-                if (!double.IsNaN(wear.hardAbove) && celsius > wear.hardAbove) lost *= Math.Pow(2, (celsius - wear.hardAbove) / wear.doublesEvery);
+                if (!double.IsNaN(wear.hardAbove) && celsius > wear.hardAbove && spared?.Contains(Spec.parts[p].key) != true) lost *= Math.Pow(2, (celsius - wear.hardAbove) / wear.doublesEvery);
                 if (wear.harmedBy != null) lost *= 1 + Settled(p) / (wear.harmedBy.amount * Plant.Vessels[wearVessel[p]].Litres);
                 if (!double.IsNaN(wear.startAbove)) lost += Start(p, celsius, wear);
             }

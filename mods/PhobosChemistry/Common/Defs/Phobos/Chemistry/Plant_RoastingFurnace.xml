@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The roasting furnace (Chemistry 0.51.0, slice fc-s21.1; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC67 and FC72), the boron line's second machine:
+       18 kg of boric acid is heated until its water has gone up the flue, and about 10 kg of boron glass runs off. Sizes, times and wear are authored; the rest follows from the substances. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_RoastingFurnace</defName>
+    <label>roasting furnace</label>
+    <description>Boric acid is heated in a brick-lined electric furnace until all its water has gone, and runs off as clear boron glass.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_BoricAcid</li>
+        <li>PhobosMatter_BoronGlass</li>
+        <li>PhobosMatter_Steam</li>
+      </substances>
+      <reactions><li>PhobosReaction_BoricRoasting</li></reactions>
+      <vessels>
+        <!-- 54 kg of boric acid, three batches; 31 kg of glass. -->
+        <li><key>acid</key><label>boric acid hopper</label><litres>70</litres><store>true</store><room>890</room></li>
+        <li><key>glass</key><label>glass tray</label><litres>40</litres><store>true</store><room>445</room></li>
+        <!-- One batch is measured out here first: tipped straight from the hopper, a hot furnace would go on taking acid as it turned it. -->
+        <li><key>scoop</key><label>measuring box</label><litres>20</litres><store>true</store><room>291.1</room></li>
+        <li><key>furnace</key><label>furnace</label><litres>60</litres><wallKj>45</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>measure</key><kind>Mover</kind><from>acid</from><to>scoop</to><rating>3000</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_BoricAcid</li></only></li>
+        <li><key>charge</key><kind>Mover</kind><from>scoop</from><to>furnace</to><rating>6000</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_BoricAcid</li></only></li>
+        <li><key>rods</key><kind>Heater</kind><to>furnace</to><rating>5</rating><working>0</working><setCelsius>620</setCelsius></li>
+        <li><key>flue</key><kind>Valve</kind><from>furnace</from><rating>400</rating></li>
+        <li><key>pour</key><kind>Mover</kind><from>furnace</from><to>glass</to><rating>900</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_BoronGlass</li></only></li>
+        <li><key>lining</key><kind>Wall</kind><from>furnace</from><rating>0.0015</rating></li>
+      </devices>
+      <batch>
+        <needs>
+          <li><reading>acidLeft</reading><atLeast>17.99</atLeast><waits>It waits for boric acid: a batch takes 18 kg.</waits></li>
+          <li><reading>glassHeld</reading><atMost>20.5</atMost><waits>It waits for somebody to empty the glass tray.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>measuring</key><label>measure</label><entered>A batch of boric acid is measured out for the roasting furnace.</entered>
+            <changes><li><at>measure</at><figure>Working</figure><set>1</set></li><li><at>rods</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>measured</reading><atLeast>17.9</atLeast></li></until>
+          </li>
+          <li>
+            <key>filling</key><label>charge</label><hours>0.25</hours><entered>Boric acid slides into the roasting furnace.</entered>
+            <changes><li><at>charge</at><figure>Working</figure><set>1</set></li><li><at>rods</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>measured</reading><atMost>0.1</atMost></li></until>
+          </li>
+          <li>
+            <key>roasting</key><label>roast</label><hours>1</hours><entered>The boric acid begins to steam.</entered>
+            <changes><li><at>rods</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>unroasted</reading><atMost>0.02</atMost></li><li><reading>furnace</reading><atLeast>560</atLeast></li></until>
+          </li>
+          <li>
+            <key>running</key><label>run off</label><hours>0.5</hours><entered>The last of the water has gone, and boron glass runs out of the furnace.</entered>
+            <changes><li><at>rods</at><figure>Working</figure><set>1</set></li><li><at>pour</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>melt</reading><atMost>0.05</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <parts>
+        <li>
+          <key>rods</key><label>heating rods</label><description>Six rods that glow in the furnace. As they burn thin they give less heat, and a batch takes longer.</description>
+          <wear><perDay>0.05</perDay><device>rods</device></wear>
+          <does><li><at>rods</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+        <li>
+          <key>lining</key><label>lining</label><description>Firebrick, and hot glass eats firebrick. As it thins, more of the heat goes into the room.</description>
+          <wear><perDay>0.03</perDay><device>rods</device></wear>
+          <does><li><at>lining</at><figure>Rating</figure><failed>4</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Batches follow one another while there is boric acid. Off holds a batch where it stands, and lets the furnace cool.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>last</key><label>last batch</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>batch</label><kind>Step</kind></li>
+        <li><key>furnace</key><label>furnace</label><kind>Celsius</kind><vessel>furnace</vessel><least>0</least><most>700</most></li>
+        <li><key>unroasted</key><label>boric acid still to roast</label><kind>Kilograms</kind><vessel>furnace</vessel><substance>PhobosMatter_BoricAcid</substance><decimals>1</decimals><least>0</least><most>20</most></li>
+        <li><key>melt</key><label>glass in the furnace</label><kind>Kilograms</kind><vessel>furnace</vessel><substance>PhobosMatter_BoronGlass</substance><decimals>1</decimals><least>0</least><most>12</most></li>
+        <li><key>heat</key><label>heating rods</label><kind>Kilowatts</kind><device>rods</device><decimals>1</decimals><least>0</least><most>6</most></li>
+        <li>
+          <key>acidLeft</key><label>boric acid left</label><kind>Kilograms</kind><vessel>acid</vessel><substance>PhobosMatter_BoricAcid</substance><least>0</least><most>55</most>
+          <stages><li><to>17.99</to><label>less than a batch</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>measured</key><label>boric acid measured out</label><kind>Kilograms</kind><vessel>scoop</vessel><substance>PhobosMatter_BoricAcid</substance><decimals>1</decimals><least>0</least><most>20</most></li>
+        <li><key>glassHeld</key><label>boron glass in the tray</label><kind>Kilograms</kind><vessel>glass</vessel><substance>PhobosMatter_BoronGlass</substance><least>0</least><most>31</most></li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/RoastingFurnace</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>acid</vessel><box><x>80</x><y>62</y><w>240</w><h>186</h></box></li>
+        <li><kind>Lumps</kind><vessel>acid</vessel><device>measure</device><box><x>86</x><y>70</y><w>228</w><h>176</h></box></li>
+        <li><kind>Space</kind><vessel>furnace</vessel><box><x>384</x><y>496</y><w>654</w><h>290</h></box></li>
+        <li><kind>Lumps</kind><vessel>furnace</vessel><device>charge</device><fullMoles>300</fullMoles><box><x>416</x><y>690</y><w>592</w><h>76</h></box></li>
+        <li><kind>Liquid</kind><vessel>furnace</vessel><reaction>PhobosReaction_BoricRoasting</reaction><fullMoles>150</fullMoles><box><x>416</x><y>706</y><w>592</w><h>60</h></box></li>
+        <li><kind>Smoke</kind><device>flue</device><substance>PhobosMatter_Steam</substance><box><x>410</x><y>506</y><w>600</w><h>210</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>furnace</vessel><over>true</over><box><x>346</x><y>540</y><w>42</w><h>190</h></box></li>
+        <li><kind>Cracks</kind><part>lining</part><vessel>furnace</vessel><over>true</over><box><x>1034</x><y>540</y><w>42</w><h>190</h></box></li>
+        <li><kind>Flow</kind><device>flue</device><substance>PhobosMatter_Steam</substance><over>true</over>
+          <path><li><x>1074</x><y>350</y></li><li><x>1074</x><y>212</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>pour</device><substance>PhobosMatter_BoronGlass</substance><over>true</over>
+          <path><li><x>1082</x><y>806</y></li><li><x>1110</x><y>816</y></li><li><x>1180</x><y>816</y></li></path>
+        </li>
+        <li><kind>Space</kind><vessel>glass</vessel><box><x>1196</x><y>776</y><w>281</w><h>72</h></box></li>
+        <li><kind>Lumps</kind><vessel>glass</vessel><device>pour</device><box><x>1210</x><y>782</y><w>254</w><h>64</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>1250</x><y>560</y></at><reading>furnace</reading></li>
+        <li><at><x>706</x><y>190</y></at><reading>heat</reading></li>
+        <li><at><x>200</x><y>985</y></at><reading>acidLeft</reading></li>
+        <li><at><x>1330</x><y>985</y></at><reading>glassHeld</reading></li>
+        <li><at><x>706</x><y>330</y></at><part>rods</part></li>
+        <li><at><x>706</x><y>870</y></at><part>lining</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>furnace</vessel><label>furnace</label></li>
+        <li><vessel>glass</vessel><label>glass tray</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>768</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Heap</kind><vessel>acid</vessel><picture>Phobos/Chemistry/Things/RoastingFurnace_Acid</picture><box><x>22</x><y>163</y><w>114</w><h>137</h></box></li>
+        <li><kind>Heap</kind><vessel>glass</vessel><picture>Phobos/Chemistry/Things/RoastingFurnace_Glass</picture><box><x>611</x><y>168</y><w>132</w><h>177</h></box></li>
+        <li><kind>Glow</kind><vessel>furnace</vessel><box><x>496</x><y>96</y><w>42</w><h>42</h></box></li>
+        <li><kind>Glow</kind><vessel>furnace</vessel><device>pour</device><box><x>548</x><y>222</y><w>56</w><h>72</h></box></li>
+        <li><kind>Steam</kind><device>flue</device><puffs>120</puffs><riseMetres>4</riseMetres><box><x>496</x><y>96</y><w>42</w><h>42</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the kiln's fire and its stone. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>rods</li></devices><sound>PhobosChemistry_KilnFire</sound></li>
+    </sounds>
+    <hatches>
+      <li><vessel>acid</vessel><substance>PhobosMatter_BoricAcid</substance><sound>PhobosChemistry_KilnCharge</sound><goods><li><thing>PhobosBoricAcid</thing></li></goods></li>
+      <li><vessel>glass</vessel><substance>PhobosMatter_BoronGlass</substance><gives>true</gives><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosBoronGlass</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>rods</part><costList><Steel>15</Steel><PhobosCharcoal>10</PhobosCharcoal></costList><work>1200</work><constructionSkill>5</constructionSkill><coolVessel>furnace</coolVessel><coolBelow>65</coolBelow>
+      </li>
+      <li>
+        <part>lining</part><costList><PhobosCement>15</PhobosCement></costList><work>1800</work><constructionSkill>5</constructionSkill><coolVessel>furnace</coolVessel><coolBelow>65</coolBelow>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

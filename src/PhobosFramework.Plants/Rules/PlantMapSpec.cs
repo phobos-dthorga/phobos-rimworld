@@ -11,7 +11,7 @@ public enum MapLookKind
 {
     /// <summary>How full a vessel is, as a bar from left to right behind a clear window in the building's picture, in the colour of its gas.</summary>
     Gauge,
-    /// <summary>An opening that glows as hot as its vessel is, and sheds that glow on what is round it.</summary>
+    /// <summary>An opening that glows as hot as its vessel is, and sheds that glow on what is round it. With a device and a colour and no vessel, a light of that colour as its device works (Framework 0.1067.0).</summary>
     Glow,
     /// <summary>Smoke from a flue while a device works: thick and dark while the vessel it names is cold, thin and pale once it is hot.</summary>
     Smoke,
@@ -41,11 +41,14 @@ public class MapLook
     public double riseMetres = 25;
     /// <summary>
     /// A gauge's colour, as "(r, g, b)" from 0 to 255, where its vessel holds no good of our pipes (Framework 0.744.0, TF5): asphalt's own black would not show
-    /// against an empty gauge. None, and it takes the colour of what the vessel holds most of.
+    /// against an empty gauge. None, and it takes the colour of what the vessel holds most of. Also the colour of a glow that no heat makes (Framework 0.1067.0), as a discharge in a gas.
     /// </summary>
     public string colour = "";
     /// <summary>The upgrade that must be fitted for it to show, and the one that must not be, by their defNames.</summary>
     public string with = "", without = "";
+
+    /// <summary>Whether it is a light no heat makes: a glow of its own colour that follows its device alone.</summary>
+    public bool Cold => kind == MapLookKind.Glow && vessel == "";
 
     /// <summary>
     /// How far its smoke or steam stands above the building's top now, in metres (Framework 0.1021.0): by the device's work, and for smoke by its fire. A
@@ -67,7 +70,7 @@ public class MapLook
     public double Shown(PlantRun run) => kind switch
     {
         MapLookKind.Gauge or MapLookKind.Heap => Math.Clamp(PlantReading.Full(run.VesselOf(vessel)), 0, 1),
-        MapLookKind.Glow => PlantScene.Glow(run.VesselOf(vessel).Kelvin) * (device == "" ? 1 : Math.Clamp(run.Duty(run.Busiest(device)) * FullGlowFrom, 0, 1)),
+        MapLookKind.Glow when !Cold => PlantScene.Glow(run.VesselOf(vessel).Kelvin) * (device == "" ? 1 : Math.Clamp(run.Duty(run.Busiest(device)) * FullGlowFrom, 0, 1)),
         MapLookKind.Frost => PlantScene.Frosted(run.VesselOf(vessel).Kelvin),
         _ => Math.Clamp(run.Duty(run.Busiest(device)), 0, 1),
     };
@@ -120,7 +123,7 @@ public class PlantMapSpec
         {
             string who = "the " + look.kind + " on the map";
             bool works = look.kind is MapLookKind.Smoke or MapLookKind.Steam or MapLookKind.Fan;
-            if (!works && look.vessel == "") problems.Add(who + " names no vessel");
+            if (look.Cold ? look.device == "" || look.colour == "" : !works && look.vessel == "") problems.Add(who + (look.Cold ? " names neither a vessel nor a device with a colour" : " names no vessel"));
             if (works && look.device == "") problems.Add(who + " names no device");
             if (look.vessel != "" && plant.Vessel(look.vessel) < 0) problems.Add(who + " shows " + look.vessel + ", which is no vessel of the plant");
             if (look.device != "" && plant.DevicesAt(look.device).Count == 0) problems.Add(who + " moves with " + look.device + ", which is no device of the plant");

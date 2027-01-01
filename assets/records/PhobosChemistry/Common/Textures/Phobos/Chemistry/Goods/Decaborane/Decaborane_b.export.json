@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Decaborane/Decaborane_b.png",
+  "source": "assets/phobos-chemistry/generated/fine-goods-two/fine-goods-two-1.png",
+  "source_sha256": "fe3def65b9da2a7b3ce4e51e94eed8a7f7e0a4f2c7261a7faa7fba02427ccf40",
+  "target_sha256": "7f5c347cadfeedfbcba17837e21d64bd1ea1c033f2e81bd976e37cb445f0f758",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2027-01-01T17:26:04",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

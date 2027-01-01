@@ -34,6 +34,11 @@ public class PlantStepSpec : ReadingStage
     public List<PlantStepNeed> needs = new();
     /// <summary>What it changes while it runs: after the controls, before the fitted upgrades.</summary>
     public List<PlantChange> changes = new();
+    /// <summary>
+    /// The parts, by key, that a vessel hotter than their <see cref="WearSpec.hardAbove"/> does not harm during it (Framework 0.1067.0): what the step makes stands between them
+    /// and the heat, as carbide's crust does for a hearth's lining. Their wear by work and by starting is as ever.
+    /// </summary>
+    public List<string> spares = new();
 }
 
 /// <summary>
@@ -42,6 +47,11 @@ public class PlantStepSpec : ReadingStage
 /// </summary>
 public class PlantBatchSpec
 {
+    /// <summary>
+    /// Its name where a works can make more than one kind (Framework 0.1067.0; <see cref="PlantSpec.batches"/>), and what a player calls it: "calcium carbide". A works' one and
+    /// only batch needs neither. Never changed once shipped; the steps' own keys are what a save holds.
+    /// </summary>
+    public string key = "", label = "";
     /// <summary>What must be there before a batch begins.</summary>
     public List<PlantStepNeed> needs = new();
     public List<PlantStepSpec> steps = new();
