@@ -22,6 +22,8 @@ sealed class IndustryReplay
     readonly IndustryDealFigures deals = new();
     readonly Switches switches = new();
     readonly HallsReplay halls = new();
+    /// <summary>The colony's own halls beside its first home (D'thorga Industry 0.25.2), set as <c>industry.own.NAME</c>.</summary>
+    readonly OwnHallsReplay own = new();
 
     /// <summary>The replay's own switches, set by name as the figures are: <c>industry.feel=0</c> replays without slice 2's piece 6 (deals felt in
     /// fortunes), the run its pass is held against; 1 with it whole; 2 with the goods felt but no spill along deals; 3 with the spill along deals alone.</summary>
@@ -80,10 +82,11 @@ sealed class IndustryReplay
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
     IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
         Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches)).Concat(Of(halls.Figures)).Concat(Of(halls.Play))
-        .Concat(Of(halls.Places.Figures, "places.")).Concat(Of(halls.Places.Play, "places.")).Concat(Of(halls.Smoke.Play, "smoke."));
+        .Concat(Of(halls.Places.Figures, "places.")).Concat(Of(halls.Places.Play, "places.")).Concat(Of(halls.Smoke.Play, "smoke."))
+        .Concat(Of(own.Play, "own.")).Concat(Of(own.Figures, "own."));
 
     static IEnumerable<(string, object, FieldInfo)> Of(object owner, string part = "") => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
-        .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)
+        .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int) || f.FieldType == typeof(float)).OrderBy(static f => f.MetadataToken)
         .Select(f => (Prefix + part + char.ToLowerInvariant(f.Name[0]) + f.Name.Substring(1), owner, f));
 
     public List<KeyValuePair<string, double>> Figures() =>
@@ -96,7 +99,7 @@ sealed class IndustryReplay
         foreach (var (each, owner, field) in Fields())
         {
             if (each != name) continue;
-            field.SetValue(owner, field.FieldType == typeof(int) ? (int)Math.Round(value) : (object)value);
+            field.SetValue(owner, field.FieldType == typeof(int) ? (int)Math.Round(value) : field.FieldType == typeof(float) ? (float)value : (object)value);
             return true;
         }
         return false;
@@ -163,7 +166,8 @@ sealed class IndustryReplay
         halls.Places.Ran(period, world.Sums, facts, families, town);
         halls.After(period, world, facts, families, worth, deals, verdicts);
         GoodsPriceSpan span = GoodsPriceRule.Span(GoodsPriceStrength.Ordinary);
-        world.UpdatePrices(families, span);
+        own.After(period, world, homes, halls.Kinds, families, worth, deals);
+        world.UpdatePrices(families, span, own.Traded);
         double[] all = world.Sums.Keys.SelectMany(key => world.Prices.Of(key) ?? Array.Empty<double>()).ToArray();
         // Within a hundredth of an end: where a factor's target sits at the end and it has had time to get there.
         int ends = all.Count(f => f <= 1.0 - span.Down * 0.99 || f >= 1.0 + span.Up * 0.99);
@@ -295,5 +299,6 @@ sealed class IndustryReplay
         ["waitedOverYear"] = WaitedOverYear,
         ["halls"] = halls.Summary(),
         ["places"] = halls.Places.Summary(),
+        ["own"] = own.Summary(),
     };
 }

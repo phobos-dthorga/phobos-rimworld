@@ -2,6 +2,37 @@
  "schemaVersion": 1,
  "decisions": [
   {
+   "id": "wi5-pays-reach",
+   "question": "The towns near you, not the pay, decide what your own halls earn. Is the pay setting still what you want?",
+   "context": "You chose modest pay with a setting to raise it. Then I measured what the nine towns near your home can pay: about 6,800 silver a quadrum in all, however many halls you have. One hall with two people earns about 615 silver a quadrum after its goods are paid for. With pay at 330% it earns about 670. So the setting mostly means fewer people do the same work.",
+   "options": [
+    {
+     "id": "as-is",
+     "label": "Keep it: it makes the work quicker",
+     "detail": "The setting stays as designed. At a high setting, one or two people do the work of six."
+    },
+    {
+     "id": "towns-pay",
+     "label": "Let it raise what towns can pay, too",
+     "detail": "At 330%, a shop near you would also find about three times the silver for your halls' goods. That silver comes from nowhere, so the economy is easier to beat."
+    },
+    {
+     "id": "reach",
+     "label": "Let halls sell further away",
+     "detail": "Goods could go past 60 tiles, where there are more towns. Carriage costs more the further they go, so it suits light, dear goods such as medicine."
+    },
+    {
+     "id": "drop",
+     "label": "Drop the setting",
+     "detail": "Halls keep the modest pay for everyone, and there is one setting less."
+    }
+   ],
+   "lean": "as-is",
+   "why": "It does what its name says and breaks nothing. If you want more silver from halls, selling further away is the honest way to it, and it can come later.",
+   "from": "docs/development/world/world-industry.md",
+   "asked": "2027-01-02"
+  },
+  {
    "id": "hb-fight-look",
    "question": "Once you have watched one Hard Burn fight with vehicles parked aboard: is the sliding right as it is?",
    "context": "You wanted to see a fight before this was built, and then gave the go for it, so it is built and your look comes after. Use a copy of the save with dev mode on: the action \"Engagement: fight ship class...\" starts a fight. Park one car and one large vehicle aboard, unchained, one of them against a wall. A burn of 3 g slides a loose vehicle up to 2 cells, and a very hard one up to 4. It hits with its full weight, so it can kill somebody.",
@@ -31,63 +62,6 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
-  },
-  {
-   "id": "fh-defs-moves",
-   "question": "The vehicle part's Defs are read: should any of the code they give to one mod move there?",
-   "context": "You asked for a report before any move. It found that 57 of the vehicle part's 865 code files (13,691 lines, 8%) serve one mod alone: 50 files are D'thorga Vehicles', 4 are Submarines' and 3 are Farming's. The other 92% serves several mods, or any vehicle. Shared code names most of the 57 as well, so it would have to be changed before they could go. The part loads only with Vehicle Framework, so players of our small mods never load it.",
-   "options": [
-    {
-     "id": "leave",
-     "label": "Leave it all where it is",
-     "detail": "The vehicle part counts as sorted. Nothing changes for players or saves."
-    },
-    {
-     "id": "farming",
-     "label": "Move Farming's three files only",
-     "detail": "Pouring and holding bulk goods (965 lines) go to D'thorga Farming with its four couplings. One shared file, the field run, needs changing first, as Signals and Society uses it too. The modders' farming page names the bulk hold, so that page changes."
-    },
-    {
-     "id": "both",
-     "label": "Move Farming's and Submarines'",
-     "detail": "Seven files, about 2,470 lines, and five Defs. 13 shared files name Submarines' part of it and must be changed first, so this is a larger piece of work."
-    },
-    {
-     "id": "all",
-     "label": "Move all of it",
-     "detail": "D'thorga Vehicles gets its first code file, about 11,200 lines: digging, gathering, the tipper, sonar, generator sets and more. 74 shared files name that code and must be changed first, so it would be planned in several slices."
-    }
-   ],
-   "lean": "leave",
-   "why": "The part is one thing that most vehicles share, and what a player would gain is small: a little less code loaded, only for somebody with vehicles and without D'thorga Vehicles. The work and the risk of new faults are larger than that.",
-   "from": "docs/development/tools-and-code/framework-homes.md",
-   "asked": "2027-01-02"
-  },
-  {
-   "id": "fh-part-check",
-   "question": "Should the gate refuse new code in the vehicle part that one mod alone uses, as it does for the Framework's core?",
-   "context": "Today the check covers the core alone. New code for one mod can still be put in the vehicle part with nothing said. The code there now would be taken as it is, and only new files would be checked.",
-   "options": [
-    {
-     "id": "refuse",
-     "label": "Yes, refuse it",
-     "detail": "A new file in the vehicle part that one mod alone uses stops the commit, with the mod named. A file can still be let in with a reason. D'thorga Vehicles has no code file, so its new code stays allowed in the part."
-    },
-    {
-     "id": "note",
-     "label": "Only say so",
-     "detail": "The gate prints a note and lets the commit through."
-    },
-    {
-     "id": "no",
-     "label": "No, the core is enough",
-     "detail": "The report can be run by hand when somebody wants to look."
-    }
-   ],
-   "lean": "refuse",
-   "why": "The core stopped growing once the gate held it. The vehicle part is larger than the core now, and the same thing could happen there.",
-   "from": "docs/development/tools-and-code/framework-homes.md",
-   "asked": "2027-01-02"
   }
  ]
 }

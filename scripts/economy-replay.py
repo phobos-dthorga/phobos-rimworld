@@ -12,6 +12,7 @@ factions and the world would have been in a boom or a recession, when, and how o
     python scripts/economy-replay.py --keep K:/what-if.json           also keep the history, to change by hand
     python scripts/economy-replay.py --inputs K:/what-if.json         run a kept history: what if a town were hit, or trade grew
     python scripts/economy-replay.py inputs --save PG19               only print the history, as JSON
+    python scripts/economy-replay.py longer 50 < a.json > b.json      a kept history made to last fifty years, by repeating it
     python scripts/economy-replay.py own < asked.json                 the owner's own figures file, as the kit's `replay own` asks
 
 A thin caller for phobos-modkit's `replay` command (the pinned submodule; its guide is docs/replay.md there), which joins this
@@ -39,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPLAY = 'living-economy'
 PLAYER_FACTION_PREFIX = 'PlayerColony'
 TICKS_PER_DAY = 60000
+QUADRUMS_A_YEAR = 4
 CHECK_DAYS = 15                   # daily samples asked for, to set against the save's own sums for the quadrum in progress
 ROUNDING = 0.051                  # the save keeps a sum to one decimal place
 ECONOMY_LINES = ("SELECT value FROM component_view WHERE component LIKE '%GameComponent_PhobosEconomy' "
@@ -218,6 +220,32 @@ def inputs(save=None):
     if industry:
         found['industry'] = industry
     return found
+
+
+def longer(found, years):
+    """A kept history made to last so many years, by running it again from its start: whole years only, so the seasons stay in step."""
+    have = len(found['periods'])
+    whole, want = have - have % QUADRUMS_A_YEAR, years * QUADRUMS_A_YEAR
+    if whole <= 0 or want <= 0:
+        raise ReplayInputsError('a history can be made longer once it holds a whole year, and only to a year or more.')
+
+    def over(values):
+        return [values[i] if i < have else values[i % whole] for i in range(want)]
+
+    places = [{**place, 'measures': {name: over(each) if isinstance(each, list) and len(each) == have else each
+                                     for name, each in place['measures'].items()}} for place in found['places']]
+    # The arrivals of a period are repeated with it.
+    by_period = {}
+    for event in found.get('arrivals') or []:
+        by_period.setdefault(event['period'], []).append(event)
+    again = [{**event, 'period': i} for i in range(want) for event in by_period.get(i if i < have else i % whole, [])]
+    start = [int(part) for part in re.findall(r'\d+', found['periods'][0])] or [0]
+    labels = [found['periods'][i] if i < have else f"{found['periods'][i % QUADRUMS_A_YEAR].rsplit(' ', 1)[0]} {start[-1] + i // QUADRUMS_A_YEAR}"
+              for i in range(want)]
+    notes = list(found.get('notes') or [])
+    if want > have:
+        notes.append(f'**Made longer by hand**: from {labels[have]} on, its first {whole // QUADRUMS_A_YEAR} years are run again.')
+    return {**found, 'periods': labels, 'seasons': over(found['seasons']), 'places': places, 'arrivals': again, 'notes': notes}
 
 
 def _script(name, module):
@@ -572,6 +600,13 @@ def main(argv=None, out=None):
             out.write(json.dumps(own(json.loads(sys.stdin.read() or '{}'))) + '\n')
         except (ReplayInputsError, ValueError, ElementTree.ParseError) as problem:
             print(problem, file=sys.stderr)
+            return 1
+        return 0
+    if argv[:1] == ['longer']:
+        try:
+            out.write(json.dumps(longer(json.loads(sys.stdin.read() or '{}'), int(argv[1]))) + '\n')
+        except (ReplayInputsError, ValueError, KeyError, IndexError) as problem:
+            print(f'longer YEARS < HISTORY: {problem}', file=sys.stderr)
             return 1
         return 0
     if argv[:1] == ['inputs']:

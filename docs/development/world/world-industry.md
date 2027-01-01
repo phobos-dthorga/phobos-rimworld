@@ -2,11 +2,7 @@
 
 **Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
 that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
-in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. **Waits on:** the owner's picks of the places' pictures, and for wi-s5 nothing: all five pieces have their go.
-
-**Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
-
-- EC8, EC9 and EC12 as "Designed, not built": built.
+in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 the first piece is built: the sums, and [what towns can take, measured](#what-the-towns-can-take-measured). **Waits on:** the owner's picks of the places' pictures; the rest of wi-s5 has its go.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that
@@ -100,7 +96,7 @@ can use stay out of it**:
 | Places built in stages | `WorldMap/SiteBuild.cs` | What your own sites use |
 | Land quality, territories, treaties | `LandQuality.cs`, `Territory.cs`, `Treaties.cs` | Good land, whose land it is, who may trade |
 | Ground matched by name | `PowerGround` in `PowerStationDefs.cs` | A feature by defName, "so that one no mod has is nothing" |
-| EC8, EC9, EC12 | - | **Designed, not built.** This design needs all three |
+| EC8, EC9, EC12 | - | **Built since**, with slice 2. This design needs all three |
 
 **The owner's world** [measured, PG3]: 469 towns. Half make under 8,051 silver a quadrum (about 800 people); the smallest tenth under
 1,358, the largest tenth over 35,308. 410 are in ordinary times, 48 in hard times and 11 booming.
@@ -317,6 +313,33 @@ Designed on 1 Jan 2027, nothing made. It fills in IN33 to IN36, IN38 and IN39, a
 - **IN34 and IN38 cannot both hold as written.** People who "earn what they would at home" add about 80 silver a day each; the yardstick, two growers on an
   outpost's farm, comes to about 17 a day each [sum: 1,800 rice at 1.1 silver, over 60 days and two people]. **The owner chose** (card `wi5-pay`, 1 Jan 2027) [O]: "Modest, with a setting to raise it", so the figures of IN62 stand and a slider raises them. Not chosen: modest alone (the agent's lean); about 40 a day; about 80 a day, as at home.
 
+### What the towns can take, measured
+
+`python scripts/economy-replay.py` over the newest save, 2 Jan 2027: 90 quadrums, 469 towns, nine of them within 60 tiles of the home. For fifty years
+the first 22 were run again (`economy-replay.py longer 50`). A shop's silver is counted as 950 a quadrum [A, from traders' 800 to 3,000 for 30 days]. [measured]
+
+| What | A quadrum |
+| --- | --- |
+| What nine towns would take in all, each family looked at alone | 11,300 to 19,100 silver, most of it meals (5,500) and medicine (4,500 to 5,000) |
+| The same once their shops' silver has run out | **About 6,800** |
+| Families with no buyer near: stone, timber, chemicals, machines, furniture, armour, weapons | 0 |
+
+| Your halls | Sold a quadrum | Left after goods and pay | A person a year (yardstick 990) |
+| --- | --- | --- | --- |
+| One, two people at skill 8 | 4,450 | 615 | **1,230** |
+| The same, paid at 330% | 5,380 | 670 | 1,340 |
+| One, four people and four hired | 5,380 | 370 | 370, busy a third of the time |
+| Ten like it, fifty years | 6,830 | 460 | 46 |
+| Ten like it at 330%, fifty years | 6,830 | 710 | 71 |
+
+- **The towns are the limit, not the pay.** One hall with eight people already makes more than nine towns can pay for. So ten halls cannot become a silver
+  mine, and **the setting for pay mostly means fewer people do the same work** (decision `wi5-pays-reach`).
+- **A first small hall passes the yardstick by a quarter**, before the food its people eat. An outpost's figure has no food in it either. Left as it is [A].
+- **Ten halls change no hard times in the world**: booms and recessions fall in the same quadrums with and without them.
+- **Three things follow for the build** [A]. A hall makes until it has as many as you set, as a bench's bill does, so nothing piles up unsold. A hired hand
+  is paid for the days there was work. Goods near towns do not want are for home, and the page says which those are.
+- **Left out of it**: food, hostile towns, roads and rivers (carriage is counted overland, the dearest), and what one good is worth beside its family.
+
 ### The ledger
 
 | Row | What | Lets, stops, changes, who notices | Risk |
@@ -333,14 +356,14 @@ Designed on 1 Jan 2027, nothing made. It fills in IN33 to IN36, IN38 and IN39, a
 | --- | --- | --- | --- |
 | IN60 | **The pit's way for both** [code]: your own settle there with a caravan, eat from the store, and are called out again; hired hands are a number, come from towns near by, and are paid each evening from the purse. Nobody of yours is ever lost by a sum | **Lets** one thing be learnt once | Low |
 | IN61 | **A town sends four hands in all, not four to each of your places.** A pit and a hall share them, the nearer first [A]. Today each pit counts for itself [code], and two pits may hire the same four | **Stops** a village sending a hundred. **Changes** the pit a little, told in its changelog | Low |
-| IN62 | **A person adds worth, by skill**: 24 silver a day at skill 8, up to 34 at 20, 12 at none [A]. A hired hand adds 20 and is paid 15. Worth out is worth in and that added, less carriage | **Stops** the money loop: a hired hand leaves you about 5 a day | Low: measured first |
+| IN62 | **A person adds worth, by skill**: 24 silver a day at skill 8, up to 34 at 20, 12 at none [A]. A hired hand adds 20 and is paid 15, for the days there was work. Worth out is worth in and that added, less carriage. Goods worth less than what they are made from take their recipe's own work, and lose by it | **Stops** the money loop: a hired hand leaves you about 5 a day | Low: [measured](#what-the-towns-can-take-measured) |
 
 ### Goods in, goods out
 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | IN63 | **Three ways in**: what you bring, by caravan or a supply round; what your own pit sends by belt; and **Buy what it lacks**, from towns with some to spare, at their price and the carriage, from the purse. A tick, off at first [A] | **Lets** a hall run by itself, or wholly from your own ground. **Noticed by** the town that sells: it counts as taken there | Low |
-| IN64 | **Three ways out**: keep it there; **fill what home lacks first**, for a caravan to fetch; **sell to towns**. A hall sells where it pays best after carriage, never more in a quadrum than that town lacks of the family, and never more than its shop's own silver | **Stops** endless silver: when they have enough, the store fills and the hall stops, and says so | Low |
+| IN64 | **Three ways out**: keep it there; **fill what home lacks first**, for a caravan to fetch; **sell to towns**. A hall sells where it pays best after carriage, never more in a quadrum than that town lacks of the family, and never more than its shop's own silver | **Stops** endless silver: when they have enough, the hall has as many as you set and stops, and says so | Low |
 | IN65 | **The silver lands in the hall's purse**, pays the hands and the goods bought, and what is over a mark you set goes to your credit union account, or is kept until you fetch it. No pod falls from nowhere [A] | **Lets** a hall feed itself. **Changes** what an account is worth | None |
 | IN66 | **Every sale and purchase goes in the colony's own trade book**, the one way towns hear of it. A hall is **never also added** to what the town makes | **Stops** the same goods counting twice | None |
 
@@ -385,7 +408,7 @@ that opens it.
 
 | Piece | What | Waits on |
 | --- | --- | --- |
-| wi-s5.1 | **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | nothing |
+| wi-s5.1 | **Built** (D'thorga Industry 0.25.2). **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | nothing |
 | wi-s5.2 | **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
 | wi-s5.3 | **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74) | 1 and 2; a mark for the map, cut from art we have |
 | wi-s5.4 | **Buying and selling**, and the silver's way home (IN63 to IN66) | 3 |

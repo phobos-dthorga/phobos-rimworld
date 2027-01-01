@@ -48,6 +48,7 @@ sealed class HallsReplay
     }
 
     readonly List<HallKindFigures> kinds = new();
+    public IReadOnlyList<HallKindFigures> Kinds => kinds;
     readonly Dictionary<string, HallKindFigures> byKey = new(StringComparer.Ordinal);
     readonly Dictionary<string, TownHalls> towns = new(StringComparer.Ordinal);
     readonly List<int> standing = new(), opened = new(), grew = new(), closed = new(), tooPoor = new();

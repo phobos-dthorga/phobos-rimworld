@@ -4,6 +4,19 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.25.2] - 2027-01-02 - Draft
+
+Groundwork for halls of your own: the sums they will go by, and what the towns near a home can take, measured (slice wi-s5.1, docs/development/world/world-industry.md, IN62 and IN64). Nothing in the game uses it yet. The figures are the agent's, on the owner's card of 1 Jan 2027, for the owner to revise. No setting is added, removed or given a new default.
+
+### For modders
+
+- **The sums of a colony's own hall are in place, without a hall to use them**: a day's work by skill, whole batches, selling where it pays best, buying where it is cheapest, and a friendly town's share.
+- **The economy replay can run your own halls beside a home**, and a history can be made longer by repeating it. Set industry.own.halls to try it.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Nothing new is saved.
+
 ## [0.25.1] - 2027-01-01 - Draft
 
 Older pictures cut out again from the same paintings: two of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.

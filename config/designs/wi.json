@@ -646,6 +646,7 @@
           "id": "wi-s5.1",
           "name": "What towns could take, measured, and the rule with its tests: work, pay, buying, selling, shares; the replay of ten halls over fifty years",
           "rows": ["IN38", "IN62", "IN64"],
+          "built": [{"mod": "D'thorga Industry", "version": "0.25.2"}],
           "touches": ["src/PhobosIndustry/Rules/", "tools/EconomyReplay/"]
         },
         {

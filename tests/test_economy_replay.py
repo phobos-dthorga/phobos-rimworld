@@ -80,6 +80,20 @@ class Routes(unittest.TestCase):
 
 
 class Inputs(unittest.TestCase):
+    def test_a_history_is_made_longer_by_whole_years(self):
+        found = {'periods': ['Aprimay 5500', 'Jugust 5500', 'Septober 5500', 'Decembary 5500', 'Aprimay 5501'], 'seasons': [0, 1, 2, 3, 0], 'notes': [],
+                 'places': [{'key': 't7', 'measures': {'realGrowth': [1, 2, 3, 4, 5], 'people': 80}}],
+                 'arrivals': [{'period': 1, 'from': 't7', 'to': 't8', 'count': 2}]}
+        made = replay.longer(found, 3)
+        self.assertEqual(made['seasons'], [0, 1, 2, 3] * 3, 'the seasons stay in step past the half year at its end')
+        self.assertEqual(made['places'][0]['measures'], {'realGrowth': [1, 2, 3, 4, 5, 2, 3, 4, 1, 2, 3, 4], 'people': 80})
+        self.assertEqual((made['periods'][4:6], made['periods'][-1]), (['Aprimay 5501', 'Jugust 5501'], 'Decembary 5502'))
+        self.assertEqual([event['period'] for event in made['arrivals']], [1, 5, 9])
+        self.assertEqual(len(made['notes']), 1, 'and it says so')
+        self.assertEqual(len(found['periods']), 5, 'what was kept is not changed')
+        with self.assertRaises(replay.ReplayInputsError):
+            replay.longer({**found, 'periods': ['Aprimay 5500']}, 3)
+
     def test_the_history_holds_the_closed_quadrums_of_the_towns_the_game_counts(self):
         towns = [place(7), place(8), place(1, 'PlayerColony'), place(9)]
         found = replay.build_inputs(climate(towns), [LINE, LINE.replace('t7|', 't8|')], [], 'Made up.rws')

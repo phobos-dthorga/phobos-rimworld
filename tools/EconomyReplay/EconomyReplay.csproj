@@ -39,5 +39,7 @@
     <Compile Include="../../src/PhobosFramework/Rules/OreFieldRule.cs" Link="Rules/OreFieldRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/PrevailingWindRule.cs" Link="Rules/PrevailingWindRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/TerritoryRule.cs" Link="Rules/TerritoryRule.cs" />
+    <!-- The colony's own halls (D'thorga Industry 0.26.0): work, pay, buying and selling, as the game's daily sum runs them. -->
+    <Compile Include="../../src/PhobosIndustry/Rules/OwnHallRule.cs" Link="Rules/OwnHallRule.cs" />
   </ItemGroup>
 </Project>
