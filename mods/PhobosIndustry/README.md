@@ -3,9 +3,9 @@
 Manufacturing, trade and enterprise across a living world.
 
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
-running colony, and safe to remove once your own pits are given up.
+running colony, and safe to remove once your own pits and halls are given up.
 
-Version 0.26.0, built 2 January 2027 for House D'thorga.
+Version 0.27.0, built 2 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -15,8 +15,8 @@ Version 0.26.0, built 2 January 2027 for House D'thorga.
   at most.
 - **You read about towns you have heard from.** Trade with a town, hear it on your radio or ask it for news; the others build unseen.
 - **Needs D'thorga Framework and D'thorga Signals and Society**, both loaded before it. **RimWorld 1.7 only.**
-- **Safe to add to a running colony. Before removing it, give up any pit of yours**, so that nobody of your colony is left living in one, and
-  bring its coal home or sell it. Towns' halls go with it and their towns get used to it at once. Every mod's steps are in
+- **Safe to add to a running colony. Before removing it, take down any hall and give up any pit of yours**, so that nobody of your colony is left living in
+  one, and bring their goods home. Towns' halls go with it and their towns get used to it at once. Every mod's steps are in
   [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 - **It never brings raids or other threats.**
 
@@ -32,6 +32,11 @@ Version 0.26.0, built 2 January 2027 for House D'thorga.
 may live there, and towns nearby send hired hands. **Beside a finished pit** stand a briquette works, a power station, a gas works for
 char and town gas, and **a dredger** that digs ten times as fast. **A conveyor** brings it all home, across up to 10 tiles. **Coal left bare can catch fire** after weeks of heat, unless it is covered. How to run a pit is in
 [Pits of your own](../../docs/player-guide/pits.md).
+
+### Halls of your own
+
+**Build a foundry, a tailors' hall or any other kind on the world map**, in three stages, on nobody's land or with leave. Choose what it makes, bring it goods, and people of yours and hired
+hands turn them into dearer ones. The Ledger's page **Your halls** shows them all. How to run one is in [Halls of your own](../../docs/player-guide/halls.md).
 
 ### Towns' own works
 
@@ -94,7 +99,7 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 
 ## Settings
 
-In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places**, **Smoke** and **Your own pits**. Nothing has to be decided before you start a colony.
+In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places**, **Smoke**, **Your own pits** and **Halls of your own**. Nothing has to be decided before you start a colony.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -104,6 +109,8 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act**, **Places
 | Halls and places pollute | How much towns' halls, mines, mills and salvage yards pollute their own ground and what lies downwind: Off, Light, or As the game's machines (four times Light). Off: no more is made, and soot already there goes on fading | Light |
 | Smoke warns before reaching your home | A letter a quadrum before smoke first falls on your home's own ground, and one when a place that smokes is founded within 4 tiles of it. Needs Biotech | On |
 | Bare coal can burn | Coal faces left bare in a pit of yours catch fire after weeks of hot, dry weather, or when a burning power line or a great explosion reaches them. More than 10 tonnes of brown coal in a stockyard also warms, and smoulders away if nobody turns it. Off: coal never burns, in a pit or a stockyard, and what already burns goes out | On |
+| How well your own halls pay | How much somebody's work adds to goods in a hall of yours, from 100% to 350%, with buttons for 100, 170 and 330. At 100% a person of middling skill adds 24 silver a day; at 330% about 80, as at a bench at home | 100% |
+| War shuts your halls | A hall of yours on land held by people you are at war with is shut until there is peace. Off: it goes on working | On |
 
 ## For modders
 

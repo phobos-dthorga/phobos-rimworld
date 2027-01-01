@@ -15,6 +15,8 @@ public class OwnHallFigures
     public float hiredWorth = 20f, payPerDay = 15f;
     /// <summary>The part of a day the people of an outpost next door give, as at a pit.</summary>
     public float neighbourShare = 0.5f;
+    /// <summary>The most skill a hired hand has: a good that needs more needs somebody of the colony's too.</summary>
+    public int hiredSkill = 6;
 
     // ---- Selling and buying (IN63, IN64) ----
     /// <summary>The least a hall sells for, as a share of what its goods are worth, once carriage is paid: below it they are better kept.</summary>
@@ -61,13 +63,28 @@ public enum HallStop
     Unknown,
     /// <summary>The player has closed it.</summary>
     Off,
+    /// <summary>Its first bay does not stand yet.</summary>
+    Building,
+    /// <summary>Nobody has said what it should make.</summary>
+    NoGood,
     Food,
     Pay,
     Nobody,
+    /// <summary>Nobody there is skilled enough for what it makes.</summary>
+    Skill,
     Power,
     Inputs,
     Room,
+    /// <summary>It has as many as it should keep.</summary>
+    Enough,
 }
+
+/// <summary>How a hall stands, for <see cref="OwnHallRule.Stop"/>.</summary>
+/// <param name="Hungry">Those who live there went without food yesterday.</param>
+/// <param name="Unpaid">Hands are wanted, and there is no silver for even one.</param>
+/// <param name="Wanted">How many more batches it should make.</param>
+/// <param name="Fed">How many batches there are goods for, and <paramref name="Room"/> how many there is room for.</param>
+public readonly record struct HallState(bool War, bool Known, bool Off, bool Built, bool Chosen, bool Hungry, bool Unpaid, bool Anybody, bool Skilled, bool Powered, int Wanted, int Fed, int Room);
 
 /// <summary>
 /// The sums of a hall of the colony's own (D'thorga Industry 0.25.2; IN55 to IN74). Game-free, with tests, and no chance anywhere. <b>What goes out is worth what went in and the work put into it</b>: so
@@ -177,9 +194,10 @@ public static class OwnHallRule
     }
 
     /// <summary>Why a hall stands still, the first reason that holds; none while it works.</summary>
-    public static HallStop Stop(bool war, bool known, bool off, bool hungry, bool unpaid, bool anybody, bool powered, int fed, int room) =>
-        war ? HallStop.War : !known ? HallStop.Unknown : off ? HallStop.Off : hungry ? HallStop.Food : !anybody ? unpaid ? HallStop.Pay : HallStop.Nobody
-            : !powered ? HallStop.Power : fed <= 0 ? HallStop.Inputs : room <= 0 ? HallStop.Room : HallStop.None;
+    public static HallStop Stop(in HallState now) =>
+        now.War ? HallStop.War : !now.Known ? HallStop.Unknown : now.Off ? HallStop.Off : !now.Built ? HallStop.Building : !now.Chosen ? HallStop.NoGood
+            : !now.Anybody ? now.Hungry ? HallStop.Food : now.Unpaid ? HallStop.Pay : HallStop.Nobody
+            : !now.Skilled ? HallStop.Skill : !now.Powered ? HallStop.Power : now.Wanted <= 0 ? HallStop.Enough : now.Fed <= 0 ? HallStop.Inputs : now.Room <= 0 ? HallStop.Room : HallStop.None;
 
     static int Whole(double pieces, int most) => double.IsNaN(pieces) || pieces <= 0.0 ? 0 : pieces >= most ? most : (int)Math.Floor(pieces + 1e-9);
 

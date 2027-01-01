@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
 that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
-in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 two pieces are built: the sums with [what towns can take, measured](#what-the-towns-can-take-measured), and the people a pit and a hall share. **Waits on:** the owner's picks of the places' pictures; the rest of wi-s5 has its go.
+in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 three pieces are built: the sums with [what towns can take, measured](#what-the-towns-can-take-measured), the people a pit and a hall share, and [a hall on empty land](#a-hall-on-empty-land-as-built-in75-to-in82). **Waits on:** the owner's picks of the places' pictures.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that
@@ -410,11 +410,29 @@ that opens it.
 | --- | --- | --- |
 | wi-s5.1 | **Built** (D'thorga Industry 0.25.2). **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | nothing |
 | wi-s5.2 | **Built** (D'thorga Industry 0.26.0). **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
-| wi-s5.3 | **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74) | 1 and 2; a mark for the map, cut from art we have |
+| wi-s5.3 | **Built** (D'thorga Industry 0.27.0). **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74). What was settled as it was built: [below](#a-hall-on-empty-land-as-built-in75-to-in82) | nothing |
 | wi-s5.4 | **Buying and selling**, and the silver's way home (IN63 to IN66) | 3 |
 | wi-s5.5 | **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71) | 4 |
 
 After wi-s5.3 the [scale-up](scale-up.md) slices can begin. **Pictures:** none paid for. **Settings:** the one IN39 already had, and how well halls pay (card `wi5-pay`).
+
+### A hall on empty land, as built (IN75 to IN82)
+
+The choices the design left open, settled by the agent on 2 Jan 2027 for the owner to revise [A]. How it plays: [the guide](../../player-guide/halls.md).
+
+| Row | What | Why |
+| --- | --- | --- |
+| IN75 | **The kind is chosen at founding and kept; the good is changed at any time.** Work begun on the last good is lost | A hall that could turn into any other would make the kinds mean nothing |
+| IN76 | **Three stages**: 150 wood and 50 steel; 250 wood, 300 steel and 4 components; 250 wood, 350 steel and 6 components. Six people work after the second, twelve after the third | Twice a pit's cost, and it earns before it is finished |
+| IN77 | **Only people who live there, hired hands and an outpost next door make goods.** A camped caravan builds and carries | A caravan at a bench would be the home's own crafters with no home; a pit's digging asks for no bench |
+| IN78 | **It uses the cheapest goods it has first, makes normal quality, and nothing spoils** | One sum a day cannot roll a quality for each piece. Cheapest first keeps dear cloth for home |
+| IN79 | **Leave costs 250 silver, once**, from a faction at 0 goodwill or better; an ally asks nothing; below 0 they refuse | As a power line asks, and a friend should be worth having |
+| IN80 | **A hired hand knows the work up to skill 6.** A good that asks for more needs one person of yours who has it | Keeps your own skilled people worth sending |
+| IN81 | **Power only where every bench that makes the good at home needs it**, that bench's draw for each person at work, from a power line | A tailors' hall should not need a line because an electric bench exists |
+| IN82 | **It smokes as a town's large hall of its kind**, by the share of its places at work | One rule for everybody's smoke |
+
+**Left for later:** a belt from a pit into a hall, and supply rounds to one (both in IN63). **Not as designed:** no uninstall step closes halls, since the Framework has
+none for this mod; the README and the guide say to take them down first. The pit has no window of its own to open from the Ledger, so its page is shown there.
 
 ## Part F: waste, smoke and wasters (IN42 to IN45)
 

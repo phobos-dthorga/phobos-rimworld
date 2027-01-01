@@ -88,6 +88,10 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
         foreach (WorldObject each in Find.WorldObjects.AllWorldObjects)
             if (each is WorldObject_PhobosPit { WorksSmoke: > 0.0 } pit && pit.Tile.Layer == surface && which(pit.Tile.tileId))
                 yield return new SmokeSource(KeyOf(pit), pit.Tile, pit.Label, pit.WorksSmoke, 0.0);
+            // A hall of its own, as a town's large one of the same kind, by how many work there (0.27.0; world industry IN59).
+            else if (each is OwnHalls.WorldObject_PhobosHall { WorksSmoke: > 0.0, HallKind: { } own } hall && hall.Tile.Layer == surface && which(hall.Tile.tileId)
+                && PhobosHallKindDef.Of(own.defName) is { } figures && figures.SmokeAt(HallSize.Large) * hall.WorksSmoke is > 0.0 and double smoke)
+                yield return new SmokeSource(KeyOf(hall), hall.Tile, hall.Label, smoke, figures.MetalsShare);
     }
 
     static SmokeSource? OfHalls(Settlement town, GameComponent_PhobosHalls halls)
@@ -139,7 +143,7 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
 
     static string KeyOf(IndustryPlace place) => "p" + place.tile.ToString(CultureInfo.InvariantCulture);
 
-    static string KeyOf(WorldObject_PhobosPit pit) => "w" + pit.ID.ToString(CultureInfo.InvariantCulture);
+    static string KeyOf(WorldObject own) => "w" + own.ID.ToString(CultureInfo.InvariantCulture);
 
     // ---- Where it goes ----
 
@@ -298,7 +302,7 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
             line = SmokeBook.ToText(on);
             // A source that is gone is forgotten, so another on its tile is told of afresh.
             var halls = new HashSet<string>((GameComponent_PhobosHalls.Current?.Towns ?? Array.Empty<int>()).Select(static id => "t" + id.ToString(CultureInfo.InvariantCulture))
-                .Concat(Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosPit>().Select(KeyOf)));
+                .Concat(Find.WorldObjects.AllWorldObjects.Where(static each => each is WorldObject_PhobosPit or OwnHalls.WorldObject_PhobosHall).Select(KeyOf)));
             warned.RemoveWhere(one => one.Split('>')[0] is var source && !halls.Contains(source)
                 && (!int.TryParse(source.AsSpan(1), NumberStyles.None, CultureInfo.InvariantCulture, out int tile) || GameComponent_PhobosIndustryPlaces.Current?.At(tile) is not { Abandoned: false }));
         }

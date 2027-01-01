@@ -149,4 +149,45 @@
     <setting>industry.bareCoalBurns</setting>
     <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Halls of the colony's own (0.27.0): a modest pay with a setting to raise it is the owner's (card wi5-pay, 1 Jan 2027); what 330% comes to, war's setting and every word are the agent's [A]. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustryHallsPay</defName>
+    <label>How well should halls of your own pay?</label>
+    <description>You can build foundries, tailors' halls and more out in the world. People who live there and hired hands turn goods you bring into dearer ones. This is how much a day of their work adds. What towns can buy stays the same.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>120</order>
+    <answers>
+      <li>
+        <key>modest</key>
+        <label>Modestly</label>
+        <description>Somebody of middling skill adds 24 silver a day, about what two growers bring home from a small farm.</description>
+        <styles><li>gentle</li><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets><li><setting>industry.hallsPay</setting><value>100</value></li></sets>
+      </li>
+      <li>
+        <key>well</key>
+        <label>Well</label>
+        <description>About 40 silver a day.</description>
+        <sets><li><setting>industry.hallsPay</setting><value>170</value></li></sets>
+      </li>
+      <li>
+        <key>home</key>
+        <label>As at home</label>
+        <description>About 80 silver a day, as the same work brings at a bench of your own.</description>
+        <sets><li><setting>industry.hallsPay</setting><value>330</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustryWarShutsHalls</defName>
+    <label>Should war shut a hall of yours on an enemy's land?</label>
+    <description>Each hall stands on somebody's land, or on nobody's. At war with its holders, nobody works there until there is peace. Your people leave as a caravan, and the goods stay.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>130</order>
+    <setting>industry.warShutsHalls</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

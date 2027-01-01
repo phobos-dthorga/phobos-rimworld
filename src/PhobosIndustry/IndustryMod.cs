@@ -1,3 +1,4 @@
+using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
@@ -42,6 +43,13 @@ public class IndustrySettings : ModSettings
     /// <summary>Coal faces left bare in a pit can catch fire (0.14.0; docs/development/world/open-cut.md, HM389): on, by the owner's card.</summary>
     public bool bareCoalBurns = true;
 
+    /// <summary>The most and the least "How well your own halls pay" can be set to, in hundredths.</summary>
+    public const int PayLeast = 100, PayMost = 350;
+    /// <summary>"How well your own halls pay", in hundredths of the modest pay they were designed with (0.27.0; the owner's card wi5-pay, 1 Jan 2027: "Modest, with a setting to raise it").</summary>
+    public int hallsPayPercent = 100;
+    /// <summary>"War shuts your halls" (0.27.0; world industry IN39 and IN72): on, as the owner has it.</summary>
+    public bool warShutsHalls = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -51,6 +59,8 @@ public class IndustrySettings : ModSettings
         Scribe_Values.Look(ref pollute, "PhobosIndustry_Pollute", SmokeLevel.Light);
         Scribe_Values.Look(ref smokeWarns, "PhobosIndustry_SmokeWarns", true);
         Scribe_Values.Look(ref bareCoalBurns, "PhobosIndustry_BareCoalBurns", true);
+        Scribe_Values.Look(ref hallsPayPercent, "PhobosIndustry_HallsPayPercent", 100);
+        Scribe_Values.Look(ref warShutsHalls, "PhobosIndustry_WarShutsHalls", true);
     }
 }
 
@@ -64,7 +74,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.26.0";
+    public const string ModVersion = "0.27.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -81,6 +91,8 @@ public class IndustryMod : SettingsBookMod
     /// <summary>The round figures offered for "Places on the world map": as buttons under its slider, and as the setup wizard's answers with none and the most.</summary>
     static readonly float[] PlacesFigures = { 20f, 40f, 80f };
     static readonly int[] PlacesAnswers = { 0, 20, 40, 80, IndustrySettings.PlacesMost };
+    /// <summary>The round figures for "How well your own halls pay": what somebody of skill 8 adds a day is 24 silver, about 40, and about 80 as at home.</summary>
+    static readonly int[] PayAnswers = { 100, 170, 330 };
     static readonly IndustrySettings Defaults = new();
 
     public IndustryMod(ModContentPack content) : base(content)
@@ -102,7 +114,11 @@ public class IndustryMod : SettingsBookMod
             () => Settings.smokeWarns, x => Settings.smokeWarns = x, true);
         SetupSettings.Tick("industry.bareCoalBurns", this, () => "PhobosIndustry_SettingBareCoalBurns".Translate(), () => "PhobosIndustry_SettingBareCoalBurnsDesc".Translate(),
             () => Settings.bareCoalBurns, x => Settings.bareCoalBurns = x, true);
-        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").Log());
+        SetupSettings.Choice("industry.hallsPay", this, () => "PhobosIndustry_SettingHallsPayName".Translate(), () => "PhobosIndustry_SettingHallsPayDesc".Translate(),
+            () => Settings.hallsPayPercent, x => Settings.hallsPayPercent = x, Defaults.hallsPayPercent, PayAnswers, x => x + "%");
+        SetupSettings.Tick("industry.warShutsHalls", this, () => "PhobosIndustry_SettingWarShutsHalls".Translate(), () => "PhobosIndustry_SettingWarShutsHallsDesc".Translate(),
+            () => Settings.warShutsHalls, x => Settings.warShutsHalls = x, true);
+        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").On("halls of your own").Log());
     }
 
     /// <summary>Where the world's industry is switched on: another mod's settings, so its name goes with the page's.</summary>
@@ -135,5 +151,12 @@ public class IndustryMod : SettingsBookMod
         list.Check("PhobosIndustry_SettingSmokeWarns".Translate(), ref s.smokeWarns, true, "PhobosIndustry_SettingSmokeWarnsDesc".Translate());
         list.Section("PhobosIndustry_SectionPits".Translate());
         list.Check("PhobosIndustry_SettingBareCoalBurns".Translate(), ref s.bareCoalBurns, true, "PhobosIndustry_SettingBareCoalBurnsDesc".Translate());
+        list.Section("PhobosIndustry_SectionOwnHalls".Translate());
+        float pays = s.hallsPayPercent;
+        list.Slider("PhobosIndustry_SettingHallsPay".Translate(s.hallsPayPercent.Named("PERCENT")), ref pays, Defaults.hallsPayPercent, IndustrySettings.PayLeast, IndustrySettings.PayMost,
+            "PhobosIndustry_SettingHallsPayDesc".Translate(), static x => UnityEngine.Mathf.Round(x / 10f) * 10f);
+        list.Figures(ref pays, PayAnswers.Select(static x => (float)x).ToArray(), static x => x.ToString("0") + "%");
+        s.hallsPayPercent = UnityEngine.Mathf.RoundToInt(pays);
+        list.Check("PhobosIndustry_SettingWarShutsHalls".Translate(), ref s.warShutsHalls, true, "PhobosIndustry_SettingWarShutsHallsDesc".Translate());
     }
 }

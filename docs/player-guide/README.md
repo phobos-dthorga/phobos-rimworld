@@ -4,7 +4,7 @@
 
 Start here. House D'thorga's mods for RimWorld 1.7 (also spelt **dthorga**, without the apostrophe) add vehicles that need looking
 after, working trucks and trailers, burns and smoke that matter, doctors who act on their own, factory automation,
-machines that work your fields, a fertiliser works, a weather station, a water tap, fixes for other authors' mods, and radio. This guide says what each mod does, what to
+machines that work your fields, a fertiliser works, a weather station, a water tap, fixes for others' mods, and radio. This guide says what each mod does, what to
 build first, what to press and what goes wrong if you forget something, a chapter per mod. Each mod's README holds its
 requirements and every setting and figure; its changelog says what changed and when.
 
@@ -43,7 +43,7 @@ Twelve mods. **Needs** is what must be switched on with it, or the mod does not 
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
 | [D'thorga Signals and Society] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio], and every chapter below with its name |
-| [D'thorga Industry](../../mods/PhobosIndustry/README.md) | The world's towns build, enlarge and close halls of their own, for reasons you can read; you dig brown coal in pits of your own | D'thorga Framework, D'thorga Signals and Society | [Towns' own halls](radio-towns.md#towns-own-halls), [pits](pits.md) |
+| [D'thorga Industry](../../mods/PhobosIndustry/README.md) | The world's towns build and close halls, for reasons you can read; you run your own pits and halls | D'thorga Framework, D'thorga Signals and Society | [Towns' own halls](radio-towns.md#towns-own-halls), [pits](pits.md), [halls](halls.md) |
 
 VF is Vehicle Framework, VEF Vanilla Expanded Framework and VFE - Factory Vanilla Furniture Expanded - Factory. **The full
 list of what each mod needs, loads after and works with** is [in getting started](getting-started.md#what-each-mod-needs), made
@@ -216,6 +216,7 @@ the same way; each mod's README lists its own.
 | [Stacks, smoke and the bone works](stacks-and-bone-works.md) | D'thorga Chemistry | Haze at home, stacks and scrubbers, tallow and bone meal |
 | [Finding ore and coal](prospecting.md) | D'thorga Industry | Surveys |
 | [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map |
+| [Halls of your own](halls.md) | D'thorga Industry | Making goods out in the world |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
 | [Long wave: VLF and ELF](radio-long-wave.md) | D'thorga Signals and Society | Stations heard across the world and under the sea: sending one way to homes, caravans and submarines |

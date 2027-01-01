@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A hall of the colony's own on empty land (D'thorga Industry 0.27.0; docs/development/world/world-industry.md, slice wi-s5.3, IN55 to IN74).
+       One Def for every kind: what it makes is the kind chosen as it is founded (a PhobosHallKindDef, HallKinds.xml), so another author's kind is the colony's
+       to build with nothing here. Every figure is authored [A], for the owner to revise; what a day's work is worth is the owner's (card wi5-pay, 1 Jan 2027).
+       A hall saves itself and stands in the save under this defName: never rename it. -->
+  <WorldObjectDef>
+    <defName>PhobosIndustry_OwnHall</defName>
+    <label>hall</label>
+    <description>A hall of your own, run from the world map and from the Ledger. It has no map to walk. People who live there and hired hands turn the goods your caravans bring into dearer ones, and what they make waits there to be fetched.</description>
+    <worldObjectClass>Phobos.Industry.OwnHalls.WorldObject_PhobosHall</worldObjectClass>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>45</expandingIconPriority>
+    <selectable>true</selectable>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <inspectorTabs>
+      <li>Phobos.Industry.OwnHalls.WITab_PhobosHall</li>
+    </inspectorTabs>
+    <modExtensions>
+      <li Class="Phobos.Industry.OwnHalls.PhobosHallExtension">
+        <!-- figures: left as OwnHallRule.cs gives them. A day's work adds 24 silver at skill 8, 34 at 20 and 12 with none; a hired hand adds 20 and is paid 15. -->
+        <stages>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>pegs and footings</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <cost>
+              <WoodLog>150</WoodLog>
+              <Steel>50</Steel>
+            </cost>
+            <personDays>5</personDays>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the first bay</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <cost>
+              <WoodLog>250</WoodLog>
+              <Steel>300</Steel>
+              <ComponentIndustrial>4</ComponentIndustrial>
+            </cost>
+            <personDays>14</personDays>
+            <skill>4</skill>
+            <places>6</places>
+            <holds>3000</holds>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the second bay</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <cost>
+              <WoodLog>250</WoodLog>
+              <Steel>350</Steel>
+              <ComponentIndustrial>6</ComponentIndustrial>
+            </cost>
+            <personDays>16</personDays>
+            <skill>5</skill>
+            <places>12</places>
+            <holds>8000</holds>
+          </li>
+        </stages>
+        <radioCost>
+          <ComponentIndustrial>2</ComponentIndustrial>
+          <Steel>40</Steel>
+        </radioCost>
+        <leaveSilver>250</leaveSilver>
+        <givesBack>0.5</givesBack>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+</Defs>

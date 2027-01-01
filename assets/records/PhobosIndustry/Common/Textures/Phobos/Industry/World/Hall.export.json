@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/Hall.png",
+  "source": "art-masters: phobos-industry/pit-marks-1.png",
+  "source_sha256": "aba6d97f5d4d04879a30c3e9695005831f2ba2d19e94aa41ca9485b2f2648c94",
+  "target_sha256": "a5fc48b8e6ebe3f67e8beecd7fce93d4964249cf560ed0cfaaf91fe6e4d91e26",
+  "size": [
+    128,
+    128
+  ],
+  "date": "2027-01-02T01:01:13",
+  "tool": "assets/phobos-industry/cut_hall_mark.py: the shed of PitWorks, larger, on its own grass"
+}

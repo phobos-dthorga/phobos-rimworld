@@ -640,7 +640,7 @@
       "name": "Your halls as ledgers, the four ways to found, each hall's workers and share set in the Ledger",
       "state": "firm",
       "go": {"date": "2027-01-01", "words": "By card wi5-halls-go, 1 Jan 2027: All five pieces, then scale-up"},
-      "rows": ["IN33-IN36", "IN38", "IN39", "IN55-IN74"],
+      "rows": ["IN33-IN36", "IN38", "IN39", "IN55-IN82"],
       "pieces": [
         {
           "id": "wi-s5.1",
@@ -659,7 +659,8 @@
         {
           "id": "wi-s5.3",
           "name": "A hall on empty land: stages, the daily sum, the store, bring and fetch, the Ledger's page (after wi-s5.1 and wi-s5.2)",
-          "rows": ["IN33", "IN34", "IN36", "IN39", "IN55-IN63", "IN67", "IN70-IN74"],
+          "rows": ["IN33", "IN34", "IN36", "IN39", "IN55-IN63", "IN67", "IN70-IN82"],
+          "built": [{"mod": "D'thorga Industry", "version": "0.27.0"}],
           "touches": ["src/PhobosIndustry/", "config/works.json"]
         },
         {

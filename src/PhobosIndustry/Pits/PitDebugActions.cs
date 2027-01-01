@@ -12,7 +12,7 @@ namespace Phobos.Industry.Pits;
 /// <summary>Dev actions for pits (D'thorga Industry 0.12.0): where the nearest seams lie, and a pit on the selected tile. The pit's own dev buttons do the rest.</summary>
 public static class PitDebugActions
 {
-    static PlanetTile Selected()
+    internal static PlanetTile Selected()
     {
         PlanetTile tile = Find.WorldSelector?.SelectedTile ?? PlanetTile.Invalid;
         if (!tile.Valid && Find.WorldSelector?.SingleSelectedObject is { } picked) tile = picked.Tile;

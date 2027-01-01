@@ -30,6 +30,8 @@ public interface IPeopledPlace
     PeopleWords Words { get; }
     /// <summary>What somebody would do there, for the menu of who may stay.</summary>
     string WouldDo(Pawn pawn);
+    /// <summary>What so many hired hands would bring, in words that follow their number and pay; null for nothing to say (0.27.0).</summary>
+    string? HiredWouldDo(int hands) => null;
 
     // Seen in play: each place has test rows of its own, so each writes its own notes.
     void SeenCame(Pawn who, bool held);
@@ -78,6 +80,10 @@ public sealed class SettledPeople
     public int Wanted => wanted;
     public int Purse => purse;
     public float Larder => larder;
+    /// <summary>Whether those who live here went short of food yesterday (0.27.0).</summary>
+    public bool Hungry => lodgers.Count > 0 && hungry > 0;
+    /// <summary>Whether hands are wanted and not even one can be paid (0.27.0).</summary>
+    public bool Unpaid => wanted > 0 && hired == 0 && purse < place.Terms.PayPerDay;
 
     static (int, int) Moment => (Find.TickManager.TicksGame / 60, Time.frameCount / 30);
 
@@ -154,20 +160,26 @@ public sealed class SettledPeople
         lodgers.RemoveAll(going.Contains);
         foreach (Pawn pawn in going) Find.WorldPawns.ForcefullyKeptPawns.Remove(pawn);
         Caravan party = CaravanMaker.MakeCaravan(going, Faction.OfPlayer, Tile, addToWorldPawnsIfNotAlready: true);
+        TakeFood(party, eat);
+        campedAt = (-1, -1);
+        if (tell) Messages.Message("PhobosPit_SetOut".Translate(going.Select(static pawn => pawn.LabelShortCap).ToCommaList(useAnd: true).Named("PEOPLE"), Label.Named("PIT")).Resolve(), party, MessageTypeDefOf.TaskCompletion, historical: false);
+        place.SeenLeft(going[0], going.TrueForAll(pawn => pawn.GetCaravan() == party), going.Count);
+        return party;
+    }
+
+    /// <summary>A caravan takes food from the larder, up to so much of it, as pemmican.</summary>
+    public void TakeFood(Caravan caravan, float nutrition)
+    {
         float each = ThingDefOf.Pemmican.GetStatValueAbstract(StatDefOf.Nutrition);
-        int packs = each <= 0f ? 0 : Mathf.FloorToInt(Mathf.Min(larder, eat) / each);
+        int packs = each <= 0f ? 0 : Mathf.FloorToInt(Mathf.Min(larder, nutrition) / each);
         larder = Mathf.Max(0f, larder - packs * each);
         while (packs > 0)
         {
             Thing food = ThingMaker.MakeThing(ThingDefOf.Pemmican);
             food.stackCount = Mathf.Min(packs, ThingDefOf.Pemmican.stackLimit);
             packs -= food.stackCount;
-            CaravanInventoryUtility.GiveThing(party, food);
+            CaravanInventoryUtility.GiveThing(caravan, food);
         }
-        campedAt = (-1, -1);
-        if (tell) Messages.Message("PhobosPit_SetOut".Translate(going.Select(static pawn => pawn.LabelShortCap).ToCommaList(useAnd: true).Named("PEOPLE"), Label.Named("PIT")).Resolve(), party, MessageTypeDefOf.TaskCompletion, historical: false);
-        place.SeenLeft(going[0], going.TrueForAll(pawn => pawn.GetCaravan() == party), going.Count);
-        return party;
     }
 
     public Caravan? SendAllOut(bool tell = false) => SendOut(lodgers.ToList(), tell);
@@ -293,6 +305,9 @@ public sealed class SettledPeople
         hired = Mathf.Min(hired, wanted);
     }
 
+    /// <summary>The hired hands go home for now: there is nothing for them to do. They are still wanted, and come again with the next pay day.</summary>
+    public void SendHiredHome() => hired = 0;
+
     /// <summary>Those who worked today are paid; whoever cannot be goes home, and tomorrow's come if there is silver for them.</summary>
     /// <param name="worked">Whether there was work today: without it nobody is owed anything.</param>
     public void PayDay(bool worked = true)
@@ -379,6 +394,7 @@ public sealed class SettledPeople
         foreach (int hands in Steps.Where(count => count <= terms.MostHired))
         {
             string label = (hands == 0 ? "PhobosPit_HireNone".Translate() : "PhobosPit_HireCount".Translate(hands.Named("COUNT"), (hands * terms.PayPerDay).ToString("0").Named("PAY"))).Resolve();
+            if (hands > 0 && place.HiredWouldDo(hands) is { } does) label += ": " + does;
             if (hands == wanted) label += " " + "PhobosPit_HireNow".Translate().Resolve();
             if (hands > most) menu.Add(new FloatMenuOption(label + ": " + (most > 0 ? "PhobosPit_HireFewer".Translate(most.Named("MOST")) : Towns(Tile, terms.HireTiles).Count > 0 ? "PhobosPit_HireBusy".Translate()
                 : "PhobosPit_HireNobody".Translate(terms.HireTiles.ToString("0").Named("TILES"))).Resolve(), null));

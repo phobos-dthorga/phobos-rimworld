@@ -4,6 +4,32 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.27.0] - 2027-01-02 - Draft
+
+Halls of your own on empty land (slice wi-s5.3, docs/development/world/world-industry.md, IN55 to IN82). That you choose each hall's good and run it from the Ledger, the modest pay and the setting that raises it are the owner's; every other figure, the stages, the words and the map mark are the agent's, for the owner to revise. Two settings are added, both on the settings page's new part Halls of your own: How well your own halls pay, 100% at first, and War shuts your halls, on at first. The setup wizard asks about both.
+
+### Added
+
+- **Build a foundry, a tailors' hall or any other hall of your own on the world map.** Halt a caravan on empty land and press Build a hall. It is built in three stages, and people can work in it after the second. Every kind of hall a town can have is yours, if your colony knows how to make something of its kind.
+- **You choose what a hall makes**, from everything of its kind your colony has the research for. The list says what each good takes and how fast the people there now would make it. Change it at any time.
+- **Bring it goods, and fetch dearer ones.** People who settle there and hired hands from towns nearby do the work. Somebody of middling skill adds 24 silver a day to the goods; a hired hand adds 20 and costs 15.
+- **A page in the Ledger, Your halls**, lists every hall and pit of yours with what it does and why it stands still. What it makes, the most to keep, its hired hands and closing it can be set there.
+- **A hall says the one thing it waits for**: food, pay, goods, room, power, or somebody skilled enough. With a radio or a power line it says so at once.
+- **On somebody's land you need leave.** Neutral people ask 250 silver, allies nothing, and those who dislike you refuse. War with them shuts the hall until the peace: hired hands go home, your people leave as a caravan, and the goods stay.
+- **Halls of yours smoke**, as a town's do, with the setting Halls and places pollute.
+- **Take a hall down and half of what it was built from comes back**, with everybody and everything in it.
+- **How well your own halls pay, a new setting**: from 100% to 350%. At 330% a day's work is worth about what it is at home.
+- **War shuts your halls, a new setting**: turn it off and a quarrel over the land stops nothing.
+
+### Save compatibility
+
+- Safe to update mid-game. Halls appear only where you build one.
+- **Before going back to an older version, or removing the mod, take down every hall**: people who live in one would be left without a place in your colony.
+
+### For modders
+
+- A kind of hall made with PhobosHallKindDef is the player's to build too, with nothing to add. Its stages, room, leave and hired hands are fields of PhobosHallExtension on the world object PhobosIndustry_OwnHall.
+
 ## [0.26.0] - 2027-01-02 - Draft
 
 The people of a pit become code that halls of your own will share, and a town's hands are counted once for all your places (slice wi-s5.2, docs/development/world/world-industry.md, IN60 and IN61). That the nearer place is served first is the agent's choice, for the owner to revise. No setting is added, removed or given a new default.

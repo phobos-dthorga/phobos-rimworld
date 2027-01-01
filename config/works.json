@@ -67,6 +67,15 @@
       }
     },
     {
+      "id": "hall",
+      "defs": "WorldObjectDef",
+      "stages": "modExtensions/li[@Class='Phobos.Industry.OwnHalls.PhobosHallExtension']/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_OwnHall"},
+        "done": "PhobosHallDone", "share": "PhobosHallWorked", "brought": "PhobosHallBrought", "paid": "PhobosHallPaid"
+      }
+    },
+    {
       "id": "pit-press",
       "defs": "WorldObjectDef",
       "stages": "modExtensions/li[@Class='Phobos.Industry.Pits.PhobosPitExtension']/press/stages/li",

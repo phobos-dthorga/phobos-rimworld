@@ -80,13 +80,15 @@ public class WorldObjectCompProperties_PhobosPitFounder : WorldObjectCompPropert
     public WorldObjectCompProperties_PhobosPitFounder() => compClass = typeof(WorldObjectComp_PhobosPitFounder);
 }
 
-/// <summary>Puts the founding button on a caravan. It saves nothing and does nothing each tick.</summary>
+/// <summary>Puts the founding buttons on a caravan, a pit's and a hall's. It saves nothing and does nothing each tick.</summary>
 public class WorldObjectComp_PhobosPitFounder : WorldObjectComp
 {
     public override IEnumerable<Gizmo> GetGizmos()
     {
-        if (parent is not Caravan { IsPlayerControlled: true } caravan || PitGround.Kinds.Count == 0 || Find.WorldSelector.SingleSelectedObject != caravan) yield break;
-        yield return PitFounding.Button(caravan);
+        if (parent is not Caravan { IsPlayerControlled: true } caravan || Find.WorldSelector.SingleSelectedObject != caravan) yield break;
+        if (PitGround.Kinds.Count > 0) yield return PitFounding.Button(caravan);
+        // A hall of the colony's own (0.27.0).
+        if (OwnHalls.HallFounding.Button(caravan) is { } hall) yield return hall;
         if (PitTowns.Button(caravan) is { } amends) yield return amends;
     }
 }

@@ -165,19 +165,23 @@ public class OwnHallRuleTests
     [Fact]
     public void It_stands_still_for_one_reason_at_a_time()
     {
-        HallStop Stop(bool war = false, bool known = true, bool off = false, bool hungry = false, bool unpaid = false, bool anybody = true, bool powered = true, int fed = 1, int room = 1) =>
-            OwnHallRule.Stop(war, known, off, hungry, unpaid, anybody, powered, fed, room);
-        Assert.Equal(HallStop.None, Stop());
-        Assert.Equal(HallStop.War, Stop(war: true, known: false, hungry: true, fed: 0));
-        Assert.Equal(HallStop.Unknown, Stop(known: false, off: true));
-        Assert.Equal(HallStop.Off, Stop(off: true, hungry: true));
-        Assert.Equal(HallStop.Food, Stop(hungry: true, anybody: false));
-        Assert.Equal(HallStop.Pay, Stop(unpaid: true, anybody: false));
+        var works = new HallState(War: false, Known: true, Off: false, Built: true, Chosen: true, Hungry: false, Unpaid: false, Anybody: true, Skilled: true, Powered: true, Wanted: 1, Fed: 1, Room: 1);
+        Assert.Equal(HallStop.None, OwnHallRule.Stop(works));
+        Assert.Equal(HallStop.War, OwnHallRule.Stop(works with { War = true, Known = false, Hungry = true, Fed = 0 }));
+        Assert.Equal(HallStop.Unknown, OwnHallRule.Stop(works with { Known = false, Off = true }));
+        Assert.Equal(HallStop.Off, OwnHallRule.Stop(works with { Off = true, Hungry = true }));
+        Assert.Equal(HallStop.Food, OwnHallRule.Stop(works with { Hungry = true, Anybody = false }));
+        Assert.Equal(HallStop.Pay, OwnHallRule.Stop(works with { Unpaid = true, Anybody = false }));
         // Unpaid hands do not stop those who live there.
-        Assert.Equal(HallStop.None, Stop(unpaid: true));
-        Assert.Equal(HallStop.Nobody, Stop(anybody: false, powered: false));
-        Assert.Equal(HallStop.Power, Stop(powered: false, fed: 0));
-        Assert.Equal(HallStop.Inputs, Stop(fed: 0, room: 0));
-        Assert.Equal(HallStop.Room, Stop(room: 0));
+        Assert.Equal(HallStop.None, OwnHallRule.Stop(works with { Unpaid = true }));
+        Assert.Equal(HallStop.Nobody, OwnHallRule.Stop(works with { Anybody = false, Powered = false }));
+        Assert.Equal(HallStop.Power, OwnHallRule.Stop(works with { Powered = false, Fed = 0 }));
+        Assert.Equal(HallStop.Inputs, OwnHallRule.Stop(works with { Fed = 0, Room = 0 }));
+        Assert.Equal(HallStop.Room, OwnHallRule.Stop(works with { Room = 0 }));
+        Assert.Equal(HallStop.Building, OwnHallRule.Stop(works with { Built = false, Chosen = false }));
+        Assert.Equal(HallStop.NoGood, OwnHallRule.Stop(works with { Chosen = false, Anybody = false }));
+        Assert.Equal(HallStop.Skill, OwnHallRule.Stop(works with { Skilled = false, Powered = false }));
+        // Having enough comes before wanting goods: nobody should be sent for what is not needed.
+        Assert.Equal(HallStop.Enough, OwnHallRule.Stop(works with { Wanted = 0, Fed = 0 }));
     }
 }

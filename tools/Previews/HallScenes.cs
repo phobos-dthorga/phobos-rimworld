@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Kit;
+using Phobos.Industry.OwnHalls;
+using Phobos.Industry.Pits;
+using Phobos.ModKit.Preview;
+using Phobos.ModKit.Preview.RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Previews;
+
+/// <summary>Halls of the colony's own (D'thorga Industry 0.27.0), from made-up figures, since a real hall needs a world. The words are the mod's own.</summary>
+public sealed class HallScenes : IScenes
+{
+    const float Width = WITab_PhobosPit.PageWidth;
+
+    public void Add(SceneList scenes)
+    {
+        scenes.Part("hall-page", "A tailors' hall at work, with people living there and hired hands", new Vector2(Width, 700f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
+        scenes.Part("hall-page-silent", "A hall with no radio, still being built", new Vector2(Width, 560f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
+        scenes.Part("hall-ledger", "The Ledger's page with two halls and a pit", new Vector2(980f, 660f), static rect => HallLedger.Draw(rect.ContractedBy(10f), Rows(), 1, new HallLedgerDetail(Working(), Orders()), ""));
+        scenes.Part("hall-ledger-empty", "The Ledger's page before there is a hall or a pit", new Vector2(980f, 300f), static rect => HallLedger.Draw(rect.ContractedBy(10f), new List<HallLedgerRow>(), -1, null,
+            Say("LedgerNone", "150 wood and 50 steel".Named("COST"), 12.Named("PLACES"))));
+        scenes.Window("hall-goods", "The choice of what a hall makes", static () => new Dialog_PhobosHallGoods(Say("ChooseTitle", "tailors' hall".Named("HALL")), Goods(), Say("ChooseMore", 6.Named("COUNT"))));
+    }
+
+    static string Say(string key, params NamedArgument[] with) => ("PhobosHall_" + key).Translate(with).Resolve();
+
+    static string Pit(string key, params NamedArgument[] with) => ("PhobosPit_" + key).Translate(with).Resolve();
+
+    static string T(string tonnes) => Pit("Tonnes", tonnes.Named("COUNT"));
+
+    static string Silver(string count) => Say("Silver", count.Named("COUNT"));
+
+    static PitPagePart Part(string key, params string[] lines) => new(Say("Part" + key), lines.ToList());
+
+    static string Quadrum(string when, int pieces, string made, string used, string paid, string left) =>
+        Say("Figures", Say(when).Named("WHEN"), pieces.Named("PIECES"), Silver(made).Named("MADE"), Silver(used).Named("USED"), Silver(paid).Named("PAID"), Silver(left).Named("LEFT"));
+
+    static PitPage Working() => new("Tailors' hall", new List<PitPagePart>
+    {
+        Part("Making", Say("Makes", "duster".Named("WHAT"), Say("OneIn", "2".Named("DAYS")).Named("PACE")), Say("MadeFrom", "80 cloth".Named("GOODS")), Say("Skill", "Crafting 4".Named("SKILL")), Say("KeepsUpTo", 25.Named("COUNT"))),
+        Part("People", Say("Places", 12.Named("PLACES")), Pit("PageHired", 4.Named("COUNT"), 4.Named("WANTED"), 12.Named("MOST")), Pit("PagePurse", 820.Named("SILVER"), "13 days".Named("TIME")),
+            Pit("PageLives", 2.Named("COUNT"), "Twik and Agnesh".Named("PEOPLE")), Pit("PageLarder", "31".Named("DAYS"))),
+        Part("In", "640 cloth and 90 devilstrand."),
+        Part("Out", "11 dusters.", Say("LineStore", T("0.3").Named("KEPT"), T("8").Named("MOST"))),
+        Part("Silver", Quadrum("QuadrumNow", 7, "1,420", "610", "360", "450"), Quadrum("QuadrumLast", 9, "1,830", "790", "430", "610")),
+    });
+
+    static PitPage Silent() => new("Foundry", new List<PitPagePart>
+    {
+        Part("Making", Say("Silent", "2 components and 40 steel".Named("COST")), Say("WhyInputs", Say("LackLike", 40.Named("COUNT"), "steel".Named("WHAT")).Named("GOODS")) + " " + Pit("AsOf", "9 days".Named("AGO")), Say("MadeFrom", "40 steel".Named("GOODS")), Say("KeepsAll"),
+            "PhobosSite_Lacks".Translate("the second bay".Named("STAGE"), 3.Named("NUMBER"), 3.Named("ALL"), "0%".Named("DONE"), "350 steel, 6 components".Named("MISSING")).Resolve()),
+        Part("People", Say("Places", 6.Named("PLACES")), Pit("PageHiredNone", 4.Named("MOST")), Pit("PageNobodyLives")),
+        Part("In", Say("InNone")),
+        Part("Out", Say("OutNone"), Say("LineStore", T("0").Named("KEPT"), T("3").Named("MOST"))),
+    });
+
+    static List<HallLedgerRow> Rows() => new()
+    {
+        new(1, Far("Tailors' hall", "12 km"), Say("Makes", "duster".Named("WHAT"), Say("OneIn", "2".Named("DAYS")).Named("PACE")), true),
+        new(2, Far("Foundry", "31 km"), Say("WhyInputs", Say("LackLike", 40.Named("COUNT"), "steel".Named("WHAT")).Named("GOODS")), false),
+        new(3, Far("Brown coal pit", "18 km"), Pit("PageNow", T("3.8").Named("TONNES")), true),
+    };
+
+    static string Far(string hall, string far) => Say("FarFrom", hall.Named("HALL"), far.Named("FAR"), "Amber Eyrie".Named("HOME"));
+
+    static List<HallLedgerOrder> Orders() => new()
+    {
+        new(Say("Good"), "", null, Nothing), new(Say("Keep"), "", null, Nothing), new(Say("Close"), "", null, Nothing), new(Pit("Hire"), "", null, Nothing), new(Say("Show"), "", null, Nothing),
+    };
+
+    static void Nothing() { }
+
+    static List<HallGoodRow> Goods() => new()
+    {
+        new(null, "Duster", "80 cloth", Say("OneIn", "2".Named("DAYS")), "Crafting 4", true, null),
+        new(null, "Parka", "80 cloth", Say("OneIn", "2".Named("DAYS")), "Crafting 4", false, null),
+        new(null, "Button-down shirt", "45 cloth", Say("PerDay", "1.1".Named("COUNT")), null, false, null),
+        new(null, "Flak vest", "60 steel, 30 cloth and 1 component", Say("OneIn", "3".Named("DAYS")), "Crafting 6, " + Say("NeedsPower"), false, null),
+        new(null, "Tribalwear", "60 cloth", Say("PerDay", "1.4".Named("COUNT")), null, false, null),
+    };
+}
