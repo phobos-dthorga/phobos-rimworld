@@ -28,6 +28,7 @@ OWNERS = {
     'radar': (SRC / 'PhobosRadio' / 'Services' / 'OverHorizon' / 'RadarSite.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'pit': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'hall': (SRC / 'PhobosIndustry' / 'OwnHalls' / 'WorldObject_PhobosHall.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
+    'town-hall': (SRC / 'PhobosIndustry' / 'OwnHalls' / 'WorldObject_PhobosHall.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'pit-press': (PIT_WORKS, r'(?s)class PitPress :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
     'pit-power': (PIT_WORKS, r'(?s)class PitPower :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
     'pit-gas': (PIT_WORKS, r'(?s)class PitGas :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
@@ -35,6 +36,8 @@ OWNERS = {
     'pit-teeth': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.Dredger.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
 }
 SAVED = ('done', 'share', 'brought', 'paid')
+# A key the owner saves by itself, where a shared one is not what counts: a town's people build a hall there, and their work is kept apart.
+BY_ITSELF = {('town-hall', 'share'): SRC / 'PhobosIndustry' / 'OwnHalls' / 'WorldObject_PhobosHall.Town.cs'}
 ENDING = re.compile(r'Scribe_\w+\.Look\(ref (\w+), saveAs \+ "(\w+)"')
 FLAG = re.compile(r'Scribe_Values\.Look\(ref \w+, "(\w+)"')
 
@@ -49,6 +52,9 @@ class WorksSaveKeys(unittest.TestCase):
             endings = {field: ''.join(before) + found[0] + ending for field, ending in ENDING.findall(shared.read_text(encoding='utf-8'))}
             endings['share'] = endings.get('share') or endings.get('worked')
             for key in SAVED:
+                if apart := BY_ITSELF.get((work['id'], key)):
+                    self.assertIn(work['save'][key], FLAG.findall(apart.read_text(encoding='utf-8')), f"{work['id']}: {key}")
+                    continue
                 self.assertEqual(endings.get(key), work['save'].get(key), f"{work['id']}: {key}")
 
     def test_the_flags_a_hull_is_chosen_by_are_saved(self):

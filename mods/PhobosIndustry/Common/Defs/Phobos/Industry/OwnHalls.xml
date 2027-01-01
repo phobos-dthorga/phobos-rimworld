@@ -65,4 +65,59 @@
       </li>
     </modExtensions>
   </WorldObjectDef>
+
+  <!-- A hall of the colony's own inside another people's town (0.29.0; slice wi-s5.5, IN35, IN68 and IN69). The town's people build it, so its stages ask for goods and no skill. It stands on the town's own
+       tile and is never drawn nor picked there: the town and the Ledger show it. Every figure is authored [A]. In the save under this defName: never rename it. -->
+  <WorldObjectDef>
+    <defName>PhobosIndustry_TownHall</defName>
+    <label>hall in a town</label>
+    <description>A hall of your own inside another people's town. The town's people build it from what your caravans bring and work in it for pay, and the town takes a share of what each quadrum leaves.</description>
+    <worldObjectClass>Phobos.Industry.OwnHalls.WorldObject_PhobosHall</worldObjectClass>
+    <expandingIcon>false</expandingIcon>
+    <selectable>false</selectable>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <modExtensions>
+      <li Class="Phobos.Industry.OwnHalls.PhobosHallExtension">
+        <inTown>true</inTown>
+        <!-- How many of the town's people work in it at most: a village, a town, a large town, a city. -->
+        <townHands>
+          <li>4</li>
+          <li>8</li>
+          <li>12</li>
+          <li>12</li>
+        </townHands>
+        <stages>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the first bay</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <cost>
+              <WoodLog>250</WoodLog>
+              <Steel>250</Steel>
+              <ComponentIndustrial>4</ComponentIndustrial>
+            </cost>
+            <personDays>14</personDays>
+            <places>8</places>
+            <holds>3000</holds>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the second bay</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <cost>
+              <WoodLog>250</WoodLog>
+              <Steel>350</Steel>
+              <ComponentIndustrial>6</ComponentIndustrial>
+            </cost>
+            <personDays>16</personDays>
+            <places>12</places>
+            <holds>8000</holds>
+          </li>
+        </stages>
+        <radioCost>
+          <ComponentIndustrial>2</ComponentIndustrial>
+          <Steel>40</Steel>
+        </radioCost>
+        <givesBack>0.5</givesBack>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
 </Defs>

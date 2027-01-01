@@ -162,6 +162,8 @@ public sealed class ClientOrder : IExposable
 {
     /// <summary>The kinds of order; <see cref="War"/> (Radio 0.480.0, WA11's DS5) is a war declared on <see cref="to"/>.</summary>
     public const int Ask = 0, HandOn = 1, Work = 2, Recall = 3, Pickup = 4, War = 5;
+    /// <summary>What another mod asks of one of its towns (Radio 0.639.0; <see cref="IClientTownOrder"/>).</summary>
+    public const int Town = 6;
 
     public int kind;
     public Faction? client;
@@ -177,6 +179,8 @@ public sealed class ClientOrder : IExposable
     public PhobosClientWorkDef? work;
     // A call to fetch (CS11).
     public int call = -1;
+    // Another mod's order to a town: whose it is, and what it asks, in that mod's own word (0.639.0).
+    public string by = "", what = "";
 
     public void ExposeData()
     {
@@ -192,6 +196,8 @@ public sealed class ClientOrder : IExposable
         Scribe_References.Look(ref to, "PhobosClientOrder_To");
         Scribe_Defs.Look(ref work, "PhobosClientOrder_Work");
         Scribe_Values.Look(ref call, "PhobosClientOrder_Call", -1);
+        Scribe_Values.Look(ref by, "PhobosClientOrder_By", "");
+        Scribe_Values.Look(ref what, "PhobosClientOrder_What", "");
     }
 }
 

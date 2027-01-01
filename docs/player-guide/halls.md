@@ -22,6 +22,7 @@ out.** Without a radio you only know what your last visit saw.
 - **Only people who live there, hired hands and an outpost next door work in it.** A camped caravan builds and carries, but makes nothing.
 - **A hired hand adds 20 silver a day and costs 15**, so hands who make cheap goods nobody buys lose you silver.
 - **On somebody's land, war shuts it.** Nobody works there until the peace. Build on nobody's land, or on an ally's, to be safer.
+- **A friendly town will build and work a hall for you** for a share of the profit: [in a town](#in-a-town). It asks for none of your people.
 - **Nothing raids a hall** because it is one: this adds no threat of its own.
 
 ## Where it can stand
@@ -51,6 +52,28 @@ On dry, empty land, as a camp can. The button says at once what the land costs.
 
 A caravan hands goods over with **Hand over** and builds while it is halted there. While the second bay can be built, people who live there build it
 and only the hired hands make goods.
+
+## In a town
+
+A town that likes you can have a hall of yours inside it. Its people build it and work in it; you bring the goods and the silver, and own what it makes.
+
+| Whose town | How you begin | The town's share of each quadrum's profit |
+| --- | --- | --- |
+| **A friend's**, at 20 goodwill or better | Halt a caravan there and press **Build a hall here** | A third at 20 goodwill, falling to a tenth at 100 |
+| **A client's** | The same, or press **Order a hall here** on the town from home. The order goes by radio, else by a rider | A tenth, always |
+
+- **Two stages**: 250 wood, 250 steel and 4 components, then 250 wood, 350 steel and 6 components. Bring them and press **Hand over**: nobody of yours has to build.
+- **Its people come to work by themselves** once the first stage stands and there is silver to pay them: up to 4 in a village, 8 in a town, 12 in a larger one, at 15 silver a day each.
+  People of yours may live there too.
+- **Industrial towns give it power.** Others need a power line, as open land does.
+- **It takes one of the town's own places for a hall**: a village has one, a town two, a city three. The menu greys kinds the town could not run or has already.
+- **Find it in the Ledger**, or with **Your hall here** on the town. It has no mark of its own on the map.
+- **Keep silver there at the turn of a quadrum.** The share is paid from it. If it is still owed a quadrum later, nobody works until it is paid.
+- **Offer more with The town's share** in the Ledger, and the town thanks you with goodwill: half of what the same silver would do as a gift.
+- **A bad quadrum costs the town nothing**, and you everything.
+- **The town can buy it.** With the hall finished and a caravan of yours there, **Sell it to the town** pays you what such a hall costs, if the town has the silver. It
+  then runs it as its own.
+- **If the town is taken or destroyed, the hall is lost** with all that lies in it. Your own people there get out as a caravan.
 
 ## What it makes
 
@@ -105,7 +128,7 @@ line reaches it. Orders reach it either way.
 
 ## War
 
-When the people who hold the land are at war with you, the hall is shut, and a letter says so. Hired hands go home, your own people leave as a caravan, and the
+When the people who hold the land, or the town it stands in, are at war with you, the hall is shut, and a letter says so. Hired hands go home, your own people leave as a caravan, and the
 goods stay. At peace it opens again and the hired hands come back by themselves; bring your own people back.
 
 **War shuts your halls** in D'thorga Industry's settings turns this off.

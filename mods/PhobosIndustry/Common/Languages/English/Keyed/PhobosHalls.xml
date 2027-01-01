@@ -166,10 +166,62 @@
   <!-- The Ledger's page. -->
   <PhobosHall_LedgerPage>Your halls</PhobosHall_LedgerPage>
   <PhobosHall_LedgerTip>The halls and pits of your own out in the world: what each does, and what you want of it.</PhobosHall_LedgerTip>
-  <PhobosHall_LedgerNone>You have no halls or pits yet.\n\nA hall turns goods you bring into dearer ones, with people of yours and hired hands. Halt a caravan on empty land, with {COST}, and press Build a hall. A finished one has room for {PLACES} people to work.</PhobosHall_LedgerNone>
+  <PhobosHall_LedgerNone>You have no halls or pits yet.\n\nA hall turns goods you bring into dearer ones, with people of yours and hired hands. Halt a caravan on empty land, with {COST}, and press Build a hall. Halted in a friendly town, the same button builds one there; to a client's town you can send an order. A finished one has room for {PLACES} people to work.</PhobosHall_LedgerNone>
   <PhobosHall_FarFrom>{HALL}, {FAR} from {HOME}</PhobosHall_FarFrom>
   <PhobosHall_Show>Show it</PhobosHall_Show>
   <PhobosHall_ShowTip>Close the Ledger and go to it on the world map.</PhobosHall_ShowTip>
+
+  <!-- A hall in a town (0.29.0). -->
+  <PhobosHall_InTown>{HALL} in {TOWN}</PhobosHall_InTown>
+  <PhobosHall_FoundTown>Build a hall here</PhobosHall_FoundTown>
+  <PhobosHall_FoundTownDesc>Agree with {TOWN} on a hall of your own there: a foundry, a tailors' hall and so on. Its people build it from what your caravans bring, and work in it for pay. The town takes a share of what each quadrum leaves.</PhobosHall_FoundTownDesc>
+  <PhobosHall_TownNone>{TOWN} cannot agree to a hall of yours.</PhobosHall_TownNone>
+  <PhobosHall_TownHostile>You are at war with {TOWN}.</PhobosHall_TownHostile>
+  <PhobosHall_TownCool>{TOWN} would have a hall of yours at {NEEDS} goodwill or better. It is {GOODWILL} now.</PhobosHall_TownCool>
+  <PhobosHall_TownFull>{TOWN} has ground for {MOST} halls in all, its own and yours, and has them already.</PhobosHall_TownFull>
+  <PhobosHall_TownSmall>it takes a larger town</PhobosHall_TownSmall>
+  <PhobosHall_TownTech>its people do not know this work</PhobosHall_TownTech>
+  <PhobosHall_TownHas>there is one there already</PhobosHall_TownHas>
+  <PhobosHall_TownConfirm>{TOWN} sets ground aside for your {HALL}.\n\n{ABOUT}\n\nIt could make {GOODS}. You choose one at a time, and can change it at any time.</PhobosHall_TownConfirm>
+  <PhobosHall_TownConfirmHands>Its people build each stage in a few days, once a caravan has brought what it takes. Then up to {HANDS} of them work there, at {PAY} silver a day each, from silver you leave there.</PhobosHall_TownConfirmHands>
+  <PhobosHall_TownConfirmClient>The town takes {SHARE} of what each quadrum leaves. A bad quadrum costs you, and the town nothing.</PhobosHall_TownConfirmClient>
+  <PhobosHall_TownConfirmFriend>The town takes at least {SHARE} of what each quadrum leaves, and less the better it likes you. Offer more, and it thanks you with goodwill. A bad quadrum costs you, and the town nothing.</PhobosHall_TownConfirmFriend>
+  <PhobosHall_TownFounded>{TOWN} has set ground aside for your {HALL}. Send a caravan there with {GOODS}, and its people begin to build.</PhobosHall_TownFounded>
+  <PhobosHall_TownFoundedPaid>{TOWN} has set ground aside for your {HALL}, and its people have begun to build.</PhobosHall_TownFoundedPaid>
+  <PhobosHall_TownBuilds>The town's people are building {STAGE}, stage {NUMBER} of {ALL}: {DONE} done.</PhobosHall_TownBuilds>
+  <PhobosHall_TownPower>The town gives it the power it needs.</PhobosHall_TownPower>
+  <PhobosHall_TownPage>Yours: {HALL}. {DOING}</PhobosHall_TownPage>
+  <PhobosHall_Yours>Your hall here</PhobosHall_Yours>
+  <PhobosHall_YoursDesc>Open the Ledger at what you have here: {HALLS}.</PhobosHall_YoursDesc>
+  <PhobosHall_Order>Order a hall here</PhobosHall_Order>
+  <PhobosHall_OrderDesc>Tell {TOWN}, your client, to set ground aside for a hall of yours. Your word goes by radio where you reach its people, else by a rider. Then send a caravan with what the first stage takes.</PhobosHall_OrderDesc>
+  <PhobosHall_OrderText>set ground aside for a {HALL} at {TOWN}</PhobosHall_OrderText>
+  <PhobosHall_OrderOnWay>Your order for a hall is on its way there.</PhobosHall_OrderOnWay>
+  <PhobosHall_HireTownDesc>How many of {TOWN}'s people should work here, at {PAY} silver a day each, food included. Up to {EACH} come, once there is silver here to pay them. They are paid only for the days there is work.</PhobosHall_HireTownDesc>
+  <PhobosHall_PageHiredTown>Hired hands: {COUNT} of the {WANTED} you want. The town can send {MOST}.</PhobosHall_PageHiredTown>
+  <PhobosHall_PageHiredTownNone>No hired hands. The town could send {MOST}.</PhobosHall_PageHiredTownNone>
+  <PhobosHall_Share>The town's share</PhobosHall_Share>
+  <PhobosHall_ShareDesc>What {TOWN} gets of what each quadrum leaves, once goods and pay are taken off. The better it likes you, the less it asks. What you offer above that comes back as goodwill, half as much as a gift of the same silver.</PhobosHall_ShareDesc>
+  <PhobosHall_ShareLine>{TOWN} gets {SHARE} of what each quadrum leaves.</PhobosHall_ShareLine>
+  <PhobosHall_ShareOwed>{TOWN} is still owed {SILVER} silver of its share, and nobody works there until it is paid. Leave silver there.</PhobosHall_ShareOwed>
+  <PhobosHall_SharePaid>The {HALL} paid {FACTION} their share: {SILVER} silver.</PhobosHall_SharePaid>
+  <PhobosHall_SharePaidThanks>The {HALL} paid {FACTION} their share: {SILVER} silver. They thank you for it ({GOODWILL} goodwill).</PhobosHall_SharePaidThanks>
+  <PhobosHall_OfferLeast>{SHARE}, the least they take</PhobosHall_OfferLeast>
+  <PhobosHall_OfferShare>{SHARE}</PhobosHall_OfferShare>
+  <PhobosHall_OfferWas>{SILVER} silver of last quadrum</PhobosHall_OfferWas>
+  <PhobosHall_OfferClient>A client's town keeps {SHARE}, no more and no less.</PhobosHall_OfferClient>
+  <PhobosHall_FiguresShare>The town's share of that was {SILVER}.</PhobosHall_FiguresShare>
+  <PhobosHall_LostLabel>Hall lost with its town</PhobosHall_LostLabel>
+  <PhobosHall_Lost>{TOWN} is no longer its people's own, and your {HALL} is gone with it, with the goods and silver that lay there.</PhobosHall_Lost>
+  <PhobosHall_Sale>Sell it to the town</PhobosHall_Sale>
+  <PhobosHall_SaleDesc>{TOWN} buys the hall for {SILVER} silver, and runs it as one of its own from then on. Its goods and silver, and the price, go with whoever of yours is there.</PhobosHall_SaleDesc>
+  <PhobosHall_SaleConfirm>Sell your {HALL} to {TOWN} for {SILVER} silver?\n\nEverybody of yours, its goods, its silver and the price join a caravan there, which may then be too heavy to move. This cannot be undone.</PhobosHall_SaleConfirm>
+  <PhobosHall_SaleOff>Towns keep halls of their own only with Towns build halls on, in D'thorga Industry's settings.</PhobosHall_SaleOff>
+  <PhobosHall_SaleUnfinished>A town buys only a finished hall.</PhobosHall_SaleUnfinished>
+  <PhobosHall_SaleNobody>Send a caravan there first, to take the silver and the goods.</PhobosHall_SaleNobody>
+  <PhobosHall_SaleShort>{TOWN} would pay {PRICE} silver, and has {SHORT} too little put by for works.</PhobosHall_SaleShort>
+  <PhobosHall_SaleWhy>it bought the hall from {COLONY}</PhobosHall_SaleWhy>
+  <PhobosHall_Sold>{TOWN} has bought your {HALL} for {SILVER} silver.</PhobosHall_Sold>
 
   <!-- Settings. -->
   <PhobosIndustry_SectionOwnHalls>Halls of your own</PhobosIndustry_SectionOwnHalls>

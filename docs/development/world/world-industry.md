@@ -1,8 +1,8 @@
 # World industry: halls, mines and towns that act for themselves (17 Dec 2026)
 
-**Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
-that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
-in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 four pieces are built: the sums with [what towns can take, measured](#what-the-towns-can-take-measured), the people a pit and a hall share, [a hall on empty land](#a-hall-on-empty-land-as-built-in75-to-in82), and its [buying and selling](#buying-and-selling-as-built-in83-to-in87). **Waits on:** the owner's picks of the places' pictures.
+**Status (2 Jan 2027):** the first five slices are built. **Built:** goods families and deals, prices, stock and loads, towns
+that act and their halls, places on the world map (wi-s1 to wi-s4), and [your own halls](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027) (wi-s5): [on empty land](#a-hall-on-empty-land-as-built-in75-to-in82), [buying and selling](#buying-and-selling-as-built-in83-to-in87) and [in a town](#in-a-town-as-built-in88-to-in95). **Not built:** dealings (wi-s6) and
+visits (wi-s7), sketches. **Waits on:** the owner's picks of the places' pictures.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that
@@ -412,7 +412,7 @@ that opens it.
 | wi-s5.2 | **Built** (D'thorga Industry 0.26.0). **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
 | wi-s5.3 | **Built** (D'thorga Industry 0.27.0). **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74). What was settled as it was built: [below](#a-hall-on-empty-land-as-built-in75-to-in82) | nothing |
 | wi-s5.4 | **Built** (D'thorga Industry 0.28.0, Signals and Society 0.638.0). **Buying and selling**, and the silver's way home (IN63 to IN66). What was settled as it was built: [below](#buying-and-selling-as-built-in83-to-in87) | nothing |
-| wi-s5.5 | **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71) | 4 |
+| wi-s5.5 | **Built** (D'thorga Industry 0.29.0, Signals and Society 0.639.0). **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71). What was settled as it was built: [below](#in-a-town-as-built-in88-to-in95) | nothing |
 
 After wi-s5.3 the [scale-up](scale-up.md) slices can begin. **Pictures:** none paid for. **Settings:** the one IN39 already had, and how well halls pay (card `wi5-pay`).
 
@@ -445,6 +445,23 @@ Settled by the agent on 2 Jan 2027, for the owner to revise [A]. `TownTrade` in 
 | IN85 | **It buys for three days of work, whole batches only, and never half of what a batch needs.** The hired hands' pay for those days is kept back | Silver is not tied up in cloth that waits for a button |
 | IN86 | **Silver goes home once a quadrum, to the nearest open account**, over a mark you set, and five days' pay stays | The credit union writes a statement for every deposit; daily ones would fill the mail |
 | IN87 | **Nobody was there, so nothing is heard.** A hall's trade moves prices and a town's savings as a caravan's does, but tells you nothing of how the town fares and is not news | Else a hall would be a spy in nine towns |
+
+### In a town, as built (IN88 to IN95)
+
+Settled by the agent on 2 Jan 2027, for the owner to revise [A]. It is the same ledger as a hall on empty land, with a landlord.
+
+| Row | What | Why |
+| --- | --- | --- |
+| IN88 | **It stands on the town's own tile, with no mark and nothing to pick there.** The town's buttons and the Ledger show it | Two things on one tile hide each other, and a town's people are who you visit |
+| IN89 | **Two stages, and the town's people build both** once the goods are there; no skill is asked. No leave is paid | The share is the price. IN68's "you send the goods, its people build and work it" |
+| IN90 | **Its workers are the town's alone**: up to 4, 8, 12 or 12 by its size, at a hired hand's pay, taken on by themselves when the first stage stands. They do not count toward the four a town lends to your other places | A hall in a town that waited for you to hire its own people would stand idle for no reason |
+| IN91 | **A town has the kinds it could run itself**: its size, its tech level, water for a shipyard, and none it has already. An industrial one gives the hall power | One rule for whose hall it is |
+| IN92 | **The share is reckoned at the quadrum's turn and paid from the silver there**, into what the town puts by for works, with a day's pay kept back. Still owed at the next turn, nobody works until it is paid | A debt has to end somewhere, and it can be mended in a day |
+| IN93 | **A client keeps a tenth, no more and no less.** Offers above the least are for friends, since a client's loyalty has its own rules | A second way to buy loyalty would undo those |
+| IN94 | **The town buys a finished hall for what a small one costs it**, from what it has put by, with somebody of yours there to take the silver | Its own purse is the limit, so nobody builds halls to sell to towns that cannot pay |
+| IN95 | **A town occupied or destroyed takes the hall with it**, and your own people set out as a caravan | IN72. Nobody of yours is ever taken by a rule |
+
+**What another mod can use**: `IClientTownOrder` in Signals and Society lets a mod send an order of its own to a client's town, by radio or rider.
 
 ## Part F: waste, smoke and wasters (IN42 to IN45)
 

@@ -4,6 +4,33 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.29.0] - 2027-01-02 - Draft
+
+Halls of your own inside other people's towns (slice wi-s5.5, docs/development/world/world-industry.md, IN35, IN68, IN69, IN71 and IN88 to IN95). That a client or a friend may house one, and take a share of its profit that you can raise, is the owner's; the stages, the numbers, the sale and the words are the agent's, for the owner to revise. Needs D'thorga Signals and Society 0.639.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Build a hall of your own in a friendly town.** Halt a caravan in a town that likes you, at 20 goodwill or better, and press Build a hall here. Its people build it from the goods you bring and then work in it for pay, so none of yours have to.
+- **Order a hall in a client's town from home.** The order goes by radio where you reach its people, and by a rider where you do not. Then send a caravan with the goods.
+- **The town takes a share of what each quadrum leaves.** A client takes a tenth. A friend takes a third at 20 goodwill and less the better it likes you, down to a tenth. In a bad quadrum it takes nothing.
+- **Offer the town more, and it thanks you with goodwill**, half as much as a gift of the same silver. Choose it with The town's share, in the Ledger.
+- **Sell a finished hall to its town.** It pays what such a hall costs, if it has the silver, and runs it as its own from then on.
+- **A town with a hall of yours has a button, Your hall here**, which opens the Ledger at it, and its page says how the hall does.
+
+### Changed
+
+- **A hall of yours in a town takes one of the places the town has for halls**: one in a village, two in a town, three in a city.
+
+### Save compatibility
+
+- Safe to update mid-game. Halls that stand are as they were.
+- **If a town is taken or destroyed, a hall of yours in it is lost** with its goods and silver. Your own people there set out as a caravan.
+- **Before going back to an older version, or removing the mod, take down every hall, those in towns too.**
+
+### For modders
+
+- The fields inTown and townHands of PhobosHallExtension make a world object a hall in a town: PhobosIndustry_TownHall is the one the mod uses.
+
 ## [0.28.0] - 2027-01-02 - Draft
 
 Halls of your own buy and sell by themselves (slice wi-s5.4, docs/development/world/world-industry.md, IN63 to IN66 and IN83 to IN87). That a hall may sell to towns and buy from them is the owner's; how, how much and when are the agent's choices, for the owner to revise. Needs D'thorga Signals and Society 0.638.0. No mod setting is added, removed or given a new default: each hall has switches of its own, off at first.

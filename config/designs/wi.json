@@ -673,7 +673,8 @@
         {
           "id": "wi-s5.5",
           "name": "In a town: client, friend, share, sale to the town (after wi-s5.4)",
-          "rows": ["IN35", "IN68", "IN69", "IN71"],
+          "rows": ["IN35", "IN68", "IN69", "IN71", "IN88-IN95"],
+          "built": [{"mod": "D'thorga Industry", "version": "0.29.0"}, {"mod": "D'thorga Signals and Society", "version": "0.639.0"}],
           "touches": ["src/PhobosIndustry/", "src/PhobosRadio/Services/ClientStates/"]
         }
       ]

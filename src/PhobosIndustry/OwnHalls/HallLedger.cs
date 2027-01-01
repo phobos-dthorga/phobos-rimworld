@@ -5,6 +5,7 @@ using Phobos.Framework.Kit;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.Pits;
 using Phobos.Industry.Rules;
+using Phobos.Radio.UI;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -28,6 +29,7 @@ public sealed record HallLedgerDetail(PitPage Page, IReadOnlyList<HallLedgerOrde
 [StaticConstructorOnStartup]
 public static class HallLedger
 {
+    const string Key = "ownhalls";
     const float ListWidth = 300f, Row = 46f, Gap = 12f, ButtonHigh = 30f;
 
     static readonly KitScroll list = new(), detail = new();
@@ -36,7 +38,7 @@ public static class HallLedger
     static int chosen = -1;
     static float readAt = -1f;
 
-    static HallLedger() => LedgerPages.Register(new LedgerPage("ownhalls", static () => "PhobosHall_LedgerPage".Translate().Resolve(), static () => "PhobosHall_LedgerTip".Translate().Resolve(), Draw,
+    static HallLedger() => LedgerPages.Register(new LedgerPage(Key, static () => "PhobosHall_LedgerPage".Translate().Resolve(), static () => "PhobosHall_LedgerTip".Translate().Resolve(), Draw,
         static () => Current.Game != null && HallFounding.Costs != null));
 
     static void Read()
@@ -51,22 +53,32 @@ public static class HallLedger
         shown = places.Find(static place => place.ID == chosen) switch
         {
             WorldObject_PhobosHall hall => new HallLedgerDetail(hall.Page, hall.Orders().Select(static order => new HallLedgerOrder(order.Label, order.Desc, order.Refused, order.Act))
-                .Append(Order(hall.People.HireButton())).Append(Show(hall)).ToList()),
+                .Append(Order(hall.People.HireButton())).Concat(hall.InTown ? InTown(hall) : Enumerable.Empty<HallLedgerOrder>()).Append(Show(hall)).ToList()),
             WorldObject_PhobosPit pit => new HallLedgerDetail(PitWords.Page(pit), new[] { Order(pit.People.HireButton()), Show(pit) }),
             _ => null,
         };
     }
 
     /// <summary>"Foundry, 12 km from Amber Eyrie".</summary>
-    static string Named(WorldObject place) => WorldPlaces.NearestHome(place.Tile, out float tiles) is { } home
+    static string Named(WorldObject place) => place is WorldObject_PhobosHall { InTown: true } ? place.LabelCap : WorldPlaces.NearestHome(place.Tile, out float tiles) is { } home
         ? "PhobosHall_FarFrom".Translate(place.LabelCap.Named("HALL"), WorldPlaces.DistanceText(tiles).Named("FAR"), home.LabelCap.Named("HOME")).Resolve() : place.LabelCap;
 
-    static HallLedgerOrder Order(Command_Action button) => new(button.defaultLabel, button.defaultDesc, null, button.action);
+    static HallLedgerOrder Order(Command_Action button) => new(button.defaultLabel, button.defaultDesc, button.Disabled ? button.disabledReason : null, button.action);
+
+    /// <summary>A hall in a town cannot be picked on the map, so the rest of its orders are given here too.</summary>
+    static IEnumerable<HallLedgerOrder> InTown(WorldObject_PhobosHall hall) => new[] { hall.People.OutButton(), hall.SaleButton(), hall.DownButton() }.Concat(DebugSettings.ShowDevGizmos ? hall.DevButtons() : Enumerable.Empty<Command_Action>()).Select(Order);
+
+    /// <summary>Opens the Ledger with this hall chosen.</summary>
+    public static void Open(WorldObject_PhobosHall hall)
+    {
+        (chosen, readAt) = (hall.ID, -1f);
+        MainTabWindow_PhobosLedger.OpenPage(Key);
+    }
 
     static HallLedgerOrder Show(WorldObject place) => new("PhobosHall_Show".Translate().Resolve(), "PhobosHall_ShowTip".Translate().Resolve(), null, () =>
     {
         Find.MainTabsRoot.EscapeCurrentTab(playSound: false);
-        CameraJumper.TryJumpAndSelect(place);
+        CameraJumper.TryJumpAndSelect(place is WorldObject_PhobosHall hall ? hall.Look : place);
     });
 
     static void Draw(Rect area)

@@ -23,6 +23,10 @@ public class HallStage : SiteStage
 public class PhobosHallExtension : DefModExtension
 {
     public List<SiteStage> stages = new();
+    /// <summary>It stands inside a town (0.29.0; IN68): the town's people build it and work in it.</summary>
+    public bool inTown;
+    /// <summary>How many of the town's people work in it at most, by the town's size: a village, a town, a large town, a city.</summary>
+    public List<int> townHands = new();
     public OwnHallFigures figures = new();
     /// <summary>What a radio for it takes, brought by a caravan, so that it can be read from afar (IN74).</summary>
     public List<ThingDefCountClass> radioCost = new();
@@ -56,6 +60,7 @@ public class PhobosHallExtension : DefModExtension
         foreach (string error in SiteStage.Errors(stages)) yield return error;
         if (stages.Exists(static stage => stage is not HallStage)) yield return "a hall's stages need Class=\"Phobos.Industry.OwnHalls.HallStage\"";
         else if (stages.Count > 0 && stages[^1] is HallStage { places: <= 0 } or HallStage { holds: <= 0f }) yield return "a hall's last stage must have places and hold something";
+        if (inTown && townHands.Count == 0 || townHands.Exists(static hands => hands < 0)) yield return "a hall in a town needs townHands, none below 0";
         if (leaveSilver < 0 || givesBack is < 0f or > 1f) yield return "leaveSilver must not be below 0, and givesBack from 0 to 1";
         if (hireTiles < 0f || handsEachTown < 0 || mostHired < 0 || hungryDays < 1 || buyDays < 1 || payDaysKept < 0) yield return "the hired hands' figures must not be below 0, and hungryDays and buyDays not below 1";
     }

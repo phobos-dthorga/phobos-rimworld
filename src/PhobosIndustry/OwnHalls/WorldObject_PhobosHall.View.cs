@@ -47,7 +47,7 @@ public partial class WorldObject_PhobosHall
         var said = new List<string>();
         if (base.GetInspectString() is { Length: > 0 } text) said.Add(text);
         said.AddRange(HallWords.Lines(this));
-        if (!Build.Finished) said.Add(Build.StageText(People.Builders(), Tile));
+        if (!Build.Finished) said.Add(BuildingLine);
         return string.Join("\n", said);
     }
 
@@ -108,6 +108,7 @@ public partial class WorldObject_PhobosHall
         yield return ("PhobosHall_Good".Translate().Resolve(), "PhobosHall_GoodDesc".Translate().Resolve(), "UI/Designators/Claim", HallKind == null ? HallWords.Why(this, Rules.HallStop.Unknown) : null, AskGood);
         yield return ("PhobosHall_Keep".Translate().Resolve(), (sells ? "PhobosHall_KeepDescSells" : "PhobosHall_KeepDesc").Translate().Resolve(), "UI/Commands/Halt", recipe == null ? HallWords.Why(this, Rules.HallStop.NoGood) : null, AskKeep);
         yield return ("PhobosHall_Trade".Translate().Resolve(), "PhobosHall_TradeDesc".Translate().Resolve(), "UI/Commands/Trade", TownTrade.Refusal, AskTrade);
+        if (InTown) yield return ("PhobosHall_Share".Translate().Resolve(), "PhobosHall_ShareDesc".Translate(TownName.Named("TOWN")).Resolve(), "UI/Commands/OfferGifts", OfferRefusal, AskShare);
         yield return ((off ? "PhobosHall_Open" : "PhobosHall_Close").Translate().Resolve(), (off ? "PhobosHall_OpenDesc" : "PhobosHall_CloseDesc").Translate().Resolve(), off ? "UI/Commands/ForceCaravanToDepart" : "UI/Commands/PauseCaravan", null, AskClose);
     }
 
@@ -125,9 +126,30 @@ public partial class WorldObject_PhobosHall
         yield return People.HireButton();
         yield return People.OutButton();
         if (WorldComponent_PhobosPowerLines.Current is { } lines) yield return LineButtons.Plan(lines, Tile);
-        bool there = People.Lodgers.Count > 0 || People.Camped().Any(static caravan => CaravanHands.All(caravan).Any());
+        yield return DownButton();
+        if (!DebugSettings.ShowDevGizmos) yield break;
+        foreach (Gizmo dev in DevButtons()) yield return dev;
+    }
+
+    /// <summary>In a town: the town buys it, with its price said first (0.29.0).</summary>
+    internal Command_Action SaleButton()
+    {
+        var sale = new Command_Action
+        {
+            defaultLabel = "PhobosHall_Sale".Translate(),
+            defaultDesc = "PhobosHall_SaleDesc".Translate(TownName.Named("TOWN"), SalePrice.Named("SILVER")).Resolve(),
+            icon = KitIcons.Get("UI/Commands/Trade"),
+            action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosHall_SaleConfirm".Translate(Label.Named("HALL"), TownName.Named("TOWN"), SalePrice.Named("SILVER")), SellToTown, destructive: true)),
+        };
+        if (SaleRefusal() is { } why) sale.Disable(why);
+        return sale;
+    }
+
+    internal Command_Action DownButton()
+    {
+        bool there = SomebodyThere;
         List<ThingDefCountClass> back = GivesBack();
-        yield return new Command_Action
+        return new Command_Action
         {
             defaultLabel = (there ? "PhobosHall_Down" : "PhobosHall_Leave").Translate(),
             defaultDesc = there ? "PhobosHall_DownDesc".Translate(HallWords.Goods(back).Named("GOODS")).Resolve() : "PhobosHall_LeaveDesc".Translate().Resolve(),
@@ -135,7 +157,10 @@ public partial class WorldObject_PhobosHall
             action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(there ? "PhobosHall_DownConfirm".Translate(Label.Named("HALL"), HallWords.Goods(back).Named("GOODS"))
                 : "PhobosHall_LeaveConfirm".Translate(Label.Named("HALL"), HallWords.Weight(store.Kilograms).Named("WEIGHT"), People.Purse.Named("SILVER")), TakeDown, destructive: true)),
         };
-        if (!DebugSettings.ShowDevGizmos) yield break;
+    }
+
+    internal IEnumerable<Command_Action> DevButtons()
+    {
         if (!Build.Finished) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = () => FinishStage() };
         yield return new Command_Action { defaultLabel = "DEV: A day goes by", action = () => { Day(); Said(); } };
         yield return new Command_Action { defaultLabel = "DEV: 100 silver, 50 food", action = () => People.DevGive(100, 50f) };

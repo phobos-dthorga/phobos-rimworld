@@ -10,6 +10,20 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>
+/// An order that another mod gives a client's town (Radio 0.639.0; world industry IN68): it travels as every order does, is weighed as it is sent and again as it arrives, and is then carried out by the mod
+/// that registered it (<see cref="ClientOrders.Register"/>). <paramref name="what"/> is that mod's own word for what is asked, and is saved with an order on its way.
+/// </summary>
+public interface IClientTownOrder
+{
+    /// <summary>Why it cannot be given now, as a sentence, or null.</summary>
+    string? Refusal(ClientState client, Settlement town, string what);
+    /// <summary>What it asks, in words that follow "the order".</summary>
+    string Text(Settlement town, string what);
+    /// <summary>It has arrived. True when it was carried out.</summary>
+    bool Do(ClientState client, Settlement town, string what);
+}
+
+/// <summary>
 /// Orders that travel (Radio 0.411.0; docs/development/client-states-wars-diplomacy.md, CS12, the owner's card of 12 Dec 2026: "All orders; a rider").
 /// Every order to a client (an ask, a town handed on, a work, a governor called home, a carrier sent for what a town called for) reaches it by radio
 /// where the colony's stations reach one of its towns, said by a colonist at a desk (the best one called there, as every desk feature does,
@@ -20,6 +34,20 @@ public static class ClientOrders
 {
     static GameComponent_PhobosClients? Store => ClientStates.Enabled ? GameComponent_PhobosClients.Current : null;
     static ClientFigures F => ClientStates.F;
+
+    // By the word each mod registered. Not saved: they register at start-up.
+    static readonly Dictionary<string, IClientTownOrder> townOrders = new();
+
+    /// <summary>Registers a kind of order to a town under a word of the mod's own, which is saved with an order on its way: never rename it.</summary>
+    public static void Register(string by, IClientTownOrder order) => townOrders[by] = order;
+
+    /// <summary>Sends such an order to a client's town, by radio or by a rider. Returns why it could not be sent, or null.</summary>
+    public static string? SendToTown(ClientState client, Settlement town, string by, string what) => Send(client, new ClientOrder { kind = ClientOrder.Town, town = town.ID, by = by, what = what });
+
+    /// <summary>The same, asked before it is sent.</summary>
+    public static string? TownRefusal(ClientState client, Settlement? town, string by, string what) => town is not { Destroyed: false } || town.Faction != client.faction || !townOrders.TryGetValue(by, out IClientTownOrder? order)
+        ? "PhobosRadioClients_OrderGone".Translate().Resolve()
+        : client.loyalty <= F.asksLoyaltyLeast ? "PhobosRadioClients_TooDisloyal".Translate(client.loyalty.ToString("0").Named("LOYALTY")).Resolve() : order.Refusal(client, town, what);
 
     /// <summary>Whether one of the colony's homes reaches one of the client's towns by radio now (the region's reach, kept for about an hour).</summary>
     public static bool Reached(ClientState client) => client.faction != null
@@ -63,6 +91,7 @@ public static class ClientOrders
         ClientOrder.Recall => ClientStates.RecallRefusal(client),
         ClientOrder.Pickup => ClientCalls.PickupRefusal(client, order.call),
         ClientOrder.War => ClientWars.OrderRefusal(client, order.to),
+        ClientOrder.Town => TownRefusal(client, TownOf(order.town), order.by, order.what),
         _ => null,
     };
 
@@ -74,6 +103,7 @@ public static class ClientOrders
         ClientOrder.Work => "PhobosRadioClients_OrderWork".Translate((order.work?.label ?? "?").Named("WORK"), (TownOf(order.town)?.LabelCap ?? "?").Named("TOWN")).Resolve(),
         ClientOrder.Recall => "PhobosRadioClients_OrderRecall".Translate().Resolve(),
         ClientOrder.War => "PhobosRadioClients_OrderWar".Translate((order.to?.Name ?? "?").Named("FOE")).Resolve(),
+        ClientOrder.Town => TownOf(order.town) is { } at && townOrders.TryGetValue(order.by, out IClientTownOrder? asked) ? asked.Text(at, order.what) : "?",
         _ => "PhobosRadioClients_OrderPickup".Translate().Resolve(),
     };
 
@@ -127,6 +157,7 @@ public static class ClientOrders
             ClientOrder.Recall => ClientStates.Recall(client),
             ClientOrder.Pickup => ClientCalls.SendPickup(client, order.call),
             ClientOrder.War => order.to != null && ClientWars.Declare(client, order.to),
+            ClientOrder.Town => TownOf(order.town) is { } there && townOrders.TryGetValue(order.by, out IClientTownOrder? asked) && asked.Do(client, there, order.what),
             _ => false,
         };
         string how = order.byRadio ? "radio" : "rider";

@@ -8,6 +8,7 @@ using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.People;
 using Phobos.Industry.Rules;
+using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -66,7 +67,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     public PhobosHallKindDef? HallKind => DefDatabase<PhobosHallKindDef>.GetNamedSilentFail(kind);
 
     /// <summary>It goes by the name of its kind: "foundry".</summary>
-    public override string Label => HallKind?.label ?? base.Label;
+    public override string Label => InTown ? "PhobosHall_InTown".Translate((HallKind?.label ?? base.Label).Named("HALL"), TownName.Named("TOWN")).Resolve() : HallKind?.label ?? base.Label;
 
     public int Places => Standing?.places ?? 0;
     public double Holds => Standing?.holds ?? 0.0;
@@ -103,7 +104,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
 
     public SettledPeople People => people ??= new SettledPeople(this);
     WorldObject IPeopledPlace.Spot => this;
-    public PeopleTerms Terms => Hall.Terms;
+    /// <summary>In a town only the town's own people are hired, and as many as its size gives (IN68).</summary>
+    public PeopleTerms Terms => InTown ? Hall.Terms with { HireTiles = 0.5f, HandsEachTown = TownHands, MostHired = TownHands } : Hall.Terms;
     string? IPeopledPlace.NoUse(Pawn pawn) => Work is { } work && !Fit(pawn, work) ? "PhobosHall_StayNoSkill".Translate(work.Skill.label.Named("SKILL")).Resolve() : null;
 
     string IPeopledPlace.WouldDo(Pawn pawn)
@@ -115,7 +117,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     string? IPeopledPlace.HiredWouldDo(int hands) => "PhobosHall_HiredAdd".Translate((hands * F.hiredWorth * Pays).ToString("0").Named("SILVER")).Resolve();
 
     PeopleWords IPeopledPlace.Words => new(
-        "PhobosHall_HireDesc".Translate(F.payPerDay.ToString("0").Named("PAY"), Hall.hireTiles.ToString("0").Named("TILES"), Hall.handsEachTown.Named("EACH")).Resolve(),
+        InTown ? "PhobosHall_HireTownDesc".Translate(TownName.Named("TOWN"), F.payPerDay.ToString("0").Named("PAY"), TownHands.Named("EACH")).Resolve() : "PhobosHall_HireDesc".Translate(F.payPerDay.ToString("0").Named("PAY"), Hall.hireTiles.ToString("0").Named("TILES"), Hall.handsEachTown.Named("EACH")).Resolve(),
         "PhobosHall_StayDesc".Translate(Label.Named("HALL")).Resolve(), "PhobosHall_OutDesc".Translate().Resolve(), "PhobosHall_StarvedLabel".Translate().Resolve(), "PhobosHall_LastLabel".Translate().Resolve());
 
     static bool Fit(Pawn pawn, HallWork work) => CaravanHands.CanWork(pawn) && pawn.skills?.GetSkill(work.Skill) is { TotallyDisabled: false };
@@ -128,7 +130,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     /// <summary>Who works there now, the most skilled first: the colony's own take the places before the hired do (IN34a).</summary>
     HallHands Hands(HallWork work, int places)
     {
-        bool building = BuildingNow;
+        if (arrears) return new HallHands(Array.Empty<Pawn>(), Array.Empty<Pawn>(), 0);
+        bool building = !InTown && BuildingNow;
         List<Pawn> own = building || People.Hungry ? new List<Pawn>() : People.Lodgers.Where(pawn => Fit(pawn, work)).OrderByDescending(pawn => Level(pawn, work)).Take(places).ToList();
         List<Pawn> next = building ? new List<Pawn>() : People.Neighbours().Where(pawn => Fit(pawn, work)).OrderByDescending(pawn => Level(pawn, work)).Take(places - own.Count).ToList();
         return new HallHands(own, next, Math.Clamp(People.Hired, 0, places - own.Count - next.Count));
@@ -142,19 +145,19 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     // ---- Power ----
 
     /// <summary>What it asks of the lines, in watts: what a bench for its goods draws, for each who would work there.</summary>
-    public float WantsFromLines => off || shut || Places == 0 || Work is not { WattsEach: > 0f } work ? 0f : Hands(work, Places).All * work.WattsEach;
+    public float WantsFromLines => off || shut || Places == 0 || PoweredByTown || Work is not { WattsEach: > 0f } work ? 0f : Hands(work, Places).All * work.WattsEach;
 
     /// <summary>The part of the power it needs that reaches it, 0 to 1.</summary>
     double Powered(HallHands hands, HallWork work)
     {
         float wants = hands.All * work.WattsEach;
-        return wants <= 0f ? 1.0 : Math.Clamp((WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f) / wants, 0f, 1f);
+        return wants <= 0f || PoweredByTown ? 1.0 : Math.Clamp((WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f) / wants, 0f, 1f);
     }
 
     // ---- How it stands ----
 
     /// <summary>Whether whoever holds the land is at war with the colony, and the player lets that shut a hall (IN39, IN72).</summary>
-    bool AtWar => IndustryMod.Settings.warShutsHalls && HallLand.Holder(Tile) is { } holder && holder.HostileTo(Faction.OfPlayer);
+    bool AtWar => IndustryMod.Settings.warShutsHalls && Landlord is { IsPlayer: false } holder && holder.HostileTo(Faction.OfPlayer);
 
     /// <summary>How many more batches it should make, by what it should keep.</summary>
     int Wanted(HallWork work) => sells ? HallTradeRule.Until(keep, work == Work ? TownsWant : 0, store.CountAll(work.Makes), work.Count) : HallStoreRule.Until(keep, store.CountAll(work.Makes), work.Count);
@@ -169,7 +172,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             HallWork? work = Work;
             HallHands hands = work == null ? new HallHands(Array.Empty<Pawn>(), Array.Empty<Pawn>(), 0) : Hands(work, Places);
             HallBatch? batch = work == null ? null : HallStoreRule.Pick(work.Ingredients, store.Count);
-            return OwnHallRule.Stop(new HallState(War: shut || AtWar, Known: HallKind != null, Off: off, Built: Places > 0, Chosen: work != null, Hungry: People.Hungry, Unpaid: People.Unpaid, Anybody: hands.All > 0,
+            return OwnHallRule.Stop(new HallState(War: shut || AtWar, Known: HallKind != null, Off: off, Built: Places > 0, Chosen: work != null, Hungry: People.Hungry, Unpaid: People.Unpaid || arrears, Anybody: hands.All > 0,
                 Skilled: work != null && Skilled(hands, work), Powered: work != null && Powered(hands, work) > 0.0, Wanted: work == null ? 0 : Wanted(work), Fed: batch?.Fed ?? 0, Room: batch == null ? 0 : Room(work!, batch)));
         }
     }
@@ -193,7 +196,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         int turn = Find.TickManager.TicksGame + ID;
         if (turn % GenTicks.TickRareInterval == 0) People.LastOnesOut();
         if (turn % GenDate.TicksPerHour != 0) return;
-        if (!Build.Finished && Build.Work(People.Builders(), 1f / GenDate.HoursPerDay, Tile)) FinishStage(built: true);
+        if (TownLost()) return;
+        if (!Build.Finished && (InTown ? TownBuilds(1f / GenDate.HoursPerDay) : Build.Work(People.Builders(), 1f / GenDate.HoursPerDay, Tile))) FinishStage(built: true);
         if (People.Camped().Count > 0) Learn();
         if (turn % GenDate.TicksPerDay == 0) Day();
     }
@@ -217,6 +221,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         People.Eat();
         Quarrel();
         bool turned = quadrums.Count > 0 && quadrums[^1].quadrum != Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum;
+        TownsShare(turned);
         BuyGoods();
         HallStop stop = Stop;
         bool worked = stop is HallStop.None && MakeGoods();
@@ -232,6 +237,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             if (before > People.Purse) ThisQuadrum.paid += before - People.Purse;
         }
         SellGoods();
+        TownsShare(turned: false);
         SilverHome(turned);
         Tell();
         if (Speaks) Learn();
@@ -286,10 +292,10 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         bool war = AtWar;
         if (war == shut) return;
         shut = war;
-        string holder = HallLand.Holder(Tile)?.Name ?? "";
+        string holder = Landlord?.Name ?? "";
         if (!war)
         {
-            Find.LetterStack.ReceiveLetter("PhobosHall_OpenedLabel".Translate(), "PhobosHall_Opened".Translate(Label.Named("HALL")), LetterDefOf.PositiveEvent, this);
+            Find.LetterStack.ReceiveLetter("PhobosHall_OpenedLabel".Translate(), "PhobosHall_Opened".Translate(Label.Named("HALL")), LetterDefOf.PositiveEvent, Look);
             if (Seen.Wants("industry.hall-war", null, "opened")) Seen.Note("industry.hall-war", null, Label, "opened", new[] { new KeyValuePair<string, double>("shut", Stop == HallStop.War ? 1 : 0) });
             return;
         }
@@ -297,7 +303,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         People.SendHiredHome();
         Caravan? party = People.SendAllOut();
         Find.LetterStack.ReceiveLetter("PhobosHall_ShutLabel".Translate(), "PhobosHall_Shut".Translate(Label.Named("HALL"), holder.Named("FACTION")) + (party == null ? "" : "\n\n" + "PhobosHall_ShutPeople".Translate().Resolve()),
-            LetterDefOf.NegativeEvent, party == null ? this : party);
+            LetterDefOf.NegativeEvent, party == null ? Look : party);
         bool held = People.Lodgers.Count == 0 && People.Hired == 0 && (living == 0 || party?.PawnsListForReading.Count == living);
         if (Seen.WantsResult("industry.hall-war", held, null, "shut")) Seen.Result("industry.hall-war", held, null, Label + ", " + holder, "shut", new[] { new KeyValuePair<string, double>("people", living) });
     }
@@ -310,7 +316,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         told = now;
         // What the player has just done, or reads in a letter of its own, is not said again.
         if (!Speaks || now is HallStop.None or HallStop.Off or HallStop.War or HallStop.NoGood) return;
-        Messages.Message("PhobosHall_Stopped".Translate(Label.Named("HALL"), HallWords.Why(this, now).Named("WHY")).Resolve(), this, MessageTypeDefOf.NeutralEvent, historical: false);
+        Messages.Message("PhobosHall_Stopped".Translate(Label.Named("HALL"), HallWords.Why(this, now).Named("WHY")).Resolve(), Look, MessageTypeDefOf.NeutralEvent, historical: false);
         if (Work is { } work && Seen.Wants("industry.hall-stopped", null, now.ToString()))
             Seen.Note("industry.hall-stopped", null, Label, now.ToString(), new[]
             {
@@ -321,14 +327,16 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     internal void FinishStage(bool quietly = false, bool built = false)
     {
         if (Build.Stage is not { } stage) return;
+        int before = Places;
         Build.Finish();
+        if (InTown) TownBuilt(before);
         Find.World.renderer.Notify_StaticWorldObjectPosChanged();
         Learn();
         if (quietly) return;
         string can = Places == 0 ? "PhobosHall_CannotWorkYet".Translate().Resolve() : "PhobosHall_CanWork".Translate(Places.Named("PLACES"), HallWords.Weight(Holds).Named("HOLDS")).Resolve() + (recipe == null ? " " + "PhobosHall_ChooseNow".Translate().Resolve() : "");
         Find.LetterStack.ReceiveLetter((Build.Finished ? "PhobosHall_DoneLabel" : "PhobosHall_StageDoneLabel").Translate(), Build.Stage is { } next
             ? "PhobosHall_StageDone".Translate(Label.Named("HALL"), stage.label.Named("STAGE"), next.label.Named("NEXT"), next.CostText.Named("COST"), can.Named("CAN"))
-            : "PhobosHall_Done".Translate(Label.Named("HALL"), stage.label.Named("STAGE"), can.Named("CAN")), LetterDefOf.PositiveEvent, this);
+            : "PhobosHall_Done".Translate(Label.Named("HALL"), stage.label.Named("STAGE"), can.Named("CAN")), LetterDefOf.PositiveEvent, Look);
         if (built && Seen.Wants("industry.hall-stage", null, Build.Finished ? "finished" : "stage"))
             Seen.Note("industry.hall-stage", null, Label + ", " + stage.label, Build.Finished ? "finished" : "stage", new[] { new KeyValuePair<string, double>("done", Build.Done), new KeyValuePair<string, double>("places", Places) });
     }
@@ -338,8 +346,10 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     bool OnLine => WorldComponent_PhobosPowerLines.Current is { } lines && lines.TouchingAll(Tile).Any(static span => span.built);
 
     public bool HasRadio => radio;
+    /// <summary>In a town, word comes home where one of the colony's homes reaches that people by radio (the region's reach, kept for about an hour).</summary>
+    bool TownSpeaks => InTown && Landlord is { } people && Find.Maps.Any(map => map.IsPlayerHome && RadioDiplomacy.InReach(map).Any(link => link.Settlement.Faction == people));
     /// <summary>Whether what lies there can be read from home now.</summary>
-    public bool Speaks => radio || OnLine || People.Camped().Count > 0;
+    public bool Speaks => radio || OnLine || TownSpeaks || People.Camped().Count > 0;
 
     void Learn() => (knownAt, knownStore, knownLately, knownStop) = (Find.TickManager.TicksGame, store.Copy(), lately, Stop);
 
@@ -389,7 +399,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         int before = store.Count(good), left = Stacks.Spend(Brought(caravan, work).Where(thing => thing.def == good), Math.Min(count, RoomFor(good)));
         store.Put(good, null, left);
         Learn();
-        if (left > 0) Messages.Message("PhobosHall_Brought".Translate(caravan.LabelCap.Named("CARAVAN"), left.Named("COUNT"), good.label.Named("WHAT"), Label.Named("HALL")).Resolve(), this, MessageTypeDefOf.TaskCompletion, historical: false);
+        if (left > 0) Messages.Message("PhobosHall_Brought".Translate(caravan.LabelCap.Named("CARAVAN"), left.Named("COUNT"), good.label.Named("WHAT"), Label.Named("HALL")).Resolve(), Look, MessageTypeDefOf.TaskCompletion, historical: false);
         bool held = store.Count(good) - before == left;
         if (left > 0 && Seen.WantsResult("industry.hall-goods", held, null, "brought")) Seen.Result("industry.hall-goods", held, null, Label + ": " + left + " " + good.label, "brought", new[] { new KeyValuePair<string, double>("pieces", left) });
         return left;
@@ -415,7 +425,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         foreach (ThingDefCountClass cost in Hall.radioCost) Stacks.Spend(SiteBuild.Carried(caravan, cost.thingDef), cost.count);
         radio = true;
         Learn();
-        Messages.Message("PhobosHall_RadioUp".Translate(Label.Named("HALL")).Resolve(), this, MessageTypeDefOf.TaskCompletion, historical: false);
+        Messages.Message("PhobosHall_RadioUp".Translate(Label.Named("HALL")).Resolve(), Look, MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("industry.hall-radio")) Seen.Note("industry.hall-radio", null, Label, null, new[] { new KeyValuePair<string, double>("heard", Speaks ? 1 : 0) });
     }
 
@@ -436,7 +446,16 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     /// <summary>It is taken down by whoever of the colony's is there, and everything and everybody in it goes with them. With nobody there, everything in it is lost.</summary>
     internal void TakeDown()
     {
-        List<ThingDefCountClass> back = GivesBack();
+        ClearOut(GivesBack());
+        Destroy();
+    }
+
+    /// <summary>Whether anybody of the colony's is there, to take with them what is in it.</summary>
+    internal bool SomebodyThere => People.Lodgers.Count > 0 || People.Camped().Any(static caravan => CaravanHands.All(caravan).Any());
+
+    /// <summary>Everybody and everything in it, and these goods too, go with whoever of the colony's is there. Null with nobody there.</summary>
+    Caravan? ClearOut(List<ThingDefCountClass> back)
+    {
         Caravan? party = People.Camped().FirstOrDefault(static caravan => CaravanHands.All(caravan).Any());
         party = People.SendAllOut() is { } own && party == null ? own : party;
         if (party != null)
@@ -448,10 +467,10 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             People.TakeSilver(party);
             People.TakeFood(party, People.Larder);
             bool held = store.Piles.Count == 0 && People.Purse == 0 && Stacks.Count(SiteBuild.Carried(party, ThingDefOf.Silver)) - had == silver;
-            Messages.Message("PhobosHall_TakenDown".Translate(Label.Named("HALL"), party.LabelCap.Named("CARAVAN")).Resolve(), party, MessageTypeDefOf.TaskCompletion, historical: false);
+            if (back.Count > 0) Messages.Message("PhobosHall_TakenDown".Translate(Label.Named("HALL"), party.LabelCap.Named("CARAVAN")).Resolve(), party, MessageTypeDefOf.TaskCompletion, historical: false);
             if (Seen.WantsResult("industry.hall-down", held)) Seen.Result("industry.hall-down", held, null, Label, null, new[] { new KeyValuePair<string, double>("goods", piles), new KeyValuePair<string, double>("silver", silver), new KeyValuePair<string, double>("back", back.Sum(static good => good.count)) });
         }
-        Destroy();
+        return party;
     }
 
     /// <summary>However it goes, those who live there stand on the tile as a caravan.</summary>
@@ -494,6 +513,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         Scribe_Values.Look(ref knownLately, "PhobosHall_KnownLately");
         Scribe_Values.Look(ref knownStop, "PhobosHall_KnownStop");
         ExposeTrade();
+        ExposeTown();
         People.ExposeData("PhobosHall");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         kind ??= "";

@@ -44,12 +44,13 @@ static class HallWords
     /// <summary>Why it stands still, as a sentence with what would mend it.</summary>
     public static string Why(WorldObject_PhobosHall hall, HallStop stop) => stop switch
     {
-        HallStop.War => "PhobosHall_WhyWar".Translate((HallLand.Holder(hall.Tile)?.Name ?? "PhobosHall_Somebody".Translate().Resolve()).Named("FACTION")).Resolve(),
+        HallStop.War => "PhobosHall_WhyWar".Translate((hall.Landlord?.Name ?? "PhobosHall_Somebody".Translate().Resolve()).Named("FACTION")).Resolve(),
         HallStop.Unknown => "PhobosHall_WhyUnknown".Translate().Resolve(),
         HallStop.Off => "PhobosHall_WhyOff".Translate().Resolve(),
         HallStop.Building => "PhobosHall_WhyBuilding".Translate().Resolve(),
         HallStop.NoGood => "PhobosHall_WhyNoGood".Translate().Resolve(),
         HallStop.Food => "PhobosHall_WhyFood".Translate().Resolve(),
+        HallStop.Pay when hall.Arrears => hall.ShareLine() ?? "",
         HallStop.Pay => "PhobosHall_WhyPay".Translate().Resolve(),
         HallStop.Nobody => "PhobosHall_WhyNobody".Translate().Resolve(),
         HallStop.Skill => "PhobosHall_WhySkill".Translate((hall.Work?.SkillText ?? "").Named("SKILL")).Resolve(),
@@ -95,9 +96,10 @@ static class HallWords
         }
 
         string? silent = known.Since == null ? null : "PhobosHall_Silent".Translate(Goods(hall.Hall.radioCost).Named("COST")).Resolve();
-        string? stage = hall.Build.Finished ? null : hall.Build.StageText(hall.People.Builders(), hall.Tile);
+        string? stage = hall.Build.Finished ? null : hall.BuildingLine;
         string? keeps = work == null || hall.Sells ? null : hall.Keep > 0 ? "PhobosHall_KeepsUpTo".Translate(hall.Keep.Named("COUNT")).Resolve() : "PhobosHall_KeepsAll".Translate().Resolve();
-        string? watts = work is { WattsEach: > 0f } ? "PhobosHall_Power".Translate(LineText.Watts(work.WattsEach).Named("WATTS")).Resolve() : null;
+        string? watts = work is not { WattsEach: > 0f } ? null : hall.PoweredByTown ? "PhobosHall_TownPower".Translate(hall.TownName.Named("TOWN")).Resolve()
+            : "PhobosHall_Power".Translate(LineText.Watts(work.WattsEach).Named("WATTS")).Resolve();
         Part("PhobosHall_PartMaking".Translate().Resolve(), silent, Doing(hall), work == null ? null : "PhobosHall_MadeFrom".Translate(Takes(work).Named("GOODS")).Resolve(),
             work?.SkillText is { } asks ? "PhobosHall_Skill".Translate(asks.Named("SKILL")).Resolve() : null, watts, keeps, stage);
 
@@ -113,7 +115,7 @@ static class HallWords
             Part("PhobosHall_PartOut".Translate().Resolve(), goodsOut.Count == 0 ? "PhobosHall_OutNone".Translate().Resolve() : Piles(goodsOut) + "." + since,
                 "PhobosHall_LineStore".Translate(Weight(known.Store.Kilograms).Named("KEPT"), Weight(hall.Holds).Named("MOST")).Resolve(), work != null && hall.Sells ? SellsLine(hall) : null);
         }
-        if (hall.Quadrums.Count > 0 && known.Since == null) Part("PhobosHall_PartSilver".Translate().Resolve(), hall.Quadrums.Reverse().Select(static quadrum => Quadrum(quadrum)).Prepend(SilverLine(hall)).ToArray());
+        if (hall.Quadrums.Count > 0 && known.Since == null) Part("PhobosHall_PartSilver".Translate().Resolve(), hall.Quadrums.Reverse().Select(static quadrum => Quadrum(quadrum)).Prepend(SilverLine(hall)).Prepend(hall.ShareLine()).ToArray());
         return new PitPage(hall.LabelCap, parts);
     }
 
@@ -133,6 +135,7 @@ static class HallWords
         return "PhobosHall_Figures".Translate(when.Named("WHEN"), quadrum.pieces.Named("PIECES"), Silver(quadrum.made).Named("MADE"), Silver(quadrum.used).Named("USED"), Silver(quadrum.paid).Named("PAID"), Silver(quadrum.Left).Named("LEFT")).Resolve()
             + (quadrum.sold > 0 ? " " + "PhobosHall_FiguresSold".Translate(quadrum.sold.Named("PIECES"), Silver(quadrum.soldFor).Named("SILVER")).Resolve() : "")
             + (quadrum.bought > 0 ? " " + "PhobosHall_FiguresBought".Translate(Silver(quadrum.bought).Named("SILVER")).Resolve() : "")
+            + (quadrum.share > 0 ? " " + "PhobosHall_FiguresShare".Translate(Silver(quadrum.share).Named("SILVER")).Resolve() : "")
             + (quadrum.sentHome > 0 ? " " + "PhobosHall_FiguresHome".Translate(Silver(quadrum.sentHome).Named("SILVER")).Resolve() : "");
     }
 }

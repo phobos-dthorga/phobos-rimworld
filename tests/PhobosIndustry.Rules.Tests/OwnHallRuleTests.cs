@@ -162,6 +162,13 @@ public class OwnHallRuleTests
         Assert.Equal((100.0, 0.0), OwnHallRule.TownShare(1000, 0.0, 0.1));
     }
 
+    [Theory]
+    [InlineData(400, 0.0, 1.0, 0.0)] // nothing given at once is thanked for by nothing
+    [InlineData(40, 400, 1.0, 5.0)] // half of what the gift would do
+    [InlineData(40, 400, 0.25, 1.25)] // as little as a gift does to an old friend
+    [InlineData(0, 400, 1.0, 0.0)]
+    public void A_larger_share_is_thanked_for_as_half_a_gift(double giftSilver, double over, double factor, double thanks) => Assert.Equal(thanks, OwnHallRule.Thanks(over, giftSilver, factor, f), 6);
+
     [Fact]
     public void It_stands_still_for_one_reason_at_a_time()
     {

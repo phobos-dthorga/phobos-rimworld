@@ -193,6 +193,11 @@ public static class OwnHallRule
         return (profit * share, profit * (share - least));
     }
 
+    /// <summary>What a town thinks better of the colony for silver above its least share, in goodwill (0.29.0; IN69): a part of what the same silver given as a gift would do.</summary>
+    /// <param name="giftSilver">What a gift takes for one goodwill, in silver [the game's].</param>
+    /// <param name="factor">How much a gift still counts at the goodwill there is, 0 to 1 [the game's].</param>
+    public static double Thanks(double over, double giftSilver, double factor, OwnHallFigures f) => giftSilver <= 0.0 ? 0.0 : Clean(over) / giftSilver * Math.Clamp(Clean(factor), 0.0, 1.0) * f.overGoodwill;
+
     /// <summary>Why a hall stands still, the first reason that holds; none while it works.</summary>
     public static HallStop Stop(in HallState now) =>
         now.War ? HallStop.War : !now.Known ? HallStop.Unknown : now.Off ? HallStop.Off : !now.Built ? HallStop.Building : !now.Chosen ? HallStop.NoGood

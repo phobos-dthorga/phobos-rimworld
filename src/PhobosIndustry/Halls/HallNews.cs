@@ -161,6 +161,7 @@ static class HallNews
             if (hall.Why.Length > 0) lines.Add("PhobosIndustry_PageWhy".Translate(hall.Why.Named("REASON")).Resolve());
             if (SellsAt(town, hall) is { } shop) lines.Add("PhobosIndustry_PageSells".Translate(shop.label.Named("SHOP")).Resolve());
         }
+        OwnHalls.TownHalls.PageLines(town, lines);
         Places.PlaceWords.PageLines(town, lines);
         if (Places.SmokeWords.Page(town) is { } smoke) lines.Add(smoke);
         PhobosInitiativeBook? book = GameComponent_PhobosInitiatives.Current?.BookOf(town.ID);

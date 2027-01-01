@@ -153,7 +153,7 @@ public partial class WorldObject_PhobosHall
         if (home < Hall.leastHome || CreditUnion.PayInFromWorks(account, home) is not (> 0 and int paid)) return;
         People.Silver(-paid);
         ThisQuadrum.sentHome += paid;
-        Messages.Message("PhobosHall_PaidIn".Translate(Label.Named("HALL"), paid.Named("SILVER"), account.townName.Named("TOWN")).Resolve(), this, MessageTypeDefOf.PositiveEvent, historical: false);
+        Messages.Message("PhobosHall_PaidIn".Translate(Label.Named("HALL"), paid.Named("SILVER"), account.townName.Named("TOWN")).Resolve(), Look, MessageTypeDefOf.PositiveEvent, historical: false);
         bool held = before - People.Purse == paid;
         if (Seen.WantsResult("industry.hall-silver", held)) Seen.Result("industry.hall-silver", held, null, Label + " to " + account.townName, null, new[] { new KeyValuePair<string, double>("silver", paid), new KeyValuePair<string, double>("kept", People.Purse) });
     }

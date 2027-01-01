@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.639.0] - 2027-01-02 - Draft
+
+What a hall of the colony's own in a client's town needs (slice wi-s5.5, docs/development/world/world-industry.md, IN68): this mod's part, used by D'thorga Industry 0.29.0. Nothing here changes by itself. Written by the agent, for the owner to revise. No setting is added, removed or given a new default.
+
+### For modders
+
+- **Another mod can send an order of its own to a client's town.** Write a class that is an IClientTownOrder and register it with ClientOrders.Register under a word of your own. The order travels by radio or by a rider as every other does, and is weighed again when it arrives.
+- **MainTabWindow_PhobosLedger.OpenPage opens the Ledger at a page** by its key.
+
+### Save compatibility
+
+- Safe to update mid-game. An order from another mod that is on its way is saved with two values more; going back to an older version loses only that order.
+
 ## [0.638.0] - 2027-01-02 - Draft
 
 What a hall of the colony's own needs to trade with towns (slice wi-s5.4, docs/development/world/world-industry.md, IN63 to IN66): this mod's part, used by D'thorga Industry 0.28.0. Nothing here changes by itself. Written by the agent, for the owner to revise. No setting is added, removed or given a new default.

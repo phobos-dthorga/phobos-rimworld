@@ -22,6 +22,10 @@ public readonly record struct PeopleTerms(float PayPerDay, float HireTiles, int 
 public interface IPeopledPlace
 {
     WorldObject Spot { get; }
+    /// <summary>What a message about it points at (0.29.0).</summary>
+    WorldObject Look => Spot;
+    /// <summary>Whether its hired hands are all from the one town it stands in (0.29.0).</summary>
+    bool OneTown => false;
     SettledPeople People { get; }
     PeopleTerms Terms { get; }
     /// <summary>Why somebody is of no use there, in words that follow their name and a colon; null when they are.</summary>
@@ -197,7 +201,7 @@ public sealed class SettledPeople
     public void Eat()
     {
         foreach (Pawn dead in lodgers.Where(static pawn => pawn == null || pawn.Dead || pawn.Destroyed).ToList())
-            if (dead != null) Messages.Message("PhobosPit_Died".Translate(dead.LabelShortCap.Named("PERSON"), Label.Named("PIT")).Resolve(), Spot, MessageTypeDefOf.PawnDeath);
+            if (dead != null) Messages.Message("PhobosPit_Died".Translate(dead.LabelShortCap.Named("PERSON"), Label.Named("PIT")).Resolve(), place.Look, MessageTypeDefOf.PawnDeath);
         // Whoever another mod has taken elsewhere meanwhile lives there now.
         lodgers.RemoveAll(static pawn => pawn == null || pawn.Dead || pawn.Destroyed || pawn.Spawned || pawn.Faction != Faction.OfPlayer || pawn.GetCaravan() != null);
         float need = EatsPerDay;
@@ -215,7 +219,7 @@ public sealed class SettledPeople
         larder = 0f;
         if (++hungry < place.Terms.HungryDays)
         {
-            Messages.Message("PhobosPit_Hungry".Translate(Label.Named("PIT")).Resolve(), Spot, MessageTypeDefOf.NegativeEvent);
+            Messages.Message("PhobosPit_Hungry".Translate(Label.Named("PIT")).Resolve(), place.Look, MessageTypeDefOf.NegativeEvent);
             return;
         }
         hungry = 0;
@@ -246,7 +250,7 @@ public sealed class SettledPeople
         }
         if (left <= 0f) return;
         larder += left;
-        Messages.Message("PhobosPit_FoodLeft".Translate(caravan.LabelCap.Named("CARAVAN"), left.ToString("0.#").Named("FOOD"), Label.Named("PIT")).Resolve(), Spot, MessageTypeDefOf.TaskCompletion, historical: false);
+        Messages.Message("PhobosPit_FoodLeft".Translate(caravan.LabelCap.Named("CARAVAN"), left.ToString("0.#").Named("FOOD"), Label.Named("PIT")).Resolve(), place.Look, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 
     internal static int SilverOf(Caravan caravan) => Stacks.Count(SiteBuild.Carried(caravan, ThingDefOf.Silver));
@@ -255,7 +259,7 @@ public sealed class SettledPeople
     {
         int left = Stacks.Spend(SiteBuild.Carried(caravan, ThingDefOf.Silver), silver);
         purse += left;
-        if (left > 0) Messages.Message("PhobosPit_SilverLeft".Translate(caravan.LabelCap.Named("CARAVAN"), left.Named("SILVER"), Label.Named("PIT")).Resolve(), Spot, MessageTypeDefOf.TaskCompletion, historical: false);
+        if (left > 0) Messages.Message("PhobosPit_SilverLeft".Translate(caravan.LabelCap.Named("CARAVAN"), left.Named("SILVER"), Label.Named("PIT")).Resolve(), place.Look, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 
     public void TakeSilver(Caravan caravan)
@@ -326,13 +330,13 @@ public sealed class SettledPeople
         }
         if (left > 0)
         {
-            Messages.Message("PhobosPit_Unpaid".Translate(left.Named("COUNT"), Label.Named("PIT")).Resolve(), Spot, MessageTypeDefOf.NegativeEvent);
+            Messages.Message("PhobosPit_Unpaid".Translate(left.Named("COUNT"), Label.Named("PIT")).Resolve(), place.Look, MessageTypeDefOf.NegativeEvent);
             return;
         }
         int most = Mathf.Min(wanted, MostHireable);
         if (hired > most)
         {
-            Messages.Message("PhobosPit_CalledHome".Translate((hired - most).Named("COUNT"), Label.Named("PIT")).Resolve(), Spot, MessageTypeDefOf.NegativeEvent);
+            Messages.Message("PhobosPit_CalledHome".Translate((hired - most).Named("COUNT"), Label.Named("PIT")).Resolve(), place.Look, MessageTypeDefOf.NegativeEvent);
             if (Seen.Wants("industry.hands-called")) Seen.Note("industry.hands-called", null, Label, null, new[] { new KeyValuePair<string, double>("went", hired - most), new KeyValuePair<string, double>("stay", most) });
             hired = most;
         }
@@ -450,8 +454,8 @@ public sealed class SettledPeople
     {
         var hands = new List<string>
         {
-            hired == 0 && wanted == 0 ? "PhobosPit_PageHiredNone".Translate(MostHireable.Named("MOST")).Resolve()
-                : "PhobosPit_PageHired".Translate(hired.Named("COUNT"), wanted.Named("WANTED"), MostHireable.Named("MOST")).Resolve(),
+            hired == 0 && wanted == 0 ? (place.OneTown ? "PhobosHall_PageHiredTownNone" : "PhobosPit_PageHiredNone").Translate(MostHireable.Named("MOST")).Resolve()
+                : (place.OneTown ? "PhobosHall_PageHiredTown" : "PhobosPit_PageHired").Translate(hired.Named("COUNT"), wanted.Named("WANTED"), MostHireable.Named("MOST")).Resolve(),
         };
         if (wanted > 0 || purse > 0) hands.Add("PhobosPit_PagePurse".Translate(purse.Named("SILVER"), PurseLasts.Named("TIME")).Resolve());
         if (lodgers.Count == 0) hands.Add("PhobosPit_PageNobodyLives".Translate().Resolve());

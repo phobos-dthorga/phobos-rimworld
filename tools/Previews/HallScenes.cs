@@ -20,6 +20,7 @@ public sealed class HallScenes : IScenes
         scenes.Part("hall-page", "A tailors' hall at work, with people living there and hired hands", new Vector2(Width, 700f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Working()));
         scenes.Part("hall-page-silent", "A hall with no radio, still being built", new Vector2(Width, 560f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), Silent()));
         scenes.Part("hall-ledger", "The Ledger's page with two halls and a pit", new Vector2(980f, 660f), static rect => HallLedger.Draw(rect.ContractedBy(10f), Rows(), 1, new HallLedgerDetail(Working(), Orders()), ""));
+        scenes.Part("hall-ledger-town", "The Ledger's page with a hall in a friendly town", new Vector2(980f, 660f), static rect => HallLedger.Draw(rect.ContractedBy(10f), TownRows(), 4, new HallLedgerDetail(InTown(), TownOrders()), ""));
         scenes.Part("hall-ledger-empty", "The Ledger's page before there is a hall or a pit", new Vector2(980f, 300f), static rect => HallLedger.Draw(rect.ContractedBy(10f), new List<HallLedgerRow>(), -1, null,
             Say("LedgerNone", "150 wood and 50 steel".Named("COST"), 12.Named("PLACES"))));
         scenes.Window("hall-goods", "The choice of what a hall makes", static () => new Dialog_PhobosHallGoods(Say("ChooseTitle", "tailors' hall".Named("HALL")), Goods(), Say("ChooseMore", 6.Named("COUNT"))));
@@ -56,6 +57,26 @@ public sealed class HallScenes : IScenes
         Part("In", Say("InNone")),
         Part("Out", Say("OutNone"), Say("LineStore", T("0").Named("KEPT"), T("3").Named("MOST"))),
     });
+
+    static PitPage InTown() => new(Say("InTown", "Foundry".Named("HALL"), "Port Kell".Named("TOWN")), new List<PitPagePart>
+    {
+        Part("Making", Say("Makes", "steel longsword".Named("WHAT"), Say("OneIn", "2".Named("DAYS")).Named("PACE")), Say("MadeFrom", "100 steel".Named("GOODS")), Say("TownPower", "Port Kell".Named("TOWN")),
+            Say("TownBuilds", "the second bay".Named("STAGE"), 2.Named("NUMBER"), 2.Named("ALL"), "40%".Named("DONE"))),
+        Part("People", Say("Places", 8.Named("PLACES")), Say("PageHiredTown", 8.Named("COUNT"), 8.Named("WANTED"), 8.Named("MOST")), Pit("PagePurse", 1240.Named("SILVER"), "10 days".Named("TIME")), Pit("PageNobodyLives")),
+        Part("In", "900 steel."),
+        Part("Out", "2 steel longswords.", Say("LineStore", T("0.5").Named("KEPT"), T("3").Named("MOST"))),
+        Part("Silver", Say("ShareLine", "Port Kell".Named("TOWN"), "22%".Named("SHARE")), Quadrum("QuadrumLast", 9, "2,830", "990", "1,030", "810") + " " + Say("FiguresShare", Silver("178").Named("SILVER"))),
+    });
+
+    static List<HallLedgerRow> TownRows() => Rows().Append(new HallLedgerRow(4, Say("InTown", "Foundry".Named("HALL"), "Port Kell".Named("TOWN")), Say("Makes", "steel longsword".Named("WHAT"), Say("OneIn", "2".Named("DAYS")).Named("PACE")), true)).ToList();
+
+    static List<HallLedgerOrder> TownOrders()
+    {
+        List<HallLedgerOrder> orders = Orders();
+        orders.Insert(3, new(Say("Share"), "", null, Nothing));
+        orders.InsertRange(6, new HallLedgerOrder[] { new(Pit("Out"), "", null, Nothing), new(Say("Sale"), "", Say("SaleUnfinished"), Nothing), new(Say("Down"), "", null, Nothing) });
+        return orders;
+    }
 
     static List<HallLedgerRow> Rows() => new()
     {

@@ -27,6 +27,14 @@ public sealed partial class MainTabWindow_PhobosLedger
         if (DefDatabase<MainButtonDef>.GetNamedSilentFail("PhobosLedger") is { } tab) Find.MainTabsRoot.SetCurrentTab(tab);
         if (Seen.Wants("radio.almanac-from-forecast", null)) Seen.Note("radio.almanac-from-forecast", null, map.Parent?.LabelCap);
     }
+
+    /// <summary>Opens the Ledger at a page that another mod added (<see cref="Phobos.Framework.Kit.LedgerPages"/>; Radio 0.639.0).</summary>
+    public static void OpenPage(string key)
+    {
+        KitViews.Choose(Strip, key);
+        if (DefDatabase<MainButtonDef>.GetNamedSilentFail("PhobosLedger") is { } tab) Find.MainTabsRoot.SetCurrentTab(tab);
+    }
+
     const float AlmanacListWidth = 300f, AlmanacRow = 30f, AlmanacLine = 26f, AlmanacPictureHeight = 200f;
 
     int almanacFor = -1, almanacChosen = -1;

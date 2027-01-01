@@ -44,11 +44,11 @@ public static class HallFounding
         {
             if (looked) return site;
             looked = true;
-            return site = DefDatabase<WorldObjectDef>.AllDefsListForReading.Find(static def => def.HasModExtension<PhobosHallExtension>());
+            return site = DefDatabase<WorldObjectDef>.AllDefsListForReading.Find(static def => def.GetModExtension<PhobosHallExtension>() is { inTown: false });
         }
     }
 
-    static IEnumerable<PhobosHallKindDef> Kinds => DefDatabase<PhobosHallKindDef>.AllDefsListForReading.Where(static kind => kind.family != null).OrderBy(static kind => kind.label);
+    internal static IEnumerable<PhobosHallKindDef> Kinds => DefDatabase<PhobosHallKindDef>.AllDefsListForReading.Where(static kind => kind.family != null).OrderBy(static kind => kind.label);
 
     /// <summary>Why a caravan cannot found any hall where it stands; null when it can.</summary>
     static string? Refusal(Caravan caravan, PhobosHallExtension hall)
@@ -65,7 +65,7 @@ public static class HallFounding
     }
 
     /// <summary>Why this kind cannot stand here or be of use to the colony, in words that follow its name and a colon; null when it can.</summary>
-    static string? KindRefusal(PhobosHallKindDef kind, PlanetTile tile) => kind.needsWater && !WorldPlaces.ByWater(tile) ? "PhobosHall_KindWater".Translate().Resolve()
+    internal static string? KindRefusal(PhobosHallKindDef kind, PlanetTile tile) => kind.needsWater && !WorldPlaces.ByWater(tile) ? "PhobosHall_KindWater".Translate().Resolve()
         : HallGoods.Of(kind).Any(HallGoods.Known) ? null : "PhobosHall_KindUnknown".Translate().Resolve();
 
     static void Found(Caravan caravan, WorldObjectDef def, PhobosHallKindDef kind)
@@ -85,13 +85,19 @@ public static class HallFounding
             Seen.Note("industry.hall-founded", null, made.Label, leave > 0 ? "leave" : "free", new[] { new KeyValuePair<string, double>("leave", leave), new KeyValuePair<string, double>("silver", silver - Stacks.Count(SiteBuild.Carried(caravan, ThingDefOf.Silver))) });
     }
 
+    /// <summary>What the colony could make in a hall of a kind, in words: the first few by name.</summary>
+    internal static string Makes(PhobosHallKindDef kind)
+    {
+        List<string> makes = HallGoods.Of(kind).Where(HallGoods.Known).Select(static recipe => recipe.products[0].thingDef.label).Distinct().ToList();
+        const int Named = 6;
+        return makes.Count <= Named ? makes.ToCommaList(useAnd: true) : "PhobosHall_MakesMore".Translate(makes.Take(Named).ToCommaList().Named("GOODS"), (makes.Count - Named).Named("COUNT")).Resolve();
+    }
+
     static void Ask(Caravan caravan, WorldObjectDef def, PhobosHallKindDef kind)
     {
         var hall = def.GetModExtension<PhobosHallExtension>();
         int leave = HallLand.Price(caravan.Tile, hall);
-        List<string> makes = HallGoods.Of(kind).Where(HallGoods.Known).Select(static recipe => recipe.products[0].thingDef.label).Distinct().ToList();
-        const int Named = 6;
-        string goods = makes.Count <= Named ? makes.ToCommaList(useAnd: true) : "PhobosHall_MakesMore".Translate(makes.Take(Named).ToCommaList().Named("GOODS"), (makes.Count - Named).Named("COUNT")).Resolve();
+        string goods = Makes(kind);
         string text = "PhobosHall_FoundConfirm".Translate(caravan.LabelCap.Named("CARAVAN"), kind.label.Named("HALL"), kind.description.Named("ABOUT"), goods.Named("GOODS")).Resolve()
             + "\n\n" + "PhobosPit_FoundStages".Translate().Resolve() + SiteBuild.StagesText(hall.stages)
             + (HallLand.Holder(caravan.Tile) is not { } holder ? "" : "\n\n" + (leave > 0 ? "PhobosHall_FoundLeave".Translate(holder.Name.Named("FACTION"), leave.Named("SILVER")) : "PhobosHall_FoundAlly".Translate(holder.Name.Named("FACTION"))).Resolve())
@@ -101,6 +107,8 @@ public static class HallFounding
 
     public static Command_Action? Button(Caravan caravan)
     {
+        // In a town it is another matter: its people build it and share in it (0.29.0).
+        if (Find.WorldObjects.SettlementAt(caravan.Tile) is { Faction: { IsPlayer: false } } town) return TownHalls.Button(caravan, town);
         if (Site is not { } def) return null;
         var found = new Command_Action
         {
@@ -125,5 +133,9 @@ public static class HallFounding
 [StaticConstructorOnStartup]
 static class HallStartup
 {
-    static HallStartup() => PowerLinePlaces.Register(static place => place is WorldObject_PhobosHall hall ? hall.WantsFromLines : 0f);
+    static HallStartup()
+    {
+        PowerLinePlaces.Register(static place => place is WorldObject_PhobosHall hall ? hall.WantsFromLines : 0f);
+        TownHalls.Start();
+    }
 }
