@@ -28,17 +28,55 @@
       "id": "sfx-s2",
       "name": "The sounds already made that have a home today: the silo's doors and hum, a launch from below and from far off, the submarine running quietly, her reactor, hatches, ballast and towed sonar, the server room, the data link, the modem, the fire pump and shortwave; then a pick from night 25's tries for the great dish turning, the tape recorder, the weather screen and the rest",
       "state": "firm",
-      "touches": [
-        "assets/phobos-sounds/exports.json",
-        "mods/PhobosRadioFramework/",
-        "mods/PhobosSubmarines/",
-        "mods/PhobosWeather/",
-        "mods/PhobosFramework/",
-        "record: docs/development/art-and-sound/sound-catalogue.md"
-      ],
-      "go": "waits",
-      "waits": [
-        "picks for night 25's sixteen subjects, on the Companion's Picks page"
+      "go": {
+        "date": "2027-01-02",
+        "words": "Given by pressing the suggested session's button, for sfx-s2 only"
+      },
+      "pieces": [
+        {
+          "id": "sfx-s2.1",
+          "name": "The picks of nights 41 and 44 put where they belong: the silo, a launch from elsewhere, the strategic submarine, the radio desk, the server rack and the fire tank's pump; and night 25's sixteen subjects offered on the Picks page",
+          "touches": [
+            "assets/phobos-sounds/exports.json",
+            "mods/PhobosRadioFramework/",
+            "mods/PhobosSubmarines/",
+            "mods/PhobosFramework/",
+            "record: docs/development/art-and-sound/sound-catalogue.md"
+          ],
+          "tests": [
+            "4486",
+            "4487",
+            "4488",
+            "4489",
+            "4490",
+            "4491",
+            "4492",
+            "4493"
+          ],
+          "built": [
+            {"mod": "PhobosFramework", "version": "0.1071.0"},
+            {"mod": "PhobosRadioFramework", "version": "0.637.0"},
+            {"mod": "PhobosSubmarines", "version": "0.51.0"}
+          ]
+        },
+        {
+          "id": "sfx-s2.2",
+          "name": "What the owner picks of night 25's sixteen subjects, put in: the weather screen and barometer, the transformer, the great dish and its tape, the tape recorder, the wallet, camera and dial, the laptop and a mooring rope",
+          "touches": [
+            "assets/phobos-sounds/exports.json",
+            "mods/PhobosRadioFramework/",
+            "mods/PhobosWeather/",
+            "mods/PhobosFramework/",
+            "mods/PhobosVehicles/",
+            "record: docs/development/art-and-sound/sound-catalogue.md"
+          ],
+          "after": [
+            "sfx-s2.1"
+          ],
+          "waits": [
+            "the owner's picks for night 25's sixteen subjects, on the Companion's Picks page since 2 Jan 2027"
+          ]
+        }
       ]
     },
     {
@@ -66,7 +104,7 @@
       ],
       "go": "waits",
       "after": [
-        "sfx-s2"
+        "sfx-s2.1"
       ],
       "waits": [
         "a run of the sound model and the owner's picks"
@@ -119,7 +157,7 @@
       ],
       "go": "waits",
       "after": [
-        "sfx-s2"
+        "sfx-s2.1"
       ],
       "waits": [
         "a run of the sound model and the owner's picks"

@@ -240,6 +240,14 @@
       </li>
     </components>
     <modExtensions>
+      <!-- Submarines 0.51.0 (slice sfx-s2): what she sounds like from outside; what is heard aboard is on her panels (HerPlan.xml). -->
+      <li Class="Phobos.VehicleSystems.PhobosVehicleSoundsExtension">
+        <sounds>
+          <li><key>Ballast</key><sound>PhobosSubmarines_BallastFromTheSea</sound></li>
+          <li><key>Quiet</key><sound>PhobosSubmarines_QuietRunning</sound></li>
+          <li><key>MissileHatch</key><sound>PhobosSubmarines_MissileHatch</sound></li>
+        </sounds>
+      </li>
       <!-- Built in a dry dock, as her frame (HerStages.xml; YD34, Submarines 0.34.0), at any dock that takes a hull of 9 by 45. -->
       <li Class="Phobos.VehicleSystems.PhobosDockBuiltExtension">
         <frame>PhobosSubmarines_HerFrame</frame>

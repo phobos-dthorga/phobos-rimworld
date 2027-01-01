@@ -45,6 +45,7 @@ public class JobDriver_PhobosSendSstv : JobDriver_PhobosAtDesk
             (sendTicks, asData) = (way.Ticks, way.Data);
             ticksLeftThisToil = sendTicks;
             RadioSstv.NoteWay(pawn, way);
+            if (asData) RadioSounds.Modem(Desk, "picture");
         });
         send.defaultCompleteMode = ToilCompleteMode.Delay;
         send.defaultDuration = RadioRulesDef.Current.sstvSendTicks;

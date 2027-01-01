@@ -90,6 +90,8 @@ A boat with a ladder of depths, as the strategic submarine, has two more buttons
   more slowly.
 - **Under the water, you hear only your own boats.** A hidden enemy boat makes no sound you can hear, so its noise never gives it
   away.
+- **The strategic submarine has sounds of her own**: her tanks as she goes down, a low hum while she is rigged for quiet, a hatch
+  before a launch, and her plant and sonar when you look inside. All are soft, and each has something to see.
 
 ## Listening and sonar
 

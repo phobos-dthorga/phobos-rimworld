@@ -49,13 +49,16 @@ public static class LaunchKit
     /// Plays a launch from a launcher building, with the kit's parts on it doing theirs (Framework 0.636.0, LK9): a cold look opens the launcher's
     /// hatch (<see cref="CompPhobosHatch"/>, LK7) and waits for it; a hot one sets off its backblast (<see cref="CompPhobosBackblast"/>, LK6) at once.
     /// A launcher with neither just plays. The one place both are decided, for the anti-satellite missile and the satellite kit's launcher alike.
+    /// <paramref name="ready"/> holds it back for a launcher with no hatch part of its own (a boat's tube, Framework 0.1071.0). Whoever looks at another map hears
+    /// it there as it lights (<see cref="LaunchHeard"/>).
     /// </summary>
-    public static LaunchPlay PlayFrom(ThingWithComps launcher, PhobosLaunchLookDef look, Material? body = null, Action? done = null)
+    public static LaunchPlay PlayFrom(ThingWithComps launcher, PhobosLaunchLookDef look, Material? body = null, Action? done = null, Func<bool>? ready = null)
     {
         bool cold = look.start == LaunchStart.Cold;
         CompPhobosHatch? hatch = cold ? launcher.TryGetComp<CompPhobosHatch>() : null;
         hatch?.OpenForLaunch();
-        LaunchPlay play = Play(launcher.Map, launcher.TrueCenter(), look, body, hatch != null ? () => hatch.IsOpen : null, done);
+        LaunchPlay play = Play(launcher.Map, launcher.TrueCenter(), look, body, hatch != null ? () => hatch.IsOpen : ready, done);
+        play.HeardElsewhere = true;
         if (!cold) launcher.TryGetComp<CompPhobosBackblast>()?.Blast();
         if (Seen.Wants("framework.launch-play", launcher, look.defName)) Seen.Note("framework.launch-play", launcher, launcher.LabelShort, look.defName);
         return play;

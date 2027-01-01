@@ -23,7 +23,8 @@ public class VehicleWorkSound
 /// diving. Named in XML by key on the VehicleDef; our comps ask for a key when the moment comes, and a vehicle whose Def names no sound for
 /// it stays silent. Keys the comps use: SetUp, PackUp (falls back to SetUp), Work, WorkElectric, Portion, Spent, Console, Array, Dish, Find,
 /// Hoses, Pump, Relief, Leak, Purge, Rams, Slide, Tailgate, Dive, Surface, Settle, LiftOff (falls back to Settle), Creak, Scrubber, Lab,
-/// Contact; and from our own flight (Framework 0.169.0) Landing, as a descent begins, and FastRope, as each person starts down a rope. For other modders too: any vehicle with these comps may carry it.
+/// Contact; Ballast, as a hull leaves the surface, Quiet, while it is under and rigged for quiet, and MissileHatch, as a tube opens to fire
+/// (Framework 0.1071.0); and from our own flight (Framework 0.169.0) Landing, as a descent begins, and FastRope, as each person starts down a rope. For other modders too: any vehicle with these comps may carry it.
 /// A digging machine (Framework 0.882.0; CompPhobosDigRun.Sounds.cs) asks for Dig with its tool's purpose (DigBreaking, DigRipping) and then plain
 /// Dig, Gather while it lifts loose things, Slew while its house turns, Grab with the purpose and then plain Grab as it lifts one, and Coupler.
 /// Hydraulics is the pump under the vehicle's hydraulic work (S110), played by <see cref="VehicleWorkSounds"/> itself, as below.

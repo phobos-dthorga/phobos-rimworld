@@ -629,7 +629,7 @@
         <shutOffset>0.4</shutOffset>
         <slide>0.7</slide>
         <onlyWith>PhobosRadio_UpgradeMissileSilo</onlyWith>
-        <moveSound>HissSmall</moveSound>
+        <moveSound>PhobosRadio_SiloDoor</moveSound>
       </li>
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosBackblast">
         <radius>5</radius>

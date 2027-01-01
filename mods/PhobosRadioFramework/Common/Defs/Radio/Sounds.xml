@@ -290,4 +290,176 @@
       <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
     </modExtensions>
   </SoundDef>
+
+  <!-- Slice sfx-s2 (docs/development/art-and-sound/sound-catalogue.md, S347, S348, S357 to S361): agent-made with Stable Audio 3 Small SFX, picked by the owner on nights 41 and 44. -->
+  <!-- S347: a launch silo's doors sliding open (CompPhobosHatch's moveSound). Beside the game's MechGestatorCycle_Started, -3 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_SiloDoor</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/SiloDoor</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~30</volumeRange>
+        <distRange>15~50</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S348: a launch silo with power, kept warm and ready (its CompProperties_Power's soundAmbientPowered). Beside Biotech's hemopump, -9 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_SiloHum</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/SiloHum</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~50</volumeRange>
+        <distRange>5~18</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S357: a picture coming in by slow scan (RadioSstv.Swapped). Beside the game's ScannerLongRangeMineral_Start, -6 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_SlowScan</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/SlowScan</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>8~25</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S358: somebody going through the shortwave bands (JobDriver_PhobosScanBands). Beside Biotech's hemopump, -6 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_ShortwaveTuning</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>1</maxSimultaneous>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/ShortwaveTuning</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~50</volumeRange>
+        <distRange>5~18</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S359: a server rack at work (CompPhobosRunningHum). Beside Biotech's hemopump, -7 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_ServerRoom</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/ServerRoom</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~50</volumeRange>
+        <distRange>5~18</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S360: mail that came as data, at the machine that took it (RadioSounds.MailIn). Beside the game's ScannerLongRangeMineral_Start, -8 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_DataChirp</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/DataChirp</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>8~22</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S361: a modem connecting, one of five at random, as somebody begins to send a picture as data or to work the mail. Beside the game's ScannerLongRangeMineral_Start, -8 dB. -->
+  <SoundDef>
+    <defName>PhobosRadio_ModemConnects</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Modem1</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Modem2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Modem3</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Modem4</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Radio/Modem5</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~20</volumeRange>
+        <distRange>8~22</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
 </Defs>

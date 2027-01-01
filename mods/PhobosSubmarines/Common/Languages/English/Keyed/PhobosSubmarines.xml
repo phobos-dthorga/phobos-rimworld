@@ -42,4 +42,8 @@
   <PhobosSubmarines_KnownTubes>They know how many tubes she has: {COUNT}.</PhobosSubmarines_KnownTubes>
   <PhobosSubmarines_KnownSound>They know her sound, and hear her from further away than anybody else does. Her long overhaul in a dry dock changes it, or rafted machinery.</PhobosSubmarines_KnownSound>
   <PhobosSubmarines_KnownForGood>{FACTION} will not forget that she exists. Where she is, they know only for a while: at sea she can slip away from them, and at her berth they know where to find her.</PhobosSubmarines_KnownForGood>
+  <!-- What is heard at her panels, to read (Submarines 0.51.0; slice sfx-s2). -->
+  <PhobosSubmarines_PlantGivesPower>The machines in this room are giving power.</PhobosSubmarines_PlantGivesPower>
+  <PhobosSubmarines_RunningQuietly>She is running quietly.</PhobosSubmarines_RunningQuietly>
+  <PhobosSubmarines_TanksFlooding>Her tanks are flooding. She is going under.</PhobosSubmarines_TanksFlooding>
 </LanguageData>

@@ -1078,7 +1078,9 @@ public static class SatelliteMail
             Version++;
             try
             {
-                if (Arrived(item)) KeepSent(item, MailSentState.Arrived);
+                if (!Arrived(item)) continue;
+                KeepSent(item, MailSentState.Arrived);
+                if (item.HomeMap is { } home) RadioSounds.MailIn(home);
             }
             catch (System.Exception error)
             {
@@ -1175,6 +1177,7 @@ public static class SatelliteMail
     static void Reached(SatelliteMailItem item, Map there)
     {
         if (item.def is not { } def) return;
+        RadioSounds.MailIn(there);
         if (item.letter != null)
         {
             Open(item, there);

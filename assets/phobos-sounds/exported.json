@@ -12208,5 +12208,1167 @@
       "start": 462,
       "seconds": 8
     }
+  },
+  "SiloDoor": {
+    "name": "SiloDoor",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/SiloDoor.ogg",
+    "sha256": "ae6703226fdc43ce9828f53ead3efea008eb053d36e2211d731b8af22ede639f",
+    "master_sha256": "298cb3ae603993edd1bb980ab7222c7646ff53025c4b9d25e1151540520015fc",
+    "fingerprint": "50691034949bb08be757146ff766a2a93ce93255b7ad10955284ba7553598cba",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -21.84 LUFS",
+      "gain_db": -0.14
+    },
+    "reference": {
+      "defName": "MechGestatorCycle_Started",
+      "effective": "-29.3 LUFS",
+      "volume": [
+        30.0,
+        30.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -21.9,
+      "true_peak": -3.0,
+      "seconds": 8.95,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 412,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A massive concrete silo door sliding open on rails: a deep electric rumble, grinding, and a heavy stop. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds"
+    }
+  },
+  "SiloHum": {
+    "name": "SiloHum",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/SiloHum.ogg",
+    "sha256": "b9390102173f5a820ebdafe074ca782bcb09bc43db0b24d68892bcf8c7d35c91",
+    "master_sha256": "8df7369ff9317a2abb2e4e89e42189820e079d1d0bdb3ec15d60751336f5d487",
+    "fingerprint": "df123ce9776975ce9cd4047700a8e965cc3b837dca2c29b93acf6da9b539f029",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        8.9789
+      ],
+      "loop_match": 0.769,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -40.08 LUFS",
+      "gain_db": -10.08
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -40.1,
+      "true_peak": -26.5,
+      "seconds": 8.28,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 411,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Inside a missile silo at rest: a low ventilation hum and faint electrical buzz in a deep concrete shaft. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "LaunchFromBelow": {
+    "name": "LaunchFromBelow",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/LaunchFromBelow.ogg",
+    "sha256": "84e24dcd7e4b4ff661975dad1f9650ad64c2aa80272f8d1f4ba5cbc3f7a0577b",
+    "master_sha256": "4100da7a92ea9069a32e5b51e1ba18359ca93824ffffb39b0853360588bbb341",
+    "fingerprint": "ad689ead7285abc923e81d826ca0544336c09f03eb87342d420239facfc964fa",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -21.12 LUFS",
+      "gain_db": -0.62
+    },
+    "reference": {
+      "defName": "Thunder_OffMap",
+      "effective": "-39.6 LUFS",
+      "volume": [
+        3.0,
+        19.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -21.2,
+      "true_peak": -4.0,
+      "seconds": 11.59,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 412,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A missile leaving its silo heard from a bunker underground: a muffled rising roar shaking concrete, then falling silence and dust settling. Dry and clean, no voices, no music. Not loud, not alarming. Length: 12 seconds"
+    }
+  },
+  "LaunchFarOff1": {
+    "name": "LaunchFarOff1",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/LaunchFarOff1.ogg",
+    "sha256": "fee1318141b7860c0f3591478e143188b28ef561cf083d121acd0cd78ed7a3fc",
+    "master_sha256": "db6828747ccb2bc96447e5f12a12c2fd9448982e488c2da5d97dbace7ed17993",
+    "fingerprint": "dace2cd77113f10ec8c3aa0b76535882bfcbbaed0ac13838b5cc43b48c74386a",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "alimiter=limit=0.5:attack=5:release=120:level=false",
+      "levelled_by": "loudness, to -23.12 LUFS",
+      "gain_db": 2.68
+    },
+    "reference": {
+      "defName": "Thunder_OffMap",
+      "effective": "-39.6 LUFS",
+      "volume": [
+        3.0,
+        19.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -23.2,
+      "true_peak": -3.3,
+      "seconds": 15.56,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 442,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A giant rocket launching many kilometres away, heard as rolling thunder: a very deep, chest-shaking bass rumble with slow heavy crackling, echoing off distant mountains, a huge long reverberation rolling on and on as it fades. No voices, no music. Not alarming. Length: 18 seconds"
+    }
+  },
+  "LaunchFarOff2": {
+    "name": "LaunchFarOff2",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/LaunchFarOff2.ogg",
+    "sha256": "c3034cfe4fe6d7a0839f9ee7cf28e66554e8d4d4c9b9f2cde8c9de0f5f5d98ca",
+    "master_sha256": "7e164c08eed58becfa587509c9c7674e98bc1c8af928922548257fa0be08b44e",
+    "fingerprint": "155da818e9617a4c465d9566ff6aa74e9f4e266bb4fb9458271a3a230fe57005",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "alimiter=limit=0.5:attack=5:release=120:level=false",
+      "levelled_by": "loudness, to -23.12 LUFS",
+      "gain_db": 1.68
+    },
+    "reference": {
+      "defName": "Thunder_OffMap",
+      "effective": "-39.6 LUFS",
+      "volume": [
+        3.0,
+        19.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -23.1,
+      "true_peak": -4.0,
+      "seconds": 15.55,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 441,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A giant rocket launching many kilometres away, heard as rolling thunder: a very deep, chest-shaking bass rumble with slow heavy crackling, echoing off distant mountains, a huge long reverberation rolling on and on as it fades. No voices, no music. Not alarming. Length: 18 seconds"
+    }
+  },
+  "LaunchFarOff3": {
+    "name": "LaunchFarOff3",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/LaunchFarOff3.ogg",
+    "sha256": "e937ee65fe23e7eb4f65d9dd8e193278c4aeea2cb8a805fde15ca7e878df5f5b",
+    "master_sha256": "25b26eb4ece695ce32ee3120c012bdc7a7ec4ca534dd14e605151d5b95a9de55",
+    "fingerprint": "656f5a50ff7c84f8bf44c2bde20cb2eab50d4a71e95472a6e9c73676fa10d002",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "alimiter=limit=0.5:attack=5:release=120:level=false",
+      "levelled_by": "loudness, to -23.12 LUFS",
+      "gain_db": 0.78
+    },
+    "reference": {
+      "defName": "Thunder_OffMap",
+      "effective": "-39.6 LUFS",
+      "volume": [
+        3.0,
+        19.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -23.2,
+      "true_peak": -5.6,
+      "seconds": 16.54,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 443,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Distant heavy rocket engines roaring across a vast empty valley, sub-bass thunder that swells slowly, rumbles and booms in long overlapping echoes, then dies away in a deep reverberant tail. Immense, low and far off. No voices, no music. Not alarming. Length: 18 seconds"
+    }
+  },
+  "LaunchFarOff4": {
+    "name": "LaunchFarOff4",
+    "target": "mods/PhobosFramework/Common/Sounds/Phobos/Framework/LaunchFarOff4.ogg",
+    "sha256": "5e4f917edf3264047889af29ef3789f3a2bcb879c4812a1c8a25a63769a991ff",
+    "master_sha256": "204ed83e46d6bdebb28d7a6bdb37d862fc4f21455e0d63a898b46d21791d3bc6",
+    "fingerprint": "cfaba4c93386183b41e9e364012f24a0524941f24bdc37e18dfe13ef1808b4df",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "alimiter=limit=0.5:attack=5:release=120:level=false",
+      "levelled_by": "loudness, to -23.12 LUFS",
+      "gain_db": 2.08
+    },
+    "reference": {
+      "defName": "Thunder_OffMap",
+      "effective": "-39.6 LUFS",
+      "volume": [
+        3.0,
+        19.0
+      ],
+      "distance": null,
+      "channels": 1
+    },
+    "result": {
+      "lufs": -23.2,
+      "true_peak": -4.0,
+      "seconds": 16.62,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 442,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Distant heavy rocket engines roaring across a vast empty valley, sub-bass thunder that swells slowly, rumbles and booms in long overlapping echoes, then dies away in a deep reverberant tail. Immense, low and far off. No voices, no music. Not alarming. Length: 18 seconds"
+    }
+  },
+  "SubmarinePlantHum": {
+    "name": "SubmarinePlantHum",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/PlantHum.ogg",
+    "sha256": "be7cc840397032d3e17fecf901abce77a2de4e25c4c62abd6be32111579ba043",
+    "master_sha256": "b06d4d1de8e39b0474bdf33e9b49e4def721cf5c7e3db7d993f2572f9815dafd",
+    "fingerprint": "80c25dad57d4007c61dc2f796450cf4f94f8a9fc2d4ae84b539d42100b3d5c3b",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.4,
+        9.1483
+      ],
+      "loop_match": 0.932,
+      "loop_crossfade_s": 0.75,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -34.08 LUFS",
+      "gain_db": -9.38
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -34.0,
+      "true_peak": -21.4,
+      "seconds": 8.0,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 414,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "The machinery space of a nuclear submarine: a deep, very steady low hum with soft circulating pumps. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "SubmarineQuietRunning1": {
+    "name": "SubmarineQuietRunning1",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/QuietRunning1.ogg",
+    "sha256": "e1434c7bc479809a619aaae45593f754a8b0afe050cf542b68b70156d6008923",
+    "master_sha256": "6aeb2cde691f1cf0fa857014986a03db28ea354713fe0826ecb69ae964aaae60",
+    "fingerprint": "a099f2f3b7b99954c7f465cac5de011ece27d6101685baa622cbcefcc3058b53",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -38.08 LUFS",
+      "gain_db": -14.68
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -38.1,
+      "true_peak": -18.6,
+      "seconds": 9.69,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 411,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Inside a silent submarine at slow speed: almost still air, a faint ventilation breath and water sliding past the steel hull. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "SubmarineQuietRunning2": {
+    "name": "SubmarineQuietRunning2",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/QuietRunning2.ogg",
+    "sha256": "f7c3e496afe477713641854d55ae33970a359352d0223499a42654b0017ad8d5",
+    "master_sha256": "0f5a04d2de4c08fbb0de663bf9a59dbf3f7805c93398a004d15aee026ff7c57a",
+    "fingerprint": "25c5aa8dfd6a43bd634c9b7e2a227ea5db446688f2bc13dbbdc0f262470d6431",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -38.08 LUFS",
+      "gain_db": -18.68
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -38.2,
+      "true_peak": -22.1,
+      "seconds": 9.64,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 414,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Inside a silent submarine at slow speed: almost still air, a faint ventilation breath and water sliding past the steel hull. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "SubmarineMissileHatch": {
+    "name": "SubmarineMissileHatch",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/MissileHatch.ogg",
+    "sha256": "59609224ad2122498102df774df47e83e90064759df804e2fa629c147448d247",
+    "master_sha256": "707597ef8ce645e3dee57982af69384910722973ba1203eb5aefc5d83e7bcfef",
+    "fingerprint": "f77a66e83b7d2093dd0a04d6d00623620be4edcab118b7c4cb58f5301c739432",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "alimiter=limit=0.5:attack=5:release=120:level=false,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -21.84 LUFS",
+      "gain_db": 3.36
+    },
+    "reference": {
+      "defName": "MechGestatorCycle_Started",
+      "effective": "-29.3 LUFS",
+      "volume": [
+        30.0,
+        30.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -21.9,
+      "true_peak": -3.5,
+      "seconds": 6.23,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 413,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A very large thick missile tube hatch lifting on hydraulic rams: heavy low hum, a creak of steel, a deep final thud. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds"
+    }
+  },
+  "SubmarineBallastSea1": {
+    "name": "SubmarineBallastSea1",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/BallastSea1.ogg",
+    "sha256": "db2419f2dd222bddcba641487e706326a74d8a5f80e8952e837e69dac33a8bec",
+    "master_sha256": "1f67ffc1e83635268fda234579c2409b0d7f12aa1f76e5dc7eb915342670ca9f",
+    "fingerprint": "7d50e0c8c8e83dba3a86b16abba448bd20d1eb2d33fef8cd76e9349ba930e9d7",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -22.84 LUFS",
+      "gain_db": -0.84
+    },
+    "reference": {
+      "defName": "MechGestatorCycle_Started",
+      "effective": "-29.3 LUFS",
+      "volume": [
+        30.0,
+        30.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.8,
+      "true_peak": -7.0,
+      "seconds": 5.91,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 441,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A huge rush of air escaping under the open sea: a deep soft roar of large bubbles rising and churning, heavy and low, slowly thinning to a few last bubbles. Wide open water, muffled and dull, no ringing, no metal, no echo. No voices, no music. Not alarming. Length: 8 seconds"
+    }
+  },
+  "SubmarineBallastSea2": {
+    "name": "SubmarineBallastSea2",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/BallastSea2.ogg",
+    "sha256": "3d47ff9937d94ef8fe8264d2563d1c87756fc83d634243eaeb5ee9b5251190ec",
+    "master_sha256": "f63c8943215895a1a22358e4e58beea36247a2203c8c271e2e6be38e42fad0fe",
+    "fingerprint": "e1c62b3daccc12c7122c0112613b141b1651239eae4a07216e46cfe55296704f",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -22.84 LUFS",
+      "gain_db": 0.56
+    },
+    "reference": {
+      "defName": "MechGestatorCycle_Started",
+      "effective": "-29.3 LUFS",
+      "volume": [
+        30.0,
+        30.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.8,
+      "true_peak": -4.4,
+      "seconds": 6.39,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 442,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A huge rush of air escaping under the open sea: a deep soft roar of large bubbles rising and churning, heavy and low, slowly thinning to a few last bubbles. Wide open water, muffled and dull, no ringing, no metal, no echo. No voices, no music. Not alarming. Length: 8 seconds"
+    }
+  },
+  "SubmarineBallastSea3": {
+    "name": "SubmarineBallastSea3",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/BallastSea3.ogg",
+    "sha256": "a3f28da8f083cde1c94d16168308c6c5b0438ed13ff0b14cf723ddcb735c7a4f",
+    "master_sha256": "eb9e1f23375509b04d26742e6359249aca5ef2d27de1ed10054468b788942057",
+    "fingerprint": "b2cad5321704af19f7db63beabe3c04ea28e89c76715401c6a23261d679f63dd",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -22.84 LUFS",
+      "gain_db": -2.14
+    },
+    "reference": {
+      "defName": "MechGestatorCycle_Started",
+      "effective": "-29.3 LUFS",
+      "volume": [
+        30.0,
+        30.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -22.9,
+      "true_peak": -7.3,
+      "seconds": 6.31,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 443,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A huge rush of air escaping under the open sea: a deep soft roar of large bubbles rising and churning, heavy and low, slowly thinning to a few last bubbles. Wide open water, muffled and dull, no ringing, no metal, no echo. No voices, no music. Not alarming. Length: 8 seconds"
+    }
+  },
+  "SubmarineBallastAboard": {
+    "name": "SubmarineBallastAboard",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/BallastAboard.ogg",
+    "sha256": "5895e75952b18aa65a74a1523ea990bd661f15c0fa2f8f2097e9d220b65f08db",
+    "master_sha256": "86b537ebd0304467052e91d2541f5ed9ddcfdeee5737e50bf83b5636c370d2f4",
+    "fingerprint": "e9d2aac136b57ab048a875068f37385695073943f1864e30e2c1b2abd39e847d",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "adeclip",
+      "levelled_by": "loudness, to -25.84 LUFS",
+      "gain_db": -8.64
+    },
+    "reference": {
+      "defName": "MechGestatorCycle_Started",
+      "effective": "-29.3 LUFS",
+      "volume": [
+        30.0,
+        30.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -25.8,
+      "true_peak": -8.5,
+      "seconds": 6.47,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 441,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A long low breath of compressed air let out into deep water, a dull rumbling whoosh with soft heavy gurgling beneath it, fading away. Deep bass, warm and muffled, no ringing, no metallic tone, no splashing in a small tub. No voices, no music. Not alarming. Length: 8 seconds"
+    }
+  },
+  "SubmarineSonarWatch": {
+    "name": "SubmarineSonarWatch",
+    "target": "mods/PhobosSubmarines/Common/Sounds/Phobos/Submarines/SonarWatch.ogg",
+    "sha256": "1820965bbb9a810e22affa704f57222e8a92beb204b315817cdaf2a90a5e885e",
+    "master_sha256": "eee49f721e5e20a4608a5e2f5a318a46b2095f04be5318c848881c8e3ad784c5",
+    "fingerprint": "dfca9bf987d0a138c3ac2a8d08a31fa054f77211390e116f621f04c0cacf25e6",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        8.1636
+      ],
+      "loop_match": 0.968,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -37.08 LUFS",
+      "gain_db": -7.08
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -37.0,
+      "true_peak": -18.7,
+      "seconds": 7.46,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 412,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A winch paying out a thick cable from a drum: steady slow clicking and a soft electric motor. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds"
+    }
+  },
+  "SlowScan": {
+    "name": "SlowScan",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/SlowScan.ogg",
+    "sha256": "98b050b620419812ee8eef457842050c603908214fdd2cf88fc7259ce08b4cdb",
+    "master_sha256": "1751d37c9631ce12035edec795c4b631684b175fe39dafcfee9744c7d4926b8c",
+    "fingerprint": "bdfc98ef05a84c05635bf915b0d2c0768905106c6dd22327b270e4b3e23393c0",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -27.92 LUFS",
+      "gain_db": -6.02
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -27.9,
+      "true_peak": -16.9,
+      "seconds": 8.4,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 412,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "Slow scan television tones over a radio: a warbling run of high tones sliding up and down, slightly noisy. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds"
+    }
+  },
+  "ShortwaveTuning": {
+    "name": "ShortwaveTuning",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/ShortwaveTuning.ogg",
+    "sha256": "c417fe731217ee0f8b386dc3feb992f470579b01be7a88f3c6a2863f03f4000c",
+    "master_sha256": "aaedb08d745a8a1e6783cde24335024648a281b398540067d6df91b2450e36da",
+    "fingerprint": "0a2c944ac113349bedf89cc95240869d621dbf855b787cf5f268742acca125af",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.418
+      ],
+      "loop_match": 0.077,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -37.08 LUFS",
+      "gain_db": -12.58
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -37.3,
+      "true_peak": -20.3,
+      "seconds": 8.72,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 413,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A shortwave radio between stations at night: gentle hiss, distant fading whistles and soft crackle. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "ServerRoom": {
+    "name": "ServerRoom",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/ServerRoom.ogg",
+    "sha256": "33364ae563686b0ba812771a6d332ecd0c0d8269ed736de6e3ff5c6a7b2c16ad",
+    "master_sha256": "f5e2f5d5c94244372dd6859e72d1cfdceb68f44465838fdc7ed68dc32a14aef6",
+    "fingerprint": "4cd078ed828795f132ecfaf3bf02359d71f29212e79f28454c52c72a757f53e5",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.2172
+      ],
+      "loop_match": 0.694,
+      "loop_crossfade_s": 1.0,
+      "loop_curve": "equal power",
+      "loop_seam_dip_db": 0.0,
+      "levelled_by": "loudness, to -38.08 LUFS",
+      "gain_db": -1.38
+    },
+    "reference": {
+      "defName": "Hemopump_Ambience",
+      "effective": "-37.1 LUFS",
+      "volume": [
+        50.0,
+        50.0
+      ],
+      "distance": [
+        5.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -38.2,
+      "true_peak": -22.6,
+      "seconds": 8.02,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 413,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A room full of computer racks: even cooling fans and a faint high electrical whirr. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
+  },
+  "DataChirp": {
+    "name": "DataChirp",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/DataChirp.ogg",
+    "sha256": "c8d984da2a1c6086f51cc0d6010c02cec16124f9a841e20df35773e06e3e0b99",
+    "master_sha256": "75b9b1d22bbaa6724b3d16249d2e9fbd18cfa2a920f1873c6d4bdb70a1f49576",
+    "fingerprint": "cb6b87b10e6e41007c6c8af711d33da88df80dc1b88cffa0eaf17a3f4789a7bd",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -29.92 LUFS",
+      "gain_db": -6.12
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -29.9,
+      "true_peak": -17.6,
+      "seconds": 0.86,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 412,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A short friendly computer acknowledgement chirp: two soft rising electronic notes. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds"
+    }
+  },
+  "Modem1": {
+    "name": "Modem1",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Modem1.ogg",
+    "sha256": "f405beb8e10bbdabb855782ef16cd45f395ced4f479367d63bb1e770b3bd5794",
+    "master_sha256": "26ff03de2f6d96be1bc8c6675ce61d5af870eaebfc13d2a153f1872f29075fba",
+    "fingerprint": "97a9ef9221fd9ac81cbc6d39589079c432ab991ea2a75a55611293912550e411",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "alimiter=limit=0.1:attack=5:release=80:level=false",
+      "levelled_by": "loudness, to -29.92 LUFS",
+      "gain_db": 9.48
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.1,
+      "true_peak": -10.4,
+      "seconds": 7.02,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 441,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An old dial-up modem connecting inside a closed wooden cabinet in another room: soft low warbling tones and a gentle dull hush of noise, very muffled, only low and middle frequencies, no hiss, no shrill or piercing sound. No voices, no music. Not alarming. Length: 7 seconds"
+    }
+  },
+  "Modem2": {
+    "name": "Modem2",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Modem2.ogg",
+    "sha256": "fad643cc51a2cc4fa6e77f5473fb224b82d8ad4ea2d133ac8f879c3f9ef80488",
+    "master_sha256": "dd5646b0e6d7bad8408cca711edaef48a1a10195569ee1970bde41b1fdf200b4",
+    "fingerprint": "aaf8ab7f6a94f1f7aaf55849a0c9707dd8f5cc5d027de0426cb281064073b032",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -29.92 LUFS",
+      "gain_db": 8.88
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -29.9,
+      "true_peak": -10.4,
+      "seconds": 7.03,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 443,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "An old dial-up modem connecting inside a closed wooden cabinet in another room: soft low warbling tones and a gentle dull hush of noise, very muffled, only low and middle frequencies, no hiss, no shrill or piercing sound. No voices, no music. Not alarming. Length: 7 seconds"
+    }
+  },
+  "Modem3": {
+    "name": "Modem3",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Modem3.ogg",
+    "sha256": "ecb68f72f33eec4e003f00f6ff0bbb9362ec5d86dee6ca95259d9e50a8ba34eb",
+    "master_sha256": "df782d882af28f406818a580d2d02360c5450b0d6e3f51908139ac4069bf9307",
+    "fingerprint": "b597d2a39c312372431d1d64c2950e37099eb07e906e8f26cbb479e17cecef2a",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -29.92 LUFS",
+      "gain_db": 10.48
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.0,
+      "true_peak": -15.4,
+      "seconds": 4.91,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 443,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A slow early telephone modem heard through a thick wall: a few mellow low hums and soft burbling tones answering each other, warm, dark and quiet, no high frequencies, no screech, no static hiss. No voices, no music. Not alarming. Length: 7 seconds"
+    }
+  },
+  "Modem4": {
+    "name": "Modem4",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Modem4.ogg",
+    "sha256": "5d8f4fd3b0ec6f9bd1d6fc4445060e2f92d4749968bace5028c6d7041bf10800",
+    "master_sha256": "645372fd729a25c9bb69eb5ba98ca6a8a5748bc0a130548c616018d66b88aab2",
+    "fingerprint": "0af1bf4ef0baebdd7c7aa568d154aca0ee2f9cdf41c50d1d6e85820af5933b1b",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -29.92 LUFS",
+      "gain_db": 11.48
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.0,
+      "true_peak": -16.3,
+      "seconds": 7.04,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 444,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A slow early telephone modem heard through a thick wall: a few mellow low hums and soft burbling tones answering each other, warm, dark and quiet, no high frequencies, no screech, no static hiss. No voices, no music. Not alarming. Length: 7 seconds"
+    }
+  },
+  "Modem5": {
+    "name": "Modem5",
+    "target": "mods/PhobosRadioFramework/Common/Sounds/Phobos/Radio/Modem5.ogg",
+    "sha256": "9fbc31e968d37e9baa2f10ab13279df37c2e9f17721979ec64e158f89e1df348",
+    "master_sha256": "5fc624c864da7c6e08029eddfda82a7a911a46409c24c11c2dfb9995ca76e69c",
+    "fingerprint": "bc1ca2c85c5725c7300b4efda377295ab0211e5d717f83f51c538da832f9bb81",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "levelled_by": "loudness, to -29.92 LUFS",
+      "gain_db": 12.68
+    },
+    "reference": {
+      "defName": "ScannerLongRangeMineral_Start",
+      "effective": "-35.9 LUFS",
+      "volume": [
+        20.0,
+        20.0
+      ],
+      "distance": [
+        10.0,
+        30.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -30.0,
+      "true_peak": -17.8,
+      "seconds": 6.98,
+      "flags": [],
+      "seam_dip_db": null,
+      "loop_gap_s": null
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 442,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A slow early telephone modem heard through a thick wall: a few mellow low hums and soft burbling tones answering each other, warm, dark and quiet, no high frequencies, no screech, no static hiss. No voices, no music. Not alarming. Length: 7 seconds"
+    }
+  },
+  "FirePump": {
+    "name": "FirePump",
+    "target": "mods/PhobosFramework/Mods/VehicleFramework/Common/Sounds/Phobos/VehicleSystems/FirePump.ogg",
+    "sha256": "ab6aba80dfd7371a0a7ad919351248ae7d906ba312d1fc8a98f1dd2dba07e91d",
+    "master_sha256": "532631503a0445c641ffbf2614f2bad4db5769fa7ebf5686b3e1ab4ebb672164",
+    "fingerprint": "214d07fcd29a6a28d16687a364d0837fbdda350e794ca0a30c8b8a21285f5d8d",
+    "date": "2027-01-02",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "processing": {
+      "loop_span_s": [
+        0.2,
+        9.2467
+      ],
+      "loop_match": 0.426,
+      "loop_crossfade_s": 0.5,
+      "loop_curve": "equal gain",
+      "loop_seam_dip_db": 0.0,
+      "filter": "lowpass=f=9000,lowpass=f=9000,lowpass=f=9000,lowpass=f=9000",
+      "levelled_by": "loudness, to -24.78 LUFS",
+      "gain_db": 2.72
+    },
+    "reference": {
+      "defName": "ChemfuelFiredGenerator_Ambience",
+      "effective": "-36.5 LUFS",
+      "volume": [
+        13.0,
+        13.0
+      ],
+      "distance": [
+        10.0,
+        20.0
+      ],
+      "channels": 1
+    },
+    "result": {
+      "lufs": -24.9,
+      "true_peak": -5.8,
+      "seconds": 8.55,
+      "flags": [],
+      "seam_dip_db": 0.0,
+      "loop_gap_s": 0.0
+    },
+    "source": {
+      "generator": "ComfyUI 0.41.0, local, Stable Audio 3 Small SFX, distilled (Stability AI, Stability AI Community License; Comfy-Org packaging)",
+      "model": "stable_audio_3_small_sfx.safetensors",
+      "model_sha256": "ed9cf1b6172f1a8c2921a9560c21109ff3239524563ced9dce6dcdef41e2f515",
+      "seed": 411,
+      "steps": 8,
+      "cfg": 1.0,
+      "prompt": "A diesel fire pump running steadily at a pond: a chugging engine and water pulsing in a hose. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds"
+    }
   }
 }

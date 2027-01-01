@@ -33,6 +33,8 @@ public sealed class LaunchPlay
     readonly int flown;
     /// <summary>The tick it may start from (a ripple behind the last launch on the map, LK8), and the tick it did; -1 until then.</summary>
     internal int NotBefore;
+    /// <summary>Whether whoever looks at another map hears it light (<see cref="LaunchHeard"/>; Framework 0.1071.0).</summary>
+    internal bool HeardElsewhere;
     public int Started { get; private set; } = -1;
     /// <summary>The map's wind this tick, in cells a second downwind (Framework 0.642.0): every puff laid drifts with it. Set by the map's drawer.</summary>
     internal Vector3 Wind;
@@ -224,6 +226,7 @@ public sealed class LaunchPlay
         if (Look.ignitionShake > 0f && Map == Find.CurrentMap) Find.CameraDriver.shaker.DoShake(Look.ignitionShake);
         Look.ignitionSound?.PlayOneShot(new TargetInfo(cell, Map));
         Look.climbSound?.PlayOneShot(new TargetInfo(cell, Map));
+        if (HeardElsewhere) LaunchHeard.From(Map);
         if (!GenView.ShouldSpawnMotesAt(Origin, Map)) return 0;
         if (Look.flashSize > 0f) FleckMaker.Static(at, Map, FleckDefOf.ExplosionFlash, Look.flashSize);
         if (Look.glowSize > 0f) Map.flecks.CreateFleck(FleckMaker.GetDataStatic(Origin, Map, LaunchKitDefOf.PhobosLaunch_Glow, Look.glowSize));

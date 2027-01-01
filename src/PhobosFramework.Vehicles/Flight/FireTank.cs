@@ -213,6 +213,7 @@ public enum FireTankSource
 public static class FireTankDefOf
 {
     public static JobDef PhobosVehicleSystems_PumpFireTank = null!;
+    public static SoundDef PhobosVehicleSystems_FirePump = null!;
 
     static FireTankDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(FireTankDefOf));
 }
@@ -260,7 +261,7 @@ public class JobDriver_PhobosPumpFireTank : JobDriver
         this.FailOnDespawnedOrNull(VehicleIndex);
         this.FailOn(() => Tank is not { Fitted: true } || Vehicle.GetComp<CompPhobosFlight>() is { Airborne: true });
         yield return Toils_Goto.GotoCell(CellIndex, PathEndMode.OnCell);
-        var pump = new Toil { defaultCompleteMode = ToilCompleteMode.Never };
+        Toil pump = new Toil { defaultCompleteMode = ToilCompleteMode.Never }.PlaySustainerOrSound(FireTankDefOf.PhobosVehicleSystems_FirePump);
         pump.initAction = () =>
         {
             if (Tank is not { } tank || tank.SourceNow(tank.Gulp, out _) == FireTankSource.None) EndJobWith(JobCondition.Incompletable);

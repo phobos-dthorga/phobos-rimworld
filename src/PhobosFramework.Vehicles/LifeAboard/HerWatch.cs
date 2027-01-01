@@ -248,6 +248,9 @@ public static class HerWatch
     }
 
     /// <summary>The bill whose rooms this map is one of, found once per map through its hatches.</summary>
+    /// <summary>The boat whose room this map is, or null (Framework 0.1071.0).</summary>
+    public static VehiclePawn? BoatOf(Map map) => (HostOn(map) as CompPhobosWatchBill)?.Vehicle;
+
     static IPhobosPostHost? HostOn(Map map)
     {
         CompPhobosWatchBill?[] found = hostOf.GetValue(map, static _ => new CompPhobosWatchBill?[1]);

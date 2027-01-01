@@ -37,7 +37,11 @@ public class JobDriver_PhobosWorkMail : JobDriver_PhobosAtDesk
     {
         this.FailOn(() => !RadioFlare.Works(Desk));
         yield return GoToDesk(forbiddenFails: true);
-        Toil work = Seated("PhobosRadio_WorkMail", () => MailSteps.Sits(pawn.Map, pawn), delta =>
+        Toil work = Seated("PhobosRadio_WorkMail", () =>
+        {
+            MailSteps.Sits(pawn.Map, pawn);
+            RadioSounds.Modem(Desk, "mail");
+        }, delta =>
         {
             int before = sat;
             sat += delta;

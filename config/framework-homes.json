@@ -1212,6 +1212,11 @@
         "vehicle part"
       ],
       "why": "parts too heavy for one person, and the gang that rolls them (Framework 0.1043.0): the builds in stages that want them are the core's, vehicles carry them away, and D'thorga Chemistry's arc furnace, D'thorga Industry's dredger and D'thorga Submarines' next hull each bring a part. Unused, it costs one look by a hauler at an empty list"
+    },
+    {
+      "path": "Launch/LaunchHeard.cs",
+      "mods": ["Signals and Society", "Submarines"],
+      "why": "a launch heard from a room beneath it or from another of the player's places (Framework 0.1071.0): the core's LaunchPlay asks it for every silo of Signals and Society, and D'thorga Submarines asks it for a launch at sea, which no map lights. Unused, it costs nothing; used, one look at the map on screen for each launch"
     }
   ]
 }

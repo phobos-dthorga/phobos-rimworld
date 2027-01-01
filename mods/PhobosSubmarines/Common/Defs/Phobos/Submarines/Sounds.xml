@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Her own sounds (Submarines 0.51.0; slice sfx-s2, docs/development/art-and-sound/sound-catalogue.md, S351 to S356): agent-made with Stable Audio 3 Small SFX, picked by the owner on nights 41 and 44,
+       levelled by scripts/art/export_sound.py against the game sound each names. Every one has a sign to see: her message, her status line, a line
+       on the panel, or the person at the station. The volume extension puts them under D'thorga Framework's one sound volume setting. -->
+
+  <!-- S351: her plant room while her plant gives power. Whatever makes that power is the player's own choice, so it is no reactor's hum. Beside Biotech's hemopump, -3 dB. -->
+  <SoundDef>
+    <defName>PhobosSubmarines_PlantHum</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>1</maxSimultaneous>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/PlantHum</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~50</volumeRange>
+        <distRange>8~22</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S352: running quietly, two takes in turn, each whole with an overlap. Beside Biotech's hemopump, -7 dB. -->
+  <SoundDef>
+    <defName>PhobosSubmarines_QuietRunning</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>2</maxSimultaneous>
+    <maxVoices>2</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/QuietRunning1</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/QuietRunning2</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~50</volumeRange>
+        <distRange>8~25</distRange>
+        <sustainLoop>False</sustainLoop>
+        <sustainIntervalRange>-1.5~-1.5</sustainIntervalRange>
+        <sustainAttack>0.8</sustainAttack>
+        <sustainRelease>0.8</sustainRelease>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S353: a missile hatch opening. Beside the game's MechGestatorCycle_Started, -3 dB. -->
+  <SoundDef>
+    <defName>PhobosSubmarines_MissileHatch</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/MissileHatch</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~30</volumeRange>
+        <distRange>15~50</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S354: her ballast tanks venting as she goes under, heard from outside, one of three at random. Beside MechGestatorCycle_Started, -4 dB. -->
+  <SoundDef>
+    <defName>PhobosSubmarines_BallastFromTheSea</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/BallastSea1</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/BallastSea2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/BallastSea3</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~30</volumeRange>
+        <distRange>15~50</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S355: the same, heard aboard at her ballast panel. Beside MechGestatorCycle_Started, -7 dB. -->
+  <SoundDef>
+    <defName>PhobosSubmarines_BallastAboard</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/BallastAboard</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~30</volumeRange>
+        <distRange>10~30</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S356: somebody listening at her sonar station while she is under. Beside Biotech's hemopump, -6 dB. -->
+  <SoundDef>
+    <defName>PhobosSubmarines_SonarWatch</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <maxSimultaneous>1</maxSimultaneous>
+    <maxVoices>1</maxVoices>
+    <subSounds>
+      <li>
+        <muteWhenPaused>True</muteWhenPaused>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Submarines/SonarWatch</clipPath>
+          </li>
+        </grains>
+        <volumeRange>50~50</volumeRange>
+        <distRange>5~18</distRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+</Defs>

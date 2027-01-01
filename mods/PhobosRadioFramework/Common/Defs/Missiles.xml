@@ -383,6 +383,7 @@
         <compClass>CompPowerTrader</compClass>
         <!-- Its fire control and the missile's heaters [authored]. -->
         <basePowerConsumption>250</basePowerConsumption>
+        <soundAmbientPowered>PhobosRadio_SiloHum</soundAmbientPowered>
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
@@ -391,7 +392,7 @@
         <leafSize>(0.8,1.6)</leafSize>
         <shutOffset>0.4</shutOffset>
         <slide>0.7</slide>
-        <moveSound>HissSmall</moveSound>
+        <moveSound>PhobosRadio_SiloDoor</moveSound>
       </li>
       <!-- Holds one strike missile of any warhead, the one chosen kept loaded by haulers (Framework 0.751.0). -->
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosLaunchBay">
@@ -419,6 +420,7 @@
         <compClass>CompPowerTrader</compClass>
         <!-- Kept warm and ready, its seeker cooled [authored]. -->
         <basePowerConsumption>300</basePowerConsumption>
+        <soundAmbientPowered>PhobosRadio_SiloHum</soundAmbientPowered>
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
@@ -427,7 +429,7 @@
         <leafSize>(0.8,1.6)</leafSize>
         <shutOffset>0.4</shutOffset>
         <slide>0.7</slide>
-        <moveSound>HissSmall</moveSound>
+        <moveSound>PhobosRadio_SiloDoor</moveSound>
       </li>
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosLaunchBay">
         <look>PhobosLaunch_ColdSilo</look>

@@ -129,6 +129,7 @@ public class JobDriver_PhobosScanBands : JobDriver_PhobosAtDesk, IBandListener
         scan.defaultCompleteMode = ToilCompleteMode.Delay;
         scan.defaultDuration = job.def.joyDuration;
         scan.WithProgressBarToilDelay(TargetIndex.A);
+        scan.PlaySustainerOrSound(RadioSoundDefOf.PhobosRadio_ShortwaveTuning);
         scan.AddFinishAction(() =>
         {
             sits = false;

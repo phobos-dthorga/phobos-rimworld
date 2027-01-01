@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1071.0] - 2027-01-02 - Draft
+
+Sounds already made, put where they belong: this mod's part of slice sfx-s2.1 (docs/development/art-and-sound/sound-catalogue.md, "Sounds everywhere they fit"), on the owner's go of 2 Jan 2027. The sounds were made on 23 and 24 Dec 2026 and picked by the owner; where each plays, and how loud, is the agent's choice, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A launch can be heard from somewhere else.** From a cave or a room beneath it, a rumble comes through the ground; from another of your places within five tiles, far-off thunder. The message on screen says what was launched.
+- **Filling an aircraft's fire tank has the sound of a pump**, for as long as somebody pumps.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
+### For modders
+
+- **Three more keys for a vehicle's sounds**: Ballast, as a hull leaves the surface; Quiet, while it is under and rigged for quiet; MissileHatch, as a launch tube opens. A launch can be held back until its launcher is ready (LaunchKit.PlayFrom).
+
 ## [0.1069.0] - 2027-01-01 - Draft
 
 Batches begun and emptied by hand, neutron sources outside a works, and the dose near them: this mod's part of slice fc-s19.1, slice fc-s19.2, slice fc-s19.3 and slice fc-s2 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC57, FC58, FC63 to FC65 and FC68 to FC70), on the owner's go of 1 Jan 2027, for D'thorga Chemistry 0.53.0. Doses, times and how much is lost are the agent's, for the owner to revise. Two settings are added, both on: "Neutron sources give a dose" and "Batches spoil when they stand".

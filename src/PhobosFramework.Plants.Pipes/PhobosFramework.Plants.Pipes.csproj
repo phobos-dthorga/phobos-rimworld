@@ -8,7 +8,7 @@
     <AssemblyName>PhobosFramework.Plants.Pipes</AssemblyName>
     <ModFolder>PhobosFramework</ModFolder>
     <TieInFolder>Mods/PlantsPipes/</TieInFolder>
-    <Version>0.1069.0</Version>
+    <Version>0.1071.0</Version>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
   </PropertyGroup>
   <ItemGroup>

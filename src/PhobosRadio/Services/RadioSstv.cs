@@ -210,6 +210,7 @@ public static class RadioSstv
         string text = (asData ? "PhobosRadioSstv_SwappedData" : "PhobosRadioSstv_Swapped").Translate(sender.LabelShort.Named("NAME"), (friend?.LabelShort ?? settlement.LabelCap.ToString()).Named("OTHER")).Resolve();
         RadioLog.Add(RadioLogKind.Friend, text);
         Messages.Message(text, new LookTargets(sender), MessageTypeDefOf.PositiveEvent, historical: false);
+        if (!asData) RadioSounds.SlowScan(station);
         SwapGoodwill(settlement);
         if (Seen.Wants("radio.sstv-swap", sender, shot ? "map shot" : "portrait"))
             Seen.Note("radio.sstv-swap", sender, settlement.LabelCap, shot ? "map shot" : "portrait", new[] { new KeyValuePair<string, double>("marginDb", marginDb) });

@@ -415,7 +415,12 @@
     <graphicData>
       <color>(150, 156, 164)</color>
     </graphicData>
+    <tickerType>Rare</tickerType>
     <comps>
+      <li Class="Phobos.Submarines.CompProperties_PhobosAboardSound">
+        <when>RunningQuiet</when>
+        <sound>PhobosSubmarines_QuietRunning</sound>
+      </li>
       <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
         <kind>Helm</kind>
         <capacities>
@@ -433,7 +438,12 @@
     <graphicData>
       <color>(130, 150, 160)</color>
     </graphicData>
+    <tickerType>Rare</tickerType>
     <comps>
+      <li Class="Phobos.Submarines.CompProperties_PhobosAboardSound">
+        <when>Diving</when>
+        <sound>PhobosSubmarines_BallastAboard</sound>
+      </li>
       <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
         <kind>Ballast</kind>
         <capacities>
@@ -452,7 +462,12 @@
     <graphicData>
       <color>(120, 150, 130)</color>
     </graphicData>
+    <tickerType>Rare</tickerType>
     <comps>
+      <li Class="Phobos.Submarines.CompProperties_PhobosAboardSound">
+        <when>Listening</when>
+        <sound>PhobosSubmarines_SonarWatch</sound>
+      </li>
       <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
         <kind>Sonar</kind>
         <capacities>
@@ -527,7 +542,12 @@
     <graphicData>
       <color>(150, 130, 100)</color>
     </graphicData>
+    <tickerType>Rare</tickerType>
     <comps>
+      <li Class="Phobos.Submarines.CompProperties_PhobosAboardSound">
+        <when>PlantRunning</when>
+        <sound>PhobosSubmarines_PlantHum</sound>
+      </li>
       <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
         <kind>Plant</kind>
         <capacities>

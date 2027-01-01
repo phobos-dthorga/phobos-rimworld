@@ -1,9 +1,9 @@
 # Sound catalogue: every sound we need, now and planned (10 Nov 2026)
 
-**Status (1 Jan 2027):** kept current: the register of every sound's number (S1 onwards), what it is for and where it came from.
-**Built:** 263 sounds in the export list, among them every vehicle's voice, the medical machines, the radio and the aircraft.
-**Not built:** sounds of features not made yet, such as the Crawler's later fittings and ventilation. **Waits on:** those
-features.
+**Status (2 Jan 2027):** kept current: the register of every sound's number (S1 onwards), what it is for and where it came from.
+**Built:** 289 sounds in the export list, among them every vehicle's voice, the medical machines, the radio, the silos and the
+strategic submarine. **Not built:** sounds of features not made yet, and the plan below from sfx-s3 on. **Waits on:** those
+features, a go for each slice, and the owner's picks of night 25's sixteen subjects.
 
 ## Read this first (gotchas)
 
@@ -27,8 +27,8 @@ features.
 
 ## Sounds everywhere they fit (the plan of 1 Jan 2027)
 
-**The owner, 1 Jan 2027: "I want SFX to be incorporated into everything where appropriate ^ ^".** This section is the plan. Only the audit tool is
-built; **every sound below waits for the owner's go**, and each pick is made on D'thorga Companion's Picks page. Slices: `config/designs/sfx.json`.
+**The owner, 1 Jan 2027: "I want SFX to be incorporated into everything where appropriate ^ ^".** This section is the plan. The audit tool and
+the sounds already made (sfx-s2) are built; **every other sound below waits for the owner's go**, and each pick is made on D'thorga Companion's Picks page. Slices: `config/designs/sfx.json`.
 
 - **See it for yourself:** `python scripts/sound-audit.py` counts everything of ours by mod and kind. `list --state silent` or `--state borrowed` names them,
   `waiting` lists sounds made and not put in, and `screens` counts buttons, letters and notices. **Trust the tool over the figures here**, which are 1 Jan 2027's.
@@ -117,7 +117,7 @@ slice and the SoundDef it is for; the depot bay, dyno bay, bottle filling and tr
 
 | Slice | What | New sounds |
 | --- | --- | --- |
-| **sfx-s2**, first | Sounds already made (below) | none |
+| **sfx-s2**, first | Sounds already made (below): **built 2 Jan 2027**, but for night 25's, which wait for picks | none |
 | **sfx-s4**, second | One each for Chemistry's furnaces, kilns, boilers, mills and halls, its steam, chlorine and heavy water plant, hoist, stacker and let-down valve; one for both generator halls | 26 |
 | sfx-s5 | Fuel, water and line pumps, depot bay (S82), dyno bay (S81), conveyor, loading chute, sleep inducer | 7 |
 | sfx-s6 | Radar turning, a jammer's hiss, a dish moving, a very low frequency transmitter's hum, the computers | 11 |
@@ -132,16 +132,37 @@ were never offered for picking, and may serve in sfx-s4, sfx-s5 and sfx-s8.
 
 ### Made already, with a home today (sfx-s2)
 
-| Where | Picked and ready |
-| --- | --- |
-| The silo | Doors opening, its hum, a launch heard from below ground, a launch far away (four tries, one at random). It plays the game's small hiss today |
-| The submarine | Reactor hum, running quietly (two), missile hatch, ballast tanks venting (four), listening on the towed sonar |
-| Radio and computers | A picture coming in by slow-scan, tuning across shortwave, server room, data chirp, the modem (five, one at random) |
-| Pipes | Fire pump |
+**Built on 2 Jan 2027**, on the owner's go of that day: Framework 0.1071.0, Signals and Society 0.637.0, Submarines 0.51.0. The owner picked every sound;
+where each plays, how loud, and what shows it on screen are the agent's choices, for the owner to revise. No setting was added.
 
-**Sixteen of night 25's subjects also have a home now, and need a pick first** (three tries each): the weather screen and barometer (S220, S221), the
-transformer (S223), the great dish turning and its tape (S224, S225), the tape recorder (S210 to S214), the wallet, camera and dial (S215, S216, S219), the
-laptop (S231, S232) and a mooring rope (S238). Of the other picked sounds, 18 subjects wait for features not built, and keep their rows further down.
+| ID | Sound | SoundDef | When it plays, and what shows it |
+| --- | --- | --- | --- |
+| S347 | A silo's doors | `PhobosRadio_SiloDoor` | They open, in place of the game's hiss; the doors are seen moving. **Not as they shut**: the game's part for a hatch has no moment for it |
+| S348 | A silo's hum (loop) | `PhobosRadio_SiloHum` | While it has power; its inspect pane says so |
+| S349 | A launch, from below | `PhobosFramework_LaunchFromBelow` | You are looking at a cave or a room under the launch, or inside the submarine; the launch's own message |
+| S350 | A launch, far off (four, at random) | `PhobosFramework_LaunchFarOff` | You are looking at another of your places within 5 tiles; the same message |
+| S351 | Her plant room (loop) | `PhobosSubmarines_PlantHum` | While anything in that room gives power; the plant control panel says so. **The pick was made as a reactor; none of ours is one** |
+| S352 | Running quietly (two, in turn) | `PhobosSubmarines_QuietRunning` | While she is under and rigged for quiet; the switch outside, the helm aboard |
+| S353 | A missile hatch | `PhobosSubmarines_MissileHatch` | 1.5 seconds before her launch is seen; the missile itself |
+| S354 | Ballast, from the sea (three, at random) | `PhobosSubmarines_BallastFromTheSea` | As she starts down; she is seen going under |
+| S355 | Ballast, aboard | `PhobosSubmarines_BallastAboard` | The same moment, seen from inside; the ballast panel says so |
+| S356 | Listening (loop) | `PhobosSubmarines_SonarWatch` | While somebody stands the watch at her sonar station and she is under; they are seen there. **The pick was made for a towed sonar, which is not built** |
+| S357 | Slow scan | `PhobosRadio_SlowScan` | A picture comes in; its message |
+| S358 | Shortwave (loop) | `PhobosRadio_ShortwaveTuning` | Somebody goes through the bands for fun; they are seen at it |
+| S359 | Server room (loop) | `PhobosRadio_ServerRoom` | While a rack runs, not merely while it has power; its inspect pane |
+| S360 | Data chirp | `PhobosRadio_DataChirp` | Mail that came as data, at the station that took it; the mail's message |
+| S361 | Modem (five, at random) | `PhobosRadio_ModemConnects` | Somebody starts sending a picture as data, or starts on the mail; they are seen at the desk |
+| S362 | Fire pump (loop) | `PhobosVehicleSystems_FirePump` | While a fire tank is pumped full; the person and the tank's gauge |
+
+- **For sfx-s7:** venting on the way down has its own key, "Ballast", apart from "Dive", so a diving sound can be added beside it. The plant hum, quiet running
+  and the hatch are done.
+- **For sfx-s6:** `CompProperties_PhobosRunningHum` gives any machine of ours a hum while it runs, so the desktop needs only its own sound.
+- **Cost (read from the code, not measured):** four pieces aboard an open submarine and each server rack are looked at every 250 ticks; everything else plays on an event.
+
+**Night 25's subjects with a home now: offered on the Picks page on 2 Jan 2027**, three tries each. They go in once picked (sfx-s2.2): the weather screen and
+barometer (S220, S221), the transformer (S223), the great dish turning and its tape (S224, S225), the tape recorder (S210 to S214), the wallet, camera and dial
+(S215, S216, S219), the laptop (S231, S232) and a mooring rope (S238). Of the other picked sounds, 18 subjects wait for features not built, and keep their rows
+further down.
 
 ### After these (sketches, nothing promised)
 
@@ -538,7 +559,8 @@ what was done about what had been measured on it.
 ## Made ahead of their features (night 25, 5 Dec 2026)
 
 Three tries each, asked for in `assets/phobos-sounds/requests/night-25-sounds-ahead.json` on the owner's word: "look into the design notes for a few slices ahead on
-everything". **Candidates only.** Nothing is wired. A session that builds a feature offers its sounds then, with `sound_review.py --offer`, and not before.
+everything". **Candidates only.** Nothing is wired. Sixteen whose feature is built were offered on the Picks page on 2 Jan 2027 (slice sfx-s2); for the rest, a session that
+builds a feature offers its sounds then, with `sound_review.py --offer`, and not before.
 
 | ID | Sound | Request | For |
 | --- | --- | --- | --- |
@@ -592,7 +614,8 @@ subjects have at least one such try. Most of the other 17 are loops that fade or
 "best": 31 subjects with a try that carries no flag at all, those tries only, and three dragon sounds (`glide-hop`, `claws-on-stone`, `hoard-shift`) whose flags
 are advisory. **A pick here ships nothing by itself**: record it in `assets/phobos-sounds/picks.json`, settle it, and export it only when something uses it.
 
-**The owner's picks (23 Dec 2026):** 31 of the 34 have a pick, in `assets/phobos-sounds/picks.json`, each with the owner's words where they left any.
+**The owner's picks (23 Dec 2026):** 31 of the 34 have a pick, in `assets/phobos-sounds/picks.json`, each with the owner's words where they left any. Thirteen of
+the picked tries went in on 2 Jan 2027 (S347 to S362).
 
 | Sound | What the owner asked | What follows |
 | --- | --- | --- |
@@ -607,7 +630,7 @@ The three asked for again have two wordings each, four tries a wording: `assets/
 24 Dec 2026. Night 41's words asked every sound to be "dry and clean", which forbids the very reverb the launch needed.
 
 **The owner's picks of night 44 (24 Dec 2026)**: all six wordings have a pick, in `assets/phobos-sounds/picks.json`. Where several tries are named, every one ships,
-in that order. Nothing uses them yet.
+in that order. **All of them went in on 2 Jan 2027** (S350, S354, S355, S361).
 
 | Sound | Picked | Mind at export |
 | --- | --- | --- |

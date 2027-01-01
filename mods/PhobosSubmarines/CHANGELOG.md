@@ -4,6 +4,20 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.51.0] - 2027-01-02 - Draft
+
+Sounds already made, put where they belong: this mod's part of slice sfx-s2.1 (docs/development/art-and-sound/sound-catalogue.md, "Sounds everywhere they fit"), on the owner's go of 2 Jan 2027. The sounds were made on 23 and 24 Dec 2026 and picked by the owner; where each plays, and how loud, is the agent's choice, for the owner to revise. Needs D'thorga Framework 0.1071.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **The strategic submarine is heard from outside.** Her tanks vent as she starts down, a tube's hatch opens before a missile comes out, and there is a very low sound while she is under and rigged for quiet.
+- **She is heard from inside too.** Her plant room hums while anything in it gives power, her tanks flood softly at the ballast panel, and her sonar station sounds while somebody listens there.
+- **Three panels say what you hear**: the plant control panel, the ballast panel and the helm each have a line for it when you select them.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
 ## [0.50.2] - 2027-01-01 - Draft
 
 This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.

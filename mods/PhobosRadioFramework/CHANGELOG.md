@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.637.0] - 2027-01-02 - Draft
+
+Sounds already made, put where they belong: this mod's part of slice sfx-s2.1 (docs/development/art-and-sound/sound-catalogue.md, "Sounds everywhere they fit"), on the owner's go of 2 Jan 2027. The sounds were made on 23 and 24 Dec 2026 and picked by the owner; where each plays, and how loud, is the agent's choice, for the owner to revise. Needs D'thorga Framework 0.1071.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Launch silos have sounds of their own.** Their doors grind open, in place of a small hiss, and a silo with power hums very softly.
+- **A server rack has the soft sound of its fans** while it runs. An empty one, or one switched off, is silent.
+- **The radio desk sounds like what is done at it.** A picture warbles as it comes in by slow scan, a modem connects as somebody sends a picture as data or starts on the mail, and going through the shortwave bands for fun is heard too.
+- **Mail that came as data chirps softly** at the station that took it, as it comes in.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
 ## [0.636.4] - 2027-01-01 - Draft
 
 This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.

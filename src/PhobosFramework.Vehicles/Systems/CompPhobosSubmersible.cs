@@ -319,6 +319,7 @@ public class CompPhobosSubmersible : VehicleComp
         // Said before her rooms say what they did about it.
         Tell((on ? "PhobosSubmersible_ToldQuiet" : "PhobosSubmersible_ToldQuietLifted").Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
         DiveReserves.Quiet(Vehicle, on);
+        SyncSounds();
         if (on && Seen.Wants("submersible.rigged-quiet", Vehicle)) Seen.Note("submersible.rigged-quiet", Vehicle, Vehicle.def.defName);
     }
     float Control => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveControl);
@@ -518,6 +519,8 @@ public class CompPhobosSubmersible : VehicleComp
         int from = !MovingRungs ? rung : to < targetRung ? System.Math.Max(rung, targetRung) : System.Math.Min(rung, targetRung);
         // Diving and surfacing are seen from outside anyway; what happens under the water is heard only aboard the player's own boats.
         if (to > from && !(MovingRungs && targetRung > rung)) VehicleWorkSounds.Play(Vehicle, "Dive");
+        // Framework 0.1071.0 (slice sfx-s2): the tanks vent only as it leaves the surface.
+        if (to > from && from == 0 && !MovingRungs) VehicleWorkSounds.Play(Vehicle, "Ballast");
         if (to < from && !(MovingRungs && targetRung < rung)) VehicleWorkSounds.Play(Vehicle, "Surface");
         rung = from;
         targetRung = to;
@@ -840,12 +843,13 @@ public class CompPhobosSubmersible : VehicleComp
     /// <summary>A hidden boat's sounds would give it away, so the sounds of being under play only for the player's own (submarine-framework.md).</summary>
     bool HeardAboard => Vehicle.Faction == Faction.OfPlayer;
 
-    /// <summary>The hull's creaks and the air scrubber while under (the scrubber's sound names its upgrade). Presentation only.</summary>
+    /// <summary>The hull's creaks and the air scrubber while under (the scrubber's sound names its upgrade), and running quietly. Presentation only.</summary>
     void SyncSounds()
     {
         bool under = HeardAboard && phase == DivePhase.Submerged;
         VehicleWorkSounds.Loop(Vehicle, "Creak", under);
         VehicleWorkSounds.Loop(Vehicle, "Scrubber", under);
+        VehicleWorkSounds.Loop(Vehicle, "Quiet", under && riggedQuiet);
     }
 
     public override void PostExposeData()

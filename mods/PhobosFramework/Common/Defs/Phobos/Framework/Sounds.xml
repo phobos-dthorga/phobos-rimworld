@@ -41,4 +41,55 @@
       <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
     </modExtensions>
   </SoundDef>
+
+  <!-- S349 (slice sfx-s2): a launch on the map above, heard from a map beneath it (LaunchHeard). Beside the game's Thunder_OffMap, +2 dB. -->
+  <SoundDef>
+    <defName>PhobosFramework_LaunchFromBelow</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Framework/LaunchFromBelow</clipPath>
+          </li>
+        </grains>
+        <volumeRange>15~15</volumeRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
+
+  <!-- S350 (slice sfx-s2): a launch from another place close by, one of four at random (LaunchHeard). Level with the game's Thunder_OffMap. -->
+  <SoundDef>
+    <defName>PhobosFramework_LaunchFarOff</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>True</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Framework/LaunchFarOff1</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Framework/LaunchFarOff2</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Framework/LaunchFarOff3</clipPath>
+          </li>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Phobos/Framework/LaunchFarOff4</clipPath>
+          </li>
+        </grains>
+        <volumeRange>15~15</volumeRange>
+      </li>
+    </subSounds>
+    <modExtensions>
+      <li Class="Phobos.Framework.Sounds.PhobosSoundVolumeExtension" />
+    </modExtensions>
+  </SoundDef>
 </Defs>

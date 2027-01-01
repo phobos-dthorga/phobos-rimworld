@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Knowledge;
 using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
+using Phobos.Submarines;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -57,6 +58,10 @@ public partial class CompPhobosLaunchTubes : VehicleComp, ISealedBays
     int cycleUsed;
     /// <summary>When she last left a home of her owner's (Submarines 0.40.0): what others learned of her loads before then is out of date.</summary>
     int lastAtHome = -1;
+
+    /// <summary>The key of a tube's hatch among its vehicle's sounds, and how long it opens before the launch is seen [authored].</summary>
+    const string HatchSound = "MissileHatch";
+    const int HatchTicks = 90;
 
     BaySealWork? seal;
 
@@ -218,8 +223,13 @@ public partial class CompPhobosLaunchTubes : VehicleComp, ISealedBays
         if (Vehicle.Spawned)
         {
             Material? body = Props.bodyTexPath.NullOrEmpty() ? null : LaunchKit.BodyMaterial(Props.bodyTexPath);
-            LaunchKit.PlayFrom(Vehicle, Props.look!, body);
+            // Submarines 0.51.0 (slice sfx-s2): the tube's hatch is heard opening first.
+            VehicleWorkSounds.Play(Vehicle, HatchSound);
+            int opened = Find.TickManager.TicksGame + HatchTicks;
+            LaunchKit.PlayFrom(Vehicle, Props.look!, body, ready: () => Find.TickManager.TicksGame >= opened);
         }
+        else LaunchHeard.From(From);
+        CompPhobosAboardSound.TubeFires(Vehicle, VehicleWorkSounds.Find(Vehicle, HatchSound));
         Submersibles.CompOf(Vehicle)?.MakeLoud(LoudMoment.Launch);
     }
 
