@@ -131,6 +131,14 @@ public class PhobosTape : Book, IPhobosNotRead
     /// <summary>Whoever speaks on it or whom it is for lives in another body now. Their names and texts stand as they were.</summary>
     internal void Follow(PersonMove move) => (speaker, listener) = (Persons.After(move, speaker), Persons.After(move, listener));
 
+    /// <summary>The speaker is known to have died now, by another way than their body (Radio 0.636.0).</summary>
+    internal void Died(string speakerText)
+    {
+        if (speakerDied || speakerText.Length == 0 || speakerId != speakerText) return;
+        speakerDied = true;
+        diedAt = GenTicks.TicksAbs;
+    }
+
     public override Color DrawColor => kind?.color ?? base.DrawColor;
     public override bool IsReadable => false;
 
@@ -282,6 +290,13 @@ public static class TapeRegistry
             game.Check();
             return known;
         }
+    }
+
+    /// <summary>Somebody is lost whose mind was kept: every tape they speak on is told, by their text in the saves.</summary>
+    internal static void Died(string speakerText)
+    {
+        game.Check();
+        foreach (PhobosTape tape in known) tape.Died(speakerText);
     }
 
     /// <summary>Somebody lives in another body now: every tape is told, and the list by listener is made again.</summary>

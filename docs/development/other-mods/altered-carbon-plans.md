@@ -1,7 +1,7 @@
 # Altered Carbon 2: the plans for the owner's picks (28 Dec 2026)
 
-**Status (31 Dec 2026):** the first is being built. **sv-s2** (who a person is): steps 1 to 10 of 11 are built (Framework 0.1033.0), and
-change nothing in play yet; next is step 11, the tie-in. **Has its go, after sv-s2:** sv-s3 (life support), sv-s4 (casts on our links), sv-s6 (the
+**Status (1 Jan 2027):** the first is built, all of it. **sv-s2** (who a person is): its last step, the tie-in, came with Framework 0.1065.0, so
+people now follow their stack into a new body. **Has its go:** sv-s3 (life support), sv-s4 (casts on our links), sv-s6 (the
 stack beacon) and sv-s19 (asking a captured mind). sv-s20 (the trial sleeve) comes with fc-s12. **Waits on:** sv-s7 (backup by link)
 has "not yet"; sv-s21 is a sketch. **Elsewhere:** [stacks fitted by the doctors](../medical/stacks-and-standing-care.md); [the dead brought back](../medical/the-dead-brought-back.md).
 
@@ -147,9 +147,9 @@ body, so SV89 does not cover them.
 | 6 | The radio's records kept by a number: licences, the log, the gazette, promises | Built, 0.622.1 |
 | 7 | The radio's references to a pawn, and deaths | Built, 0.1033.0 and Signals and Society 0.623.0 |
 | 8 | Crews, watches, two-key firing, town losses, the Combat Extended guns | Built, 0.1033.0 and Patches 0.71.0 |
-| 9 | Lists show a person once | Built, 0.1033.0. "Resting at home" beside a name comes with step 11 |
+| 9 | Lists show a person once | Built, 0.1033.0. "Resting at home" beside a name came with step 11 |
 | 10 | The guard in `config/code-guards.json` | Built: `who-is-this-person`, `the-two-who-write` |
-| 11 | The Altered Carbon answerer | |
+| 11 | The Altered Carbon answerer | Built, 0.1065.0 and Signals and Society 0.636.0: [how](#step-11-how-it-was-built-1-jan-2027) |
 
 **What steps 1 to 10 do, for the last to know** (31 Dec 2026) [A]:
 
@@ -168,13 +168,13 @@ body, so SV89 does not cover them.
 **Each of steps 1 to 10 changes nothing while nobody has moved.** The proof is one save written by the old build and by the new: hours,
 licences, letters, readers, tapes, crews and people held must be equal as sorted lists, and no new key may be there.
 
-**Hooks to mend in step 11:** ending a cast removes the borrowed entry and leaves settled ones alone; a destroyed stack must not take a
+**Hooks mended in step 11:** ending a cast removes the borrowed entry and leaves settled ones alone; a destroyed stack must not take a
 living person's place; the stand-in the mod makes when an occupied body is taken over answers for itself, or the gazette prints a death
 twice; a new game must switch the hooks on as a loaded one does. **Not proved:** that Saya Lisitsin's old hours can be found again (her
 saved number must be read first), and what Anomaly's own copying does to a body with a stack.
 
-**Found by the review of steps 7 to 10, for step 11 to mend** (31 Dec 2026) [A]. Each needs somebody who is kept, or whose body was taken over, so
-none can happen before step 11:
+**Found by the review of steps 7 to 10, and mended in step 11** (31 Dec 2026; built 1 Jan 2027) [A]. Each needed somebody who is kept, or whose body
+was taken over, so none could happen before it:
 
 | What | What would go wrong | The mend |
 | --- | --- | --- |
@@ -188,6 +188,28 @@ none can happen before step 11:
 | The watch rota (`WatchRoster`) and mailed therapy (`MailedTherapy`) | Somebody whose body is taken over has an unticked watch ticked again, and an answer they paid for never comes | Their number beside each, given back as they wake |
 | Care choices (`CompPhobosPatient`) | "No surgery" and the stack answers stay with the old body | Carry them over in a listener of our own in `Health` |
 | Launch keys (`CompPhobosLaunchBay`, `PhobosStrikeMission`) | A cast that ends between two keys lets one person turn both | Remember who turned a key, as well as the body |
+
+### Step 11, how it was built (1 Jan 2027)
+
+**In one line:** `PhobosFramework.AlteredCarbon` listens where their mod reads, copies, writes over or destroys a mind, and tells `Persons`. Everything here
+is **[A]** unless marked.
+
+| What happens in their mod | What we do |
+| --- | --- |
+| A mind is read off a body | Our number and text for whoever is awake there are kept beside it, and saved with it (SV85) |
+| A mind is written over a body | They live there from now on. Whoever lived there before is displaced, and told as lost within the hour if they were ours and nothing keeps them |
+| A cast begins or ends | The far body is borrowed, then its own again (SV86). Said again after a load |
+| A stack is duplicated | A new number of its own, of the same set of copies, with the same practice (SV87) |
+| A stack is destroyed | They write its mind over a made-up body and kill that. The death is the person's, and marked effects drop where the stack lay. If the person lives elsewhere, the made-up body dies for nobody |
+| A body is left empty | Nobody lives in it |
+| A body with a stack dies | What its person chose (their care, their set of copies) is read off it, for it may be gone when they wake |
+
+- **Kept** means in a stack that is somewhere in the game, or still in the sound neck of a body that lies dead. A stack in a trader's hands counts.
+- **All or nothing.** If one of their names is gone, no patch goes in, one line in the log says so, and a death of a body is a death, as before.
+- **A mind from before this** is whoever its last body was (SV91). Hours kept under a body before that one are **not** joined to it: two
+  numbers that both have hours would have to be added together, and nobody has asked for that.
+- **A copy made before this, whose stack is in no body,** is a person of their own from the first load.
+- **The mends** found by the review below are in, each where its table says.
 
 ### The four questions, risk and setting
 

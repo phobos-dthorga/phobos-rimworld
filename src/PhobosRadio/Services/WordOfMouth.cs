@@ -5,6 +5,7 @@ using Phobos.Framework.Identity;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Skills;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -537,9 +538,29 @@ public sealed class PenFriendship : IExposable
     public bool Kept;
     /// <summary>When a group last brought word from the friend, or -1: at most one a day, as a load makes the groups on the map new again.</summary>
     public int LastWord = -1;
+    /// <summary>The friend by number, and by name while they have no body (Radio 0.636.0): their own may be somebody else's by now.</summary>
+    int person = PersonTable.Nobody;
+    string name = "";
+
+    public int FriendPerson => Persons.NumberOf(Friend, person);
+    public string FriendName => Friend?.LabelShort ?? (name.Length > 0 ? name : "?");
+    /// <summary>Their mind is kept and they have no body: they send nothing, and nobody has them to mourn.</summary>
+    public bool Silent => Persons.StateOf(FriendPerson, Friend) == PersonState.Kept;
+
+    /// <summary>The friend moved, or lost their body to somebody else. Says whether the pawn is another now.</summary>
+    internal bool Follow(PersonMove move)
+    {
+        int number = FriendPerson;
+        if (number >= 0 && number == move.Displaced) (person, name, Friend) = (number, move.DisplacedName, null!);
+        else if (number == move.Person && Friend != move.To) (person, name, Friend) = (number, "", move.To);
+        else return false;
+        return true;
+    }
 
     public void ExposeData()
     {
+        Persons.LookNumber(ref person, Friend, "PhobosRadioPenFriendPerson");
+        Scribe_Values.Look(ref name, "PhobosRadioPenFriendName", "");
         Scribe_Values.Look(ref LastWord, "PhobosRadioPenFriendLastWord", -1);
         Scribe_References.Look(ref Friend, "PhobosRadioPenFriend", saveDestroyedThings: true);
         Scribe_References.Look(ref Faction, "PhobosRadioPenFriendFaction");
@@ -576,8 +597,8 @@ public static class RadioPenFriends
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             friends ??= new Dictionary<Pawn, PenFriendship>();
-            friends.RemoveAll(pair => pair.Key == null || pair.Value?.Friend == null);
-            aside.RemoveAll(static pair => pair.Value?.Friend == null);
+            friends.RemoveAll(pair => pair.Key == null || pair.Value is not { FriendPerson: >= 0 });
+            aside.RemoveAll(static pair => pair.Value is not { FriendPerson: >= 0 });
         }
     }
 
@@ -591,24 +612,17 @@ public static class RadioPenFriends
         foreach (PenFriendship held in friends.Values.Concat(aside.Values).ToList())
         {
             held.LastLeader = Persons.After(move, held.LastLeader);
-            Pawn? now = Persons.After(move, held.Friend);
-            if (now == held.Friend) continue;
-            LetGo(held);
-            if (now != null)
-            {
-                held.Friend = now;
-                continue;
-            }
-            // Whoever is in that body now never was the friend: the friendship is over.
-            friends.RemoveAll(pair => pair.Value == held);
-            aside.RemoveAll(pair => pair.Value == held);
+            Pawn before = held.Friend;
+            if (held.Follow(move)) LetGo(held, before);
         }
     }
 
     /// <summary>The game need not keep the friend in the world for us any longer.</summary>
-    private static void LetGo(PenFriendship held)
+    private static void LetGo(PenFriendship held) => LetGo(held, held.Friend);
+
+    private static void LetGo(PenFriendship held, Pawn? body)
     {
-        if (held.Kept && held.Friend != null) Find.WorldPawns.ForcefullyKeptPawns.Remove(held.Friend);
+        if (held.Kept && body != null) Find.WorldPawns.ForcefullyKeptPawns.Remove(body);
         held.Kept = false;
     }
 
@@ -618,7 +632,7 @@ public static class RadioPenFriends
         PeopleFollow.SetAside(friends, aside, LetGo);
         if (friends.Count > 0) Prune();
         foreach (PenFriendship held in aside.Values)
-            if (!Persons.Outlives(held.Friend)) Keep(held);
+            if (held.Friend != null && !held.Silent) Keep(held);
         foreach (Map map in Find.Maps)
         {
             if (!map.IsPlayerHome) continue;
@@ -670,15 +684,15 @@ public static class RadioPenFriends
     {
         Pawn friend = held.Friend;
         // One whose mind is kept sends nothing, and nobody has them to mourn.
-        if (Persons.Outlives(friend)) return;
-        if (friend.Dead)
+        if (held.Silent) return;
+        if (friend is not { Dead: false })
         {
             End(colonist, held, null);
             colonist.needs?.mood?.thoughts?.memories?.TryGainMemory(RadioFriendDefOf.PhobosRadio_LostRadioFriend);
-            string lost = "PhobosRadioWoM_PenFriendDied".Translate(colonist.LabelShort.Named("COLONIST"), friend.LabelShort.Named("FRIEND")).Resolve();
+            string lost = "PhobosRadioWoM_PenFriendDied".Translate(colonist.LabelShort.Named("COLONIST"), held.FriendName.Named("FRIEND")).Resolve();
             Messages.Message(lost, colonist.Spawned ? new LookTargets(colonist) : LookTargets.Invalid, MessageTypeDefOf.NegativeEvent, historical: false);
             RadioLog.Add(RadioLogKind.Friend, lost);
-            if (Seen.Wants("radio.pen-friend", colonist, "mourned")) Seen.Note("radio.pen-friend", colonist, friend.LabelShort, "mourned");
+            if (Seen.Wants("radio.pen-friend", colonist, "mourned")) Seen.Note("radio.pen-friend", colonist, held.FriendName, "mourned");
             return;
         }
         if (held.Faction is not { } faction) return;
@@ -706,7 +720,7 @@ public static class RadioPenFriends
                 continue;
             }
             // A friend who has died is told of by the next group of their faction, and mourned then. One whose mind is kept is only silent.
-            if (friend.Dead || Persons.Outlives(friend)) continue;
+            if (friend is not { Dead: false } || held.Silent) continue;
             if (friend.Destroyed || friend.Discarded || held.Faction is not { } faction || !WordOfMouth.Friendly(faction) || friend.Faction != faction)
             {
                 End(colonist, held, "PhobosRadioWoM_PenFriendLostTouch".Translate(colonist.LabelShort.Named("COLONIST"), friend.LabelShort.Named("FRIEND")).Resolve());

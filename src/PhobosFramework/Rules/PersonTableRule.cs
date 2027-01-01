@@ -80,6 +80,19 @@ public sealed class PersonTable
         return true;
     }
 
+    /// <summary>
+    /// Whoever lives in this body has left it and lives nowhere now, as where their mind was taken out of a body that goes on living (Framework 0.1065.0).
+    /// <paramref name="bodyText"/> is what the body is called in the saves. Says whether anybody was there.
+    /// </summary>
+    public bool Leave(int body, string bodyText)
+    {
+        if (body == Nobody || LeftBehind(body)) return false;
+        int person = SettledOf(body);
+        if (!Texts.ContainsKey(person)) Texts[person] = bodyText;
+        Bodies[person] = Nobody;
+        return true;
+    }
+
     /// <summary>The far body is its own again. Never touches who lives where.</summary>
     public bool GiveBack(int far) => Borrowed.Remove(far);
 

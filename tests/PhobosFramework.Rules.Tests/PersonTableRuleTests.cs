@@ -156,6 +156,33 @@ public class PersonTableRuleTests
         }
     }
 
+    [Fact]
+    public void WhoeverLeavesABodyThatLivesOnHasNoneAndCanBePutInAnother()
+    {
+        var table = new PersonTable();
+        Assert.True(table.Leave(Ana, "Human10"));
+        Assert.True(table.LeftBehind(Ana));
+        Assert.Equal(PersonTable.Nobody, table.BodyOf(Ana));
+        // Nobody is there any more, so nobody leaves it again, and nobody is displaced by the next to live in it.
+        Assert.False(table.Leave(Ana, "Human10"));
+        Assert.Equal(PersonTable.Nobody, table.Move(Ben, Ana, "Human20", "Human10"));
+        table.Move(Ana, Shell, "?", "Body" + Shell);
+        Assert.Equal(Ana, table.Of(Shell));
+        Assert.Equal("Human10", table.TextOf(Ana, "?"));
+        Assert.Equal(Ben, table.Of(Ana));
+    }
+
+    [Fact]
+    public void WhoeverLeavesABodyNotTheirFirstIsTheOneWithout()
+    {
+        var table = new PersonTable();
+        table.Move(Ana, Shell, "Human10", "Body" + Shell);
+        Assert.True(table.Leave(Shell, "Body" + Shell));
+        Assert.Equal(PersonTable.Nobody, table.BodyOf(Ana));
+        Assert.Equal("Human10", table.TextOf(Ana, "?"));
+        Assert.Equal(0, table.Mend());
+    }
+
     [Theory]
     [InlineData(true, true, PersonState.Living)]
     [InlineData(true, false, PersonState.Living)]

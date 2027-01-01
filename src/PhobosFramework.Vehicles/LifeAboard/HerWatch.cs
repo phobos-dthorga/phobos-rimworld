@@ -217,9 +217,20 @@ public static class HerWatch
         foreach (VehiclePawn vehicle in VehicleSystems.EveryVehicle())
         {
             if (vehicle.GetComp<CompPhobosWatchBill>() is not { } comp) continue;
+            // Somebody who loses their body to another keeps their place aboard by number, and has it again when they wake (Framework 0.1065.0).
+            string captain = "vehicles.captain." + vehicle.thingIDNumber, blue = "vehicles.blue." + vehicle.thingIDNumber, gold = "vehicles.gold." + vehicle.thingIDNumber;
+            if (move.Displaced != PersonTable.Nobody)
+            {
+                if (comp.namedCaptain == move.To) Persons.KeepPlace(move.Displaced, captain);
+                if (comp.blueCrew.Contains(move.To)) Persons.KeepPlace(move.Displaced, blue);
+                if (comp.goldCrew.Contains(move.To)) Persons.KeepPlace(move.Displaced, gold);
+            }
             comp.namedCaptain = Persons.After(move, comp.namedCaptain);
             Persons.Change(comp.blueCrew, move);
             Persons.Change(comp.goldCrew, move);
+            if (Persons.TakePlace(move.Person, captain)) comp.namedCaptain ??= move.To;
+            if (Persons.TakePlace(move.Person, blue) && !comp.blueCrew.Contains(move.To)) comp.blueCrew.Add(move.To);
+            if (Persons.TakePlace(move.Person, gold) && !comp.goldCrew.Contains(move.To)) comp.goldCrew.Add(move.To);
             comp.goingAshore.RemoveAll(pawn => pawn == move.From);
             comp.Forget();
         }

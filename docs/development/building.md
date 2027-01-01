@@ -33,6 +33,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosFactory.Hygiene` | `mods/PhobosFactoryAdditions/Mods/DubsBadHygiene/` | `PhobosFactory`, `PhobosFramework.Hygiene` | `PipeSystem`, `BadHygiene` | yes | none |
 | `PhobosFarming` | `mods/PhobosFarming/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `CoreLib` | yes | `PhobosFarming.Rules.Tests` |
 | `PhobosFramework` | `mods/PhobosFramework/` | none | none | yes | `PhobosFramework.Rules.Tests`, `PhobosFramework.Vehicles.Rules.Tests`, `PhobosIndustry.Rules.Tests`, `PhobosRadio.Physics.Tests` |
+| `PhobosFramework.AlteredCarbon` | `mods/PhobosFramework/Mods/AlteredCarbon/` | `PhobosFramework` | none | yes | none |
 | `PhobosFramework.Hygiene` | `mods/PhobosFramework/Mods/DubsBadHygiene/` | `PhobosFramework` | `BadHygiene` | yes | `PhobosFramework.Rules.Tests` |
 | `PhobosFramework.Plants` | `mods/PhobosFramework/Mods/Plants/` | `PhobosFramework` | none | yes | `PhobosFramework.Rules.Tests` |
 | `PhobosFramework.Plants.Rimefeller` | `mods/PhobosFramework/Mods/PlantsRimefeller/` | `PhobosFramework` | `Rimefeller` | no | none |
@@ -73,7 +74,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles`, `PhobosRadio` | `Vehicles`, `SmashTools`, `CoreLib` | no | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-43 projects (34 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+44 projects (35 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:
@@ -92,7 +93,7 @@ What the table cannot read from the files, kept by hand:
   its repair stations among all buildings) and `PhobosPatches.AlteredCarbon` (while Altered Carbon 2 can end a needlecast as its save loads,
   and while Implants Ripper destroys the person in a neural stack).
 - **Mods reached by name at run time, with no reference**: D'thorga Medical finds More Injuries so, and uses Vanilla Gravship
-  Expanded through Defs only; `PhobosPatches.CombatExtended`, `.AircraftRearm`, `.AlteredCarbon`, `.ApexMechanoids`, `.RimPacts` and `.VisitSettlements` find their
+  Expanded through Defs only; `PhobosFramework.AlteredCarbon`, `PhobosPatches.CombatExtended`, `.AircraftRearm`, `.AlteredCarbon`, `.ApexMechanoids`, `.RimPacts` and `.VisitSettlements` find their
   mods' members by name. `PhobosPatches.Classical` and `.NiceResearchTab` patch only the game's own methods. The
   [Harmony patch list](#harmony-patches) says which methods each project patches.
 
@@ -138,6 +139,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
 | `PhobosFramework` | 55 | 4 | 1 | 0 |
+| `PhobosFramework.AlteredCarbon` | 0 | 0 | 12 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Plants` | 5 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles` | 168 | 29 | 1 | 0 |
@@ -169,7 +171,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-386 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 35 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+386 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 47 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 

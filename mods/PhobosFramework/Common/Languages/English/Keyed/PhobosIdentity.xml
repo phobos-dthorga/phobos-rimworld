@@ -67,6 +67,9 @@
   <PhobosIdentity_KeptBuried>{NAME} was laid in a grave. Their personal effects were kept, beside it.</PhobosIdentity_KeptBuried>
   <PhobosIdentity_KeptUsed>{NAME}'s body was used at a bench. Their personal effects were kept.</PhobosIdentity_KeptUsed>
   <PhobosIdentity_KeptDestroyed>{NAME}'s body is gone. Their personal effects were kept.</PhobosIdentity_KeptDestroyed>
+  <PhobosIdentity_KeptWithStack>The stack that held {NAME} was destroyed. Their personal effects were kept.</PhobosIdentity_KeptWithStack>
+  <!-- A name in a list of people, for somebody awake in a far body (Altered Carbon's needlecasting). -->
+  <PhobosIdentity_RestsAtHome>{NAME} (own body resting at home)</PhobosIdentity_RestsAtHome>
   <PhobosIdentity_EffectsLabel>{NAME}'s effects</PhobosIdentity_EffectsLabel>
   <PhobosIdentity_EffectsKept>Kept on {DATE}.</PhobosIdentity_EffectsKept>
   <PhobosIdentity_EffectsOfPeople>One of {FACTION}.</PhobosIdentity_EffectsOfPeople>

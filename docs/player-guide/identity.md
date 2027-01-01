@@ -89,6 +89,21 @@ A person copied by the corrupted obelisk shows it on paper:
 - **With D'thorga Signals and Society**: a copy remembers its hours on the air and gets **a licence and callsign of its own** at once. If
   the original writes to pen pals, a letter asks whether the copy writes to them too.
 
+## Neural stacks and new bodies (with Altered Carbon 2)
+
+**Somebody who wakes in a new body is still who they were.** Their callsign, hours of practice, papers, letters and friends, their place in a
+crew or on a watch, and what you chose for their care all go with their neural stack.
+
+- **While their mind lies in a stack, nobody is told that they died.** Their pen pals wait. The first letter they write once they are awake explains the silence.
+- **If the stack is destroyed, they are gone**, and the news goes out then.
+- **While somebody casts into a far body**, hours and letters are still theirs. Lists show them once, where they are awake, with "resting at home" beside the name.
+- **A duplicated stack is somebody else from then on**, like any other copy: see [people who exist twice](#people-who-exist-twice-with-anomaly).
+- **If you put a stack in a body that had somebody in it, that person is lost**, unless they had a stack of their own.
+- **Keepsakes come when** (D'thorga Framework's settings, first page) says when effects you asked to keep are laid out: once **they are really gone** (the
+  default), or already when **their body is**, even while their mind is kept.
+
+What somebody did in an earlier body, before Framework 0.1065.0, is not joined to them.
+
 ## Removing it
 
 Removing D'thorga Signals and Society drops the stored licences harmlessly. The Identity tab and personal effects are part of D'thorga

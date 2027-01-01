@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1064.0, built 1 January 2027 for House D'thorga.
+Version 0.1065.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -137,6 +137,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Start, windows and sound | Building effects | Full, Light or Off: what buildings show on the map. Light keeps every warning (a fault's smoke, drips) and thins the smoke and steam of work to less than half; Off draws none, and faults still show on their tabs. Vehicles keep their own Vehicle effects | Full |
 | Start, windows and sound | Notice when a colonist keeps fetching and putting away the same thing | Tells you once, by name, when a colonist fetches the same thing and hauls it away again several times within a couple of hours: usually two orders disagree, such as their sidearms and their loadout. It never stops a job | On |
 | Start, windows and sound | Duplicates notice who they are | With Anomaly: a copied person is glad of papers of their own, shaken to see their own papers on a hostile copy, and lost when another of them dies; with Signals and Society, their pen pals may get letters from both. Off: none of these, though the cards still show who is the copy. Shown only with Anomaly | On |
+| Start, windows and sound | Keepsakes come when | When effects you asked to keep are laid out for somebody with a neural stack: once they are really gone, so not while their mind is kept, or as soon as their body is gone. Each person's are kept once. Shown only with Altered Carbon 2 | They are really gone |
 | Start, windows and sound | D'thorga sounds volume | Every D'thorga mod's sounds, from 0% (silent) to 200%; at 100% each matches a comparable game sound. Changes at once | 100% |
 | Start, windows and sound | Most mail kept | How many letters the colony's mail keeps, in all its homes together: 250, 500, 1,000 or 2,500. At the limit the oldest read routine letter goes first; one that is unread or pinned never goes. Shown where a mod posts mail, as D'thorga Signals and Society does | 1,000 |
 | Start, windows and sound | Promises by mail can be broken | A reply may promise something by a day: goods, or a visit. On: a promise whose day passes unkept lets people down for a few days, and the place trusts you a stage less. Off: it simply ends, with nothing lost | On |

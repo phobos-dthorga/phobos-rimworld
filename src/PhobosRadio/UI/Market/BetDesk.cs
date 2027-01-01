@@ -96,7 +96,7 @@ public sealed class LiveBetDesk : IBetDesk
     {
         Bettor? record = Betting.Of(pawn);
         int stage = Betting.Stage(pawn);
-        return new BetPerson(Persons.Of(pawn), pawn.LabelShortCap, record?.StakedNow ?? 0, record?.won ?? 0, record?.lost ?? 0, stage,
+        return new BetPerson(Persons.Of(pawn), Persons.NameFor(pawn), record?.StakedNow ?? 0, record?.won ?? 0, record?.lost ?? 0, stage,
             stage > 0 ? BettingDefOf.PhobosRadio_BettingHabit.stages[stage - 1].label.CapitalizeFirst() : "", record is { barred: true });
     }).OrderByDescending(static each => each.Stage).ThenByDescending(static each => each.Staked).ThenBy(static each => each.Name).ToList();
 

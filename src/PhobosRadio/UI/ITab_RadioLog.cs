@@ -186,7 +186,7 @@ public class ITab_RadioLog : StationTab
             string factionName = faction == null ? "?" : faction.Name.Colorize(faction.Color);
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
                 Widgets.Label(new Rect(48f, y + 2f, width - 48f - 30f, 22f), "PhobosRadioLog_FriendRow".Translate(
-                    colonist.LabelShort.Colorize(ColoredText.NameColor).Named("COLONIST"), friend.LabelShort.Named("FRIEND"), factionName.Named("FACTION")).Resolve());
+                    Phobos.Framework.Identity.Persons.NameFor(colonist).Colorize(ColoredText.NameColor).Named("COLONIST"), friend.LabelShort.Named("FRIEND"), factionName.Named("FACTION")).Resolve());
             using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, ColoredText.SubtleGrayColor))
                 Widgets.Label(new Rect(48f, y + 21f, width - 48f - 30f, 16f), "PhobosRadioLog_FriendSub".Translate(stageText.CapitalizeFirst().Named("STAGE"),
                     friendship.Hours.ToString("0").Named("HOURS"), next.Named("NEXT")).Resolve());

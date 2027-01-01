@@ -19,6 +19,9 @@ namespace Phobos.Framework.Identity;
 /// </summary>
 public static class Keepsakes
 {
+    /// <summary>The player's choice of when a kept mind's owner counts as gone (Framework 0.1065.0; the owner's card sv2-keepsake-when, 31 Dec 2026).</summary>
+    static bool AtBurial => FrameworkMod.Settings.keepsakesWhen == KeepsakesWhen.BodyGone;
+
     static GameComponent_PhobosIdentity? Kept => IdentityCards.Kept;
 
     /// <summary>Whether this person's effects are to be kept when their body goes.</summary>
@@ -64,8 +67,10 @@ public static class Keepsakes
 
     // ---- The act ----
 
-    /// <summary>Whether whoever this body was is alive in another, or their mind is kept: nothing of theirs is kept yet, and the mark waits for their real end.</summary>
-    static bool LivesOn(Pawn pawn) => Persons.LeftBehind(pawn) || Persons.StateOf(Persons.Of(pawn), pawn) == PersonState.Kept;
+    /// <summary>Whether whoever this body was is alive in another, or their mind is kept: nothing of theirs is kept yet, and the mark waits for their real end. An old
+    /// shell is nobody, whatever the player chose.</summary>
+    /// <param name="destroyed">The body is being destroyed, and a mind still in it goes too.</param>
+    static bool LivesOn(Pawn pawn, bool destroyed) => Persons.LeftBehind(pawn) || !AtBurial && Persons.Kept(Persons.Of(pawn), destroyed ? pawn : null);
 
     /// <summary>Whether nothing could want keeping: no mark and no bench's body waiting. Asked first as every body is destroyed.</summary>
     internal static bool Idle => Kept is not { } kept || kept.marked.Count == 0 && kept.billBodies.Count == 0;
@@ -101,7 +106,7 @@ public static class Keepsakes
             how = bill.How;
             bench = bill.Keep;
         }
-        if (!bench && !kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn)) return;
+        if (!bench && !kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn, destroyed: true)) return;
         if (corpse.MapHeld is { } map) Make(pawn, how, map, corpse.PositionHeld, null);
         else if (corpse.ParentHolder is Pawn_InventoryTracker carried) Make(pawn, how, null, IntVec3.Invalid, carried.innerContainer);
         // Anywhere else (a body destroyed out on the world map with nobody carrying it), the mark stays, and nothing is made.
@@ -111,14 +116,24 @@ public static class Keepsakes
     internal static void Buried(Corpse corpse, Building_Grave grave)
     {
         if (Kept is not { } kept || corpse.InnerPawn is not { RaceProps.Humanlike: true } pawn || grave.MapHeld is not { } map) return;
-        if (!kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn)) return;
+        if (!kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn, destroyed: false)) return;
         Make(pawn, "buried", map, grave.PositionHeld, null);
+    }
+
+    /// <summary>
+    /// What kept somebody's mind is destroyed, and they with it (Framework 0.1065.0): where they are marked, their effects drop there. For the tie-in with a mod that keeps
+    /// minds; <paramref name="pawn"/> is the body it told the death on.
+    /// </summary>
+    public static void MindGone(Pawn pawn, Map? map, IntVec3 at)
+    {
+        if (Kept is not { } kept || map == null || !kept.marked.Contains(Persons.Of(pawn)) || kept.kept.Contains(Persons.Of(pawn))) return;
+        Make(pawn, "stack", map, at, null);
     }
 
     /// <summary>For testing: keeps this body's person's effects now, as if it had been destroyed where it lies.</summary>
     internal static bool KeepNow(Corpse corpse)
     {
-        if (Kept is not { } kept || corpse.InnerPawn is not { RaceProps.Humanlike: true } pawn || corpse.MapHeld is not { } map || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn)) return false;
+        if (Kept is not { } kept || corpse.InnerPawn is not { RaceProps.Humanlike: true } pawn || corpse.MapHeld is not { } map || kept.kept.Contains(Persons.Of(pawn)) || LivesOn(pawn, destroyed: false)) return false;
         Make(pawn, "destroyed", map, corpse.PositionHeld, null);
         return true;
     }
@@ -142,6 +157,7 @@ public static class Keepsakes
             "cremated" => "PhobosIdentity_KeptCremated".Translate(name),
             "buried" => "PhobosIdentity_KeptBuried".Translate(name),
             "used" => "PhobosIdentity_KeptUsed".Translate(name),
+            "stack" => "PhobosIdentity_KeptWithStack".Translate(name),
             _ => "PhobosIdentity_KeptDestroyed".Translate(name),
         };
         Messages.Message(said, map != null && at.IsValid ? new LookTargets(at, map) : LookTargets.Invalid,
@@ -317,4 +333,13 @@ public static class Keepsakes
                 }
         }
     }
+}
+
+/// <summary>When somebody's effects are kept, where a mod can keep a mind outside its body. Without one the two are the same.</summary>
+public enum KeepsakesWhen
+{
+    /// <summary>Once they are really gone: no body, and nothing keeps their mind.</summary>
+    ReallyGone,
+    /// <summary>As their body is buried, burnt or otherwise used up, though their mind is kept and they may come back.</summary>
+    BodyGone,
 }

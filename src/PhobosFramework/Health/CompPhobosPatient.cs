@@ -93,6 +93,25 @@ public class CompPhobosPatient : ThingComp
         }
     }
 
+    /// <summary>Every saved choice as one text, and back from it, for a person who moves to another body (<see cref="CareFollows"/>); "" for none.</summary>
+    internal string Choices
+    {
+        get
+        {
+            var text = new StringBuilder();
+            for (int i = 0; i < keys.Count; i++) text.Append(i == 0 ? "" : ";").Append(keys[i]).Append('=').Append(values[i].ToString(System.Globalization.CultureInfo.InvariantCulture));
+            return text.ToString();
+        }
+        set
+        {
+            keys.Clear();
+            values.Clear();
+            foreach (string each in value.Split(';'))
+                if (each.LastIndexOf('=') is > 0 and var at && int.TryParse(each.Substring(at + 1), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out int choice))
+                    SetChoice(each.Substring(0, at), choice);
+        }
+    }
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         if (Pawn is not Pawn pawn) yield break;

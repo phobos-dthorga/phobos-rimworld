@@ -56,6 +56,8 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     /// <summary>A strike ordered and waiting for its two keys (TB16), and who has turned one.</summary>
     PlanetTile awaiting = PlanetTile.Invalid;
     List<Pawn> keys = new();
+    /// <summary>The same by number (Framework 0.1065.0): somebody awake in a far body who turns a key and comes back has turned it still.</summary>
+    List<int> keyPeople = new();
     ThingDef? chosen;
     bool keepLoaded = true;
     float oldFuel;
@@ -300,6 +302,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         }
         awaiting = tile;
         keys.Clear();
+        keyPeople.Clear();
         TwoKeys.Call(parent, two);
     }
 
@@ -310,9 +313,15 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
             TurnPlanned(planned, pawn);
             return;
         }
-        if (!AwaitingKeys || keys.Any(one => Identity.Persons.Same(one, pawn))) return;
+        if (!AwaitingKeys || keyPeople.Contains(Identity.Persons.Of(pawn))) return;
         keys.Add(pawn);
-        keys.RemoveAll(static one => one == null || !TwoKeys.Able(one));
+        keyPeople.Add(Identity.Persons.Of(pawn));
+        for (int i = keys.Count - 1; i >= 0; i--)
+            if (keys[i] == null || !TwoKeys.Able(keys[i]))
+            {
+                keys.RemoveAt(i);
+                keyPeople.RemoveAt(i);
+            }
         if (keys.Count < TwoKeys.Needed)
         {
             Messages.Message("PhobosTwoKeys_OneTurned".Translate(pawn.LabelShort.Named("PAWN")), parent, MessageTypeDefOf.SilentInput, historical: false);
@@ -322,6 +331,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         awaiting = PlanetTile.Invalid;
         if (Seen.Wants("framework.two-keys", parent)) Seen.Note("framework.two-keys", parent, keys[0].LabelShort + ", " + keys[1].LabelShort);
         keys.Clear();
+        keyPeople.Clear();
         if ((Refusal() ?? TargetRefusal(tile)) is { } why)
         {
             Messages.Message(why, parent, MessageTypeDefOf.RejectInput, historical: false);
@@ -363,6 +373,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         }
         awaiting = PlanetTile.Invalid;
         keys.Clear();
+        keyPeople.Clear();
         Messages.Message("PhobosTwoKeys_Cancelled".Translate(), parent, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 
@@ -425,13 +436,20 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         Scribe_Values.Look(ref number, "PhobosLaunchBayNumber");
         Scribe_Values.Look(ref awaiting, "PhobosLaunchBayAwaiting", PlanetTile.Invalid);
         Scribe_Collections.Look(ref keys, "PhobosLaunchBayKeys", LookMode.Reference);
+        if (Scribe.mode != LoadSaveMode.Saving || keyPeople.Count > 0) Scribe_Collections.Look(ref keyPeople, "PhobosLaunchBayKeyPeople", LookMode.Value);
         Seal.Expose("PhobosLaunchBaySeal");
         // Before Framework 0.751.0 the bay was loaded as fuel, saved by the game's refuelling under "fuel" on the same building.
         if (Scribe.mode == LoadSaveMode.LoadingVars) Scribe_Values.Look(ref oldFuel, "fuel", 0f);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         held ??= new ThingOwner<Thing>(this, oneStackOnly: true);
         keys ??= new List<Pawn>();
-        keys.RemoveAll(static one => one == null);
+        keyPeople ??= new List<int>();
+        // A save from before had no numbers; and a key whose turner is no more is nobody's.
+        if (keyPeople.Count != keys.Count || keys.Contains(null!))
+        {
+            keys.RemoveAll(static one => one == null);
+            keyPeople = keys.ConvertAll(static one => one.thingIDNumber);
+        }
         if (oldFuel >= 1f && held.Count == 0 && Props.defaultLoad != null)
         {
             held.TryAdd(ThingMaker.MakeThing(Props.defaultLoad));

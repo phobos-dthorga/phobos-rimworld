@@ -43,6 +43,7 @@
     "VehiclesAtWork": "vehicle part",
     "VehiclesBiotech": "vehicle part",
     "DubsBadHygiene": "PhobosFramework.Hygiene",
+    "AlteredCarbon": "PhobosFramework.AlteredCarbon",
     "PlantsRimefeller": "PhobosFramework.Plants.Rimefeller"
   },
   "parts": {

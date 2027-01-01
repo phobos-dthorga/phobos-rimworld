@@ -297,6 +297,12 @@ public static class Gazette
         }
     }
 
+    /// <summary>The death of one of the colony's of whom no body is left, known by number and name (Radio 0.636.0).</summary>
+    internal static void Died(int person, string name)
+    {
+        if (Store != null) Note(new GazetteStory(GazetteKind.Death, Today, name, "p" + person, true, 1, 0, 0));
+    }
+
     /// <summary>The key a colonist is printed under, so the page can find them again.</summary>
     public static string Key(Pawn pawn) => "p" + Persons.Of(pawn);
 

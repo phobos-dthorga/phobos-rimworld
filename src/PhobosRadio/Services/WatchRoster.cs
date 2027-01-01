@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Identity;
+using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
 
@@ -91,7 +92,15 @@ public static class WatchRoster
     }
 
     /// <summary>Somebody lives in another body now, and has their work with them: a watch the player unticked stays unticked.</summary>
-    internal static void Follow(PersonMove move) => Persons.Change(seen, move);
+    internal static void Follow(PersonMove move)
+    {
+        if (move.Displaced != PersonTable.Nobody && seen.Contains(move.To)) Persons.KeepPlace(move.Displaced, Place);
+        Persons.Change(seen, move);
+        if (Persons.TakePlace(move.Person, Place)) seen.Add(move.To);
+    }
+
+    /// <summary>What the Framework keeps for somebody who has lost their body: that they were seen to already.</summary>
+    private const string Place = "radio.watch";
 
     private static bool Tick(Pawn pawn, Pawn_WorkSettings work, WorkTypeDef type)
     {

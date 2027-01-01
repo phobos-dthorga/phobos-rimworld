@@ -98,15 +98,41 @@ public static class Duplicates
                 int set = SetOf(who, original);
                 kept.copySets[who] = kept.copySets[Persons.Of(copy)] = set == int.MinValue ? who : set;
             }
-            int kinds = Practice.CopyAll(original, copy);
-            IdentityCards.Changed();
-            if (Seen.Wants("framework.duplicate-made", copy, copy.Faction == Faction.OfPlayer ? "ours" : "other"))
-                Seen.Note("framework.duplicate-made", copy, kinds + " kinds of practice", copy.Faction == Faction.OfPlayer ? "ours" : "other");
-            if (Made == null) continue;
-            foreach (Action<Pawn, Pawn> handler in Made.GetInvocationList().Cast<Action<Pawn, Pawn>>())
-                try { handler(original, copy); }
-                catch (Exception e) { Log.Error("[D'thorga Framework] A mod's handler of a copied person failed (" + handler.Method.DeclaringType?.FullName + "): " + e); }
+            Tell(original, copy, Practice.CopyAll(original, copy) + " kinds of practice");
         }
+    }
+
+    static void Tell(Pawn original, Pawn copy, string what)
+    {
+        IdentityCards.Changed();
+        if (Seen.Wants("framework.duplicate-made", copy, copy.Faction == Faction.OfPlayer ? "ours" : "other"))
+            Seen.Note("framework.duplicate-made", copy, what, copy.Faction == Faction.OfPlayer ? "ours" : "other");
+        if (Made == null) return;
+        foreach (Action<Pawn, Pawn> handler in Made.GetInvocationList().Cast<Action<Pawn, Pawn>>())
+            try { handler(original, copy); }
+            catch (Exception e) { Log.Error("[D'thorga Framework] A mod's handler of a copied person failed (" + handler.Method.DeclaringType?.FullName + "): " + e); }
+    }
+
+    /// <summary>
+    /// A mind is copied with no body made for the copy (Framework 0.1065.0): a person of a number of their own from now on, of the same set, who remembers what was
+    /// practised until then. Others hear of them once they wake in a body, and only where the person copied has one too. For the tie-in with a mod that keeps minds.
+    /// </summary>
+    public static void CopyMind(int original, string originalText, int copy, string copyText)
+    {
+        if (Kept is not { } kept || original == copy) return;
+        int set = kept.copySets.TryGetValue(original, out int known) ? known : Persons.LivingBody(original) is { } body && SetOf(original, body) is var on && on != int.MinValue ? on : original;
+        kept.copySets[original] = kept.copySets[copy] = set;
+        kept.copiedAt[copy] = Find.TickManager.TicksAbs;
+        kept.copiesAsleep[copy] = original;
+        Practice.CopyAll("Thing_" + originalText, "Thing_" + copyText);
+        IdentityCards.Changed();
+    }
+
+    /// <summary>Somebody woke in a body: where they are a copied mind that never did before, others hear of the two.</summary>
+    internal static void Woke(GameComponent_PhobosIdentity kept, int person, Pawn body)
+    {
+        if (!kept.copiesAsleep.Remove(person, out int of) || body.Dead) return;
+        if (Persons.LivingBody(of) is { } original && original != body) Tell(original, body, "a copied mind woke");
     }
 
     // ---- Papers of their own (DU4) ----

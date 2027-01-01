@@ -89,4 +89,9 @@ If {NAME} writes, they will each have two letters in the same hand, and will be 
   <PhobosRadioPen_ResultOpinion>{WHO} of {OF}</PhobosRadioPen_ResultOpinion>
   <!-- Radio 0.271.0: what went with the colony's last letter, thanked for at the start of the next one back. -->
   <PhobosRadioPen_ThanksForGift>Thank you for what came with your letter: {GIFT}.</PhobosRadioPen_ThanksForGift>
+  <!-- Radio 0.636.0: at the start of the first letter from a colonist whose mind lay in a neural stack, and who has woken in a new body. -->
+  <PhobosRadioPen_Silence1>Forgive my silence. I had no body for {DAYS} days, only the stack that kept my mind, and no hands to write with. I am awake again, and the first thing I wanted was to write to you.</PhobosRadioPen_Silence1>
+  <PhobosRadioPen_Silence2>You will have wondered why I stopped writing. I lost my body, and {DAYS} days went by while my mind lay in a stack. Now I have woken in another. My hand may look strange to you. It is still me.</PhobosRadioPen_Silence2>
+  <PhobosRadioPen_Silence3>I am sorry for the long gap. It was {DAYS} days for you and no time at all for me: I closed my eyes in one body and opened them in another.</PhobosRadioPen_Silence3>
+  <PhobosRadioPen_Silence4>I was gone for {DAYS} days. My mind was kept in a stack until there was a body for it. I feel nothing of that time, but I know that you waited, and I am sorry.</PhobosRadioPen_Silence4>
 </LanguageData>

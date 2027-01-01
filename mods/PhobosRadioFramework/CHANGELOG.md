@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.636.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1065.0. Letters, friends and callsigns follow somebody's mind into a new body: this mod's part of slice sv-s2.3 (docs/development/other-mods/altered-carbon-plans.md, step 11), on the owner's cards of 28 Dec 2026. The four ways a letter explains the silence are the agent's words, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Somebody back from a neural stack explains their silence.** With Altered Carbon 2, the first letter they write after waking in a new body says how long they were gone.
+- **Friendships wait for them.** A radio friend or a pen friend whose body is lost is theirs again once they wake. So are a watch on the rota and an answer they paid for by mail.
+- **Somebody lost for good after their body was is told then**: in the gazette, to their friends, and by a silent key for a radio operator.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.635.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1064.0. Sizes you can see and choose: slice df-s1, and this mod's part of slice df-s2, slice df-s3, slice df-s4 and slice df-s5.1 (docs/development/mail-and-data/files-and-sizes.md, DF1 to DF10), on the owner's cards of 1 Jan 2027. The sizes of small and full copies and what they are worth are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.

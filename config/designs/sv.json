@@ -159,6 +159,19 @@
       "mods/PhobosFramework/LoadFolders.xml",
       "config/patch-watch.json",
       "record: docs/development/tie-in-register.md"
+     ],
+     "tests": [
+      "4340-4346"
+     ],
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1065.0"
+      },
+      {
+       "mod": "PhobosRadioFramework",
+       "version": "0.636.0"
+      }
      ]
     }
    ]

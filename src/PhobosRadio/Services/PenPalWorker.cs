@@ -37,6 +37,11 @@ public class PenPalWorker : PhobosCorrespondenceWorker
     const string VisitAt = "visitAt", JoinAt = "joinAt", AskUntil = "askUntil", PartAt = "partAt";
     /// <summary>When two lose touch, where the one of ours whose turn it is has still not written (Radio 0.255.0, PG14).</summary>
     const string QuietAt = "quietAt";
+    /// <summary>Who was away with no body and has not explained it yet, and for how many days: "ours 12" or "theirs 12" (Radio 0.636.0, the owner's card sv2-kept-letters).</summary>
+    const string Silence = "silence";
+    /// <summary>The shortest silence anybody explains, and how long after waking they write, in days (authored).</summary>
+    const double LeastSilence = 2.0, WakesAndWrites = 1.0;
+    static readonly string[] silenceKeys = { "PhobosRadioPen_Silence1", "PhobosRadioPen_Silence2", "PhobosRadioPen_Silence3", "PhobosRadioPen_Silence4" };
     static readonly string[] Agenda = { StepAt, ReadAt, NoteAt, VisitAt, JoinAt, AskUntil, PartAt, QuietAt };
     /// <summary>Moments that are only looked back at.</summary>
     const string GiftAt = "giftAt", MeetAt = "meetAt", MetAt = "metAt", InvitedUntil = "invitedUntil";
@@ -251,6 +256,8 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         // Radio 0.271.0: what went with the colony's last letter is thanked for first.
         string thanks = fromOurs ? "" : MailAnswers.GiftThanks(pair);
         if (thanks.Length > 0) text = thanks + " " + text;
+        string silence = Explains(pair, fromOurs);
+        if (silence.Length > 0) text = silence + "\n\n" + text;
         string heard = pair.Fact(Heard);
         // What its reader is told by it stands before it goes: a carrier may hand it over at once.
         pair.SetFact(Heard, story.Topic);
@@ -262,6 +269,7 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         }
         if (story.Mark.Length > 0) pair.told.Add(story.Mark);
         if (thanks.Length > 0) MailAnswers.Thanked(pair);
+        if (silence.Length > 0) Explained(pair, writer);
         pair.SetFact(Wrote, text);
         pair.SetFact(fromOurs ? OursWrote : TheirsWrote, "yes");
         if (Seen.Wants("radio.pen-wrote", writer, story.Topic)) Seen.Note("radio.pen-wrote", writer, "to " + reader.LabelShort + ": " + text, story.Topic);
@@ -395,11 +403,46 @@ public class PenPalWorker : PhobosCorrespondenceWorker
         if (!Sends(pair, Compose(pair, other, ours, what, TheirWords(pair, ours, other, what, words)), false)) return false;
         pair.SetFact(Refused, "");
         pair.SetFact(TheirsWrote, "yes");
+        if (Explains(pair, fromOurs: false).Length > 0) Explained(pair, other);
         return true;
     }
 
+    // ---- Back from a stack (Radio 0.636.0) ----
+
+    /// <summary>Whether whoever was away explains it. Two who cannot stand each other do not.</summary>
+    private protected virtual bool ExplainsSilence => true;
+
+    public override void Woke(PhobosCorrespondence pair, bool ours, long since)
+    {
+        double days = (Now - since) / (double)GenDate.TicksPerDay;
+        if (!ExplainsSilence || days < LeastSilence) return;
+        pair.SetFact(Silence, (ours ? "ours " : "theirs ") + ((int)Math.Round(days)).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        // Whoever was away writes first, unless a letter is on its way already: then it goes in their next.
+        if (TurnOf(pair) is PenPalTurn.OursOnTheWay or PenPalTurn.TheirsOnTheWay) return;
+        pair.SetFact(TurnIs, (ours ? PenPalTurn.Ours : PenPalTurn.Theirs).ToString());
+        pair.SetWhen(WriteAt, In(WakesAndWrites));
+        pair.SetWhen(StepAt, ours || pair.BothOurs ? -1 : In(WakesAndWrites));
+        if (LosesTouch && OursToWrite(pair)) pair.SetWhen(QuietAt, In(PenPalRule.QuietDays));
+        Plan(pair);
+    }
+
+    /// <summary>What a letter begins with where its writer was away with no body: that they were silent, and why; "" otherwise. The same words until it has gone.</summary>
+    static string Explains(PhobosCorrespondence pair, bool fromOurs)
+    {
+        string[] said = pair.Fact(Silence).Split(' ');
+        if (said.Length != 2 || said[0] == "ours" != fromOurs || !int.TryParse(said[1], out int days)) return "";
+        return silenceKeys[(pair.id + days) % silenceKeys.Length].Translate(days.Named("DAYS")).Resolve();
+    }
+
+    static void Explained(PhobosCorrespondence pair, Pawn writer)
+    {
+        if (Seen.Wants("radio.pen-silence", writer) && pair.Fact(Silence).Split(' ') is { Length: 2 } said && int.TryParse(said[1], out int days))
+            Seen.Note("radio.pen-silence", writer, pair.Fact(Silence) + " days", values: new[] { new KeyValuePair<string, double>("days", days) });
+        pair.SetFact(Silence, "");
+    }
+
     string TheirWords(PhobosCorrespondence pair, Pawn ours, Pawn other, PenPalEvent what, RulePackDef words) =>
-        WithOurs(pair, ours, PenPalLetters.Write(words, FactsOf(pair, other, ours, false, new PenPalStory(PenPalStory.Quiet), what), PenPalLetters.Theirs));
+        WithOurs(pair, ours, (Explains(pair, fromOurs: false) is { Length: > 0 } silence ? silence + "\n\n" : "") + PenPalLetters.Write(words, FactsOf(pair, other, ours, false, new PenPalStory(PenPalStory.Quiet), what), PenPalLetters.Theirs));
 
     /// <summary>Their letter, and under it the one it answers, so that one message holds both.</summary>
     private protected static string WithOurs(PhobosCorrespondence pair, Pawn ours, string text)

@@ -8,6 +8,7 @@
 - **You need a station that carries mail** ([radio mail](radio-mail.md)), and **recreation time**. Writing is recreation, half an hour on a chair at a table, or at a radio desk if that is nearer.
 - **It is slow on purpose.** One letter goes each way about every 6 days.
 - **Their letters come to the Personal folder**, which is quiet. Only somebody who asks to live with you is told of loudly, with 15 days to answer.
+- **With Altered Carbon 2, a friendship waits while somebody's mind lies in a neural stack.** Once they wake in a new body, their first letter says why they were silent.
 - **Frenemies need no station**, but you read their notes in the mail window, and that needs one.
 - **A frenemy fetches the other when they lie hurt, as Hauling work.** Somebody who may not haul does not.
 - **To hold it back**: the settings **People make friends by letter**, **People have their frenemies** and **How busy the mail is** (settings, Mail), or **Who writes** beside the Personal folder for one person.

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Identity;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -292,6 +293,8 @@ public static class RadioSilentKey
     private static readonly HashSet<Pawn> withCalls = new();
     private static List<Pawn> marked = new();
     private static List<string> waiting = new();
+    /// <summary>Whoever had a callsign and is kept with no body (Radio 0.636.0): name and callsign by number, for their body may be forgotten by the time they are lost.</summary>
+    private static Dictionary<int, string> keptCalls = new();
 
     /// <summary>The colonists marked silent keys, oldest first (Radio 0.124.0: a strange signal may carry one's voice, RN43). Read only.</summary>
     public static IReadOnlyList<Pawn> Keys => marked;
@@ -301,10 +304,13 @@ public static class RadioSilentKey
         withCalls.Clear();
         marked = new List<Pawn>();
         waiting = new List<string>();
+        keptCalls = new Dictionary<int, string>();
     }
 
     public static void ExposeData()
     {
+        if (Scribe.mode != LoadSaveMode.Saving || keptCalls.Count > 0) Scribe_Collections.Look(ref keptCalls, "PhobosRadioSilentKeysKept", LookMode.Value, LookMode.Value);
+        keptCalls ??= new Dictionary<int, string>();
         Scribe_Collections.Look(ref marked, "PhobosRadioSilentKeys", LookMode.Reference);
         Scribe_Collections.Look(ref waiting, "PhobosRadioSilentKeysWaiting", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
@@ -325,11 +331,24 @@ public static class RadioSilentKey
                 if (pawn.Faction != Faction.OfPlayer) withCalls.Remove(pawn);
                 continue;
             }
-            // Somebody whose mind is kept, or who lives in another body, is no silent key.
-            if (Persons.Outlives(pawn)) continue;
             withCalls.Remove(pawn);
+            // Somebody whose mind is kept, or who lives in another body, is no silent key.
+            if (Persons.Outlives(pawn))
+            {
+                if (!Persons.LeftBehind(pawn)) keptCalls[Persons.SettledOf(pawn)] = pawn.LabelShort + "|" + (RadioOperators.CallsignOf(pawn) ?? pawn.LabelShort);
+                continue;
+            }
             if (marked.Contains(pawn)) continue;
             Mark(pawn);
+        }
+        if (keptCalls.Count > 0)
+        {
+            foreach (int person in keptCalls.Keys.Where(static person => !Persons.Kept(person)).ToList())
+            {
+                string[] of = keptCalls[person].Split('|');
+                keptCalls.Remove(person);
+                if (Persons.LivingBody(person) == null) Mark(null, of[0], of[of.Length - 1]);
+            }
         }
         float hours = RadioRulesDef.Current.operatorCallsignHours;
         foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
@@ -338,15 +357,23 @@ public static class RadioSilentKey
     }
 
     /// <summary>Somebody lives in another body now: they are looked for there.</summary>
-    internal static void Follow(PersonMove move) => Persons.Change(withCalls, move);
+    internal static void Follow(PersonMove move)
+    {
+        // Whoever lived in that body has lost it: known from now on by number, under the callsign in their own licence.
+        if (move.Displaced != PersonTable.Nobody && withCalls.Contains(move.To) && move.DisplacedName.Length > 0)
+            keptCalls[move.Displaced] = move.DisplacedName + "|" + (RadioLicences.OfPerson(move.Displaced)?.Call ?? move.DisplacedName);
+        Persons.Change(withCalls, move);
+    }
 
     /// <summary>Marks a colonist a silent key (also the dev action's, for any colonist with a callsign).</summary>
-    public static void Mark(Pawn pawn)
+    public static void Mark(Pawn pawn) => Mark(pawn, pawn.LabelShort, RadioOperators.CallsignOf(pawn) ?? pawn.LabelShort);
+
+    /// <param name="pawn">Null for somebody of whom no body is left.</param>
+    static void Mark(Pawn? pawn, string name, string call)
     {
-        string call = RadioOperators.CallsignOf(pawn) ?? pawn.LabelShort;
-        marked.Add(pawn);
-        waiting.Add(pawn.LabelShort + " (" + call + ")");
-        string text = "PhobosRadioWorld_SilentKey".Translate(pawn.LabelShort.Named("NAME"), call.Named("CALLSIGN")).Resolve();
+        if (pawn != null) marked.Add(pawn);
+        waiting.Add(name + " (" + call + ")");
+        string text = "PhobosRadioWorld_SilentKey".Translate(name.Named("NAME"), call.Named("CALLSIGN")).Resolve();
         RadioLog.Add(RadioLogKind.World, text);
         Messages.Message(text, MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("radio.silent-key", pawn)) Seen.Note("radio.silent-key", pawn, call);

@@ -4,7 +4,7 @@
   <name>D'thorga Framework</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.1064.0</modVersion>
+  <modVersion>0.1065.0</modVersion>
   <description>The shared library the D'thorga mods build on. It also changes some things in your game by itself, listed here; most have a setting to turn them off.
 
 What it changes by itself:
@@ -61,5 +61,6 @@ Community-created content by House D'thorga (also spelt dthorga). Portions of th
     <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
     <li>dubwise.rimefeller</li>
     <li>Aoba.DeadManSwitch.Expedition</li>
+    <li>hlx.UltratechAlteredCarbon</li>
   </loadAfter>
 </ModMetaData>

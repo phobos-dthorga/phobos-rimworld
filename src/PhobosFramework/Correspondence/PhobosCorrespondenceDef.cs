@@ -102,6 +102,14 @@ public class PhobosCorrespondenceWorker
     /// <param name="home">The colony's home it came to; null where it came to somebody out in the world.</param>
     public virtual void Arrived(PhobosCorrespondence pair, Mail.PhobosMessage? letter, bool fromOurs, Map? home) { }
 
+    /// <summary>
+    /// One of the two had no body for a while, their mind kept all the same, and both are awake again (Framework 0.1065.0): the moment to have a silence explained.
+    /// Within a few hours of it.
+    /// </summary>
+    /// <param name="ours">It was <see cref="PhobosCorrespondence.ours"/> who was away; else the other.</param>
+    /// <param name="since">When the silence began, as a tick since the world began.</param>
+    public virtual void Woke(PhobosCorrespondence pair, bool ours, long since) { }
+
     /// <summary>A letter between the two will not arrive (Framework 0.470.0).</summary>
     public virtual void Lost(PhobosCorrespondence pair, bool fromOurs) { }
 

@@ -16,7 +16,19 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class PeopleFollow
 {
-    public static void Listen() => Persons.Moved += Moved;
+    public static void Listen()
+    {
+        Persons.Moved += Moved;
+        Persons.Gone += Lost;
+    }
+
+    /// <summary>Somebody is lost whose death was held back while their mind was kept (Radio 0.636.0): it is told now, as it would have been then.</summary>
+    static void Lost(PersonLost lost)
+    {
+        TapeRegistry.Died(lost.Text);
+        if (lost.Body is { } body) LifeNews.Happened(LifeEvent.Death, body);
+        else Gazette.Died(lost.Person, lost.Name);
+    }
 
     static void Moved(PersonMove move)
     {

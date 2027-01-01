@@ -7,8 +7,8 @@ using Verse;
 namespace Phobos.Framework.Identity;
 
 /// <summary>Who moved: the person's number, the body they left where it is known, the one they live in now, and the person who has no body because of
-/// it (<see cref="PersonTable.Nobody"/> for nobody).</summary>
-public readonly record struct PersonMove(int Person, Pawn? From, Pawn To, int Displaced);
+/// it (<see cref="PersonTable.Nobody"/> for nobody), with the name they had, for by now the body has the other's (Framework 0.1065.0).</summary>
+public readonly record struct PersonMove(int Person, Pawn? From, Pawn To, int Displaced, string DisplacedName = "");
 
 /// <summary>
 /// What a mod that keeps minds outside bodies answers for us: whether this person has no living body of their own and their mind is kept somewhere all the
@@ -16,7 +16,11 @@ public readonly record struct PersonMove(int Person, Pawn? From, Pawn To, int Di
 /// </summary>
 public interface IPersonAnswerer
 {
-    bool Holds(int person);
+    /// <param name="leaving">A dead body that is being destroyed at this moment: a mind still inside it goes with it, and does not count (Framework 0.1065.0).</param>
+    bool Holds(int person, Pawn? leaving = null);
+
+    /// <summary>A game has just begun or been loaded (Framework 0.1065.0): say again who is awake in a far body, for which body they live in is not saved.</summary>
+    void Loaded();
 }
 
 /// <summary>
@@ -27,7 +31,7 @@ public interface IPersonAnswerer
 /// "searched" mark are the body's, and keep the pawn's own number.</para>
 /// <para>Cost: one look in a table that is nearly always empty, and none where it is.</para>
 /// </summary>
-public static class Persons
+public static partial class Persons
 {
     static PersonTable? Table => IdentityCards.Kept?.persons;
 
@@ -45,6 +49,12 @@ public static class Persons
 
     /// <summary>The number of the person who lives in this body, whoever is borrowing it.</summary>
     public static int SettledOf(Pawn body) => Table is { Empty: false } table ? table.SettledOf(body.thingIDNumber) : body.thingIDNumber;
+
+    /// <summary>The number of the person who lives in the body of this number, for a record that holds no pawn (Framework 0.1065.0).</summary>
+    public static int PersonOfBody(int body) => Table is { Empty: false } table ? table.SettledOf(body) : body;
+
+    /// <summary>The text that person has in the saves. <paramref name="own"/> is what the body itself is called there.</summary>
+    public static string TextOfBody(int body, string own) => Table is { Empty: false } table ? table.TextOf(table.SettledOf(body), own) : own;
 
     /// <summary>The text the person awake in this body has in the saves: their first body's <see cref="Thing.ThingID"/>.</summary>
     public static string TextOf(Pawn body) => Table is { Empty: false } table ? table.TextOf(table.Of(body.thingIDNumber), body.ThingID) : body.ThingID;
@@ -108,11 +118,15 @@ public static class Persons
     /// Living, kept or gone (SV88). <paramref name="body"/> is the body the record holds, which a move repoints. With no mod that keeps minds, somebody
     /// whose body is dead or no longer known is gone, as they always were.
     /// </summary>
-    public static PersonState StateOf(int person, Pawn? body) =>
-        PersonTable.State(body is { Dead: false, Discarded: false } && SettledOf(body) == person && !LeftBehind(body), Answerer?.Holds(person) == true);
+    public static PersonState StateOf(int person, Pawn? body)
+    {
+        bool living = body is { Dead: false, Discarded: false } && SettledOf(body) == person && !LeftBehind(body);
+        return PersonTable.State(living, !living && Kept(person));
+    }
 
     /// <summary>Whether this person has no body, and their mind is kept somewhere all the same.</summary>
-    public static bool Kept(int person) => Answerer?.Holds(person) == true;
+    /// <param name="leaving">As for <see cref="IPersonAnswerer.Holds"/>.</param>
+    public static bool Kept(int person, Pawn? leaving = null) => Answerer?.Holds(person, leaving) == true;
 
     /// <summary>
     /// Asked of the body a record holds (Framework 0.1033.0): whether the person who lived in it is not in it and not dead either, for they live elsewhere or
@@ -133,6 +147,7 @@ public static class Persons
     /// </summary>
     public static void WhenGone(Pawn body, Action ifGone)
     {
+        if (IsStandIn(body)) return;
         if (Answerer == null && Empty || IdentityCards.Kept is not { } kept) ifGone();
         else if (!LeftBehind(body)) kept.deaths.Add((body, ifGone));
     }
@@ -145,7 +160,13 @@ public static class Persons
         kept.deaths.Clear();
         foreach ((Pawn body, Action ifGone) in due)
         {
-            if (!body.Dead || Outlives(body)) continue;
+            if (!body.Dead) continue;
+            if (Outlives(body))
+            {
+                // Told later, if their mind is lost too (Framework 0.1065.0).
+                if (!LeftBehind(body)) kept.owed[SettledOf(body)] = body.LabelShortCap;
+                continue;
+            }
             try { ifGone(); }
             catch (Exception error) { Log.Error("[D'thorga Framework] News of a death could not be told: " + error); }
         }
@@ -154,21 +175,43 @@ public static class Persons
     /// <summary>
     /// A person lives in this body from now on: for the tie-in with a mod that moves minds, and nobody else. Tells every record that asked to be told.
     /// </summary>
-    public static void Move(int person, Pawn? from, Pawn to, string text)
+    /// <param name="displacedName">What whoever lived in the body until now was called (Framework 0.1065.0): by the time a move is known it has the other's name.</param>
+    /// <param name="tellDisplaced">They were one of the colony's: if nothing keeps them, their death is told under that name.</param>
+    /// <param name="toDie">The body was made up for them to die in, for what kept their mind is destroyed: nothing that waited for them is given back.</param>
+    public static void Move(int person, Pawn? from, Pawn to, string text, string displacedName = "", bool tellDisplaced = false, bool toDie = false)
     {
         if (IdentityCards.Kept is not { } kept) return;
         int before = kept.persons.BodyOf(person);
         // Read off the bodies while each still answers with whoever is leaving it.
         if (from != null) Duplicates.Remember(kept, from);
         Duplicates.Remember(kept, to);
+        if (from != null) Health.CareFollows.Remember(kept, from);
+        Health.CareFollows.Remember(kept, to);
         int displaced = kept.persons.Move(person, to.thingIDNumber, text, to.ThingID);
         if (before == kept.persons.BodyOf(person)) return;
+        kept.owed.Remove(person);
+        if (toDie)
+        {
+            kept.places.Remove(person);
+            kept.care.Remove(person);
+            kept.copiesAsleep.Remove(person);
+        }
+        kept.lastBody[person] = to;
+        if (displaced != PersonTable.Nobody)
+        {
+            kept.lastBody.Remove(displaced);
+            if (tellDisplaced && displacedName.Length > 0) kept.owed[displaced] = displacedName;
+        }
         IdentityCards.Changed();
-        var move = new PersonMove(person, from, to, displaced);
+        var move = new PersonMove(person, from, to, displaced, displacedName);
         Tell(Correspondence.Correspondences.Follow, move);
         Tell(static each => Settling.GameComponent_PhobosHeldMemories.Current?.Follow(each), move);
-        if (Moved == null) return;
-        foreach (Delegate told in Moved.GetInvocationList()) Tell((Action<PersonMove>)told, move);
+        Tell(Health.CareFollows.Follow, move);
+        if (Moved != null)
+            foreach (Delegate told in Moved.GetInvocationList()) Tell((Action<PersonMove>)told, move);
+        // Whatever nobody asked back is for something that is no more.
+        kept.places.Remove(person);
+        Duplicates.Woke(kept, person, to);
     }
 
     /// <summary>Each is told on its own, so a fault in one record never keeps the others from hearing of it.</summary>

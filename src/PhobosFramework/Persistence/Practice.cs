@@ -26,8 +26,11 @@ public sealed class GameComponent_PhobosPractice : GameComponent
 
     public void Add(Pawn pawn, string kind, float more)
     {
-        if (more <= 0f) return;
-        string key = Key(pawn, kind);
+        if (more > 0f) Add(Key(pawn, kind), more);
+    }
+
+    void Add(string key, float more)
+    {
         hours[key] = (hours.TryGetValue(key, out float value) ? value : 0f) + more;
     }
 
@@ -35,13 +38,16 @@ public sealed class GameComponent_PhobosPractice : GameComponent
     /// Gives <paramref name="to"/> every hour <paramref name="from"/> has, of every kind, on top of its own: a copy of a person remembers what they
     /// practised (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md, DU2). Returns how many kinds were copied.
     /// </summary>
-    public int CopyAll(Pawn from, Pawn to)
+    public int CopyAll(Pawn from, Pawn to) => CopyAll(Persons.LoadIdOf(from), Persons.LoadIdOf(to));
+
+    /// <summary>The same by the load IDs the hours are kept under (<see cref="Persons.LoadIdOf"/>), for a mind copied with no body (Framework 0.1065.0).</summary>
+    public int CopyAll(string from, string to)
     {
-        string prefix = Persons.LoadIdOf(from) + "|";
+        string prefix = from + "|";
         var found = new List<(string Kind, float Hours)>();
         foreach (KeyValuePair<string, float> each in hours)
             if (each.Key.StartsWith(prefix, System.StringComparison.Ordinal)) found.Add((each.Key.Substring(prefix.Length), each.Value));
-        foreach ((string kind, float more) in found) Add(to, kind, more);
+        foreach ((string kind, float more) in found) Add(to + "|" + kind, more);
         return found.Count;
     }
 
@@ -63,4 +69,7 @@ public static class Practice
 
     /// <summary>Gives <paramref name="to"/> all of <paramref name="from"/>'s hours, of every kind (a copy of a person, DU2).</summary>
     public static int CopyAll(Pawn from, Pawn to) => GameComponent_PhobosPractice.Current?.CopyAll(from, to) ?? 0;
+
+    /// <summary>The same by load IDs (<see cref="Persons.LoadIdOf"/>).</summary>
+    public static int CopyAll(string from, string to) => GameComponent_PhobosPractice.Current?.CopyAll(from, to) ?? 0;
 }

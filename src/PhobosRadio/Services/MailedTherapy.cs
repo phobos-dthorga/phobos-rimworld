@@ -33,10 +33,23 @@ public sealed class CareReply : IExposable
     public float done;
     /// <summary>The letter it came as, by its number, for what came of it (Radio 0.270.0, MA11); nought for none.</summary>
     public int letter;
+    /// <summary>The patient by number (Radio 0.636.0): what came for them waits while they have no body.</summary>
+    int person = PersonTable.Nobody;
+
+    internal int Person => Persons.NumberOf(patient, person);
+    internal bool Gone => Persons.StateOf(Person, patient) == PersonState.Gone;
+
+    internal void Follow(PersonMove move)
+    {
+        int number = Person;
+        if (number >= 0 && number == move.Displaced) (person, patient) = (number, null);
+        else if (number == move.Person) (person, patient) = (number, move.To);
+    }
 
     public void ExposeData()
     {
         Scribe_References.Look(ref patient, "PhobosReply_Patient", saveDestroyedThings: Persons.SavesDead(patient));
+        Persons.LookNumber(ref person, patient, "PhobosReply_Person");
         Scribe_Values.Look(ref counsellorName, "PhobosReply_CounsellorName", "?");
         Scribe_References.Look(ref home, "PhobosReply_Home");
         if (Scribe.mode == LoadSaveMode.Saving && tape is { Destroyed: true }) tape = null;
@@ -74,18 +87,28 @@ public static class MailedTherapy
         if (Scribe.mode == LoadSaveMode.Saving) waiting.RemoveAll(static reply => Over(reply));
         Scribe_Collections.Look(ref waiting, "PhobosCareReplies", LookMode.Deep);
         waiting ??= new List<CareReply>();
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) waiting.RemoveAll(static reply => reply?.patient == null);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) waiting.RemoveAll(static reply => reply is not { Person: >= 0 });
     }
 
     /// <summary>Somebody lives in another body now: what was written to them, or is on its way about them, is for them there. A doctor's readings stay the body's.</summary>
     internal static void Follow(PersonMove move)
     {
-        foreach (CareReply reply in waiting) reply.patient = Persons.After(move, reply.patient);
+        foreach (CareReply reply in waiting) reply.Follow(move);
         foreach (SatelliteMailItem item in SatelliteMail.Items)
-            if (item.about is Pawn patient && item.def?.Worker is SatelliteMailTherapy) item.about = Persons.After(move, patient);
+        {
+            if (item.def?.Worker is not SatelliteMailTherapy) continue;
+            string place = "radio.therapy." + item.id;
+            if (item.about is Pawn patient)
+            {
+                item.about = Persons.After(move, patient);
+                if (item.about == null && move.Displaced != PersonTable.Nobody) Persons.KeepPlace(move.Displaced, place);
+            }
+            // An answer asked for before they lost their body is for them in the one they wake in.
+            else if (Persons.TakePlace(move.Person, place)) item.about = move.To;
+        }
     }
 
-    static bool Over(CareReply reply) => reply.patient is not { } patient || (patient.Dead || patient.Discarded) && !Persons.Outlives(patient) || Now - reply.at > CareRulesDef.Current.replyWaitsDays * GenDate.TicksPerDay;
+    static bool Over(CareReply reply) => reply.Gone || Now - reply.at > CareRulesDef.Current.replyWaitsDays * GenDate.TicksPerDay;
 
     // ---- Who writes ----
 

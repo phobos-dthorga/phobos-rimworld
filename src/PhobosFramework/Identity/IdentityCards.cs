@@ -211,8 +211,15 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
     internal readonly PersonTable persons = new();
     /// <summary>Which set of copies a person is of, where the body they are in does not say it (<see cref="Duplicates.SetOf"/>).</summary>
     internal Dictionary<int, int> copySets = new();
-    // Not saved: far body to the body whoever borrows it lives in.
+    /// <summary>Framework 0.1065.0, each by a person's number: the name of somebody whose death is not told while their mind is kept; the places that wait for somebody
+    /// with no body, apart by semicolons; what was chosen for their care; and whose mind a copied mind that has never woken is a copy of.</summary>
+    internal Dictionary<int, string> owed = new();
+    internal Dictionary<int, string> places = new();
+    internal Dictionary<int, string> care = new();
+    internal Dictionary<int, int> copiesAsleep = new();
+    // Not saved: far body to the body whoever borrows it lives in, and the body each person was last moved to.
     internal readonly Dictionary<int, Pawn> awayFrom = new();
+    internal readonly Dictionary<int, Pawn> lastBody = new();
 
     /// <summary>Whether this game holds anything of the Identity tab's.</summary>
     internal bool Any => searched.Count > 0 || marked.Count > 0 || kept.Count > 0 || copiedAt.Count > 0 || ownPapers.Count > 0;
@@ -228,10 +235,15 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
     public override void GameComponentTick()
     {
         if (deaths.Count > 0) Persons.SettleDeaths(this);
+        if (Persons.Waits(this) && Find.TickManager.TicksGame % GenDate.TicksPerHour == 347) Persons.LookForLost(this);
         if (drops.Count == 0 && copies.Count == 0) return;
         Keepsakes.PutDown(this);
         Duplicates.Settle(this);
     }
+
+    public override void StartedNewGame() => Persons.Loaded();
+
+    public override void LoadedGame() => Persons.Loaded();
 
     /// <summary>A death while the game is paused is told at once, not in the middle of the next save.</summary>
     public override void GameComponentUpdate()
@@ -251,6 +263,10 @@ public sealed class GameComponent_PhobosIdentity : GameComponent
         Scribe_Collections.Look(ref returned, "PhobosIdentityReturned", LookMode.Value, LookMode.Value);
         persons.Expose();
         Persons.Look(ref copySets, "PhobosIdentityCopySets");
+        Persons.Look(ref owed, "PhobosPersonsOwed");
+        Persons.Look(ref places, "PhobosPersonsPlaces");
+        Persons.Look(ref care, "PhobosPersonsCare");
+        Persons.Look(ref copiesAsleep, "PhobosIdentityCopiesAsleep");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         searched ??= new HashSet<int>();
         marked ??= new HashSet<int>();

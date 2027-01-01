@@ -46,6 +46,9 @@ public static class RadioLicences
     /// <summary>This person's licence, or null.</summary>
     public static RadioLicence? Of(Pawn pawn) => byPawn.TryGetValue(Persons.Of(pawn), out RadioLicence? held) ? held : null;
 
+    /// <summary>The licence of the person of this number, for somebody who has no body to ask by (Radio 0.636.0); or null.</summary>
+    public static RadioLicence? OfPerson(int person) => byPawn.TryGetValue(person, out RadioLicence? held) ? held : null;
+
     /// <summary>Issues this person a licence for this callsign, at this home, now; nothing if they hold one already.</summary>
     public static RadioLicence? Issue(Pawn pawn, string call, PlanetTile tile)
     {

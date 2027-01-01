@@ -46,6 +46,8 @@ public class PhobosStrikeMission : PhobosMission
     /// <summary>The panel its keys are being turned at; it counts only while its time has come (<see cref="WaitsAt"/>).</summary>
     public Thing? keysAt;
     List<Pawn> turned = new();
+    /// <summary>The same by number (Framework 0.1065.0): somebody awake in a far body who turns a key and comes back has turned it still.</summary>
+    List<int> turnedBy = new();
     /// <summary>The time the turned keys were turned for: a key turned on another day counts for nothing.</summary>
     long turnedFor = -1;
 
@@ -57,13 +59,19 @@ public class PhobosStrikeMission : PhobosMission
     {
         get
         {
-            if (turnedFor != tick) turned.Clear();
+            if (turnedFor != tick) Forget();
             return turned;
         }
     }
 
     /// <summary>Whether this person has turned one, in whatever body: two keys are two people.</summary>
-    public bool HasTurned(Pawn pawn) => Turned.Any(one => Identity.Persons.Same(one, pawn));
+    public bool HasTurned(Pawn pawn) => Turned.Count > 0 && turnedBy.Contains(Identity.Persons.Of(pawn));
+
+    void Forget()
+    {
+        turned.Clear();
+        turnedBy.Clear();
+    }
 
     /// <summary>Whether its keys are to be turned at this panel now: called there, its time come, and still to launch by itself.</summary>
     public bool WaitsAt(Thing panel) => keysAt == panel && order && tick <= Find.TickManager.TicksAbs;
@@ -73,11 +81,12 @@ public class PhobosStrikeMission : PhobosMission
         if (HasTurned(pawn)) return;
         turnedFor = tick;
         turned.Add(pawn);
+        turnedBy.Add(Identity.Persons.Of(pawn));
     }
 
     internal void TurnBack()
     {
-        turned.Clear();
+        Forget();
         keysAt = null;
     }
 
@@ -116,10 +125,16 @@ public class PhobosStrikeMission : PhobosMission
         Scribe_Values.Look(ref warAccepted, "PhobosMission_WarAccepted");
         Scribe_References.Look(ref keysAt, "PhobosMission_KeysAt");
         Scribe_Collections.Look(ref turned, "PhobosMission_KeysTurned", LookMode.Reference);
+        if (Scribe.mode != LoadSaveMode.Saving || turnedBy.Count > 0) Scribe_Collections.Look(ref turnedBy, "PhobosMission_KeysTurnedBy", LookMode.Value);
         Scribe_Values.Look(ref turnedFor, "PhobosMission_KeysTurnedFor", -1L);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         turned ??= new List<Pawn>();
-        turned.RemoveAll(static pawn => pawn == null);
+        turnedBy ??= new List<int>();
+        if (turnedBy.Count != turned.Count || turned.Contains(null!))
+        {
+            turned.RemoveAll(static pawn => pawn == null);
+            turnedBy = turned.ConvertAll(Identity.Persons.Of);
+        }
         targetName ??= "";
     }
 }

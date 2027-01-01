@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **138 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 16,
-  Medical 8, Farming 2, Chemistry 5, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1; 182 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **139 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 17,
+  Medical 8, Farming 2, Chemistry 5, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1; 183 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -41,6 +41,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | D'thorga Chemistry (`PhobosDthorga.Chemistry`) | The Framework's plants part (0.958.0, [a home for every piece of the Framework's code](tools-and-code/framework-homes.md), slice fh-s7): process plants, their stores, hatches and hands, our own gas, liquid and heated pipes, and the chemistry engine's rules. Its own assembly; what other code asks of it goes through the core's `PlantNetworks.Part` | C# + XML | `Mods/Plants/1.7`, `Mods/Plants/Common` |
 | Vehicle Framework (`SmashPhil.VehicleFramework`) | Every vehicle system: loadouts on any of its vehicles, parts, health, fittings, tunes, the sling, the fleet board, research gates; its caravan world objects | C# + XML | `Mods/VehicleFramework` |
 | Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | The shared plumbing reader and the plumbing laid beneath our things; its biosolids feed a field's soil (0.434.0) | C# + XML | `Mods/DubsBadHygiene/1.7`, `Mods/DubsBadHygiene/Common` |
+| Altered Carbon 2: ReSleeved (`hlx.UltratechAlteredCarbon`) | A person's letters, licence, hours, places and keepsakes follow their neural stack into a new body, a cast borrows the far body, a duplicated stack is a person of their own, and nobody whose mind is kept is told as dead (0.1065.0, [the plan](other-mods/altered-carbon-plans.md), step 11). Found by name; with one name gone it all stays off, with one line in the log | C#, by name | `Mods/AlteredCarbon/1.7` |
 | Vehicle Framework + Dubs Bad Hygiene | Vehicles take water from plumbing; tanker ports for plumbing and septic tanks; the survey truck's groundwater sensor; hidden plumbing beneath a parked trailer that takes water (0.111.0) | C# | `Mods/VehiclesHygiene/1.7` |
 | Vehicle Framework + Rimefeller (`dubwise.rimefeller`) | The drill rig's oil-well job; the parked tanker lays Rimefeller's hidden pipeline and pumps crude and chemfuel through it (0.109.0, SD4) | C# | `Mods/VehiclesRimefeller/1.7` |
 | Rimefeller (`dubwise.rimefeller`) | Names its oil pipeline's crude and chemfuel networks for plant links, so a plant can draw from and give to them; nothing of Rimefeller's changes (0.670.0, FD4) | C# | `Mods/PlantsRimefeller/1.7` |

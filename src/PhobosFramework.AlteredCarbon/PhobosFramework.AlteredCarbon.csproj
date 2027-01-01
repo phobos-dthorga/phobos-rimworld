@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Framework's Altered Carbon tie-in (0.1065.0; docs/development/other-mods/altered-carbon-plans.md, step 11): who a body is, where a mind can be
+       taken out of it, kept and put in another. Its own assembly, loaded from Mods/AlteredCarbon/<version> only while Altered Carbon 2 is active. It finds that
+       mod's types by name, with no reference to its assembly, and does nothing at all where one of them has gone. RimWorld 1.7 only. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.Framework.AlteredCarbon</RootNamespace>
+    <AssemblyName>PhobosFramework.AlteredCarbon</AssemblyName>
+    <ModFolder>PhobosFramework</ModFolder>
+    <TieInFolder>Mods/AlteredCarbon/</TieInFolder>
+    <UsesHarmony>true</UsesHarmony>
+    <Version>0.1065.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+  </ItemGroup>
+</Project>

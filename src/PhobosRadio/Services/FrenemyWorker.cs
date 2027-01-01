@@ -115,6 +115,8 @@ public class FrenemyWorker : PenPalWorker
     /// <summary>Whether somebody has a mind for such things now.</summary>
     static bool Minds(Pawn pawn) => TapePlaying.Able(pawn) && pawn.Awake();
 
+    private protected override bool ExplainsSilence => false;
+
     internal override bool Written(PhobosCorrespondence pair, Pawn writer)
     {
         if (!WritesNow(pair, writer) || pair is not { ours: { } ours, other: { } other }) return false;

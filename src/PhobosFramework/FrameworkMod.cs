@@ -38,6 +38,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Anomaly's duplicates have moods about who they are, and their pen pals a letter (Framework 0.473.0; docs/development/identity-keepsakes-and-duplicates.md,
     /// DU4 to DU7, DU5 with the Radio Framework). On by default, agent default under the risk rule: each is one person's mood, seen as it comes.</summary>
     public bool duplicatesNotice = true;
+    /// <summary>When somebody's effects are kept, where Altered Carbon can keep their mind after their body is gone (Framework 0.1065.0; the owner's card
+    /// sv2-keepsake-when, 31 Dec 2026: "Make this a main menu setting, please."). Once they are really gone by default, as it was.</summary>
+    public Identity.KeepsakesWhen keepsakesWhen = Identity.KeepsakesWhen.ReallyGone;
     /// <summary>Every D'thorga sound's volume, from none to twice as loud (Sounds/PhobosSoundVolume; AGENTS.md's volume setting; agent default 1).</summary>
     public float soundVolume = 1f;
     /// <summary>Whether the vehicle systems' sounds (a tyre bursting, a knock, the warning chime) also play on other mods' vehicles running them
@@ -332,6 +335,7 @@ public class FrameworkSettings : ModSettings
         if (Scribe.mode == LoadSaveMode.LoadingVars && defaultsRound < 1 && Scribe.loader.curXmlParent?["PhobosFramework_WriteColonyMoodFile"] == null) writeColonyMoodFile = true;
         Scribe_Values.Look(ref noticePickUpLoops, "PhobosFramework_NoticePickUpLoops", true);
         Scribe_Values.Look(ref duplicatesNotice, "PhobosFramework_DuplicatesNotice", true);
+        Scribe_Values.Look(ref keepsakesWhen, "PhobosFramework_KeepsakesWhen", Identity.KeepsakesWhen.ReallyGone);
         Scribe_Values.Look(ref firesGiveCarbonMonoxide, "PhobosFramework_FiresGiveCarbonMonoxide", true);
         // Whoever had chosen "Never the framework's own gases" gets it off (Framework 0.1038.0, the owner's card of 31 Dec 2026).
         if (Scribe.mode == LoadSaveMode.LoadingVars && Scribe.loader.curXmlParent?["PhobosFramework_GasSourceMode"]?.InnerText == "ExistingOnly"
@@ -470,7 +474,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1064.0";
+    public const string ModVersion = "0.1065.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -820,6 +824,12 @@ public class FrameworkMod : SettingsBookMod
         if (ModsConfig.AnomalyActive)
             list.Check("PhobosFramework_SettingDuplicatesNotice".Translate(), ref s.duplicatesNotice, Defaults.duplicatesNotice,
                 "PhobosFramework_SettingDuplicatesNoticeDesc".Translate());
+        // Only where a mind can be kept do the two differ.
+        if (OptionalMods.IsActive(OptionalMods.AlteredCarbon))
+            list.Radio("PhobosFramework_SettingKeepsakesWhen".Translate(), ref s.keepsakesWhen, Defaults.keepsakesWhen,
+                new[] { Identity.KeepsakesWhen.ReallyGone, Identity.KeepsakesWhen.BodyGone },
+                when => ("PhobosFramework_KeepsakesWhen" + when).Translate(), when => ("PhobosFramework_KeepsakesWhen" + when + "Desc").Translate(),
+                "PhobosFramework_SettingKeepsakesWhenDesc".Translate());
         list.Section("PhobosFramework_SectionMail".Translate());
         list.Radio("PhobosFramework_SettingMostMailKept".Translate(), ref s.mostMailKept, Defaults.mostMailKept, MailboxRule.MostChoices,
             most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());

@@ -751,7 +751,7 @@ public static class RadioDebugActions
                 continue;
             }
             RadioPenFriends.Deliver(pawn, held, map, inPerson: false);
-            sb.AppendLine($"  {pawn.LabelShortCap}: word from {held.Friend.LabelShortCap}");
+            sb.AppendLine($"  {pawn.LabelShortCap}: word from {held.FriendName}");
         }
         Log.Message(sb.Length == 0 ? "[PhobosRadio] Select a colonist first." : "[PhobosRadio] Pen friends:\n" + sb);
     }

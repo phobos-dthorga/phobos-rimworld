@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.1064.0",
+      "value": "0.1065.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -71,6 +71,10 @@
         },
         {
           "path": "src/PhobosFramework.Hygiene/PhobosFramework.Hygiene.csproj",
+          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
+        },
+        {
+          "path": "src/PhobosFramework.AlteredCarbon/PhobosFramework.AlteredCarbon.csproj",
           "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
         },
         {
@@ -198,7 +202,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.635.0",
+      "value": "0.636.0",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {

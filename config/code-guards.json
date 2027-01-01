@@ -1019,6 +1019,10 @@
         {
           "path": "src/PhobosFramework/Health/EmptyBodies.cs",
           "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosFramework.AlteredCarbon/Theirs.cs",
+          "why": "reads that mod's whole list of empty bodies once a game is loaded, to say that nobody lives in them"
         }
       ]
     },
@@ -1238,6 +1242,10 @@
         {
           "path": "src/PhobosFramework/Identity/*.cs",
           "why": "the shared place itself, and the marks a body keeps"
+        },
+        {
+          "path": "src/PhobosFramework.AlteredCarbon/*.cs",
+          "why": "the one that tells the shared place who moved into which body: the bodies' own numbers are what it is about"
         },
         {
           "path": "src/PhobosFramework.Vehicles/Hold/CompPhobosDeck.cs",

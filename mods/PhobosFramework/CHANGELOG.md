@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1065.0] - 2027-01-01 - Draft
+
+With Altered Carbon 2, who somebody is goes with their mind: this mod's part of slice sv-s2.3 (docs/development/other-mods/altered-carbon-plans.md, step 11), on the owner's cards of 28 and 31 Dec 2026. One setting is added: Keepsakes come when, on this mod's first settings page, set to They are really gone, and shown only beside Altered Carbon 2. Without that mod nothing changes. The words players read here are the agent's, for the owner to revise.
+
+### Added
+
+- **Somebody who wakes in a new body keeps what was theirs.** With Altered Carbon 2, their hours of practice, papers, letters, place in a crew and what you chose for their care follow their neural stack.
+- **Nobody is mourned while their mind is safe in a stack.** If the stack is destroyed later, the news goes out then.
+- **A cast into a far body counts as the one who casts**, and lists show them once, with a word that their own body rests at home.
+- **A duplicated stack is a person of their own**, with the practice they remember, like any other copy.
+- **You choose when keepsakes come**: once somebody is really gone, or already when their body is. It is in the settings as Keepsakes come when.
+
+### Changed
+
+- **Two keys to fire need two people.** Somebody whose cast ended between the two can no longer turn both.
+
+### Save compatibility
+
+- Safe to update mid-game. Going back is safe too: whoever had moved by then counts as the body they are in, and their older letters and hours stay under the first one.
+
+### For modders
+
+- **Persons.Answerer** is how a mod that keeps minds outside bodies says whose mind is kept. Two calls are new in it, and Persons.Move, Borrow, GiveBack and Leave tell us of a mind that went somewhere.
+- **Persons.Gone** is raised for somebody whose death was held back and who is lost after all.
+
 ## [0.1064.0] - 2027-01-01 - Draft
 
 A home's files in a window of their own, and letters that weigh their words: this mod's part of slice df-s1 and slice df-s2, slice df-s4, and slice df-s5.1 (docs/development/mail-and-data/files-and-sizes.md, DF1 to DF10 and DF12), on the owner's cards of 1 Jan 2027. The days a warning goes by, a letter's heading and the window's layout are the agent's, for the owner to revise. No setting is added, removed or given a new default.

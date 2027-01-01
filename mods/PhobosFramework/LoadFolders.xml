@@ -10,6 +10,8 @@
     <li>1.7</li>
     <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene/Common</li>
     <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene/1.7</li>
+    <!-- 0.1065.0: a person's letters, licence, hours and keepsakes follow their neural stack into a new body. -->
+    <li IfModActive="hlx.UltratechAlteredCarbon">Mods/AlteredCarbon/1.7</li>
     <!-- 0.441.0: the radioisotope generators made with Dubs Rimatomics' plutonium. -->
     <li IfModActive="Dubwise.Rimatomics">Mods/Rimatomics</li>
     <!-- 0.987.0: our goods at Hard Burn's stations in orbit. -->

@@ -49,6 +49,7 @@
     "src/PhobosFramework.World",
     "src/PhobosFramework.Plants",
     "src/PhobosFramework.Hygiene",
+    "src/PhobosFramework.AlteredCarbon",
     "src/PhobosFramework.Vehicles",
     "src/PhobosFramework.Vehicles.Hygiene",
     "src/PhobosMedical",

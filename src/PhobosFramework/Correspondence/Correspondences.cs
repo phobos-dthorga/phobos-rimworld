@@ -41,6 +41,9 @@ public sealed class PhobosCorrespondence : IExposable
     /// <summary>The game was asked to keep the other alive for this, and has to be told when it is over.</summary>
     internal bool kept;
 
+    /// <summary>Kept among the facts while one of the two has no body (Framework 0.1065.0): since when, and whether it is ours.</summary>
+    internal const string SilentSince = "phobos.silentSince", SilentOurs = "phobos.silentOurs";
+
     /// <summary>The number of the person of ours, and of the other, whichever body they are in.</summary>
     public int OursPerson => Persons.NumberOf(ours, oursPerson);
     public int OtherPerson => Persons.NumberOf(other, otherPerson);
@@ -419,9 +422,22 @@ public static class Correspondences
                 continue;
             }
             // One of them is kept with no body to write with (SV88): nothing falls due, and nothing is over.
-            if (pair.OneIsKept) continue;
+            if (pair.OneIsKept)
+            {
+                if (pair.When(PhobosCorrespondence.SilentSince) >= 0) continue;
+                pair.SetWhen(PhobosCorrespondence.SilentSince, Now);
+                pair.SetFact(PhobosCorrespondence.SilentOurs, oursNow == PersonState.Kept ? "1" : "");
+                continue;
+            }
             Ask(def, () =>
             {
+                if (pair.When(PhobosCorrespondence.SilentSince) is >= 0 and var since)
+                {
+                    bool oursWas = pair.Fact(PhobosCorrespondence.SilentOurs).Length > 0;
+                    pair.SetWhen(PhobosCorrespondence.SilentSince, -1);
+                    pair.SetFact(PhobosCorrespondence.SilentOurs, "");
+                    def.Worker.Woke(pair, oursWas, since);
+                }
                 if (def.Worker.Ends(pair)) End(pair);
                 else if (pair.dueAt >= 0 && Now >= pair.dueAt)
                 {
