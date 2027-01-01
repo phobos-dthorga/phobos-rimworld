@@ -52,7 +52,54 @@
       "path": "src/PhobosFramework.World"
     },
     "vehicle part": {
-      "path": "src/PhobosFramework.Vehicles"
+      "path": "src/PhobosFramework.Vehicles",
+      "defs": {
+        "description": "For 'framework-homes.py defs': which kinds of Def reach players with nobody naming them. 'offered' kinds suit whatever they fit, in any mod, unless one of the fields given here ties them to something one mod alone provides (field: where that thing is provided, in a Def). 'byThemselves' kinds act with nobody naming them, and say nothing of whose a thing is. Any other kind named by nobody stays with the part. Read from the code on 2 Jan 2027: a kind is 'offered' where the part goes through all Defs of it.",
+        "offered": {
+          "PhobosVehicleLoadoutDef": {},
+          "PhobosVehicleFittingDef": {
+            "roles": "partRoles/li/role",
+            "loadouts": "defName"
+          },
+          "PhobosVehicleTuneDef": {},
+          "PhobosVehicleFitSetDef": {},
+          "PhobosVehicleFamilyDef": {},
+          "PhobosVehiclePartGradeDef": {},
+          "PhobosVehiclePartSupplyDef": {
+            "roles": "partRoles/li/role"
+          },
+          "PhobosVehicleShaftLoadDef": {},
+          "PhobosVehicleSchematicDef": {
+            "loadoutKinds": "kind"
+          },
+          "PhobosArmourClassDef": {},
+          "PhobosStoreClassDef": {},
+          "PhobosContractDef": {},
+          "PhobosBuildingUpgradeDef": {
+            "buildings": "defName"
+          },
+          "RecipeDef": {
+            "recipeUsers": "defName"
+          }
+        },
+        "byThemselves": [
+          "WorkGiverDef",
+          "JoyGiverDef",
+          "ResearchProjectDef",
+          "PhobosLogEntryDef",
+          "PhobosSetupQuestionDef",
+          "PhobosTieInDef",
+          "PhobosNewsDef",
+          "ConceptDef",
+          "MainButtonDef",
+          "RecordDef",
+          "TaleDef",
+          "PhobosBarFamilyDef",
+          "PhobosSwitchPresetDef",
+          "ThoughtDef",
+          "VehicleStatDef"
+        ]
+      }
     },
     "plants part": {
       "path": "src/PhobosFramework.Plants"

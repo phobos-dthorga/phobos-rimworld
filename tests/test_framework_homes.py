@@ -178,7 +178,108 @@ class NewCoreFiles(unittest.TestCase):
         self.assertIn("has no row", found[0])
 
 
+PART = "src/PhobosFramework.Vehicles/"
+PART_XML = "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/"
+
+
+def part_file(name, body="", kind="class"):
+    return f"namespace Phobos.VehicleSystems\n{{\n    public {kind} {name} {{ {body} }}\n}}\n"
+
+
+def defs_xml(*each):
+    return "<Defs>" + "".join(each) + "</Defs>"
+
+
+def a_def(kind, name, body=""):
+    return f"<{kind}><defName>{name}</defName>{body}</{kind}>"
+
+
+class ThePartsOwnDefs(unittest.TestCase):
+    """framework-homes.py defs: whose a part's Defs and code are, with its own Defs read (slice fh-s10)."""
+
+    RULES = {"offered": {"LoadoutDef": {}, "FittingDef": {"roles": "partRoles/li/role"}}, "byThemselves": ["WorkGiverDef"]}
+
+    def read(self, files):
+        tree = Files(files)
+        the_table = {**table(), "parts": {"vehicle part": {"path": "src/PhobosFramework.Vehicles"}}}
+        reading = homes.Reading(tree, the_table, "vehicle part")
+        return homes._framework_defs.Defs(tree, reading, self.RULES, homes.strip, homes.family_of, homes.OWN)
+
+    def test_code_a_def_of_the_part_names_is_the_mods_that_alone_names_the_def(self):
+        read = self.read({
+            PART + "Systems/Boiler.cs": part_file("Boiler"),
+            PART_XML + "Systems.xml": defs_xml(a_def("SystemDef", "Phobos_Boiler", "<worker>Phobos.VehicleSystems.Boiler</worker>")),
+            "mods/PhobosVehicles/Defs/Train.xml": defs_xml(a_def("LoadoutDef", "Train", "<def>Phobos_Boiler</def>")),
+        })
+        row = read.report()["mods"]["PhobosVehicles"]
+        self.assertEqual([each["name"] for each in row["defs"]], ["Phobos_Boiler"])
+        self.assertEqual([each["file"] for each in row["alone"]], ["Systems/Boiler.cs"])
+
+    def test_what_a_loadout_for_any_vehicle_names_stays(self):
+        read = self.read({
+            PART_XML + "Systems.xml": defs_xml(a_def("SystemDef", "Phobos_Cooling"), a_def("LoadoutDef", "Phobos_Land", "<def>Phobos_Cooling</def>")),
+            "mods/PhobosVehicles/Defs/Truck.xml": defs_xml(a_def("LoadoutDef", "Truck", "<def>Phobos_Cooling</def>")),
+        })
+        self.assertEqual(read.report()["mods"], {})
+        self.assertEqual(read.explain("Phobos_Cooling")[0]["byData"], "offered to everything it suits")
+
+    def test_a_fitting_is_the_mods_that_alone_gives_the_role_it_needs(self):
+        role = "<partRoles><li><role>{}</role></li></partRoles>"
+        read = self.read({
+            PART_XML + "Fittings.xml": defs_xml(a_def("FittingDef", "Phobos_Galley", "<roles><li>GalleyBay</li></roles>"),
+                                                a_def("FittingDef", "Phobos_Radiator", "<roles><li>Radiator</li></roles>"),
+                                                a_def("FittingDef", "Phobos_Hoist", "<roles><li>HoistMount</li></roles>"),
+                                                a_def("LoadoutDef", "Phobos_Land", role.format("Radiator"))),
+            "mods/PhobosVehicles/Defs/Hercules.xml": defs_xml(a_def("LoadoutDef", "Hercules", role.format("GalleyBay"))),
+            "mods/PhobosVehicles/Patches/Huey.xml": "<Patch><Operation><xpath>Defs/LoadoutDef/partRoles</xpath><value><li><role>HoistMount</role>"
+                                                    "</li></value></Operation></Patch>",
+        })
+        self.assertEqual([each["name"] for each in read.report()["mods"]["PhobosVehicles"]["defs"]], ["Phobos_Galley", "Phobos_Hoist"])
+
+    def test_shared_code_that_names_it_is_counted_and_what_goes_along_is_named(self):
+        read = self.read({
+            PART + "Systems/Sonar.cs": part_file("Sonar", "object o = typeof(SonarRule); string job = \"Phobos_Listen\";"),
+            PART + "Rules/SonarRule.cs": part_file("SonarRule"),
+            PART + "Systems/Conditions.cs": part_file("Conditions", "object o = typeof(Sonar);"),
+            PART_XML + "Jobs.xml": defs_xml(a_def("JobDef", "Phobos_Listen")),
+            "mods/PhobosVehicles/Defs/Boat.xml": defs_xml(a_def("ThingDef", "Boat", '<li Class="Phobos.VehicleSystems.Sonar" />')),
+            "src/PhobosRadio/Uses.cs": "using Phobos.VehicleSystems;\nnamespace Other\n{\n    class Uses { object o = typeof(Conditions); }\n}\n",
+        })
+        row = read.report()["mods"]["PhobosVehicles"]
+        self.assertEqual(row["alone"], [])
+        self.assertEqual([(each["file"], each["calledBy"]) for each in row["byData"]], [("Systems/Sonar.cs", ["Systems/Conditions.cs"])])
+        self.assertEqual([each["file"] for each in row["along"]], ["Rules/SonarRule.cs"])
+        self.assertEqual([each["name"] for each in row["defsAlong"]], ["Phobos_Listen"])
+
+    def test_a_class_in_several_files_is_one_and_never_calls_itself(self):
+        read = self.read({
+            PART + "Dig/DigRun.cs": part_file("DigRun", "void A() { }", "partial class"),
+            PART + "Dig/DigRun.Orders.cs": part_file("DigRun", "DigRun other;", "partial class"),
+            "mods/PhobosVehicles/Defs/Digger.xml": defs_xml(a_def("ThingDef", "Digger", '<li Class="Phobos.VehicleSystems.DigRun" />')),
+        })
+        alone = read.report()["mods"]["PhobosVehicles"]["alone"]
+        self.assertEqual([(each["file"], each["files"]) for each in alone], [("Dig/DigRun.cs", 2)])
+
+    def test_words_a_player_reads_name_nothing_and_a_build_menu_keeps(self):
+        read = self.read({
+            PART_XML + "Things.xml": defs_xml(a_def("ThingDef", "Phobos_Bench", "<designationCategory>Production</designationCategory>"),
+                                              a_def("SoundDef", "Phobos_Hum")),
+            "mods/PhobosVehicles/Defs/Uses.xml": defs_xml(a_def("ThingDef", "Uses", "<description>Phobos_Hum</description><at>Phobos_Bench</at>")),
+        })
+        self.assertEqual(read.report()["mods"], {})
+        self.assertEqual(read.explain("Phobos_Hum")[0]["byData"], "works with nobody naming it")
+        self.assertEqual(read.explain("Phobos_Bench")[0]["byData"], "on the build menu, or made at a bench")
+
+
 class TheRealTable(unittest.TestCase):
+    def test_every_kind_of_def_the_table_sorts_is_one_a_part_has(self):
+        real = json.loads((ROOT / homes.TABLE).read_text(encoding="utf-8"))
+        rules = real["parts"]["vehicle part"]["defs"]
+        text = "".join(path.read_text(encoding="utf-8-sig") for path in
+                       (ROOT / "mods/PhobosFramework/Mods/VehicleFramework/Common/Defs").rglob("*.xml"))
+        for kind in [*rules["offered"], *rules["byThemselves"]]:
+            self.assertRegex(text, rf"<(?:[\w.]+\.)?{kind}[ >]", f"{kind} is in the table, and the part has no such Def")
+
     def test_every_home_is_the_core_a_mod_or_a_part(self):
         real = json.loads((ROOT / homes.TABLE).read_text(encoding="utf-8"))
         allowed = {homes.CORE} | set(real["families"]) | {path.name for path in (ROOT / "mods").iterdir() if path.is_dir()}

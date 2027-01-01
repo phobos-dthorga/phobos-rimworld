@@ -31,6 +31,63 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
+  },
+  {
+   "id": "fh-defs-moves",
+   "question": "The vehicle part's Defs are read: should any of the code they give to one mod move there?",
+   "context": "You asked for a report before any move. It found that 57 of the vehicle part's 865 code files (13,691 lines, 8%) serve one mod alone: 50 files are D'thorga Vehicles', 4 are Submarines' and 3 are Farming's. The other 92% serves several mods, or any vehicle. Shared code names most of the 57 as well, so it would have to be changed before they could go. The part loads only with Vehicle Framework, so players of our small mods never load it.",
+   "options": [
+    {
+     "id": "leave",
+     "label": "Leave it all where it is",
+     "detail": "The vehicle part counts as sorted. Nothing changes for players or saves."
+    },
+    {
+     "id": "farming",
+     "label": "Move Farming's three files only",
+     "detail": "Pouring and holding bulk goods (965 lines) go to D'thorga Farming with its four couplings. One shared file, the field run, needs changing first, as Signals and Society uses it too. The modders' farming page names the bulk hold, so that page changes."
+    },
+    {
+     "id": "both",
+     "label": "Move Farming's and Submarines'",
+     "detail": "Seven files, about 2,470 lines, and five Defs. 13 shared files name Submarines' part of it and must be changed first, so this is a larger piece of work."
+    },
+    {
+     "id": "all",
+     "label": "Move all of it",
+     "detail": "D'thorga Vehicles gets its first code file, about 11,200 lines: digging, gathering, the tipper, sonar, generator sets and more. 74 shared files name that code and must be changed first, so it would be planned in several slices."
+    }
+   ],
+   "lean": "leave",
+   "why": "The part is one thing that most vehicles share, and what a player would gain is small: a little less code loaded, only for somebody with vehicles and without D'thorga Vehicles. The work and the risk of new faults are larger than that.",
+   "from": "docs/development/tools-and-code/framework-homes.md",
+   "asked": "2027-01-02"
+  },
+  {
+   "id": "fh-part-check",
+   "question": "Should the gate refuse new code in the vehicle part that one mod alone uses, as it does for the Framework's core?",
+   "context": "Today the check covers the core alone. New code for one mod can still be put in the vehicle part with nothing said. The code there now would be taken as it is, and only new files would be checked.",
+   "options": [
+    {
+     "id": "refuse",
+     "label": "Yes, refuse it",
+     "detail": "A new file in the vehicle part that one mod alone uses stops the commit, with the mod named. A file can still be let in with a reason. D'thorga Vehicles has no code file, so its new code stays allowed in the part."
+    },
+    {
+     "id": "note",
+     "label": "Only say so",
+     "detail": "The gate prints a note and lets the commit through."
+    },
+    {
+     "id": "no",
+     "label": "No, the core is enough",
+     "detail": "The report can be run by hand when somebody wants to look."
+    }
+   ],
+   "lean": "refuse",
+   "why": "The core stopped growing once the gate held it. The vehicle part is larger than the core now, and the same thing could happen there.",
+   "from": "docs/development/tools-and-code/framework-homes.md",
+   "asked": "2027-01-02"
   }
  ]
 }

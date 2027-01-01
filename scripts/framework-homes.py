@@ -14,9 +14,13 @@ docs/development/framework-homes.md). This tool answers the questions that rule 
     python scripts/framework-homes.py folder Hulls --part "vehicle part"
     python scripts/framework-homes.py rules --part "vehicle part"
     python scripts/framework-homes.py sort --part "vehicle part"      a part's files by the one mod they are for
+    python scripts/framework-homes.py defs --part "vehicle part"      the same with the part's own Defs read too
+    python scripts/framework-homes.py defs --part "vehicle part" --why CompPhobosSonar      whose one Def or file is, and what names it
 
 A part of the Framework (the vehicle part, the world part, the plants part: the table's "parts") is read as the core is: who
 uses each of its files. Its own tie-in projects and its own XML are the part itself, never a second user, and are shown apart.
+"defs" reads the part's own Defs as well (scripts/_framework_defs.py says how): which of them one mod's vehicles and buildings alone name,
+and so which code is one mod's though the part's own Defs name it. It is a report, and nothing moves by it.
 The check is of the core alone; a part's folders have no homes in the table until the owner has chosen them
 (docs/development/framework-homes.md, slice fh-s8).
 
@@ -47,6 +51,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _framework_defs  # noqa: E402  (a part's own Defs, read with its code)
 import _modkit  # noqa: E402  (the shared tools' import path)
 
 _modkit.ensure()
@@ -425,6 +430,28 @@ def cmd_sort(reading, args):
     return 0
 
 
+def cmd_defs(files, reading, args):
+    """A part's Defs and code by the one mod they are for, with the part's own Defs read."""
+    rules = reading.table["parts"][reading.part].get("defs", {}) if reading.part else {}
+    if not rules:
+        print(f"framework homes: {TABLE} says nothing of the Defs of {reading.part or 'the core'}: give a part (--part) with \"defs\", which says "
+              "which kinds of Def reach players with nobody naming them.")
+        return 1
+    read = _framework_defs.Defs(files, reading, rules, strip, family_of, OWN)
+    if args.why:
+        rows = read.explain(args.why)
+        if args.json:
+            print(json.dumps(rows, indent=1))
+            return 0 if rows else 1
+        return _framework_defs.print_why(rows, args.why)
+    found = read.report()
+    if args.json:
+        print(json.dumps(found, indent=1))
+    else:
+        _framework_defs.print_report(found, reading.name, args.mod)
+    return 0
+
+
 def cmd_rules(reading, args):
     groups = defaultdict(lambda: [0, 0, []])
     for rel in sorted(reading.lines):
@@ -476,7 +503,11 @@ def main(argv=None):
     sorting = sub.add_parser("sort", help="a library's files by the one mod they are for")
     sorting.add_argument("--mod", help="only the groups whose mod contains this word")
     sorting.add_argument("--json", action="store_true")
-    for each in (listing, one, rules, sorting):
+    defs = sub.add_parser("defs", help="a part's files and its own Defs by the one mod they are for")
+    defs.add_argument("--mod", help="only the mods whose name contains this word")
+    defs.add_argument("--why", metavar="NAME", help="one Def or code file by name: whose it is, and everything that names it")
+    defs.add_argument("--json", action="store_true")
+    for each in (listing, one, rules, sorting, defs):
         each.add_argument("--part", help="read this part of the Framework in the core's place (the table's 'parts': \"vehicle part\")")
     checking = sub.add_parser("check", help="the gate's check")
     checking.add_argument("--write", action="store_true", help="take files that have left the core out of the baseline")
@@ -500,6 +531,8 @@ def main(argv=None):
         return cmd_rules(reading, args)
     if args.command == "sort":
         return cmd_sort(reading, args)
+    if args.command == "defs":
+        return cmd_defs(files, reading, args)
     return cmd_check(files, table, reading, args)
 
 

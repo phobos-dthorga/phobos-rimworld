@@ -14,7 +14,7 @@ Part is built; each status says what is left.
 - [Companion Squared, a phone app for the Companion](companion-squared.md) (31 Dec 2026): SQ1-SQ47, in phobos-companion. E-mail notes built; the app waits.
 - [The Companion as a coordination centre](coordination-centre.md) (30 Dec 2026): CC1-CC69, kept in phobos-companion. All built but Codex and Linux.
 - [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP30. Slices 1 to 6 built; five sketches left.
-- [A home for every piece of the Framework's code](framework-homes.md) (28 Dec 2026): which mod each file belongs in. Built but fh-s10 and fh-s9.
+- [A home for every piece of the Framework's code](framework-homes.md) (28 Dec 2026): which mod each file belongs in. Built but fh-s9; two cards wait.
 - [What the Framework costs when unused](framework-cost-when-unused.md) (24 Dec 2026): start, ticks, saves, surprises. Measured; one of four slices built.
 - [Third-party libraries](third-party-libraries-2026-12-06.md) (6 Dec 2026): what we use, its licences, and what is left: P.528, FT8 shapes. Partly built.
 

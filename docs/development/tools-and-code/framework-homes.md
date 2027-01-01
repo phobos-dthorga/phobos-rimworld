@@ -1,8 +1,8 @@
 # A home for every piece of the Framework's code
 
-**Status (30 Dec 2026):** partly built. **Built:** the rule, the table of homes, the tool and the gate's check; the world part,
-the plants part, and every planned move out of the core (fh-s2 to fh-s8). **Not built:** reading the vehicle part's Defs (fh-s10,
-which has its go) and the measured starts (fh-s9, a sketch). No card waits.
+**Status (2 Jan 2027):** partly built. **Built:** the rule, the table of homes, the tool and the gate's check; the world part,
+the plants part, every planned move out of the core (fh-s2 to fh-s8), and the [report on the vehicle part's Defs](#the-vehicle-parts-defs-read-fh-s10)
+(fh-s10), by which nothing moved. **Not built:** the measured starts (fh-s9, a sketch). Two cards wait: fh-defs-moves and fh-part-check.
 
 The owner, 28 Dec 2026: "The Framework mod has become the dumping ground for all new code in general and we need to change that.
 We need to take advantage of the uniqueness of each individual mods' own traits and hone in on that when it comes to the code
@@ -468,6 +468,71 @@ Framework 0.958.0, Submarines 0.36.0, Farming 0.24.0, Signals and Society 0.578.
 - **No check holds the vehicle part yet** [A]: its folders have no homes in the table, so the gate's step is of the core
   alone. Homes for a part's folders wait for `fh-s10`'s report.
 
+## The vehicle part's Defs, read (`fh-s10`)
+
+**A report: nothing moved** (2 Jan 2027, read from Framework 0.1069.0). [A] marks the agent's choices. The owner's card
+`fh-vehicle-defs-sort` asked which of the part's systems, parts, fittings and jobs one mod alone names, and so which code is
+that mod's though the part's own Defs name it.
+
+**The answer: 57 of the part's 865 files, 13,691 of about 162,000 lines (8%).** Of those, 11 files could go as they stand; shared
+code of the part names the rest, or they go along with what it names.
+
+| For | Defs it alone names | Code nothing else names | Code shared code names too | Goes along with that |
+| --- | ---: | ---: | ---: | ---: |
+| D'thorga Vehicles | 82 | 11 files, 967 lines | 28 files, 9,604 lines | 11 files, 654 lines |
+| D'thorga Submarines | 4 | none | 3 files, 1,361 lines | 1 file, 140 lines |
+| D'thorga Farming | 5 | none | 2 files, 788 lines | 1 file, 177 lines |
+| Signals and Society | 6 | none | none | none |
+
+Run `python scripts/framework-homes.py defs --part "vehicle part"` for every name, and add `--why NAME` for why one Def or file
+is where it is.
+
+### What the list holds
+
+- **Systems, 10 of 38**, all D'thorga Vehicles': air brakes, the boiler with its fusible plug and turbo-generator, flight and
+  working hydraulics, tank load, traction motors, water injection and water treatment. **They bring almost no code**: a system is
+  data, and the shared code runs it. The one file is the tool heat input of the hydraulics (14 lines), which joins the ten files
+  the owner kept in the part on 28 Dec 2026.
+- **Fittings, 6 of 69**, all D'thorga Vehicles': the cargo hook, fast rope, rescue hoist, galley and the two fire suppression kits.
+  Each needs a mount that only our own loadouts give a vehicle. The other 63 are offered to any vehicle they suit.
+- **Parts**: five part supplies, three drivetrains, two flight profiles and the steam schematic are D'thorga Vehicles'; the
+  four couplings are D'thorga Farming's; the patrol boat's depth ladder is D'thorga Submarines'.
+- **Jobs: none.** Each is named by the part's own code, and that code serves several mods.
+- **Stats, 47 of 61**, are set by D'thorga Vehicles' vehicles alone. All but a few are read by shared code.
+- **Signals and Society's six are no finds.** Its code puts buttons in three of the part's tiles and uses a job, a quest and a
+  power hook-up of the part. That is a mod using the part, as it should.
+
+### The code, and how firmly it is held
+
+"Held by" counts the shared files of the part that name it: each would have to reach it another way first.
+
+| For | Held by 1 | Held by 2 or 3 | Held by 4 to 14 |
+| --- | --- | --- | --- |
+| D'thorga Vehicles | Gathering runs (1,520 lines), digging runs (1,335), the tipper (856), sonar (263), smoke dischargers, the sunk floor, canvas rooms | The tool arm (761), vehicle fuel tanks (411), the boat registry and harbour board (574), listening, the cold box, run guns, field research, fitted equipment | Generator sets (667), the mooring post (618), side guns (498), the hold (292), airdrops (256), deck tents, bomb filling, the cabin comp, aircraft sales |
+| D'thorga Farming | Pouring bulk goods (604) and the bulk hold (184), both held by the field run, which Signals and Society uses too | | |
+| D'thorga Submarines | | Hull plans (126) | The watch aboard (528), hits on a hull (707) |
+
+### How it was read, and its limits
+
+- **Who names a Def is followed step by step** [A], through other Defs and through code. A Def is one mod's only when everything
+  that reaches it is.
+- **A Def offered to everybody stays** [A]: a loadout chosen by what a vehicle is, a tune, a fitting for a role the part itself gives.
+  Which kinds are offered, and what ties one to a mod, is data: `defs` under the part in `config/framework-homes.json`.
+- **A mod that needs another is no second user**, as in the rest of the tool. So what D'thorga Vehicles and Submarines both name
+  counts as Vehicles'.
+- **Other authors' mods are not seen.** Any of these Defs may be used by a mod we do not know of.
+- **A Def whose name code puts together from pieces is not seen.**
+- **The world and plants parts have no `defs` yet**: the tool says so. Each needs its own list of offered kinds first.
+- **What a next game would need**: a reader of its own data files in place of the XML one. Following who names what is game-free.
+
+### What the agent makes of it
+
+- **The vehicle part is one thing, not a dumping ground** [A]. 92% of it serves several mods or any vehicle at all.
+- **The gain from moving the 8% is small, and the work is not.** The part loads only with Vehicle Framework, so a small-mod player
+  never has it. Moving D'thorga Vehicles' share needs its first code file, and 74 shared files that name it changed first.
+- **Two cards ask the owner**: `fh-defs-moves` (move any of it; the lean is to leave it) and `fh-part-check` (whether the gate
+  refuses new code in the vehicle part that one mod alone uses; the lean is yes).
+
 ## The owner's choices
 
 **All six were answered on 28 Dec 2026**, each as the agent leaned. They are recorded here, in the list and in the homes
@@ -558,8 +623,9 @@ The questions as they were asked:
 ## How to repeat this
 
 1. `python scripts/framework-homes.py list` for the folders, `rules` for the rules, `folder NAME` for one folder's files.
-2. `python scripts/startup-impact.py` and `python scripts/perf.py trend` for time; ask before a new recording.
-3. `python scripts/query-save.py components` on a save, before and after a move.
+2. `python scripts/framework-homes.py defs --part "vehicle part"` for a part with its own Defs read; `--why NAME` for one thing.
+3. `python scripts/startup-impact.py` and `python scripts/perf.py trend` for time; ask before a new recording.
+4. `python scripts/query-save.py components` on a save, before and after a move.
 
 ## Status until 30 Dec 2026
 
