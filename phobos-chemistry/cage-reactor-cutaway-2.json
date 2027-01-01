@@ -1,0 +1,51 @@
+{
+  "file": "cage-reactor-cutaway-2.png",
+  "sha256": "266f67a950a9eb198152564d470a983094bc74c2ec35906bcb3b557571f1127d",
+  "date": "2027-01-01T16:13:38",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's CAGE REACTOR, where water drips on grey lumps to make a touchy gas, and the gas is led into a stirred pot behind a thick blast wall, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: LEFT, a round upright GAS GENERATOR of dusty violet-grey steel, cut open, with one empty hollow that has a level steel grate across it at a third of its height, drawn in front of the hollow; on its lid a small closed WATER BOX with one short thin drip pipe that ends just inside the hollow at the top. MIDDLE: a thick tall upright BLAST WALL of pale grey concrete, solid, higher than both vessels, with one bolted steel pipe with a brass valve passing straight through it. RIGHT, the largest: an upright round REACTOR with very thick dusty violet-grey steel walls and a second outer wall a little way outside the first, a domed lid held by very big bolts, and a dished foot, cut open, with one large empty hollow; a finned electric motor on its lid turns one straight thin shaft with a single flat paddle near the bottom, drawn in front of the hollow. FAR RIGHT, low: a small steel BIN under a closed spout from the reactor's foot, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the gas generator, the inside of the reactor behind its shaft and paddle, and the inside of the bin. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dusty violet-grey painted steel, bright steel bolts, pale grey concrete, brass, worn grey steel with bolted flanges. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2222,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 686
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3594
+  },
+  "cost_usd": 0.0569,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 35.8,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+      "sha256": "39edd4d53c0bc05664e3c7c5719bbc6657cb5d163f3ac224d82da7c6490b8f89",
+      "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

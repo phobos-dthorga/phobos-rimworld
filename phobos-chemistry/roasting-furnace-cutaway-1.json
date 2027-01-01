@@ -1,0 +1,51 @@
+{
+  "file": "roasting-furnace-cutaway-1.png",
+  "sha256": "6de26df2806ed0492ddbe2e54cfaecb98bb3956e1862289055dfa2b8ce39ce7a",
+  "date": "2027-01-01T16:07:12",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's ROASTING FURNACE, where a white powder is heated in an electric oven until its water has gone and it runs together as clear glass, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: LEFT, high up on a dark brown steel frame: a square HOPPER with sides that slope in to a sliding gate, cut open, with one empty hollow; a short covered chute slopes down from its gate into the furnace. CENTRE, much the largest: a wide low FURNACE of thick buff firebrick in a riveted dark brown steel shell, cut open, with one large empty rectangular hollow whose floor is a shallow grey crucible pan; SIX thick straight grey heating rods hang down in a row from pale ceramic plugs in the roof to a third of the way into the hollow, drawn in front of it, and a dull copper busbar joins the plugs above the roof. At the furnace's top right a short upright steel flue. RIGHT, lower: a closed spout leads from the furnace's foot to an open-topped steel TRAY on short legs, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the hopper, the whole inside of the furnace behind its rods, and the inside of the tray. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: buff firebrick, dark brown painted steel, pale cream ceramic, dull copper, worn grey steel with bolted flanges, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2188,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 652
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3560
+  },
+  "cost_usd": 0.0567,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 39.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+      "sha256": "39edd4d53c0bc05664e3c7c5719bbc6657cb5d163f3ac224d82da7c6490b8f89",
+      "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
