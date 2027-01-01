@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T21:52:12Z",
+ "checked": "2027-01-01T22:14:21Z",
  "clonesRead": 49,
  "days": 30,
  "findings": [
@@ -22,16 +22,6 @@
    "ours": "src/PhobosMedical/Triage/Patches/NearestHelpsPatches.cs:84",
    "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
    "subject": "Skip Smart Medicine searches that cannot change a travelling doctor's assignment"
-  },
-  {
-   "commit": "cf74d0d",
-   "date": "2026-12-01",
-   "link": "https://github.com/dsweber2/EnhancedIdeology/commit/cf74d0d",
-   "member": "MemoryThoughtHandler.TryGainMemory",
-   "mod": "Enhanced Ideology",
-   "ours": "src/PhobosRadio/Services/SeaGriefPatches.cs:34",
-   "repository": "https://github.com/dsweber2/EnhancedIdeology",
-   "subject": "apostasy and diversity both separate mood+opinion"
   },
   {
    "commit": "4c83d9f3",
@@ -62,86 +52,6 @@
    "ours": "src/PhobosPatches.VehicleFramework/TurretQueueSave.cs:35",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "(#390): Fix queued turret burst throwing on save."
-  },
-  {
-   "commit": "d14fed0e",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/d14fed0e",
-   "member": "VehicleCaravan_PathFollower.caravan",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Camp/WayFindingConvoys.cs:70",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world path grid and reachability."
-  },
-  {
-   "commit": "d14fed0e",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/d14fed0e",
-   "member": "VehicleCaravan_PathFollower.StartPath",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Harbour/WaterChallenge.cs:74",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world path grid and reachability."
-  },
-  {
-   "commit": "ce880d2d",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
-   "member": "VehicleCaravan_PathFollower.caravan",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Camp/WayFindingConvoys.cs:70",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "ce880d2d",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
-   "member": "VehicleCaravan_PathFollower.StartPath",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Harbour/WaterChallenge.cs:74",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "ce880d2d",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
-   "member": "VehicleCaravan_PathFollower.SetupMoveIntoNextTile",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Camp/WayFindingConvoys.cs:59",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "ce880d2d",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
-   "member": "VehicleCaravan_PathFollower.CostToMove",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Camp/WayFindingConvoys.cs:24",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "ce880d2d",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
-   "member": "VehicleCaravanTicksPerMoveUtility.GetTicksPerMove",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Service/Patches.cs:410",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "ce880d2d",
-   "date": "2026-12-01",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/ce880d2d",
-   "member": "VehicleCaravanPathingHelper.EstimatedTicksToArrive",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Camp/NightDriving.cs:305",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-416: Refactor world pathfinder to waylith jobs."
   }
  ],
  "format": 1,
