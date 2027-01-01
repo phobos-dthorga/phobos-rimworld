@@ -1,0 +1,51 @@
+{
+  "file": "heavy-water-plant-cutaway-2.png",
+  "sha256": "de908f4666132329115ff7138a298485bc31c4146dbbe9fb440cc19bf92225d4",
+  "date": "2027-01-01T16:22:36",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's HEAVY WATER PLANT, where water runs down two towers against a rising poison gas and the heaviest drops are kept, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right, two tall towers of equal height and a tank: LEFT, a tall narrow upright TOWER painted pale ice blue, cut open, with one tall narrow empty hollow crossed by SIX thin level steel trays at even distances, drawn in front of the hollow. MIDDLE, a second tower of the same height and width but painted dull brick red and wrapped outside in quilted silver lagging, cut open, with one tall narrow empty hollow crossed by SIX thin level steel trays in the same way. BETWEEN the two towers, low: a closed round blower; a closed pipe runs from the top of the red tower to the foot of the blue one and another from the foot of the blue tower to the top of the red one. RIGHT: a closed level heat exchanger, a long steel cylinder with bolted flanges, on a steel frame; UNDER it an upright round steel TANK, cut open with its own empty hollow, joined to the red tower's foot by one closed pipe.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the blue tower behind its trays, the inside of the red tower behind its trays, and the inside of the tank. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: pale ice blue painted steel, dull brick red painted steel, silver lagging, bright and worn grey steel with bolted flanges, pale concrete, narrow bands of faded yellow. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2206,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 670
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3578
+  },
+  "cost_usd": 0.0568,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 40.6,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+      "sha256": "39edd4d53c0bc05664e3c7c5719bbc6657cb5d163f3ac224d82da7c6490b8f89",
+      "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

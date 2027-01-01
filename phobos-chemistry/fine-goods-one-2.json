@@ -1,0 +1,51 @@
+{
+  "file": "fine-goods-one-2.png",
+  "sha256": "06f5bc14b10d169bd1a76e5ae025af5499ef4743159d74b39b2fdb5ca6ca2439",
+  "date": "2027-01-01T16:24:00",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved drums from the same game: match their view, outline weight and shading only; draw completely different objects.\n\nA SHEET OF 9 SEPARATE OBJECTS in 3 equal columns and 3 equal rows. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. In each row the same goods: left the fewest, middle more, right the most.\nTOP ROW, GREY LUMPS IN TINS: short wide round tins of plain dark red painted steel with a wide open mouth, each heaped with sharp dark blue-grey stony lumps. Left: one tin. Middle: two tins side by side. Right: four tins standing close together.\nMIDDLE ROW, CLEAR GLASS: broken chunks of thick clear glass with a faint cool green tint, smooth curved faces and sharp edges, no container. Left: two chunks. Middle: a small heap of about five. Right: a large heap of about eleven.\nBOTTOM ROW, FLASKS OF WATER: squat round-shouldered flasks of thick clear glass held in a plain grey steel wire cage, filled to the neck with clear pale blue water, with a wide bright blue screw cap. Left: one flask. Middle: two flasks. Right: four flasks standing close together.\n\nThe three goods must be told apart at once when drawn only 64 pixels wide: dark lumps in red tins, bare pale green glass, blue-capped flasks.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects.",
+  "seed": 2,
+  "size": [
+    1536,
+    1536
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 578,
+    "input_tokens_details": {
+      "image_tokens": 64,
+      "text_tokens": 514
+    },
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "image_tokens": 2511,
+      "text_tokens": 0
+    },
+    "total_tokens": 3089
+  },
+  "cost_usd": 0.0784,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1536",
+  "reported_background": "transparent",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1536
+  ],
+  "seconds": 42.4,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_c.png",
+      "sha256": "4d02d7fcdb439cf8d25c23714a7292aed38f1c136d4e50ee2a56177c810b1502",
+      "role": "our approved drums of boric acid from the same game: match their view, outline weight and shading only; do not copy the drums"
+    }
+  ]
+}

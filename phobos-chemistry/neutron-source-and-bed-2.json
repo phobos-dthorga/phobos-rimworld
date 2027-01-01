@@ -1,0 +1,51 @@
+{
+  "file": "neutron-source-and-bed-2.png",
+  "sha256": "952cdc6468815e89f62edfe0b02af25ae40b38f846662c734cf1c1a4790b1844",
+  "date": "2027-01-01T16:26:01",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate TWO ORIGINAL game sprites: TWO SEPARATE small machines on one sheet, side by side. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nLandscape canvas in two equal halves, one object centred in each, each filling about 80 percent of its half, with wide clear white between them. Nothing joins them.\nLEFT, a SHIELDING CASK: seen from straight above as a thick-walled PERFECT CIRCLE: a wide outer ring of dull dark grey lead-painted steel with four heavy lifting lugs, inside it a wide ring of pale yellow wax-like plastic, and in the exact middle a small round bolted bright steel plug painted with one plain ring of faded magenta pink.\nRIGHT, an AMINATION BED: the top of a narrow upright packed column seen from straight above: a square grey steel frame with a round polished steel lid in it, a ring of bolts, a small round capped pipe in its middle, and one short bolted elbow pipe of muted deep teal that leaves its left side.\n\nMaterials: dull dark grey steel, pale yellow plastic, polished bright steel, muted deep teal painted steel, a thin faded pink ring.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\n No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1536,
+    768
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1483,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 459
+    },
+    "output_tokens": 916,
+    "output_tokens_details": {
+      "image_tokens": 916,
+      "text_tokens": 0
+    },
+    "total_tokens": 2399
+  },
+  "cost_usd": 0.038,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x768",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    768
+  ],
+  "seconds": 26.7,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+      "sha256": "5be4dcd6a338e08c185f07fe804dae3eaa459f55b01f4af85561822ff5d9b775",
+      "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

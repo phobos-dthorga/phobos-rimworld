@@ -1,0 +1,51 @@
+{
+  "file": "kettle-cutaway-2.png",
+  "sha256": "37a9332f13c006ff8a9c523afeb539b2f84468220feb0f516bd982546f32c5b6",
+  "date": "2027-01-01T16:16:37",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's great JACKETED KETTLE, the heart of a fine chemical works, a polished steel pot where a medicine is made under a beam from a machine beside it, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: FAR LEFT, at half the kettle's height: a thick square BLOCK of pale yellow wax-like plastic built against the kettle's wall, with one straight narrow level channel through its middle, drawn closed and dark grey. CENTRE, much the largest: a very wide upright KETTLE of polished bright stainless steel with a second outer wall of muted deep teal steel a little way outside the first, a domed bolted lid and a deep round foot, cut open, with one very large empty hollow; a finned electric motor on the lid turns one straight thin shaft with an anchor-shaped stirrer near the bottom, drawn in front of the hollow. ABOVE, at the left of the motor: a small steel charging hopper, cut open with its own small empty hollow, with a short chute into the lid. RIGHT OF THE KETTLE, high up on a steel frame: an upright round FLASK with thick frosted white insulated walls, cut open, with one tall narrow empty hollow, joined to the lid by a thin closed pipe. RIGHT, below the flask: a square steel RECEIVER under a closed spout and a small closed round pump from the kettle's foot, cut open with its own empty hollow. Leave a clear plain white space at the far right edge, one sixth of the picture's width, with only the concrete slab under it.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the whole inside of the kettle behind its shaft and stirrer, the inside of the small charging hopper, the inside of the frosted flask, and the inside of the receiver. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: polished bright stainless steel, muted deep teal painted steel, frosted white enamel, pale yellow plastic, brass, worn grey steel with bolted flanges, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2301,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 765
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3673
+  },
+  "cost_usd": 0.0573,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 42.1,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+      "sha256": "39edd4d53c0bc05664e3c7c5719bbc6657cb5d163f3ac224d82da7c6490b8f89",
+      "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}

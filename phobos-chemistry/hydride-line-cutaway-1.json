@@ -1,0 +1,51 @@
+{
+  "file": "hydride-line-cutaway-1.png",
+  "sha256": "7c0b01e70089a17e412a7b8edeecc04046d6b30837cfbaaff00a41b491990145",
+  "date": "2027-01-01T16:10:19",
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's HYDRIDE LINE, the most dangerous machine of a chemical works, where glass and charcoal are burnt in poison gas and an electric discharge turns the fumes into a fuel that catches fire in air, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right, three vessels joined by closed pipes: LEFT, a tall round FURNACE with thick buff brick walls in a dull red-brown steel shell, cut open, with one tall empty hollow standing on a flat grate near its foot; above its lid two small steel HOPPERS side by side, each cut open with its own small empty hollow and a chute down into the lid; a gas pipe with a bolted flange comes in at the left edge of the picture below the grate. MIDDLE, high up: a wide level DISCHARGE CHAMBER, a long straight box with thick pale grey-green glass walls, cut open, with one long empty hollow; a thick rounded copper electrode on a white ribbed porcelain insulator sticks into it from its left end and another from its right end, drawn in front of the hollow, with a wide gap between them. RIGHT, lower: an upright steel COOKER with a domed lid and a dished foot, cut open, with one empty hollow, with a coil of bright steel pipe wound round the OUTSIDE of its wall. UNDER the discharge chamber: a steel rack with THREE identical closed short fat grey gas canisters with brass valves.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of each of the two hoppers, the inside of the furnace, the inside of the discharge chamber behind its electrodes, and the inside of the cooker. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: dull red-brown painted steel, buff firebrick, pale grey-green glass, white porcelain, dull copper, brass, bright and worn grey steel, pale concrete, one small band of faded yellow and black stripes. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo ore, powder, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/fine-works-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 2278,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 742
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3650
+  },
+  "cost_usd": 0.0572,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1536x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "seconds": 42.0,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+      "sha256": "39edd4d53c0bc05664e3c7c5719bbc6657cb5d163f3ac224d82da7c6490b8f89",
+      "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+    }
+  ]
+}
