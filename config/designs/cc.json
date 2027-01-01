@@ -410,8 +410,8 @@
       "id": "cc-s25",
       "name": "What next, in plain code: what needs the person, what is ready to start and in which groups, what is held back and why; and how far the Companion goes, as levels each drawn with its danger and its uncertainty",
       "state": "firm",
-      "go": "waits",
-      "rows": ["CC70-CC72", "CC100-CC102", "CC104", "CC106", "CC111"],
+      "go": {"date": "2027-01-01", "words": "It looks good, you may go ahead with what's next"},
+      "rows": ["CC70-CC72", "CC100-CC102", "CC104", "CC106", "CC111-CC118"],
       "pieces": [
         {
           "id": "cc-s25.1",
@@ -425,8 +425,11 @@
           "id": "cc-s25.2",
           "name": "What next, the page as drawn on 1 Jan 2027, with its report in the tool kit, and the levels with their dragon",
           "after": ["cc-s25.1"],
-          "go": "waits",
-          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"}, {"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-companion", "path": "src/lib/settings/"}, {"repository": "phobos-companion", "path": "docs/what-next.md"}]
+          "go": {"date": "2027-01-01", "words": "It looks good, you may go ahead with what's next"},
+          "rows": ["CC112-CC118"],
+          "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"}, {"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-companion", "path": "src/lib/settings/"}, {"repository": "phobos-companion", "path": "docs/what-next.md"}],
+          "tests": [{"repository": "phobos-companion", "row": "118"}, {"repository": "phobos-companion", "row": "119"}, {"repository": "phobos-companion", "row": "120"}, {"repository": "phobos-companion", "row": "121"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.391.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.250.0"}]
         }
       ]
     },
