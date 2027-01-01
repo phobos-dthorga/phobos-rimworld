@@ -1,8 +1,8 @@
 # D'thorga Companion's own speed: pages kept in memory, and where else it can be faster (22 Dec 2026)
 
-**Status (31 Dec 2026):** partly built. **Built:** every page's opening timed, pages kept in memory, more answers kept, one look
+**Status (1 Jan 2027):** partly built. **Built:** every page's opening timed, pages kept in memory, more answers kept, one look
 for changes, the tools ready before they are asked, a quicker start, and opening where you left off with half-written words kept
-(sp-s1 to sp-s6 and sp-s9; D'thorga Companion 0.248.0). **Not built:** four sketches (sp-s7, sp-s8, sp-s10, sp-s11).
+(sp-s1 to sp-s6 and sp-s8 to sp-s10; D'thorga Companion 0.253.0). **Not built:** two sketches (sp-s7, sp-s11).
 
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
@@ -98,9 +98,9 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP7 | **The kit, ready before it is asked** [A]. **Changed 23 Dec 2026**: it was a pool of workers that stay up, on one of the kit's three forms (F4). Timed, that saves about 0.1 to 0.2 s of a small reading and brings a danger of wrong answers, so the owner chose runs begun beforehand and used once [O]. [In full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026), as SP20 to SP26 | `sp-s5` |
 | SP8 | **The start** [A]. **Changed 23 Dec 2026**: it was pages' scripts loaded when first opened, and the manifest's key checked less often (F6). Timed, both are small, and the start waits 1.0 to 3.4 s for the manifest itself. [In full](#sp8-the-start-planned-23-dec-2026), as SP27 to SP30 | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
-| SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, a sketch |
+| SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, **built** (0.253.0): the size of what every start reads is refused over its budget at once, since it is the same on every machine; how soon a page is ready only warns |
 | SP11 | **Reopen where you were** [A]: the place and each page's draft kept on disk, so a close or a power cut loses nothing. The next generation of the owner's own wish. **Yes, after kept pages, with a setting** [O]. **Closing to the clock area** ([Companion Squared](companion-squared.md), sq-s3) lets the pages go though the program stays, so it is a close to this as well [In full](#sp11-open-where-you-left-off-as-built-companion-02480), as SP31 to SP34 | `sp-s9` |
-| SP12 | **Quiet while playing** [A]: while a game runs, reading ahead and quiet checks slow down: **one reading at a time and longer pauses, as a setting that starts on** [O] | `sp-s10`, a sketch |
+| SP12 | **Quiet while playing** [A]: while a game runs, reading ahead and quiet checks slow down: **one reading at a time and longer pauses, as a setting that starts on** [O] | `sp-s10`, **built** (0.253.0): one reading ahead at a time with 15 seconds' rest, and looks by the clock a third as often; the setting starts on |
 | SP13 | **Let go early when memory runs short** [A]: pages hold very different amounts (a 3D globe against a list), so the count is a ceiling, not a promise. The status bar's own reading of Companion's memory (`src-tauri/core/src/activity.rs` [C]) lets kept pages go before the PC is short | `sp-s2.2` |
 
 **Estimated gains [A], none measured:** SP4, going back is instant. SP7, about 0.1 to 0.2 s off a small kit run (timed 23 Dec 2026; this

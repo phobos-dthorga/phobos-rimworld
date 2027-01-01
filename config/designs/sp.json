@@ -280,9 +280,19 @@
     {
       "id": "sp-s8",
       "name": "A speed and size budget in Companion's gate: the start file's size, and page-ready time on fixtures",
-      "state": "sketch",
+      "state": "firm",
+      "go": {"date": "2027-01-01", "words": "By card, of what this batch of the Companion holds: Small finishers"},
       "after": ["sp-s1"],
-      "rows": ["SP10"]
+      "rows": ["SP10"],
+      "touches": [
+        {"repository": "phobos-companion", "path": "config/speed-budget.json"},
+        {"repository": "phobos-companion", "path": "scripts/speed-budget.mjs"},
+        {"repository": "phobos-companion", "path": "config/gate.json"},
+        {"repository": "phobos-companion", "path": "tests/accessibility/page-ready.spec.ts"}
+      ],
+      "built": [
+        {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.253.0"}
+      ]
     },
     {
       "id": "sp-s9",
@@ -312,9 +322,24 @@
     {
       "id": "sp-s10",
       "name": "Quiet while playing: reading ahead and quiet checks slow down while a game runs",
-      "state": "sketch",
+      "state": "firm",
+      "go": {"date": "2027-01-01", "words": "By card, of what this batch of the Companion holds: Small finishers"},
       "after": ["sp-s2"],
-      "rows": ["SP12"]
+      "rows": ["SP12"],
+      "touches": [
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/playing.rs"},
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
+        {"repository": "phobos-companion", "path": "src/lib/shell/quiet.svelte.ts"},
+        {"repository": "phobos-companion", "path": "src/lib/settings/"},
+        {"repository": "phobos-companion", "path": "locales/"}
+      ],
+      "tests": [
+        {"repository": "phobos-companion", "row": "135"},
+        {"repository": "phobos-companion", "row": "136"}
+      ],
+      "built": [
+        {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.253.0"}
+      ]
     },
     {
       "id": "sp-s11",
