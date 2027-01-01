@@ -54,9 +54,9 @@ author's art was used.
 | TractorT400BFront_Tank_north | `e5064b86305145acdfe950fb3e5f10e2790763437611492cb62c01a1c8899fd0` |
 | TractorT400BFront_Tank_east | `89530e6dd9a7c567a168ba6d6b4f23ba4b8ad320a011b17b8d4c2367bc03b67b` |
 | TractorT400BFront_Tank_south | `1c62cf86c71ca0528727a945cede241d83551ce17433e2b751009905ab2563d2` |
-| TractorT400BRear_north | `064fbf8f6e95d78d694a01cbddaf34664169495b038ff62d6d60817f494e697e` |
-| TractorT400BRear_east | `389042d17d83fade51ef3e25790e1564f4504619defb213650e910ff59fa2d60` |
-| TractorT400BRear_south | `fa8958aeac94d65fba1f3984830b809d9d708b8d66a2c10cd5202e4a0b14a7ef` |
+| TractorT400BRear_north | `44dbdae91ff8a346f5029e92397cde0be84acf7e410d74152e7d50906b8beef9` |
+| TractorT400BRear_east | `b32a44c7510b6e922c7304a82e194e8f610ce0478ba7030b03652fd3b2493657` |
+| TractorT400BRear_south | `e495cb10f6f5c6a8f626aa000896d7655d2f74b1bdd7826c7d8f38f43a75613b` |
 
 ## Damage pictures (17 Dec 2026)
 
@@ -68,3 +68,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | TractorT400BFront_DamageChassis | `0614511a68838174e9ebe00761abeabc9fb13e35e0c31eabfc70fc53d2974d44` | `a0a2c87ebc23dc6b11cc3a51bf01f12084dff77a7afcae241af6f15ea36652eb` | `d1542b682639b35ba5ef600714d973eebe8b436a41a14f0de7309293e5046d1f` |
 | TractorT400BFront_DamageGlass | `fd4abfb661df572f777bc3f1b499bebbf8e209a226935f46fa330437b50c6ad2` | `5ce8f510e559344b87c889c87cb6735986a9a1a1acadc04f0681de989bd82319` | `1d41915e243f8a7af305bc4a4dc9343a77038d8f1ca93a224fc0c3d266412fed` |
 | TractorT400BRear_DamageChassis | `8d8ac917b5f7dd91f362513092edf83458ceb202fdeb151c97754b136c0a3aec` | `3e5b8ba5067554304ff19656740702c2f0d0b289b081717e11d220b9aa1dfb70` | `513cb959e2b8d4c0f095621c39630c64295eef47a1341ba5a3dde378ae2cd7f0` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `TractorT400BRear`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

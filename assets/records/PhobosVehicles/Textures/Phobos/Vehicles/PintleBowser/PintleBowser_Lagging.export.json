@@ -1,0 +1,61 @@
+{
+  "master": "assets/phobos-vehicles/generated/pintle-bowser-lagged-tank/pintle-bowser-lagged-tank-2.png",
+  "master_sha256": "deb58dd764168a0ca459bd0be462409234efddfd6e0f71b2bb6b9a209977517b",
+  "files": {
+    "PintleBowser_Lagging_north.png": "60d191590879ac55d03a65264b2baea8e85d799842e0cb59b3d3c9f97945ee93",
+    "PintleBowser_Lagging_east.png": "a4845812f6dd63df5858e2003bea4c414c94a22f24597943db63786b400ffb10",
+    "PintleBowser_Lagging_south.png": "81a0f7fb2fd625258c75f6ec6ab91dc9b97a01157492198ce08b68df3a89b4b2"
+  },
+  "date": "2026-11-16",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "overlay",
+  "like": "PintleBowser.transform.json",
+  "fit": [
+    292,
+    306,
+    604,
+    1550
+  ],
+  "holes": [],
+  "ai_mask": "deb58dd764168a0ca459bd0be462409234efddfd6e0f71b2bb6b9a209977517b",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/PintleBowser/PintleBowser_Lagging_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.5957471565290746,
+      "offset": [
+        53,
+        53
+      ],
+      "canvas": [
+        640,
+        1152
+      ]
+    },
+    "fit": {
+      "box": [
+        261,
+        88,
+        634,
+        1711
+      ],
+      "into": [
+        292,
+        306,
+        604,
+        1550
+      ]
+    },
+    "over": {
+      "picture": "e6c17903dcfc8165edd91e7afb0490786d65de43"
+    },
+    "was": {
+      "PintleBowser_Lagging_east.png": "92b944c9115e9d07826f8eaa4dea30e798a1beff47484965a04bf91eea87cf93",
+      "PintleBowser_Lagging_north.png": "94f1b031627e1ccfa48487e5800a269be15271c3b72c104897a5f60d6e428116",
+      "PintleBowser_Lagging_south.png": "d013c04e59c97eceb6407e2414e3c8fe8cbac482505362581f129e249834a2d7"
+    },
+    "date": "2027-01-01",
+    "painted": true
+  }
+}

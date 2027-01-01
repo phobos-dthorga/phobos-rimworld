@@ -59,9 +59,9 @@ author's art was used.
 | TractorT60_Duals_north | `c67916bba43b101bda7ebad6c1cf5f35d72ffc96aa6cb50299b3078c4f0dc489` |
 | TractorT60_Duals_east | `812c64b8d898ee1737844e2c8a9d882068675832da981cde7d836d3cf1a1fdf2` |
 | TractorT60_Duals_south | `9539db628c56ccda42dbed715d567082e266a42db60ed0e794e06fa357f1388b` |
-| TractorT60_north | `ed43cecdcd319f12f8ba9a4abc6adadee198208ccf16c02b08883519ebf626d7` |
-| TractorT60_east | `eb95db177b2f52ae0b509501656248a1742de07a3a6283d9456cb87cbbb1ee76` |
-| TractorT60_south | `8dd0b8f4340d5c6cfe0fc4addf8b3b482eee2786bf852d809ddef80260103fcd` |
+| TractorT60_north | `f5c6e2b9ce941540d99b382220f4119c45f0bf4fee2bf06078c952c98f928a51` |
+| TractorT60_east | `a7f8508ac345783f9ac1fbcc07a4f9a8c36a43d16f75e5c74b78e87f54f89bbb` |
+| TractorT60_south | `c1adaae8a04dd683457bec3b737d81832d2967ba3ab892e9b6f773eebd55af46` |
 | TractorT60_Tank_north | `5ba20e3e64d01f920a1150bce64d8ade0addfa8061116e4a10ca8b4917ba591a` |
 | TractorT60_Tank_east | `bce268408a18a1379e270774076f8193659648ee4698f7497b84ea325420d24d` |
 | TractorT60_Tank_south | `5a6d8c04408b52eaa3b8de48be1541daf7a62ce6f83f75667f12c2cd0ea8117d` |
@@ -77,3 +77,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | --- | --- | --- | --- |
 | TractorT60_DamageCab | `ec20365118e53d4ff23554cc5944d6d025a23d45c2933d20785fa358a01bd922` | `ff200ece57a9006ce531a4d23cf5ed97f4637af05c34137ea2ef39aee8151941` | `03ded1dcb205364e889d8b3f51a6d3567dcee2da17e5fc564d50ce325f964326` |
 | TractorT60_DamageChassis | `69c7ab54aba98fb8d9aab3b0b2b92d89b73f79a858594658a9894156e72f9384` | `a45a85c72dabbc9bc8685670c3e75a2fd22c9324588108092b19ad26dc94157b` | `91a51c15806a8c4b315ca52e6e006bdef301b86682c221c72d7f126d75daf40f` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `TractorT60`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

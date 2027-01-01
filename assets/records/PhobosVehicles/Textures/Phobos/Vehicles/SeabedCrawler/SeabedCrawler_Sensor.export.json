@@ -1,0 +1,64 @@
+{
+  "master": "assets/phobos-vehicles/generated/seabed-crawler-body-north/widened/seabed-crawler-4-wide.png",
+  "master_sha256": "7d11b875e5a6b7ae89b5b5121db27188caccda46f5a8a9b668314efce6cb592b",
+  "files": {
+    "SeabedCrawler_Sensor_north.png": "2ee8dcfd8179bd4a6eb4446a69e7aacd7cb7007e4279b5c532c08d0a333c28d1",
+    "SeabedCrawler_Sensor_east.png": "6d00937bd7f99a7119e1c1858e595f47a6d48a58f8b23b0bdd92a802d077b073",
+    "SeabedCrawler_Sensor_south.png": "608f7c59a1c1d2cdd1573b2e0478f6ffd34093ab12bbfd6e39be149fa291a7b7",
+    "SeabedCrawler_Sensor_northm.png": "84341070115b3b124898da7bfd60807a6e60d15296d52ac87f20c9bb152735d1",
+    "SeabedCrawler_Sensor_eastm.png": "26cf6e32f11be01ba67b93da97caf8bc0439019a2bc147a0b1c4187db7a5b2c6",
+    "SeabedCrawler_Sensor_southm.png": "02514091512d5e987ffb192828af0e448451335c1b6ae1e110faad4b31f7d98a",
+    "SeabedCrawler_Sensor_icon.png": "94b1a54bcf0702950cefc6dc20efb8b3c3333303ba9ab43df9ae9af7e7b214fc"
+  },
+  "date": "2026-11-11",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "body",
+  "cells_long": 9,
+  "draw_size": [
+    5,
+    10
+  ],
+  "width_cells": 3.98,
+  "colours": {
+    "color": [
+      95,
+      101,
+      107
+    ],
+    "colorTwo": [
+      206,
+      112,
+      35
+    ]
+  },
+  "min_saturation": 0.05,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SeabedCrawler/SeabedCrawler_Sensor_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.5953488372093023,
+      "offset": [
+        19,
+        28
+      ],
+      "canvas": [
+        640,
+        1280
+      ]
+    },
+    "over": {
+      "picture": "f205a1f8bf54d583ce890aca4676db27420a2727",
+      "mask": "170ce9012d9133b31e683bedace762b0cc5c49b4"
+    },
+    "was": {
+      "SeabedCrawler_Sensor_east.png": "da41601d347a382561f32f3cd1c6c0507c15d4c0a9b040a84fe4576a1d369279",
+      "SeabedCrawler_Sensor_eastm.png": "078d4fc376247be2f3246eba6face41be086614d4b13fb3a671ad4a74bbeb156",
+      "SeabedCrawler_Sensor_north.png": "e0dc55acea6bf67b3e3590518a7cc520508fa67c852ac5233c88398ef3ed869d",
+      "SeabedCrawler_Sensor_northm.png": "d1648f52d284b9d29f46b0eb884c1ea07935fc708f9a25914c90337f563131da",
+      "SeabedCrawler_Sensor_south.png": "032b3e0c363f745de4c29cf7be09b0ed353f50a0a95dcbb29601c9a9ad9a1df2",
+      "SeabedCrawler_Sensor_southm.png": "8fec93e000f350b2a243bea666b51e67ad0ef2b31fd8a2d5b8cc21f0f89f2494"
+    },
+    "date": "2027-01-01"
+  }
+}

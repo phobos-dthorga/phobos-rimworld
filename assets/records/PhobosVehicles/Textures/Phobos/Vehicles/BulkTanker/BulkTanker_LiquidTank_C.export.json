@@ -1,0 +1,58 @@
+{
+  "master": "assets/phobos-vehicles/generated/bulk-tanker-liquid-tank/bulk-tanker-liquid-tank-3.png",
+  "master_sha256": "9e357e64199fcd73dc6a0a363035ec3fe6c8c9713b584dc6fae14e6436000a03",
+  "files": {
+    "BulkTanker_LiquidTank_C_north.png": "a9676ea36fe243dd74ac0a94bfa6dfe157daec90deb90207bfe22bc60e025554",
+    "BulkTanker_LiquidTank_C_east.png": "41ac665d3e06154cf4dbf0fb6417e4166f7ee7b45661ca44acc93a97c94012f5",
+    "BulkTanker_LiquidTank_C_south.png": "aed25b3aa01de2a97b12b6e7aca06c19e5f1c51dbbb8bd5105f9ac5b23773385"
+  },
+  "date": "2026-11-09",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "overlay",
+  "like": "BulkTanker.transform.json",
+  "fit": [
+    232,
+    556,
+    532,
+    1410
+  ],
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_LiquidTank_C_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.8642808912896691,
+      "offset": [
+        -75,
+        45
+      ],
+      "canvas": [
+        512,
+        1408
+      ]
+    },
+    "fit": {
+      "box": [
+        205,
+        32,
+        561,
+        1498
+      ],
+      "into": [
+        232,
+        556,
+        532,
+        1410
+      ]
+    },
+    "over": {
+      "picture": "60d0687a3d82b010fb89585ae63f646dcda06b04"
+    },
+    "was": {
+      "BulkTanker_LiquidTank_C_east.png": "f14ab15276a23ad770a59fc75d97d7b55f13f34fd8a487a831ffac815e391afa",
+      "BulkTanker_LiquidTank_C_north.png": "02a019f8bbce508d8962f8616c395b93db2ced5ba500bbe395d32d949ed61a8d",
+      "BulkTanker_LiquidTank_C_south.png": "9c6927140e6a79493edaa1af7f9115953d2063bc03c05814bf220f8418f91cd2"
+    },
+    "date": "2027-01-01"
+  }
+}

@@ -11,7 +11,7 @@
     "TractorT130_icon.png": "ac09dc5b7674509d40262f5aeab541b6d96533b92859eb0ef22c79c98b321a84"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body",
   "cells_long": 6,
   "draw_size": [
@@ -45,5 +45,40 @@
   ],
   "holes": [],
   "ai_mask": "47247bd6b1dfc01be1de52dd793b7a99c02f51c7a90b12779a7a1463571a7e2b",
-  "flecks_filled": 2
+  "flecks_filled": 2,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/TractorT130/TractorT130_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        385,
+        1648
+      ],
+      [
+        637,
+        1648
+      ]
+    ],
+    "place": {
+      "scale": 0.489171974522293,
+      "offset": [
+        6,
+        14
+      ],
+      "canvas": [
+        512,
+        896
+      ]
+    },
+    "over": {
+      "picture": "516d87294b452b77d20648544fa5d59d438da0b3"
+    },
+    "was": {
+      "TractorT130_east.png": "f4e82614aa75598e4c6a4a606d645c7aa510fcaa90b2e0138a6587aa394a88d8",
+      "TractorT130_north.png": "1335b9eeb4616c4643c46141cfc067a9ade7537192716ad32dc027d6f7b4a209",
+      "TractorT130_south.png": "d75258b3240cd255203df1b46eb1430dd920054ed09ac8fb84eb6ef32013c71d"
+    },
+    "date": "2027-01-01"
+  }
 }

@@ -158,7 +158,10 @@ wait for night runs from the plugin), a try whose original is not on this PC, an
    Re-exporting existing textures goes through `clean_backgrounds.py stage`, its review page and `apply`.
    **157 older pictures were cut again by their outline on 1 Jan 2027** (the owner's yes), from the same paintings and in the frame each had, so nothing
    drawn on them moved. How each was cut is under `recut` in its `.export.json`; `stage` makes it again from that, and `python scripts/art/recut.py
-   check` says whether every one still comes out as shipped. Nobody has measured the vehicle bodies and overlays for the same faults yet.
+   check` says whether every one still comes out as shipped. **54 more followed the same day: the vehicles, farm machines, hulls and masts** (137 files with their
+   facings and paint masks). A vehicle's picture was painted or recoloured after it was cut, so its recut (`"kind": "vehicle"`) lays only a new edge on the picture it replaced, which
+   the record names by its git blob; the colours and the paint stay. `clean_backgrounds.py stage` and `repaint_vehicles.py stage` give a fresh export that edge again. The radome, the
+   Osprey's engine caps and the cell hall come out of their own scripts as shipped; the kiln's four pictures do not, and their records say why.
 8. **Paint (vehicles).** Run `scripts/art/paint_segments.py` on the new master, then
    `python scripts/art/repaint_vehicles.py stage --paint repaired`, `review` and `apply --paint repaired`; then
    `python scripts/art/paint_check.py` counts the visible flecks before the owner sees it ([vehicle paint masks](cut-outs-and-paint-masks.md#vehicle-paint-masks-by-region-repaired-by-parts-16-nov-2026)).

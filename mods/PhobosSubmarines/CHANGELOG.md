@@ -4,6 +4,14 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.50.2] - 2027-01-01 - Draft
+
+This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Both submarine hulls have clean edges.** The pale line round them is gone.
+
 ## [0.50.1] - 2027-01-01 - Draft
 
 Older pictures cut out again from the same paintings: one of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.

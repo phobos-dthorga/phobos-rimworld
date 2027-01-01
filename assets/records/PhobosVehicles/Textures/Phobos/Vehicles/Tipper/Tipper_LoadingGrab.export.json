@@ -1,0 +1,74 @@
+{
+  "master": "assets/phobos-vehicles/generated/derived-2026-11-12/tipper-loading-grab-3-on-1024x2048.png",
+  "master_sha256": "16872100f5f5638ae73a45ff93dbc3d904d0ccfad6ae90cc590ca861c3d6559b",
+  "files": {
+    "Tipper_LoadingGrab_north.png": "77c4258455ab9f77ef464e9a1ccf2de77de8ca1a21f63ce3b99d617443b4087e",
+    "Tipper_LoadingGrab_east.png": "ce511c6d9c7d02f87414727348798c9124de0f2ef81525c2e60be009502c04f0",
+    "Tipper_LoadingGrab_south.png": "bf9e17c7b7555f74035de55e446475d4412bf5e1d5e87ec6ee6e8c6dbe80918c"
+  },
+  "date": "2026-11-13",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "overlay",
+  "like": "Tipper.transform.json",
+  "fit": [
+    273,
+    586,
+    747,
+    711
+  ],
+  "holes": [],
+  "ai_mask": "16872100f5f5638ae73a45ff93dbc3d904d0ccfad6ae90cc590ca861c3d6559b",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_LoadingGrab_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        907,
+        990
+      ],
+      [
+        880,
+        1042
+      ],
+      [
+        879,
+        979
+      ]
+    ],
+    "place": {
+      "scale": 0.5272914521112255,
+      "offset": [
+        -13,
+        43
+      ],
+      "canvas": [
+        512,
+        1152
+      ]
+    },
+    "fit": {
+      "box": [
+        30,
+        894,
+        994,
+        1136
+      ],
+      "into": [
+        273,
+        586,
+        747,
+        711
+      ]
+    },
+    "over": {
+      "picture": "498e4c37b3b7a52b0445d034571e757e495b179e"
+    },
+    "was": {
+      "Tipper_LoadingGrab_east.png": "68d73e79bec256e2bdd60b045b86c89dce58145b06785e60a3101be3f8238aaf",
+      "Tipper_LoadingGrab_north.png": "c3e8991d11d7115aa8f9067fc4c3c4d79d38578b43123a2f2a657decf232f158",
+      "Tipper_LoadingGrab_south.png": "24945e9d20d6a2e45a093eddb6618ec90e01ec4b58bfa72db3f676cfa9dc6619"
+    },
+    "date": "2027-01-01"
+  }
+}

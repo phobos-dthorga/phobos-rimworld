@@ -2,15 +2,41 @@
   "master": "assets/phobos-submarines/generated/hull-outside/north/hull-outside-2-north.png",
   "master_sha256": "3225392cdeb91cc7a8415045785e9d25a312a32093fe48440690526b6a987372",
   "files": {
-    "Sister_north.png": "3de88e1eb7fb13eb86a8de34cbffc7c5d57fd7912a9fd2b524445052c1b50310",
-    "Sister_east.png": "bf0c50825a9ac5aa20ce5c17e37c5ac7a0a93e6b0f4439984669514328f4c396",
-    "Sister_south.png": "e93ed9f1ae7bafa965657955df238e4b8bc6b065c6939c084b3e547cb339b090"
+    "Sister_north.png": "6595d82cf6b1fd1122b3738124cb9fe15f731a0637dbe9f33afae9f53a51ab98",
+    "Sister_east.png": "ee450b9781a721c91e1b3a64362558a183d4d96916937e79a64d556fd3d6c537",
+    "Sister_south.png": "fbf458232027a8860444fa619953803d46850ba420824a53558f3c1f3e77e265"
   },
   "date": "2026-12-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body-repaint",
   "paint": "natural",
   "like": "Sister.transform.json",
   "holes": [],
-  "ai_mask": "3225392cdeb91cc7a8415045785e9d25a312a32093fe48440690526b6a987372"
+  "ai_mask": "3225392cdeb91cc7a8415045785e9d25a312a32093fe48440690526b6a987372",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Sister/Sister_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 1.518987341772152,
+      "offset": [
+        -332,
+        28
+      ],
+      "canvas": [
+        1280,
+        5888
+      ]
+    },
+    "over": {
+      "picture": "24fe0cab50efe321e184eeb5e55b3692f167357b"
+    },
+    "reach": 8,
+    "was": {
+      "Sister_east.png": "bf0c50825a9ac5aa20ce5c17e37c5ac7a0a93e6b0f4439984669514328f4c396",
+      "Sister_north.png": "3de88e1eb7fb13eb86a8de34cbffc7c5d57fd7912a9fd2b524445052c1b50310",
+      "Sister_south.png": "e93ed9f1ae7bafa965657955df238e4b8bc6b065c6939c084b3e547cb339b090"
+    },
+    "date": "2027-01-01"
+  }
 }

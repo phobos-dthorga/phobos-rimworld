@@ -4,7 +4,7 @@
   "base_master_sha256": "b2c0c6848de1007c2cf49718632ea35a51ed487a3913e4404088bfc4a0f2e7d0",
   "edit_master": "assets/phobos-radio/generated/coast-station-radome/coast-station-radome-1.png",
   "edit_master_sha256": "171a89009646da81d2779811d918e91d929ae23f3d08d81bce032be83b53f643",
-  "target_sha256": "7c9b988f811386dca31cceb9cf5a34fc2cfff81dcfc75ce44c966a18dac953ee",
+  "target_sha256": "16d661a21e3304d2c7b16aaa16ac1d99269be4004f4d61996ecf9c2a72917cc3",
   "size": [
     1024,
     2048

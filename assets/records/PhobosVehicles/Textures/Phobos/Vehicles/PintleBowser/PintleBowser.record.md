@@ -11,9 +11,9 @@
 **Overlays** (`export_vehicle.py overlay --like PintleBowser.transform.json --fit ...`, boxes in master pixels): `PintleBowser_Lagging` over the tank's outline (292 306 604 1550), shown by the lagged tank node; `PintleBowser_SecondHose` across the front of the tank behind the headboard (353 318 543 500, agent placement: the rear holds the first reel and the pump box), shown by the second hose node. The jacket has its own orange edge, so a lagged water bowser shows orange there rather than its blue.
 
 - Masters: `pintle-bowser-body-north-1` SHA-256 `9913eb43830a99172097ca3f92b61515dce5cacae43bf7d71ab94869b4be0676`; `pintle-bowser-lagged-tank-2` `deb58dd764168a0ca459bd0be462409234efddfd6e0f71b2bb6b9a209977517b`; `pintle-bowser-second-hose-2` `6180d5b34179d632a9bd67412ddccc5f7e5ca940aea02f1bcce98a110abadd36`
-- `PintleBowser_Lagging_east.png`: SHA-256 `92b944c9115e9d07826f8eaa4dea30e798a1beff47484965a04bf91eea87cf93`
-- `PintleBowser_Lagging_north.png`: SHA-256 `94f1b031627e1ccfa48487e5800a269be15271c3b72c104897a5f60d6e428116`
-- `PintleBowser_Lagging_south.png`: SHA-256 `d013c04e59c97eceb6407e2414e3c8fe8cbac482505362581f129e249834a2d7`
+- `PintleBowser_Lagging_east.png`: SHA-256 `a4845812f6dd63df5858e2003bea4c414c94a22f24597943db63786b400ffb10`
+- `PintleBowser_Lagging_north.png`: SHA-256 `60d191590879ac55d03a65264b2baea8e85d799842e0cb59b3d3c9f97945ee93`
+- `PintleBowser_Lagging_south.png`: SHA-256 `81a0f7fb2fd625258c75f6ec6ab91dc9b97a01157492198ce08b68df3a89b4b2`
 - `PintleBowser_SecondHose_east.png`: SHA-256 `f472f3038309dd6343d54896792802ecf58fb4ee75a8dbf8c22e5dbed65710b3`
 - `PintleBowser_SecondHose_north.png`: SHA-256 `545dd630f3b6999c29a810e3b3ad3130c51bd88cbbd57f356bbc78a410460dcd`
 - `PintleBowser_SecondHose_south.png`: SHA-256 `99361b9cf7686eea9790aa6e8d4e5d48b684560f7e188875efd8ba0923822c2d`
@@ -73,3 +73,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | --- | --- | --- | --- |
 | PintleBowser_DamageChassis | `665b9e04fed6f0fc4419a45debf6046589eceba98c05f30c783a4aa04821d232` | `1c37ff661a167d1ee500ac5da66fa232b9a9112aa3fe9916d3ed04254993311a` | `705ced1d6af7df5f6be624311a38e70c4e90512659fce6630ba033ecc5196214` |
 | PintleBowser_DamageTank | `2a7aee26a6adc9cfb91d31747920b7ee08bf48b49834429a4b16f85301f88547` | `240be25a94134568dfdb3b49cc60cb8a8dd615b51f5eb4720ff940259c99aefc` | `a1670f4b0a7017cac88f26317c8ed5d3907b85c86cafceeb88ac15c6c1cd7d44` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `PintleBowser_Lagging`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

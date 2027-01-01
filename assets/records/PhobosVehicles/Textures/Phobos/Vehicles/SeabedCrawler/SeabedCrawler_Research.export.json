@@ -1,0 +1,64 @@
+{
+  "master": "assets/phobos-vehicles/generated/seabed-crawler-body-north/widened/seabed-crawler-1-wide.png",
+  "master_sha256": "55cfe76ff0f6ef7db6b79ff9bf2afec1771e89f1fc53518508ce52bd3b62f094",
+  "files": {
+    "SeabedCrawler_Research_north.png": "e4b7328902d9a96f9c346387c54f885bdbdfd6d93bfacd095080512f6ca5189f",
+    "SeabedCrawler_Research_east.png": "06366d273ec2623d5866dd9f4a4d05d16b60dc2f9a92c5cfd94c20f78ab26248",
+    "SeabedCrawler_Research_south.png": "3d4a839df7438b192de5606cb4beadbcac1b1f482176430c2477055db17a1814",
+    "SeabedCrawler_Research_northm.png": "d465979dfdc3fe00daa0af6707b77a808c04321bdd7e441fd3079aba066cc9c4",
+    "SeabedCrawler_Research_eastm.png": "4cd1534d555a71d5b95395759337ad10ea6d0ba01d7f80b0b536443d79a5a1b4",
+    "SeabedCrawler_Research_southm.png": "990dace82b6a67aa39b89b0fb0ce5127a2f196f31d09371a50ad1c4ef778c1b8",
+    "SeabedCrawler_Research_icon.png": "f15a5a32c8ebbc65dace25634819aae1a36821b84129e979d7c3547e2126366e"
+  },
+  "date": "2026-11-11",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "body",
+  "cells_long": 9,
+  "draw_size": [
+    5,
+    10
+  ],
+  "width_cells": 3.86,
+  "colours": {
+    "color": [
+      91,
+      95,
+      99
+    ],
+    "colorTwo": [
+      233,
+      116,
+      23
+    ]
+  },
+  "min_saturation": 0.05,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SeabedCrawler/SeabedCrawler_Research_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.5708622398414271,
+      "offset": [
+        28,
+        56
+      ],
+      "canvas": [
+        640,
+        1280
+      ]
+    },
+    "over": {
+      "picture": "47c7c664265b8bf20ec4f3c4bbf6328a27b52904",
+      "mask": "84beb43a514c8373ce41a2636f2e5d22b76d2fc1"
+    },
+    "was": {
+      "SeabedCrawler_Research_east.png": "147eecee065504fdd24b2b912f4a66698680a8a69fd5db7f09d4550e2796aeda",
+      "SeabedCrawler_Research_eastm.png": "5689e002da9578115907e7088f418995e2f1873e7f998e1b42b4db513c7622b1",
+      "SeabedCrawler_Research_north.png": "e44dce846b4d94921153bdb835b85e5025c17b0bbdd35201d2d291ca257bebcf",
+      "SeabedCrawler_Research_northm.png": "3eeb285c57d16d1a1902716b8d517e4dda632a2d775f45b173bc4fbe22582575",
+      "SeabedCrawler_Research_south.png": "571202432387c681a4ce59973792f3b127edfa5cdc51140f07e3503a2d7f9686",
+      "SeabedCrawler_Research_southm.png": "59e3e8e5e96186971ee7fdd791bd88aa3ad1c56eef4286cb211a882266290d3a"
+    },
+    "date": "2027-01-01"
+  }
+}

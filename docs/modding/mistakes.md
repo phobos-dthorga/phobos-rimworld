@@ -1649,7 +1649,13 @@ alpha = share
 the paintings themselves were whole, and only the cutting had to be done again. The cutter is `scripts/art/painted_cutaway.py`, and a request asks for these rules with `art_plan.gaps` set to `outlined`.
 
 **White of the thing's own can be ringed by an outline too**: a clipboard's paper, an enamel door, a radar dish. No rule tells those from a gap, so somebody has to look. Ours has a second way for them, `outer`, which cuts only the outside. We then measured
-every older picture against a cut made this way, and mended 157.
+every older picture against a cut made this way, and mended 157, then 54 more: vehicles, farm machines, masts and hulls.
+
+**Mending a picture that was worked on after it was cut** took three more rules, each learnt from a try that looked worse than the fault:
+
+- **Never mix two cuts pixel by pixel.** Two cuts of one painting can lie half a pixel apart. Choosing the better of the two at each pixel made our seed drill's thin tow bars speckled. Keep the old picture whole, and take only its outermost ring from the new cut.
+- **Keep the colours it ships with.** Our farm machines were recoloured after they were cut, and pixels straight from the painting brought the old orange back in spots.
+- **The paint mask moves with the edge.** A new outline pixel takes no paint, and no painted pixel may be clear, or the game tints a rim of nothing.
 
 ## Catching these before players do
 

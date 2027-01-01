@@ -63,9 +63,9 @@ author's art was used.
 | Combine_FrontWide_north | `a0ffed04052dd2cc78ef0a930bf9201030d85cb4e44c1189349d5803df836b1d` |
 | Combine_FrontWide_east | `932bfca72ea0aec2c2900289e48ec964619e5962c0d06346caba6dff6b23829e` |
 | Combine_FrontWide_south | `3c21644138d019d39e7386fb86b29bf0ba797c360a7da37ae6ac3b9fcde092f1` |
-| Combine_north | `48caa057c5391835efc5485c2e3a928cc2a67c49b10454256844bf34be6c3ff9` |
-| Combine_east | `692c8c57e079bbe9c2ede043ad747aa22fcd07ac4a09fdb692eba9c82d7ab133` |
-| Combine_south | `3daa52920a2a828eb3a824fc04e6293ecd361a78955fb9dd6417557bef3f26cd` |
+| Combine_north | `b4ec5c548100e17caad319143d7a370f5a9719d9b72552896b289590bb90c557` |
+| Combine_east | `c4138ad7f9b52e82750617bf7bca02299d5c57a0a9c6b82312e58c25f265bcca` |
+| Combine_south | `406f4e6cb0215bccc1834210afb0e0b42b21be050eab0fdbd78ce16095b1423f` |
 
 ## Damage pictures (17 Dec 2026)
 
@@ -77,3 +77,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | Combine_DamageChassis | `cb42f5f0beefd9addc917479b6e023375eba48d23d4ae6805cc3eeed4fe332ca` | `f530f3db648db67c98268435a8c8141c21f74c1cb6bc56bd0195e463bcce07ac` | `33bb6ab1bff0adea4efe2b70da187f6a38d22c6a0300581072a74ea7c87e1005` |
 | Combine_DamageGlass | `2bff06ae65e6cab985ed45ebf78dcbd1e1dcf0ba9e2637dfc06fad4d639c79e6` | `dc3792250ee75e9d0f708b4fec584b286cab32e6685998dcb106780717fd122e` | `947e85b3c3f4a6b58c63587348e71522de67e9c1a39c977478e4f207cbc3b78f` |
 | Combine_DamageGrainTank | `e78577f8296eda9400d1a105d42e819afeece0f59dd236ea15b1eae332af3efb` | `91ad2ef35372f099d2a3139ec3875af5c54aaf35b82aa62006ef1c972767125b` | `754d03c13f2933e9b4c8c5851f11605140259cc030f03f7a893e132704a5c2bc` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `Combine`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

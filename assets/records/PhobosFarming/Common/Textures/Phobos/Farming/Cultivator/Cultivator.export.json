@@ -8,10 +8,10 @@
     "Cultivator_northm.png": "e9338985cc83434d733b57dff4de267004ce9f0066d364f9ae2d52788aaf820c",
     "Cultivator_eastm.png": "11cb45af8bdd87dd6ced997d07495aab1e856abc0cb72eb2904115c45625dc20",
     "Cultivator_southm.png": "40cd23bebcc7b18ec39c812f6f1d830181fe4a301bb8e64353c3cbe88d02cf61",
-    "Cultivator_icon.png": "d399705e230ebb54da1129a79db9df75112186487922e25eae5a7c1d45a86695"
+    "Cultivator_icon.png": "7e43c09a595bb92250b2981edfb7b8a33a0f66b6d8441b58375559379f641988"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body",
   "cells_long": 3,
   "draw_size": [
@@ -45,5 +45,32 @@
   ],
   "holes": [],
   "ai_mask": "764c22025b8ea5247bea51119f9bf0e6aff73a39af8d292c5ecd7597c814a74d",
-  "flecks_filled": 1
+  "flecks_filled": 1,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Cultivator/Cultivator_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.40634920634920635,
+      "offset": [
+        48,
+        51
+      ],
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    "over": {
+      "picture": "0336b7acbdbb2619d828af2e0abe92f6e07f168d"
+    },
+    "icon": true,
+    "was": {
+      "Cultivator_east.png": "6c41620bac01eb1e8de97d61aebab26feb8e00ad2f29bba1d957120a3391a638",
+      "Cultivator_icon.png": "d399705e230ebb54da1129a79db9df75112186487922e25eae5a7c1d45a86695",
+      "Cultivator_north.png": "1aa8c19ba5d9cadac2d9c7d0d811d9e1d6a3323bcbe8ac4636bb960c5e0b29be",
+      "Cultivator_south.png": "ee466caf6210842f6aa23278849b7d31a76fb31dac1bc074e691ceb7eeaae0ed"
+    },
+    "date": "2027-01-01"
+  }
 }

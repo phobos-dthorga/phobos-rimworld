@@ -28,9 +28,9 @@ author's art was used.
 
 | Texture | SHA-256 |
 | --- | --- |
-| ChaserBin_north | `5b423a9c30789ba951b97d51e905e13d9eae77c93826431d4dded3ecf0f37685` |
-| ChaserBin_east | `5dee6b62c1054b723065f4a650cbc30311b4f0531aa20f1e49af4350eb8ca906` |
-| ChaserBin_south | `1f5d2bc66795be00d848bec1e83fd467fd61b334b14d2c7b127d9720d1f33e08` |
+| ChaserBin_north | `43615cf1e7c2bd22f2ffe4d87c359bad230d85f124c8b59299b3097a9bab1079` |
+| ChaserBin_east | `4dbf6cad418fe6ec0928638e62048140365162a34c801a80a0e3f3b1eaeaca4a` |
+| ChaserBin_south | `a15989f2bd9bbf71290de376d09fda25fa1edd488317f93c0a3d73583a0a59ad` |
 
 ## Damage pictures (17 Dec 2026)
 
@@ -40,3 +40,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | --- | --- | --- | --- |
 | ChaserBin_DamageChassis | `2a234d968fc5f6c0dfc658baa908c98f642878d65e31fc866e1540b152312869` | `160da84d97a88d9abdddef9b9399b753dd013097f28422261efacb912fa2d909` | `d761d6f8c6c593998458946876b5f87e7500ed86899f042e11024e5f33b7aa41` |
 | ChaserBin_DamageHopper | `614357178125e666673f660f8a518e9768927bd5e79e2aa7519d87c5dee50e19` | `05ee8c402526790974bbcfc6e840c5aed47a4a441c1a4fc3c24b91e524ba937e` | `35b7d1ebb45da75a51b2046638c8116c5b36f70ba70c0e9846e75ab2ba9db21a` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `ChaserBin`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

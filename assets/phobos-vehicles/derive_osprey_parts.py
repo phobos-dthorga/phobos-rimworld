@@ -30,6 +30,7 @@ G = ROOT / 'assets/phobos-vehicles/generated'
 OUT = G / 'osprey-derived'
 PICK = G / 'osprey-trial-nano-banana-pro/osprey-trial-nano-banana-pro-1.png'
 LIFTED = G / 'osprey-overlays-lifted'
+CAPS_DRAWN = G / 'osprey-nacelle-90/osprey-nacelle-90-1.png'  # The edit the caps were lifted from
 sys.path.insert(0, str(ROOT / 'scripts' / 'art'))
 import art_paths  # noqa: E402  The art tools' working folder, where Segment Anything's part masks are
 FORWARD_GROWTH = 0.6                               # Fully forward, the nacelle shows this share longer than upright [A]
@@ -62,6 +63,7 @@ DAMAGE_PARTS = [('Cockpit', ['Cockpit'], 'body', False, (0, 0)),
                 ('Tail', ['Tailplane', 'LeftFin', 'RightFin'], 'tank', True, (300, 380))]
 NACELLE_DAMAGE = {'-damage-left': ('body', (300, 900)), '-damage-right': ('tank', (500, 200))}
 SEAM_LINE = 4                                      # Pixels: the nacelle's seam line, kept below its rounded end
+CAP_RIM, CAP_RIM_PALE, CAP_RIM_DARK = 4, 70, (34, 28, 40)  # The cap's rim that fades to the paper: this many pixels, paler than this, in this colour [A]
 MOUNT_SHARE = 0.3                                 # The pintle, this share of the gun's length back from its grips [A]
 
 
@@ -240,6 +242,32 @@ def rotor():
     save(spin(whole, cap, size), 'rotor-spin.png', {'from': 'rotor.png', 'turns_averaged': SPIN_STEPS, 'over_degrees': 120})
 
 
+def whole_caps(caps):
+    """The two lifted caps with their straight ends put back from the edit they were lifted from. The lift took the pale metal at a cap's straight end for paper, so the engine showed a
+    bite out of it when tilted (found 1 Jan 2027). Each row is whole from side to side, and a cap only widens toward its straight end; the rim fades in the outline's own colour."""
+    lifted = np.asarray(caps).astype(np.float32).copy()
+    drawn = np.asarray(Image.open(CAPS_DRAWN).convert('RGB')).astype(np.float32)
+    labels, _ = ndimage.label(lifted[..., 3] >= 128)
+    boxes = ndimage.find_objects(labels)
+    for number in sorted(range(1, len(boxes) + 1), key=lambda n: -(labels[boxes[n - 1]] == n).sum())[:2]:
+        box = boxes[number - 1]
+        solid = lifted[box][..., 3] >= 128
+        whole, left, right = np.zeros_like(solid), solid.shape[1], 0
+        for y, row in enumerate(solid):
+            across = np.nonzero(row)[0]
+            left, right = min(left, across[0]), max(right, across[-1])
+            whole[y, left:right + 1] = True
+        outside = np.ones((solid.shape[0] + 6, solid.shape[1] + 12), bool)
+        outside[6:, 6:-6] = ~whole
+        rgb = np.pad(drawn[box], ((6, 0), (6, 6), (0, 0)), mode='edge')
+        alpha, pale = np.where(outside, 0.0, 1.0), rgb.min(2)
+        rim = ndimage.binary_dilation(outside, iterations=CAP_RIM) & ~outside & (pale > CAP_RIM_PALE)
+        alpha[rim] = np.clip((255 - pale[rim]) / (255 - CAP_RIM_PALE), 0, 1)
+        rgb[rim] = CAP_RIM_DARK
+        lifted[box] = np.dstack([rgb, alpha * 255])[6:, 6:-6]
+    return Image.fromarray(lifted.round().astype(np.uint8), 'RGBA')
+
+
 def nacelles():
     pick = Image.open(PICK).convert('RGBA')
     folder = art_paths.find('parts', sha(PICK))
@@ -276,7 +304,7 @@ def nacelles():
     barrier = Image.open(SAM / BARRIER).convert('RGBA').crop(box)
     with_barrier = nacelle.copy()
     with_barrier.alpha_composite(barrier)
-    caps = Image.open(LIFTED / 'nacelle-90-caps.png').convert('RGBA')
+    caps = whole_caps(Image.open(LIFTED / 'nacelle-90-caps.png').convert('RGBA'))
     cx0, cy0, cx1, cy1 = opaque_box(caps)
     left_cap = caps.crop((cx0, cy0, (cx0 + cx1) // 2, cy1))
     left_cap = left_cap.crop(opaque_box(left_cap))

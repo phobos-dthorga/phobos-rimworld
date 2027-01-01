@@ -4,6 +4,17 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.212.1] - 2027-01-01 - Draft
+
+This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The bulk tanker and the drill rig have clean edges.** The pale line round them is gone, and so is the one round the tanker's liquid tanks and pressure vessels.
+- **The Osprey's engines are whole when they tilt.** Each used to show a bite out of its pointed cap.
+- **The ground shows through real gaps**: in the tipper's loading grab, the generator set's jammer mast and the ladders of the tanker's and the survey truck's roof tents, where white used to be.
+- **The flatbed's greedy boards and the Pintle bowser's lagged tank have clean edges too.**
+
 ## [0.212.0] - 2027-01-01 - Draft
 
 Real recordings for the AC-130U Spooky II and the V-22 Osprey: slice gs-s7.1 (docs/development/aircraft/vehicle-ac130u.md, GS35), the owner's picks of 1 Jan 2027. All are public-domain DVIDS videos, credited in the README; each sound's record under assets/records says how it was made. How loud each plays, how recordings take turns, and her cabin sound are the agent's choices. Her 40 mm and 25 mm guns wait for new cuts. No setting is added, removed or given a new default.

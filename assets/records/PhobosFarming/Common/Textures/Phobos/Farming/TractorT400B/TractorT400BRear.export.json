@@ -10,7 +10,7 @@
     "TractorT400BRear_southm.png": "c488858fb214b734710e643ded0236d16d95f9ac0e1b4cca6e71367bb026ae11"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "articulated half",
   "half": "rear",
   "cut_row_on_whole": 739,
@@ -32,5 +32,41 @@
       244,
       91
     ]
+  },
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/TractorT400B/TractorT400BRear_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        656,
+        1803
+      ],
+      [
+        492,
+        1800
+      ]
+    ],
+    "place": {
+      "scale": 0.5330557001561687,
+      "offset": [
+        13,
+        -526
+      ],
+      "canvas": [
+        640,
+        640
+      ]
+    },
+    "over": {
+      "picture": "7602525fcc1258cdf134417e3697c5fe8991a0b8"
+    },
+    "joint": 8,
+    "was": {
+      "TractorT400BRear_east.png": "389042d17d83fade51ef3e25790e1564f4504619defb213650e910ff59fa2d60",
+      "TractorT400BRear_north.png": "064fbf8f6e95d78d694a01cbddaf34664169495b038ff62d6d60817f494e697e",
+      "TractorT400BRear_south.png": "fa8958aeac94d65fba1f3984830b809d9d708b8d66a2c10cd5202e4a0b14a7ef"
+    },
+    "date": "2027-01-01"
   }
 }

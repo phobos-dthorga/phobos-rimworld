@@ -211,6 +211,7 @@ def stage():
                               capture_output=True, text=True)
         if done.returncode:
             skipped.append(f'{script} failed: {done.stderr.strip()[-300:]}')
+    recut.mend_staged(STAGE / 'vehicles')  # Those cut again by their outline keep that edge (recut.py).
     return skipped
 
 

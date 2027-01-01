@@ -11,7 +11,7 @@
     "Combine_icon.png": "7d6c4e1b513560468a9704aeaf477659d3ea921d7acd480c22d9979ff92b1060"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body",
   "cells_long": 9,
   "draw_size": [
@@ -44,5 +44,36 @@
     60
   ],
   "holes": [],
-  "ai_mask": "d5085ee3d88b943a030f848a3d9ddd40424d88cfd0012afbdbee0144663d509d"
+  "ai_mask": "d5085ee3d88b943a030f848a3d9ddd40424d88cfd0012afbdbee0144663d509d",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/Combine/Combine_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        969,
+        1702
+      ]
+    ],
+    "place": {
+      "scale": 0.6512153759185981,
+      "offset": [
+        14,
+        209
+      ],
+      "canvas": [
+        1024,
+        1792
+      ]
+    },
+    "over": {
+      "picture": "2e22fb110a62157542017ad4afa9d80f78b80af3"
+    },
+    "was": {
+      "Combine_east.png": "692c8c57e079bbe9c2ede043ad747aa22fcd07ac4a09fdb692eba9c82d7ab133",
+      "Combine_north.png": "48caa057c5391835efc5485c2e3a928cc2a67c49b10454256844bf34be6c3ff9",
+      "Combine_south.png": "3daa52920a2a828eb3a824fc04e6293ecd361a78955fb9dd6417557bef3f26cd"
+    },
+    "date": "2027-01-01"
+  }
 }

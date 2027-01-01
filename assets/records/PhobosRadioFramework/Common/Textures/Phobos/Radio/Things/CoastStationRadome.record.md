@@ -16,4 +16,6 @@ radar's box is kept; the station's own guy wire runs behind the dome. Shipped by
 Picks page, where the owner may pick again. The master and its record go to the `art-masters` branch.
 
 - Master: `coast-station-radome-1`, SHA-256 `171a89009646da81d2779811d918e91d929ae23f3d08d81bce032be83b53f643`
-- `CoastStationRadome.png`: SHA-256 `7c9b988f811386dca31cceb9cf5a34fc2cfff81dcfc75ce44c966a18dac953ee` (see its export.json)
+- `CoastStationRadome.png`: SHA-256 `16d661a21e3304d2c7b16aaa16ac1d99269be4004f4d61996ecf9c2a72917cc3` (see its export.json)
+
+Cut again on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): by the dark outline, with the white between the lattice's bars named and the edit's stray wires trimmed. The same script makes it; its export.json lists the gaps.

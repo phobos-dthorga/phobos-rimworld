@@ -8,10 +8,10 @@
     "SeedDrill_northm.png": "a6fb2b3add2d5986255c70aeb4f4d640e62cf0eb8301bd2831c3b0c20f7665b1",
     "SeedDrill_eastm.png": "2c9d5a90b4f5b9e2e9dc62f16d54ff3a27c966f6e4b51d072a91c8a06a69d18f",
     "SeedDrill_southm.png": "436d96b457e1252e8d378ede1efe3447463e3590448c7da53f1e336ea707b8c9",
-    "SeedDrill_icon.png": "ffd6fe754ebbee382ce80e555ba6d0861afd478c79c843c8d4b882750e3c6d8b"
+    "SeedDrill_icon.png": "32dd47b990bc9ede0492ad770d52a9103e7fca01438d62d00da40bcacd1e3a1f"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body",
   "cells_long": 4,
   "draw_size": [
@@ -45,5 +45,58 @@
   ],
   "holes": [],
   "ai_mask": "08258ab26386d5c69f087372f1cc2b4aeb4c894d55b0d625233430a38fa12589",
-  "flecks_filled": 2
+  "flecks_filled": 2,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/SeedDrill/SeedDrill_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        308,
+        738
+      ],
+      [
+        586,
+        738
+      ],
+      [
+        446,
+        46
+      ],
+      [
+        98,
+        795
+      ],
+      [
+        447,
+        405
+      ],
+      [
+        447,
+        407
+      ]
+    ],
+    "place": {
+      "scale": 0.5094527363184079,
+      "offset": [
+        29,
+        51
+      ],
+      "canvas": [
+        512,
+        640
+      ]
+    },
+    "over": {
+      "picture": "0ef431d95ea0f1640c580c450a02b83524f953dd"
+    },
+    "icon": true,
+    "was": {
+      "SeedDrill_east.png": "7f7837af2ca980ae4539f3e9b4c691590cbf0515bc7a8b57bf75f0a4164f39cb",
+      "SeedDrill_icon.png": "ffd6fe754ebbee382ce80e555ba6d0861afd478c79c843c8d4b882750e3c6d8b",
+      "SeedDrill_north.png": "e655eb7ca955d4d5831fe05543b7efdf2d9f7e9e4dc87bddab829b2fc060d1fe",
+      "SeedDrill_south.png": "2028e81aca00d95927473ef058d367acc7aeadd073edf7725574b0c9b39ece6d"
+    },
+    "date": "2027-01-01"
+  }
 }

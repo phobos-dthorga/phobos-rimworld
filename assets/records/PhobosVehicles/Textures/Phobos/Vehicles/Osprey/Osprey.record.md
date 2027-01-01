@@ -45,3 +45,7 @@ turned. Shown by D'thorga Framework's damage looks while the glass part is below
 | Osprey_DamageGlass_north | `ddc8dd7b1275bfa8f3d2ea9c2a90e029e5b939b32ff0840ed6428999be927e07` |
 | Osprey_DamageGlass_east | `4e8c7eecab3ab0a9ede79b988348fcbf6d48619c26a81345f0848207901c96ad` |
 | Osprey_DamageGlass_south | `6ee3e7725479ff5dc0222c74d6ae4e8ea81819cf09fa61a3fb488d9fe1b18ae5` |
+
+## The engine's cap made whole (1 Jan 2027)
+
+The owner's yes, after seeing before and after. Tilted, each engine showed a bite out of its pointed cap: the lift had taken the pale metal at the cap's straight end for paper. `derive_osprey_parts.py` (`whole_caps`) now puts it back from the same edit (`osprey-nacelle-90-1`, on the `art-masters` branch) and fades its rim in the outline's own colour. `Osprey_Nacelle30`, `60` and `90`, with and without the inlet barrier, and their paint masks were made again; their hashes are in `Osprey.osprey-export.json`. Nothing was generated.

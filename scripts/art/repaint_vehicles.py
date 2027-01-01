@@ -95,6 +95,8 @@ def mend_flecks(name, folder, master, out, colour, accent):
 
 
 def stage(paint, only):
+    """Every body painted again from its master, into the stage; then the ones whose edge was cut again by the outline get that edge again (recut.py)."""
+    import recut  # noqa: PLC0415  here, so that reading this module's lists needs no numpy
     for name, folder, master, main_hue, accent_hue, saturation, holes, colour, accent in BODIES:
         if only and name not in only:
             continue
@@ -111,6 +113,8 @@ def stage(paint, only):
             (out / f'{name}_{facing}m.png').unlink(missing_ok=True)
         repaint_body(GEN / master, EXPORT / f'{name}.transform.json', out, name, None, None, holes=holes, paint='natural')
         print(f'staged {paint}: {name} (own colours, no paint mask)', flush=True)
+    for name in recut.mend_staged(STAGE / paint):
+        print(f'its edge cut again by the outline: {name}', flush=True)
 
 
 def tinted(texture, mask, colour, accent):

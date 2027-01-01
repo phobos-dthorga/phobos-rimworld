@@ -1,0 +1,109 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfMastLattice.png",
+  "source": "assets/phobos-radio/generated/hf-lattice-tower/hf-lattice-tower-1.png",
+  "source_sha256": "ac3c6d792b2617b843b97ca9d613008208fd5fd9ddb79c22f7ec747615d80fc9",
+  "target_sha256": "a9cf40162dd05741543cbf9cd03fe4f2f268ace3a5d7278292f25951c123cc79",
+  "size": [
+    207,
+    1024
+  ],
+  "date": "2027-01-01T20:27:00",
+  "tool": "assets/phobos-radio/compose_dipoles.py: cut by its outline (scripts/art/recut.py), cropped to the mast, 128 px a cell",
+  "recut": {
+    "gaps": "outlined",
+    "holes": [
+      [
+        480,
+        426
+      ],
+      [
+        496,
+        457
+      ],
+      [
+        473,
+        547
+      ],
+      [
+        473,
+        595
+      ],
+      [
+        467,
+        671
+      ],
+      [
+        466,
+        720
+      ],
+      [
+        470,
+        802
+      ],
+      [
+        560,
+        801
+      ],
+      [
+        475,
+        827
+      ],
+      [
+        462,
+        856
+      ],
+      [
+        499,
+        872
+      ],
+      [
+        524,
+        879
+      ],
+      [
+        553,
+        905
+      ],
+      [
+        564,
+        931
+      ],
+      [
+        520,
+        952
+      ],
+      [
+        453,
+        1005
+      ],
+      [
+        529,
+        1011
+      ],
+      [
+        522,
+        1062
+      ],
+      [
+        502,
+        1080
+      ],
+      [
+        575,
+        1088
+      ],
+      [
+        523,
+        1112
+      ]
+    ],
+    "frame": [
+      390,
+      150,
+      244,
+      1224
+    ],
+    "was": "23df208623dc055533cd43e116303212f21ff2e426cd4f4318ad5a655dfb6ffa",
+    "date": "2027-01-01"
+  }
+}

@@ -4,6 +4,14 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.53.1] - 2027-01-01 - Draft
+
+This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The rotary kiln and the cell hall have no holes in their polished metal.** The ground used to show through the kiln's hood and the hall's pipes. All three lengths of the kiln are mended.
+
 ## [0.53.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1069.0. Neutroamine of your own, and the neutrons it wants: slice fc-s19.1, slice fc-s19.2, slice fc-s19.3 and slice fc-s2 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC6 to FC8, FC17, FC23, FC57, FC58, FC63 to FC65 and FC68 to FC70), on the owner's go of 1 Jan 2027, "The whole road". Costs, times, doses, prices and every text are the agent's, for the owner to revise. The owner picked the painted pictures, which are AI-generated. Two settings come with it, both on, in D'thorga Framework's settings window: "Neutron sources give a dose" and "Batches spoil when they stand".

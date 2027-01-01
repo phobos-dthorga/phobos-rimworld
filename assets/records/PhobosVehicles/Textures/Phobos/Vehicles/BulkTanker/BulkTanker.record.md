@@ -63,7 +63,7 @@ made by script instead (paid rules 7 and 11). Request and review: `assets/phobos
 **The owner's review, 22 Nov 2026** (D'thorga Vehicles 0.104.0): the lifted roof tents had "issues and dithering" (parts scrubbed out); the
 roof tent is now drawn alone on white and laid by script, so the sprite exporter gives clean edges; both shells kept, by roof size.
 
-- `BulkTanker_RoofTent`, again: the closed roof tent drawn alone (`roof-tent-closed-1`) and laid on the cab by script, the bolder shell for a wider roof; north `1fd8efb636e5ef0310590d607b41694f6f59e4ec829e080d8ebcc7e25bdef9d1`
+- `BulkTanker_RoofTent`, again: the closed roof tent drawn alone (`roof-tent-closed-1`) and laid on the cab by script, the bolder shell for a wider roof; north `2e5b978f3e69931fba5023800eaeeb30137a19ddb84da6d4c5ad21880131e699`
 
 **The owner's follow-up, 22 Nov 2026** (D'thorga Vehicles 0.105.0): the rolled bag on whichever side the camp is pitched, and the rear tent drawn.
 
@@ -101,12 +101,12 @@ with it instead of keeping the master's olive, and `repaint_vehicles.py`'s `mend
 
 | Texture | SHA-256 |
 | --- | --- |
-| BulkTanker_north | `51c5c6eac78e8f2ac4f0a9c37639e7f565b594c25d35c8489d76514edec5ec66` |
-| BulkTanker_northm | `d8a694097f2cf9325e5560f0d0b69c4eb665ce237d2f738c70e3c3cb92972d5f` |
-| BulkTanker_east | `18d59753e4822804f6f9e368b3fbc47265b2e53bf9cf02e89ac1a3c40d49cfee` |
-| BulkTanker_eastm | `63b72686b8fed7f3e3b4810fc34d6e86f4a4e14dcd9ffda1bfc3e0db9f69e045` |
-| BulkTanker_south | `c20149388b82bb816d7887b307e2d1d8ee5b8e8468e98e84d900fccfd49a59f8` |
-| BulkTanker_southm | `8356b166936b31041153352f32e5e145784268a94de520a327adeefc6779b7e7` |
+| BulkTanker_north | `87fc88870c485ff78ccaff98eb7039b87e98eccc1b26fbb5ec05dc7ce4fb13bb` |
+| BulkTanker_northm | `a41e71e93ddfdb9e3818721cff08011f163ddfe3df87fe6fed16700a40bad99a` |
+| BulkTanker_east | `2e790d1a7b34bcaf39a7414af1fd1c460b5ec07b4219af832f201fbe94fa21fd` |
+| BulkTanker_eastm | `5482ad33d617a8c70e57ec7165add666ac7c29934e6aee3ef5e10642c5b11e0f` |
+| BulkTanker_south | `20f972cb4ec941d470962ad229eb063f6c63b95d102ae1a7cf01765f9c3140ac` |
+| BulkTanker_southm | `b519fdeb3c1e9dffe6d4e2e78d6fa4506ef1eb610d66b22da1793fd70b073a0f` |
 
 ## Remote control kit antenna (D'thorga Vehicles 0.117.2)
 
@@ -115,3 +115,5 @@ with it instead of keeping the master's olive, and `repaint_vehicles.py`'s `mend
 - `BulkTanker_RemoteKit_north.png`: SHA-256 `ca2282bfe8b2a2efd6a073d9d96f6d7043df9001705b97045222f2a63f197768`
 - `BulkTanker_RemoteKit_east.png`: SHA-256 `9ad94f6347a6adf0e496a81c831b472f43c3fe2f43e9fc67404e6287cf4ab85a`
 - `BulkTanker_RemoteKit_south.png`: SHA-256 `adcff8ee40901d63184ab535e7f80e1c083c94c415f918ff4a8205eac9bf1e0d`
+
+Cut again from the same paintings by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `BulkTanker`, `BulkTanker_LiquidTank`, `BulkTanker_LiquidTank_C`, `BulkTanker_PressureVessel`, `BulkTanker_PressureVessel_C`, `BulkTanker_RoofTent`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

@@ -59,9 +59,9 @@ author's art was used.
 | TractorT130RC_Duals_north | `843aadf8b22f0883fbeca469c3c13459a7c4169936c5862021cf3d843fd096cd` |
 | TractorT130RC_Duals_east | `f7554e711f1e02f24edd7f0b38f5d6176831e2eebea627440fda61eee70401c8` |
 | TractorT130RC_Duals_south | `2725996d34a1ae2b604fcaca481ef6d9f8e41e78702284e8bdedd542627ce417` |
-| TractorT130RC_north | `1f82054f492b75799a8716f8c37f23494c000d4a1c4141c523ba8b00f06ce213` |
-| TractorT130RC_east | `21d589220583591d62c1a92aaee536a23574194b94fea57ae44c842aa550be4f` |
-| TractorT130RC_south | `1cfffe2a1f6c97327ef969c34bd39e03a04c2abfab813d0a41d412d67067b738` |
+| TractorT130RC_north | `3dafce538aa3172114378fc24e377acb8309abc6a162d2507967113e5d6aae2a` |
+| TractorT130RC_east | `68a965db000c3f6bfda1494a8d762d4154e52b2dfad9198de3e2288f31902cde` |
+| TractorT130RC_south | `bfd114506ff2ce396e8ab2edb8d53ef241329ac7586b82af78b22c68cae3b4dd` |
 | TractorT130RC_Tank_north | `c959fc902e1644b11b3c84e543f2c36384e7faa730a59e4bf5e192a2cb4881f9` |
 | TractorT130RC_Tank_east | `ef3437e440d632cfddcf24bd4f84a01f16bcebe4c89a892fbb4afe997aece8c5` |
 | TractorT130RC_Tank_south | `abab791a7bd6300d02f21bc8dc48d4ad4e4c73b03f0081cb103b463f401c9df2` |
@@ -78,3 +78,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | TractorT130RC_DamageCab | `fa662fb15e91ec7d0f1fef7e4d1569f34bc7d499a773eda64d0bac4c2da3f49f` | `d6c39fc9822529cf6444a3d22f92f863993e1245fc01610eeb8c75b2ae4bb552` | `6bb5de520164c3c9fa5cb1450eb8b502c6029b558691a523393546f3c868afa6` |
 | TractorT130RC_DamageChassis | `4df4d9136b79f5f191cd57e76476e8b2ea7c0088484207660f4622fea6db11a6` | `cf24734677c9ef97968b877401b350cfd0ba681e2e70f9083dc1bb63ce5cf4bf` | `4bea2c95d7441ff5d90e7ecadd1b84975318b881f8f3b3361eaa01538a221ed6` |
 | TractorT130RC_DamageGlass | `29529195bc4c9e912a4538342863bcc6fbb8aa627b525f70f3f094310e67e8cf` | `36d880810af43c66a2882f2ada507c8d6c357a5556bcbb3702cfd55e6826e5ef` | `10d15185a817067923c092cd25de71b729845ec1ceb4c30266e965165c1de35d` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `TractorT130RC`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

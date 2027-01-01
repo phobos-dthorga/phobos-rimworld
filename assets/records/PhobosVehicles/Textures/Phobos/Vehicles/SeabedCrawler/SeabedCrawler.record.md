@@ -37,3 +37,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | Texture | North SHA-256 |
 | --- | --- |
 | SeabedCrawler_DamageHull | `37d25707d216dc70dcc055e456ccd2ec3dad6d08ca790706f15d7530489046c5` |
+
+Cut again from the same paintings by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `SeabedCrawler`, `SeabedCrawler_Research`, `SeabedCrawler_Sensor`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

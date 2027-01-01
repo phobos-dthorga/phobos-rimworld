@@ -11,7 +11,7 @@
     "ChaserBin_icon.png": "c2231c381d17bcb5e01385f11702e2ebdd4cf88798401ea4f41b0cc95c0b0680"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body",
   "cells_long": 7,
   "draw_size": [
@@ -44,5 +44,30 @@
     60
   ],
   "holes": [],
-  "ai_mask": "66e690e26cb40cc12b99d6fec07e72a4d6960acd18311575db92403fa35c6837"
+  "ai_mask": "66e690e26cb40cc12b99d6fec07e72a4d6960acd18311575db92403fa35c6837",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/ChaserBin/ChaserBin_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.47558386411889597,
+      "offset": [
+        13,
+        39
+      ],
+      "canvas": [
+        512,
+        1024
+      ]
+    },
+    "over": {
+      "picture": "f12a047963a13d79795dacff03b6159b3cbd1373"
+    },
+    "was": {
+      "ChaserBin_east.png": "5dee6b62c1054b723065f4a650cbc30311b4f0531aa20f1e49af4350eb8ca906",
+      "ChaserBin_north.png": "5b423a9c30789ba951b97d51e905e13d9eae77c93826431d4dded3ecf0f37685",
+      "ChaserBin_south.png": "1f5d2bc66795be00d848bec1e83fd467fd61b334b14d2c7b127d9720d1f33e08"
+    },
+    "date": "2027-01-01"
+  }
 }

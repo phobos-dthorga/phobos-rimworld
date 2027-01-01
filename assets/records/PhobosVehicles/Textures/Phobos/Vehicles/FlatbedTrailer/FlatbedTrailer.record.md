@@ -16,7 +16,7 @@
 
 ## The greedy boards
 
-`FlatbedTrailer_GreedyBoards`, shown while the greedy boards upgrade is fitted: `flatbed-trailer-greedy-boards-2-shaped-324x1244.png` (pick 2 of 2, SHA-256 of the original `b1e178eb6cc04e4a7152c61156bd7d312e78fe77373e73eaa081406d550df08d`), stretched by script to the deck's rails as a new file and fitted over the deck; its empty middle is cleared as background. North SHA-256 `201216855b15171999b6f4340d5b28f0cd56d36237a7f7292c006a23a424020f`, east `0df38abbcbbe986e2ec7cc5eb423174938eebd9c21487e21509aaedbc63e5f38`, south `2fef799330d8abca1122c134b95e8021cdc4dbc6c832466bcc254f41a9ce6999` (refitted 13 Nov 2026, Vehicles 0.54.1).
+`FlatbedTrailer_GreedyBoards`, shown while the greedy boards upgrade is fitted: `flatbed-trailer-greedy-boards-2-shaped-324x1244.png` (pick 2 of 2, SHA-256 of the original `b1e178eb6cc04e4a7152c61156bd7d312e78fe77373e73eaa081406d550df08d`), stretched by script to the deck's rails as a new file and fitted over the deck; its empty middle is cleared as background. North SHA-256 `51997905499d5e7f238eb15a3e55764bf6904e31e7f752d21d76f37057efe492`, east `2449af24781e422e7f5be37551473d14c2c08840837de05ddc93bed2a385ade4`, south `67b8075d0e099536784bcbbaf856acb73e0b5e4a709ff0c26a36334312692d97` (refitted 13 Nov 2026, Vehicles 0.54.1).
 
 ## The deck tent (pilot, 22 Nov 2026)
 
@@ -84,3 +84,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | --- | --- | --- | --- |
 | FlatbedTrailer_DamageChassis | `09ad87ad376c49779eadaf938ab4baf372be991c1c11e6497e1191c905af5607` | `c4d309bcad6c310c3538a2d6f6364ca7ac168c391d44040c69ae85cc202081c4` | `7d1a70e62259b50804d604ed30c097b1eb2c5488960241e5f1de9f40426be14b` |
 | FlatbedTrailer_DamageDeck | `6c05b350dd3cc1b9fc3264d428bdebfb7ee37eadc156233e6ca9edf9ed214630` | `da4cf2c1dfff51c3b20df4e0e5f246322e2ab15854097a347bc3d9ed8aee435d` | `b12e3eac17e5f153df3afe8d66e3357bc5af0e3b1d89f8d96f8678eaceff0c0f` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `FlatbedTrailer_GreedyBoards`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

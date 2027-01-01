@@ -22,7 +22,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -38,11 +40,33 @@ CALLED = {"RotaryKiln24": "RotaryKilnMedium", "RotaryKiln18": "RotaryKilnShort"}
 GAP = 16  # Pixels between parts on a sheet: zoomed far out, the game blends neighbours.
 
 
+# Paintings whose polished metal the first cut took for the white ground: the kiln's hood and the cell hall's pipes had holes in them (1 Jan 2027).
+METAL_BACK = ("kiln-ends", "cell-hall-pieces")
+
+
+def metal_back(first, outlined):
+    """The first cut with the metal it lost put back from a cut by the outline. Only within the first cut's own bounds, and only where a whole patch more than three pixels deep had gone
+    clear: its outlines stay as they shipped."""
+    was, now = np.asarray(first).copy(), np.asarray(outlined)
+    lost = (now[..., 3] >= 250) & (was[..., 3] < 250)
+    patches, _ = ndimage.label(lost)
+    deep = lost & (was[..., 3] < 8) & (ndimage.distance_transform_edt(now[..., 3] >= 250) > 3)
+    left, top, right, bottom = first.getbbox()
+    bounds = np.zeros(lost.shape, bool)
+    bounds[top:bottom, left:right] = True
+    lost &= np.isin(patches, np.unique(patches[deep])) & bounds
+    was[lost] = now[lost]
+    return Image.fromarray(was)
+
+
 def cut(name, attempt, square=None, grid=(2, 2)):
     """One painted part, cut out: the whole picture's object, or one square of a sheet of them."""
     with Image.open(MADE / name / f"{name}-{attempt}.png") as master:
         clear = cut_sheet.transparent(master.filename)
-        clear = clear if clear is not None else painted_cutaway.cut(master)[0]
+        if clear is None:
+            clear = painted_cutaway.cut(master)[0]
+            if name in METAL_BACK:
+                clear = metal_back(clear, painted_cutaway.cut(master, "outlined", spaces=False)[0])
     return clear.crop(clear.getbbox()) if square is None else cut_sheet.objects(clear, *grid)[square]
 
 

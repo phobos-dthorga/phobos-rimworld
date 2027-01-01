@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.53.0, built 1 January 2027 for House D'thorga.
+Version 0.53.1, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 

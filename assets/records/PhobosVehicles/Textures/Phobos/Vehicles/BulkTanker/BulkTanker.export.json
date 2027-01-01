@@ -1,0 +1,63 @@
+{
+  "master": "assets/phobos-vehicles/generated/bulk-tanker-body-north/bulk-tanker-body-north-2.png",
+  "master_sha256": "3c7b752f08adb7eeb84a1f161cdec1d8686765dd289322165fe54fa72c7c07ce",
+  "files": {
+    "BulkTanker_north.png": "87fc88870c485ff78ccaff98eb7039b87e98eccc1b26fbb5ec05dc7ce4fb13bb",
+    "BulkTanker_east.png": "2e790d1a7b34bcaf39a7414af1fd1c460b5ec07b4219af832f201fbe94fa21fd",
+    "BulkTanker_south.png": "20f972cb4ec941d470962ad229eb063f6c63b95d102ae1a7cf01765f9c3140ac",
+    "BulkTanker_northm.png": "a41e71e93ddfdb9e3818721cff08011f163ddfe3df87fe6fed16700a40bad99a",
+    "BulkTanker_eastm.png": "5482ad33d617a8c70e57ec7165add666ac7c29934e6aee3ef5e10642c5b11e0f",
+    "BulkTanker_southm.png": "b519fdeb3c1e9dffe6d4e2e78d6fa4506ef1eb610d66b22da1793fd70b073a0f",
+    "BulkTanker_icon.png": "d0149142ce3a587609b3b350776bdb3cd7607e629230bb2a78bc561ea698824f"
+  },
+  "date": "2026-11-09",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "body",
+  "cells_long": 10,
+  "draw_size": [
+    4,
+    11
+  ],
+  "width_cells": 3.27,
+  "colours": {
+    "color": [
+      162,
+      156,
+      123
+    ],
+    "colorTwo": [
+      195,
+      110,
+      36
+    ]
+  },
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.8642808912896691,
+      "offset": [
+        -75,
+        45
+      ],
+      "canvas": [
+        512,
+        1408
+      ]
+    },
+    "over": {
+      "picture": "a4f43ce73c89bd0a77a55a290e055a26f7bb4d67",
+      "mask": "4254d74820839443e24bd10c1109cc46e49f8666"
+    },
+    "was": {
+      "BulkTanker_east.png": "18d59753e4822804f6f9e368b3fbc47265b2e53bf9cf02e89ac1a3c40d49cfee",
+      "BulkTanker_eastm.png": "63b72686b8fed7f3e3b4810fc34d6e86f4a4e14dcd9ffda1bfc3e0db9f69e045",
+      "BulkTanker_north.png": "51c5c6eac78e8f2ac4f0a9c37639e7f565b594c25d35c8489d76514edec5ec66",
+      "BulkTanker_northm.png": "d8a694097f2cf9325e5560f0d0b69c4eb665ce237d2f738c70e3c3cb92972d5f",
+      "BulkTanker_south.png": "c20149388b82bb816d7887b307e2d1d8ee5b8e8468e98e84d900fccfd49a59f8",
+      "BulkTanker_southm.png": "8356b166936b31041153352f32e5e145784268a94de520a327adeefc6779b7e7"
+    },
+    "date": "2027-01-01"
+  }
+}

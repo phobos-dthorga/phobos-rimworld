@@ -20,7 +20,7 @@ ground. Their export records name each box.
 
 - `CultivatorLight_east.png`: SHA-256 `0d241f18112dade055037431aaf9587f104a25eba7a67f40d8666dfadd94f360`
 - `CultivatorLight_eastm.png`: SHA-256 `e2889f8c8ca558e5aad07b80f408f49ba6e03abd9358a7f1b7abe321e15c467f`
-- `CultivatorLight_icon.png`: SHA-256 `a76e40711b2cf6a936db9ba0a2797b69748f7d826f8e0a963a1664f397669cbb`
+- `CultivatorLight_icon.png`: SHA-256 `d5884f85d3e8e0db37193ee037de2a71974ce7ba5fe4eacc2d593b01db1beae5`
 - `CultivatorLight_north.png`: SHA-256 `f0f2169d34a48faaf1710a5bf431802071978fa1f54579616e7c6718945b77bd`
 - `CultivatorLight_northm.png`: SHA-256 `2b676e63e4b3de53b7636ef5bfeff552a31b7d6c03ed59a3b4ee60eef2c8b157`
 - `CultivatorLight_south.png`: SHA-256 `74b37c60a04882ff3178c0289b543db3a61c45c1dddf6f81f330c49d2ce3c6c6`
@@ -44,9 +44,9 @@ author's art was used.
 
 | Texture | SHA-256 |
 | --- | --- |
-| CultivatorLight_north | `6faa43a6bf58f14d57257b500c89801118a35488855b2dc45559f9e554809bdf` |
-| CultivatorLight_east | `770777946582e14d57866e5eb904d0e712c1d2a7d2d11f74d83558b4608d0d80` |
-| CultivatorLight_south | `b3a90d76073259a47fd17d4b9e3238e52ec682be6f4b629ee859f231d1cce931` |
+| CultivatorLight_north | `8d4f0e306b05519fcb80ecad9fc44d039279ba20816cf593029426b8fadf5ed2` |
+| CultivatorLight_east | `94c7ec6e5f205cc514fbb984e28996059e0c0b02ac30bb0124391b59fc44b6b8` |
+| CultivatorLight_south | `b99ef380b71d7ab4dff6482b84bca34c0c2f5837a23f72766c059cbf6916f424` |
 | CultivatorLight_Wings_north | `67fa8614e71be3ccb12502e2deb3c7c64f78ea02d31051c976b7d63c80f9166c` |
 | CultivatorLight_Wings_east | `39ba80af855a71e667d93ee96348d12ef79d15c8dc7a2282612e8a2dae711f7f` |
 | CultivatorLight_Wings_south | `003b2338a31d67a05a61b85cc31b5537493aa910eeabcc744ed14d3f61a02fb1` |
@@ -58,3 +58,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | Texture | North SHA-256 | East SHA-256 | South SHA-256 |
 | --- | --- | --- | --- |
 | CultivatorLight_DamageFrame | `1065581ee55fe96bfc4d8893a121b38b5114408d52cd58eb0ef201690cd35d90` | `4da316ef2e41b2f6a6e6d2a5afc988f80dd9872fead2cb0b9e5aa8c57eb95db1` | `6495e5ab2adb76da393dd07771996d6984ddb176daf33b78d583b61760175c17` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `CultivatorLight`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

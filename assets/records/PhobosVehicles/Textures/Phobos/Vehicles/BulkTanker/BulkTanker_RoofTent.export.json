@@ -2,15 +2,50 @@
   "master": "assets/phobos-vehicles/generated/camp-gear-sam/BulkTanker/tanker-roof-tent-placed-1.png",
   "master_sha256": "8995be2dc8913bfc8847bcded3008f2a45e30b45f0af20b56f5077a4bcad473c",
   "files": {
-    "BulkTanker_RoofTent_north.png": "1fd8efb636e5ef0310590d607b41694f6f59e4ec829e080d8ebcc7e25bdef9d1",
-    "BulkTanker_RoofTent_east.png": "2777dedfb9b1dad0fcb881881e2cf37a73cdf9cdf96ac63b8e129f8c5fbb8792",
-    "BulkTanker_RoofTent_south.png": "791406bc6ebe18e784cb9403ff77a146e09b82623ca4f464ae6f31020935bbaf"
+    "BulkTanker_RoofTent_north.png": "2e5b978f3e69931fba5023800eaeeb30137a19ddb84da6d4c5ad21880131e699",
+    "BulkTanker_RoofTent_east.png": "4c4f0f529894117cd5f1c735a674340cddb836caa393c32741da8ced8a5b726c",
+    "BulkTanker_RoofTent_south.png": "6cd9088483c62b26caa5b37577368bd13a9f5f68b5ba300cfddc48a23aa6be29"
   },
   "date": "2026-11-22",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "overlay",
   "like": "BulkTanker-x2.transform.json",
   "fit": null,
   "holes": [],
-  "ai_mask": null
+  "ai_mask": null,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_RoofTent_north.png",
+    "gaps": "own",
+    "holes": [
+      [
+        696,
+        715
+      ],
+      [
+        694,
+        592
+      ]
+    ],
+    "place": {
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "canvas": [
+        512,
+        1408
+      ]
+    },
+    "over": {
+      "picture": "f38f677e7b190822e5a1cd9ca44c622118e6a6ef"
+    },
+    "was": {
+      "BulkTanker_RoofTent_east.png": "2777dedfb9b1dad0fcb881881e2cf37a73cdf9cdf96ac63b8e129f8c5fbb8792",
+      "BulkTanker_RoofTent_north.png": "1fd8efb636e5ef0310590d607b41694f6f59e4ec829e080d8ebcc7e25bdef9d1",
+      "BulkTanker_RoofTent_south.png": "791406bc6ebe18e784cb9403ff77a146e09b82623ca4f464ae6f31020935bbaf"
+    },
+    "date": "2027-01-01"
+  }
 }

@@ -85,7 +85,7 @@ made by script instead (paid rules 7 and 11). Request and review: `assets/phobos
 **The owner's review, 22 Nov 2026** (D'thorga Vehicles 0.104.0): the lifted roof tents had "issues and dithering" (parts scrubbed out); the
 roof tent is now drawn alone on white and laid by script, so the sprite exporter gives clean edges; both shells kept, by roof size.
 
-- `SurveyTruck_RoofTent`, again: the closed roof tent drawn alone (`roof-tent-closed-1`) and laid on the cab by script, the bolder shell for a wider roof; north `1b2af9e4ce5a70e610bd40131d50f203783fc87448e10d059414085bf0b2d915`
+- `SurveyTruck_RoofTent`, again: the closed roof tent drawn alone (`roof-tent-closed-1`) and laid on the cab by script, the bolder shell for a wider roof; north `0957edeb9b3e3d8065ee99c3c4dab131fe0d1d6180b25d38b894ef260d652681`
 
 **The owner's follow-up, 22 Nov 2026** (D'thorga Vehicles 0.105.0): the rolled bag on whichever side the camp is pitched, and the rear tent drawn.
 
@@ -144,3 +144,5 @@ are this export's (`apply` writes them over the old). The drawing, its outline a
 - `SurveyTruck_RemoteKit_north.png`: SHA-256 `fd085c91dc30d3c22ffcc338217a0d7e558272779282ddef90253b2b605d0b65`
 - `SurveyTruck_RemoteKit_east.png`: SHA-256 `28cc364c5666f6d314dcad1ec69bb367c0cf29ead61fdc986fdd1d8f58230060`
 - `SurveyTruck_RemoteKit_south.png`: SHA-256 `34b7f78962bfae054ce456a76e14e19af586fcba2088532e8ae398d4c0a02828`
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `SurveyTruck_RoofTent`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

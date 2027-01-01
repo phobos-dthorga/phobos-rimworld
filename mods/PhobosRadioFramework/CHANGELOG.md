@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.636.4] - 2027-01-01 - Draft
+
+This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The lattice mast is open between its bars**, where white used to be. Everything made with it is mended too: the radar and dish towers, two radar buttons and two markers on the world map.
+- **The coast station's radar dome has a clean edge**, and its tower is open between its bars.
+
 ## [0.636.3] - 2027-01-01 - Draft
 
 A field for D'thorga Chemistry 0.53.0's new research: toward slice fc-s19 and toward slice fc-s2 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md). No setting is added, removed or given a new default.

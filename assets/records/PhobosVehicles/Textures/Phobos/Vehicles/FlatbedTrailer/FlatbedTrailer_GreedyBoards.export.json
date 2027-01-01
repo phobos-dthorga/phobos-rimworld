@@ -1,0 +1,72 @@
+{
+  "master": "assets/phobos-vehicles/generated/derived-2026-11-12/flatbed-trailer-greedy-boards-2-shaped-324x1244.png",
+  "master_sha256": "13d6243947eb107d1fc12f3b790aa0af453ab37c7ffd7ddba67ea6d6be96b657",
+  "files": {
+    "FlatbedTrailer_GreedyBoards_north.png": "51997905499d5e7f238eb15a3e55764bf6904e31e7f752d21d76f37057efe492",
+    "FlatbedTrailer_GreedyBoards_east.png": "2449af24781e422e7f5be37551473d14c2c08840837de05ddc93bed2a385ade4",
+    "FlatbedTrailer_GreedyBoards_south.png": "67b8075d0e099536784bcbbaf856acb73e0b5e4a709ff0c26a36334312692d97"
+  },
+  "date": "2026-11-13",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "overlay",
+  "like": "FlatbedTrailer.transform.json",
+  "fit": [
+    222,
+    262,
+    546,
+    1506
+  ],
+  "holes": [
+    [
+      384,
+      884
+    ]
+  ],
+  "ai_mask": "13d6243947eb107d1fc12f3b790aa0af453ab37c7ffd7ddba67ea6d6be96b657",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/FlatbedTrailer/FlatbedTrailer_GreedyBoards_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        384,
+        884
+      ]
+    ],
+    "place": {
+      "scale": 0.5889118932597194,
+      "offset": [
+        30,
+        59
+      ],
+      "canvas": [
+        512,
+        1024
+      ]
+    },
+    "fit": {
+      "box": [
+        222,
+        262,
+        546,
+        1506
+      ],
+      "into": [
+        222,
+        262,
+        546,
+        1506
+      ]
+    },
+    "over": {
+      "picture": "ed17fcb3ada9f4da2a28dbfa657c9c8ce42f3ea8"
+    },
+    "was": {
+      "FlatbedTrailer_GreedyBoards_east.png": "0df38abbcbbe986e2ec7cc5eb423174938eebd9c21487e21509aaedbc63e5f38",
+      "FlatbedTrailer_GreedyBoards_north.png": "201216855b15171999b6f4340d5b28f0cd56d36237a7f7292c006a23a424020f",
+      "FlatbedTrailer_GreedyBoards_south.png": "2fef799330d8abca1122c134b95e8021cdc4dbc6c832466bcc254f41a9ce6999"
+    },
+    "date": "2027-01-01",
+    "painted": true
+  }
+}

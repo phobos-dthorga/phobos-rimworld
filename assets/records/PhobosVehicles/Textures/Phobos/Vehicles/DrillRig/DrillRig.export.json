@@ -1,0 +1,46 @@
+{
+  "master": "assets/phobos-vehicles/generated/drill-rig-body-north/drill-rig-body-north-2.png",
+  "master_sha256": "4b5dfe5d15f9527e0a4b3d6da2f058fae1a1806e4390fb3c8ed946ec438e9459",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "body",
+  "files": {
+    "DrillRig_north.png": "d760893dd240f5a578d5576fcc8cf7c722b1181935a7ed56e667c553f1bf9938",
+    "DrillRig_east.png": "0c1cd8f6258b01d2c51e7f9a25114ca1a6ba5bd0132870c10a778bfd62d55ae9",
+    "DrillRig_south.png": "8f4da5323c8837b264cdcf021775f8769c7787ecb30de1446ef7226fee286427",
+    "DrillRig_northm.png": "59ab081a921b7f5d7f01908e6287aa69b549edad6f6ba1e5e049ce05e68dd250",
+    "DrillRig_eastm.png": "97e91901b46599681f0725a0f68f029a5b7c14fa6594c25c754e968357254665",
+    "DrillRig_southm.png": "30e19bfd7f281daa1cea1e6c71d380fa371a2f86694213b3e0522ae929ce4353",
+    "DrillRig_icon.png": "7c9649b52b65767341ad8d85e11f679991ab7298422930b88ed6c7921464caf5"
+  },
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/DrillRig/DrillRig_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.5906783571758191,
+      "offset": [
+        -46,
+        23
+      ],
+      "canvas": [
+        512,
+        1408
+      ]
+    },
+    "over": {
+      "picture": "ce1edc16de7bfdda4e6f8ebb1cb406d658bc62ff",
+      "mask": "dd4445c8272a6cb73823f322b74a371cd4388fb6"
+    },
+    "icon": true,
+    "was": {
+      "DrillRig_east.png": "61866c73514f9b541c0920c9849ca608dc7c0cf007a08c0f5c1b58d4a5b9b5d6",
+      "DrillRig_eastm.png": "67f9043702f12e2b911152aa97a715b759b07531cdc99d6f153d27d5dd430e9c",
+      "DrillRig_icon.png": "5ff456f3b527641be1fca7654528e61e98a252cf1148d5278c515d6cfc61f697",
+      "DrillRig_north.png": "8f73bb643e04cd1efb24e532e3c2f90b29837844abce6dccf03fff66ca10c656",
+      "DrillRig_northm.png": "7eb12d7861268cfb7968d95ec384e2062a26f2033c50c19de4c2af74d0de5a9b",
+      "DrillRig_south.png": "44e7e141d6b4c2c65ce3e6acc99dbbd01a32009d46462a6af300a9ffde692c2e",
+      "DrillRig_southm.png": "24d1410374e15f7a1c66a5a5b1d75d96a6cb8d030dea50057545bb630d5df846"
+    },
+    "date": "2027-01-01"
+  }
+}

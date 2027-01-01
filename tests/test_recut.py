@@ -55,5 +55,39 @@ class RecutTests(unittest.TestCase):
         self.assertEqual((made.size, made.getchannel('A').getbbox(), made.getpixel((30, 30))), ((60, 60), (0, 10, 60, 50), (90, 50, 60, 255)))
 
 
+    def vehicle(self, **more):
+        """A shipped picture of the plate at half size, in a colour of its own, with the white of both squares left in and a pale line round it; and its record."""
+        from PIL import Image, ImageDraw
+        old = Image.new('RGBA', (160, 100), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(old)
+        draw.rectangle((19, 19, 140, 80), fill=(230, 230, 230, 255))
+        draw.rectangle((21, 21, 138, 78), fill=(10, 10, 10, 255))
+        draw.rectangle((23, 23, 136, 76), fill=(90, 120, 90, 255))
+        how = {'kind': 'vehicle', 'gaps': 'outlined', 'place': {'scale': 0.5, 'offset': [0, 0], 'canvas': [160, 100]}, **more}
+        return old, {'recut': how}
+
+    def test_a_vehicle_keeps_its_own_colours_and_takes_only_its_edge_from_the_painting(self):
+        old, record = self.vehicle()
+        made, mask, icon = self.recut.redo_vehicle(record, self.painting(), old)
+        self.assertEqual((mask, icon, made.size), (None, None, old.size))
+        self.assertEqual(made.getpixel((30, 50)), (90, 120, 90, 255))  # Not the painting's grey.
+        self.assertEqual(made.getpixel((50, 50))[3], 0)  # The gap the old cut had left filled.
+        self.assertLess(made.getpixel((19, 50))[3], 128)  # The pale line round it.
+        self.assertLess(max(made.getpixel((21, 50))[:3]), 60)
+
+    def test_a_vehicles_paint_mask_follows_its_new_edge(self):
+        from PIL import Image
+        old, record = self.vehicle(icon=True)
+        paint = Image.new('RGBA', old.size, (255, 0, 0, 255))
+        made, mask, icon = self.recut.redo_vehicle(record, self.painting(), old, paint)
+        self.assertEqual((mask.getpixel((30, 50))[0], mask.getpixel((50, 50))[0], mask.getpixel((5, 5))[0]), (255, 0, 0))
+        self.assertEqual(icon.size, (64, 64))
+
+    def test_an_articulated_halfs_joint_stays_as_it_was_split(self):
+        old, record = self.vehicle(joint=8)
+        made = self.recut.redo_vehicle(record, self.painting(), old)[0]
+        self.assertEqual([made.getpixel((x, 20)) for x in (19, 80)], [old.getpixel((x, 20)) for x in (19, 80)])
+
+
 if __name__ == '__main__':
     unittest.main()

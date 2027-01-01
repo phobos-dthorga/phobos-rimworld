@@ -26,7 +26,7 @@ ground. Their export records name each box.
 - `SeedDrill_Hopper_northm.png`: SHA-256 `3b8083472cae3bc295658b8512d83ca9b86854e5a91fef953e3697c01dfe7252`
 - `SeedDrill_Hopper_south.png`: SHA-256 `60a6888aa81b70bcee2f2b7c8dc96a6d4cc9b6c8cd389f76d4583d49278c3a84`
 - `SeedDrill_Hopper_southm.png`: SHA-256 `c2fbe41f2e20dca18875433b6b8dcf75eedb94357f62c7ff4563617fa772fc66`
-- `SeedDrill_icon.png`: SHA-256 `ffd6fe754ebbee382ce80e555ba6d0861afd478c79c843c8d4b882750e3c6d8b`
+- `SeedDrill_icon.png`: SHA-256 `32dd47b990bc9ede0492ad770d52a9103e7fca01438d62d00da40bcacd1e3a1f`
 - `SeedDrill_north.png`: SHA-256 `9a8533f811ddd917f5488da25e8e143729043b51d049ecd264326b544abd33c0`
 - `SeedDrill_northm.png`: SHA-256 `a6fb2b3add2d5986255c70aeb4f4d640e62cf0eb8301bd2831c3b0c20f7665b1`
 - `SeedDrill_south.png`: SHA-256 `6e528335bea338a1d6b80ea59cbf0d721ed37083ba51e580e715e8e8a2cc78db`
@@ -53,9 +53,9 @@ author's art was used.
 | SeedDrill_Hopper_north | `d3cb3c72bd2af2d14cf588adb0badf042473b020af76550ae19720ec1d7a6fde` |
 | SeedDrill_Hopper_east | `acec9e362d68cb7c3aafb1f5338dacd2a78577e90ef593efc1fa4a826ae3b381` |
 | SeedDrill_Hopper_south | `9626943ba1f16553129da51c2d2fb8ee5cf72d8735e0ab2a4f12b2dacb171bd1` |
-| SeedDrill_north | `e655eb7ca955d4d5831fe05543b7efdf2d9f7e9e4dc87bddab829b2fc060d1fe` |
-| SeedDrill_east | `7f7837af2ca980ae4539f3e9b4c691590cbf0515bc7a8b57bf75f0a4164f39cb` |
-| SeedDrill_south | `2028e81aca00d95927473ef058d367acc7aeadd073edf7725574b0c9b39ece6d` |
+| SeedDrill_north | `4a6ac779b8bd179ea1173dd4626fc549d60f28f4be026cb1d7e618f95a204ff2` |
+| SeedDrill_east | `04c4435a5bbb9276b25c8b0971a3fd2a3a132b7d4848c0f7b8b17d1c90db61dc` |
+| SeedDrill_south | `f3fa89e51c1228b996f1a11786e613f98661852387e7e31d72e2f576898dfed8` |
 | SeedDrill_Wings_north | `74a6e9bea13863cf3acc8b6fa1cfa6f6931eaf9142dc619c5a7126d0680816fa` |
 | SeedDrill_Wings_east | `951ffcb0da42a1cacfb2d61f51cacb2421b0d5d548c4999e7f1328c35d48511c` |
 | SeedDrill_Wings_south | `33e0f13919b58dbba13c72527b4182c7cb8c6ad8fd17b631d6870c812018c7e9` |
@@ -68,3 +68,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | --- | --- | --- | --- |
 | SeedDrill_DamageFrame | `1e7d74a160d0c5a36ef2bc6d16726a56b1b80905b96858660b2ee503c0ac546c` | `9f53f319ee66a8f6fa744fa01b563f7ee45fcc343f83660acc3f5aac9287cefc` | `d3c48161091ba5523dc1d8cd6bf259b437daef0da4c07ecfb104292cf651ba66` |
 | SeedDrill_DamageHopper | `bddd0fefabf447fb4bb2e77c46db25829a5c95c0c36f4c9b56aff8142ad92eb1` | `ed0aaa53164a501563e7b99114cc50c9fc05519df3181126ef51645d27f9ce72` | `3ff254952b3edc92980768a8527b8f20826295bdcc058ac2f30114855cd8f979` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `SeedDrill`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

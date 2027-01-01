@@ -1,0 +1,58 @@
+{
+  "master": "assets/phobos-vehicles/generated/bulk-tanker-pressure-vessel/bulk-tanker-pressure-vessel-2.png",
+  "master_sha256": "4eacfe72d228bc925efc50a3b8ee369502dc869485ba5413b508eee47d98eb53",
+  "files": {
+    "BulkTanker_PressureVessel_north.png": "de5a874273c3743905275e48d5520832f77b0ad9f074d56192d10aab15ac59a5",
+    "BulkTanker_PressureVessel_east.png": "2237c11da011b4cd4e9f307dd576e8970f04818763add861ad0581cf808c0534",
+    "BulkTanker_PressureVessel_south.png": "5aa4d1a8dfbe8eb8bb20e4c1e5838e2d775dbfe6181fee81ee9f0ae7d241a159"
+  },
+  "date": "2026-11-09",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
+  "kind": "overlay",
+  "like": "BulkTanker.transform.json",
+  "fit": [
+    252,
+    590,
+    512,
+    1370
+  ],
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/BulkTanker/BulkTanker_PressureVessel_north.png",
+    "gaps": "outlined",
+    "place": {
+      "scale": 0.8642808912896691,
+      "offset": [
+        -75,
+        45
+      ],
+      "canvas": [
+        512,
+        1408
+      ]
+    },
+    "fit": {
+      "box": [
+        216,
+        132,
+        551,
+        1359
+      ],
+      "into": [
+        252,
+        590,
+        512,
+        1370
+      ]
+    },
+    "over": {
+      "picture": "44f7a97814e5436de7333c7d36934ff9d3630787"
+    },
+    "was": {
+      "BulkTanker_PressureVessel_east.png": "edc378be66ef5437e4473e1896cc9e43442368b84ee84417526396659637845b",
+      "BulkTanker_PressureVessel_north.png": "319b08a3266beb5a991a6e6e4cf7db591734c09ca41bd8af06c268343605aa8e",
+      "BulkTanker_PressureVessel_south.png": "63284af6b89677311ac2eb987accb5b296105457d58ceb061f04794e5e22e4a8"
+    },
+    "date": "2027-01-01"
+  }
+}

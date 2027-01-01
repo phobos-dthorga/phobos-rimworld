@@ -20,7 +20,7 @@ ground. Their export records name each box.
 
 - `Cultivator_east.png`: SHA-256 `cd7f9edc602d1732d1088b876f0ff77c933b645f85d597c1361b12695f47a327`
 - `Cultivator_eastm.png`: SHA-256 `11cb45af8bdd87dd6ced997d07495aab1e856abc0cb72eb2904115c45625dc20`
-- `Cultivator_icon.png`: SHA-256 `d399705e230ebb54da1129a79db9df75112186487922e25eae5a7c1d45a86695`
+- `Cultivator_icon.png`: SHA-256 `7e43c09a595bb92250b2981edfb7b8a33a0f66b6d8441b58375559379f641988`
 - `Cultivator_north.png`: SHA-256 `a1aa31f17f80f899a4d585429e34838591ecf7a6a358a25e08c83228446d3535`
 - `Cultivator_northm.png`: SHA-256 `e9338985cc83434d733b57dff4de267004ce9f0066d364f9ae2d52788aaf820c`
 - `Cultivator_south.png`: SHA-256 `4f46c0b7a24e0f6a6713d18cb5ef689f761acabef0e70eb006685a837d1326f6`
@@ -62,9 +62,9 @@ art was used.
 
 | Texture | SHA-256 |
 | --- | --- |
-| Cultivator_north | `1aa8c19ba5d9cadac2d9c7d0d811d9e1d6a3323bcbe8ac4636bb960c5e0b29be` |
-| Cultivator_east | `6c41620bac01eb1e8de97d61aebab26feb8e00ad2f29bba1d957120a3391a638` |
-| Cultivator_south | `ee466caf6210842f6aa23278849b7d31a76fb31dac1bc074e691ceb7eeaae0ed` |
+| Cultivator_north | `6aacc58aeda350486e469efad6de595b928bb3876efc2256269cdaf3ebca1188` |
+| Cultivator_east | `afe4b219451d436768483ec2cef9368b3dc30032c57651e55e9d79d7c1ead0ae` |
+| Cultivator_south | `c354fa9d12c846bac9dff1adc9c49bea29a8b5b5c7d36136adc50bebdcf53ad2` |
 
 ## Damage pictures (17 Dec 2026)
 
@@ -73,3 +73,5 @@ Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, 
 | Texture | North SHA-256 | East SHA-256 | South SHA-256 |
 | --- | --- | --- | --- |
 | Cultivator_DamageFrame | `fa68cd8c23cff3677c0bba5c7cc3a863ccca18461cdc5e56b5d3fb8ae51f078a` | `e6d9c53a6d5131712f2a3a0009695e91efff7a1986cfc29636b4e8034f169447` | `7d901f936130279b614d519dc7e797ec1c15a0313ecef0e62898e231511b4a96` |
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `Cultivator`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

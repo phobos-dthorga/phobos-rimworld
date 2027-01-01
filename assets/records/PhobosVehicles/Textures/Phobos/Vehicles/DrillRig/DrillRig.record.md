@@ -97,12 +97,12 @@ with it instead of keeping the master's olive, and `repaint_vehicles.py`'s `mend
 
 | Texture | SHA-256 |
 | --- | --- |
-| DrillRig_north | `8f73bb643e04cd1efb24e532e3c2f90b29837844abce6dccf03fff66ca10c656` |
-| DrillRig_northm | `7eb12d7861268cfb7968d95ec384e2062a26f2033c50c19de4c2af74d0de5a9b` |
-| DrillRig_east | `61866c73514f9b541c0920c9849ca608dc7c0cf007a08c0f5c1b58d4a5b9b5d6` |
-| DrillRig_eastm | `67f9043702f12e2b911152aa97a715b759b07531cdc99d6f153d27d5dd430e9c` |
-| DrillRig_south | `44e7e141d6b4c2c65ce3e6acc99dbbd01a32009d46462a6af300a9ffde692c2e` |
-| DrillRig_southm | `24d1410374e15f7a1c66a5a5b1d75d96a6cb8d030dea50057545bb630d5df846` |
+| DrillRig_north | `d760893dd240f5a578d5576fcc8cf7c722b1181935a7ed56e667c553f1bf9938` |
+| DrillRig_northm | `59ab081a921b7f5d7f01908e6287aa69b549edad6f6ba1e5e049ce05e68dd250` |
+| DrillRig_east | `0c1cd8f6258b01d2c51e7f9a25114ca1a6ba5bd0132870c10a778bfd62d55ae9` |
+| DrillRig_eastm | `97e91901b46599681f0725a0f68f029a5b7c14fa6594c25c754e968357254665` |
+| DrillRig_south | `8f4da5323c8837b264cdcf021775f8769c7787ecb30de1446ef7226fee286427` |
+| DrillRig_southm | `30e19bfd7f281daa1cea1e6c71d380fa371a2f86694213b3e0522ae929ce4353` |
 
 ## Remote control kit antenna (D'thorga Vehicles 0.117.2)
 
@@ -129,3 +129,5 @@ It replaced the paid rack of 25 November 2026 (fal, Nano Banana 2 edit, try 1 of
 - `DrillRig_WellRack_north.png`: SHA-256 `a9b919acb6797eaf266d3458ec2ca2ce55a8307d1b0c047f792a99f0db40a868`
 - `DrillRig_WellRack_east.png`: SHA-256 `3ecac311ad6e699a5f7ece152d456e4216c5cafe987a3b02a6caa3a9b56921ac`
 - `DrillRig_WellRack_south.png`: SHA-256 `cb898789554942583844460d77076b4fd88d8d81245d89e3b80cc6837dcaf367`
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `DrillRig`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

@@ -2,15 +2,58 @@
   "master": "assets/phobos-vehicles/generated/camp-gear-sam/SurveyTruck/survey-roof-tent-placed-1.png",
   "master_sha256": "68a52fcbc4e168d6b68beccd062dda6767aa3e2105e2dcd054b1d29a48740155",
   "files": {
-    "SurveyTruck_RoofTent_north.png": "1b2af9e4ce5a70e610bd40131d50f203783fc87448e10d059414085bf0b2d915",
-    "SurveyTruck_RoofTent_east.png": "ae48500f5970bfb3cf74d2cf79e264ee48571e2f00a4fbcfed207edc9773eed0",
-    "SurveyTruck_RoofTent_south.png": "5c2f55256782d5677e311a97ff52d3db5f618a1766168cf5188e8c4d1061288c"
+    "SurveyTruck_RoofTent_north.png": "0957edeb9b3e3d8065ee99c3c4dab131fe0d1d6180b25d38b894ef260d652681",
+    "SurveyTruck_RoofTent_east.png": "549876b769b2d09873a4e28d38d923119698e9ccc49e7b2687b9ecf62ca63d19",
+    "SurveyTruck_RoofTent_south.png": "c1cb05b39b8a86ad909a4d4d619a92ca4e7b09465eeb2fff2908c853e8ac5ebb"
   },
   "date": "2026-11-22",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "overlay",
   "like": "SurveyTruck-x2.transform.json",
   "fit": null,
   "holes": [],
-  "ai_mask": null
+  "ai_mask": null,
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/SurveyTruck/SurveyTruck_RoofTent_north.png",
+    "gaps": "own",
+    "holes": [
+      [
+        722,
+        490
+      ],
+      [
+        724,
+        349
+      ],
+      [
+        724,
+        393
+      ],
+      [
+        724,
+        444
+      ]
+    ],
+    "place": {
+      "scale": 0.5,
+      "offset": [
+        0,
+        0
+      ],
+      "canvas": [
+        512,
+        1024
+      ]
+    },
+    "over": {
+      "picture": "f1057ea6cb6ef68a670917faa104d558c080d1e0"
+    },
+    "was": {
+      "SurveyTruck_RoofTent_east.png": "ae48500f5970bfb3cf74d2cf79e264ee48571e2f00a4fbcfed207edc9773eed0",
+      "SurveyTruck_RoofTent_north.png": "1b2af9e4ce5a70e610bd40131d50f203783fc87448e10d059414085bf0b2d915",
+      "SurveyTruck_RoofTent_south.png": "5c2f55256782d5677e311a97ff52d3db5f618a1766168cf5188e8c4d1061288c"
+    },
+    "date": "2027-01-01"
+  }
 }

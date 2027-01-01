@@ -8,10 +8,10 @@
     "CultivatorLight_northm.png": "2b676e63e4b3de53b7636ef5bfeff552a31b7d6c03ed59a3b4ee60eef2c8b157",
     "CultivatorLight_eastm.png": "e2889f8c8ca558e5aad07b80f408f49ba6e03abd9358a7f1b7abe321e15c467f",
     "CultivatorLight_southm.png": "3d346dced8c737e46e2bdf3536c8a9d03a2bc9f4399bb81df9aedfb8a9fc2f26",
-    "CultivatorLight_icon.png": "a76e40711b2cf6a936db9ba0a2797b69748f7d826f8e0a963a1664f397669cbb"
+    "CultivatorLight_icon.png": "d5884f85d3e8e0db37193ee037de2a71974ce7ba5fe4eacc2d593b01db1beae5"
   },
   "date": "2026-11-20",
-  "tool": "scripts/art/export_vehicle.py",
+  "tool": "scripts/art/export_vehicle.py; its edge cut again by the outline (scripts/art/recut.py)",
   "kind": "body",
   "cells_long": 3,
   "draw_size": [
@@ -44,5 +44,78 @@
     60
   ],
   "holes": [],
-  "ai_mask": "92c19ac663f3621c6126a2d2f15bc6d6662f046bbd344971b57dd56006aa37b1"
+  "ai_mask": "92c19ac663f3621c6126a2d2f15bc6d6662f046bbd344971b57dd56006aa37b1",
+  "recut": {
+    "kind": "vehicle",
+    "target": "mods/PhobosFarming/Common/Textures/Phobos/Farming/CultivatorLight/CultivatorLight_north.png",
+    "gaps": "outlined",
+    "holes": [
+      [
+        393,
+        937
+      ],
+      [
+        192,
+        856
+      ],
+      [
+        649,
+        937
+      ],
+      [
+        210,
+        937
+      ],
+      [
+        921,
+        856
+      ],
+      [
+        103,
+        937
+      ],
+      [
+        845,
+        937
+      ],
+      [
+        886,
+        349
+      ],
+      [
+        377,
+        856
+      ],
+      [
+        632,
+        856
+      ],
+      [
+        828,
+        856
+      ]
+    ],
+    "place": {
+      "scale": 0.40894568690095845,
+      "offset": [
+        47,
+        56
+      ],
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    "over": {
+      "picture": "65daa22b2ac86ae7be3a9fb6453ccdffe1ef0407"
+    },
+    "icon": true,
+    "was": {
+      "CultivatorLight_east.png": "770777946582e14d57866e5eb904d0e712c1d2a7d2d11f74d83558b4608d0d80",
+      "CultivatorLight_icon.png": "a76e40711b2cf6a936db9ba0a2797b69748f7d826f8e0a963a1664f397669cbb",
+      "CultivatorLight_north.png": "6faa43a6bf58f14d57257b500c89801118a35488855b2dc45559f9e554809bdf",
+      "CultivatorLight_south.png": "b3a90d76073259a47fd17d4b9e3238e52ec682be6f4b629ee859f231d1cce931"
+    },
+    "date": "2027-01-01"
+  }
 }

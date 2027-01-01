@@ -24,7 +24,7 @@ Made on 12 Nov 2026 with OpenAI gpt-image-2 through the image API, at medium qua
 | --- | --- | --- | --- | --- |
 | Tipper_Winch | the recovery winch is fitted | `fitting-recovery-winch-overlay-1-turned-180.png` | `12d0883ccab36557e61075786c3e331159fe8cf1d3222aaa09ee72b78b60eb7e` | `fae19070ab29efc8d2d739369eb679f74efd9e55b910987af19a2c8de7b9ac95` |
 | Tipper_AuxFuelTank | the auxiliary fuel tank is fitted | `fitting-aux-fuel-tank-overlay-2.png` | `efb2446cd2635534963dd8844e942263c4d93be8dc0ee45b6ddb668d413a0e2f` | `cb02c12778c46d5ff62bbcb2293c9d3e292001846232c8658e75d78f42e34da6` |
-| Tipper_LoadingGrab | the loading grab upgrade is fitted | `tipper-loading-grab-3.png` | `d5357d1c901129d8cebd2cf0a8eca7ef525d8694361600eb6ad324cc047b6551` | `c3e8991d11d7115aa8f9067fc4c3c4d79d38578b43123a2f2a657decf232f158` |
+| Tipper_LoadingGrab | the loading grab upgrade is fitted | `tipper-loading-grab-3.png` | `d5357d1c901129d8cebd2cf0a8eca7ef525d8694361600eb6ad324cc047b6551` | `77c4258455ab9f77ef464e9a1ccf2de77de8ca1a21f63ce3b99d617443b4087e` |
 
 ## The drawn armour kits (19 Nov 2026)
 
@@ -114,3 +114,5 @@ with it instead of keeping the master's olive, and `repaint_vehicles.py`'s `mend
 - `Tipper_RemoteKit_north.png`: SHA-256 `71e525810122bdb8dbabf4399d3e920e3b00f02b068a0a57de07a51151463452`
 - `Tipper_RemoteKit_east.png`: SHA-256 `dd40ea7f7c952667399beaf13602bdefbd3d4243546a1a65193cd40efd128e5f`
 - `Tipper_RemoteKit_south.png`: SHA-256 `f619a328a1b3031854af1df4b40df105420941d11dfc50b6d501e5f307f765a1`
+
+Cut again from the same painting by the dark outline on 1 Jan 2027, at the same size and place (the owner's yes, after seeing before and after): `Tipper_LoadingGrab`. Only the edge and the gaps come from the painting; the colours and the paint stay as they were. East and south are the north turned. How each was cut, and the hash it replaced, are under `recut` in its export.json; `python scripts/art/recut.py check` makes it again and compares it.

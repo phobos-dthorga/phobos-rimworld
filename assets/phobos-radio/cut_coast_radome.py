@@ -3,8 +3,9 @@
     python assets/phobos-radio/cut_coast_radome.py [--preview OUT.png]
 
 export_overlay.py keeps only what an edit changed, and the radome's white panels match the base master's white background, so the difference
-alone lost half the dome. So the radar is taken whole from the edit, inside its own box (the background AI's mask clears its lattice gaps),
-the dome's disc kept opaque, and loose specks dropped; it is then framed and scaled exactly as export_sprite framed the station, so it shares
+alone lost half the dome. So the radar is taken whole from the edit, inside its own box, cut by its dark outline (scripts/art/painted_cutaway.py, 1 Jan 2027,
+with the lattice's gaps named; before that by brightness and the background AI, which left white in the gaps and a pale rim) and no wider than that first cut,
+which had no stray wires; the dome's disc is kept opaque, and loose specks dropped; it is then framed and scaled exactly as export_sprite framed the station, so it shares
 the station's drawSize and drawOffset. The edit redrew the mast and its wires a hair apart, which is why nothing outside the box is kept.
 """
 import argparse
@@ -14,13 +15,16 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageChops, ImageDraw
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts' / 'art'))
 import art_paths  # noqa: E402
 import export_overlay as eo  # noqa: E402
 import export_sprite  # noqa: E402
+import painted_cutaway  # noqa: E402
 
 BASE = ROOT / 'assets/phobos-radio/generated/coast-station/coast-station-1.png'
 EDIT = ROOT / 'assets/phobos-radio/generated/coast-station-radome/coast-station-radome-1.png'
@@ -29,12 +33,14 @@ STATION = ROOT / 'mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/
 # Measured in the edit's master pixels: the dome's circle (from its outline) and the radar's box (tower, footing and cable).
 CENTRE, RADIUS, BOX = (700, 1436), 76, (588, 1336, 789, 1915)
 SPECK = 400
+# The white between the lattice's bars, in the edit's master pixels, too small to be told for gaps; all found by eye, 1 Jan 2027.
+GAPS = [(721, 1570), (672, 1570), (667, 1580), (733, 1582), (667, 1626), (737, 1626), (730, 1638), (670, 1639), (685, 1675),
+        (707, 1674), (674, 1682), (716, 1683), (737, 1696), (694, 1702), (694, 1708), (708, 1725), (661, 1771), (720, 1771)]
+CLOSING, GROWN, CRUMB = 14, 2, 200  # How the first cut's shape is smoothed (radius), how far past it the new one may reach, and the least piece kept, in the sprite's pixels.
 
 
-def cut():
-    base_cut = export_sprite.white_to_alpha(Image.open(BASE), background=export_sprite.ai_background(BASE))
-    edit_cut = export_sprite.white_to_alpha(Image.open(EDIT), background=export_sprite.ai_background(EDIT))
-    _, base_frame = eo.frame(base_cut, 1, 2)
+def _sprite(edit_cut, base_frame):
+    """The radar out of one cut of the edit, framed and scaled as the station."""
     part = Image.new('RGBA', edit_cut.size, (0, 0, 0, 0))
     part.paste(edit_cut, (0, 0), edit_cut)
     disc = Image.new('L', edit_cut.size, 0)
@@ -52,8 +58,24 @@ def cut():
     pixels = tuple(-(-round(side * scale) // 4) * 4 for side in (width, height))
     canvas = Image.new('RGBA', (width, height), (0, 0, 0, 0))
     canvas.paste(part, (-left, -top), part)
-    sprite = canvas.convert('RGBa').resize(pixels, Image.LANCZOS).convert('RGBA')
-    sprite.save(TARGET, optimize=True)
+    return canvas.convert('RGBa').resize(pixels, Image.LANCZOS).convert('RGBA')
+
+
+def cut(target=TARGET):
+    base_cut = export_sprite.white_to_alpha(Image.open(BASE), background=export_sprite.ai_background(BASE))
+    _, base_frame = eo.frame(base_cut, 1, 2)
+    first = _sprite(export_sprite.white_to_alpha(Image.open(EDIT), background=export_sprite.ai_background(EDIT)), base_frame)
+    sprite = np.asarray(_sprite(painted_cutaway.cut(Image.open(EDIT), 'outlined', GAPS, spaces=False)[0], base_frame)).copy()
+    down, across = np.mgrid[-CLOSING:CLOSING + 1, -CLOSING:CLOSING + 1]
+    shape = np.pad(np.asarray(first)[..., 3] >= 128, 40)
+    shape = ndimage.binary_closing(ndimage.binary_opening(shape, np.ones((3, 3))), down ** 2 + across ** 2 <= CLOSING ** 2)[40:-40, 40:-40]
+    sprite[~ndimage.binary_dilation(shape, iterations=GROWN)] = 0
+    pieces, _ = ndimage.label(sprite[..., 3] > 60)
+    sprite[(pieces > 0) & (np.bincount(pieces.ravel()) < CRUMB)[pieces]] = 0
+    sprite = Image.fromarray(sprite, 'RGBA')
+    sprite.save(target, optimize=True)
+    if target != TARGET:
+        return sprite
     record = {
         'target': export_sprite.repo_path(TARGET),
         'base_master': export_sprite.repo_path(BASE),
@@ -63,7 +85,7 @@ def cut():
         'target_sha256': hashlib.sha256(TARGET.read_bytes()).hexdigest(),
         'size': list(sprite.size),
         'draw_size_for_base_aspect': [1.0, 2.0],
-        'centre': list(CENTRE), 'radius': RADIUS, 'box': list(BOX), 'speck': SPECK,
+        'centre': list(CENTRE), 'radius': RADIUS, 'box': list(BOX), 'speck': SPECK, 'gaps': [list(point) for point in GAPS],
         'date': _dt.datetime.now().isoformat(timespec='seconds'),
         'tool': 'assets/phobos-radio/cut_coast_radome.py: the radar whole from the edit inside its box, framed and scaled as export_sprite framed the station',
     }
