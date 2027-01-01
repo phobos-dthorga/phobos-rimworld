@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "sfx",
+    "title": "Sound effects everywhere they fit",
+    "records": [
+      "docs/development/art-and-sound/sound-catalogue.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "sfx-s1",
+      "name": "The audit: what of ours has no sound, what borrows another machine's, which sounds are made and not put in, and the silence we keep on purpose with its reason",
+      "state": "firm",
+      "touches": [
+        "scripts/sound-audit.py",
+        "config/sound-audit.json",
+        "tests/test_sound_audit.py",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": {
+        "date": "2027-01-01",
+        "words": "I want SFX to be incorporated into everything where appropriate ^ ^"
+      }
+    },
+    {
+      "id": "sfx-s2",
+      "name": "The sounds already made that have a home today: the silo's doors and hum, a launch from below and from far off, the submarine running quietly, her reactor, hatches, ballast and towed sonar, the server room, the data link, the modem, the fire pump and shortwave; then a pick from night 25's tries for the great dish turning, the tape recorder, the weather screen and the rest",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosRadioFramework/",
+        "mods/PhobosSubmarines/",
+        "mods/PhobosWeather/",
+        "mods/PhobosFramework/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "waits": [
+        "picks for night 25's sixteen subjects, on the Companion's Picks page"
+      ]
+    },
+    {
+      "id": "sfx-s3",
+      "name": "The game's own sounds where they serve: five recipes, and the jobs that reset, top up, couple, load and fuze; nothing is generated",
+      "state": "firm",
+      "touches": [
+        "mods/PhobosFramework/",
+        "mods/PhobosRadioFramework/",
+        "mods/PhobosFarming/",
+        "src/PhobosFramework/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits"
+    },
+    {
+      "id": "sfx-s4",
+      "name": "A voice for each of Chemistry's furnaces, kilns, halls and boilers that borrows one or has none, and for the two generator halls",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosChemistry/",
+        "mods/PhobosFramework/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "after": [
+        "sfx-s2"
+      ],
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s5",
+      "name": "The pumps, the depot bay, the dyno bay, the conveyor and the loading chute",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosFramework/",
+        "mods/PhobosIndustry/",
+        "mods/PhobosVehicles/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "after": [
+        "sfx-s4"
+      ],
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s6",
+      "name": "Radar, jammers, dishes, very low frequency stations and computers",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosRadioFramework/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "after": [
+        "sfx-s4"
+      ],
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s7",
+      "name": "The strategic submarine and her sister boat: engines, diving and the machines aboard (LB96)",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosSubmarines/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "after": [
+        "sfx-s2"
+      ],
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s8",
+      "name": "The farm: the combine, the trailed implements, and the tractors' doors, brakes and fuel (LB133)",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosFarming/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "after": [
+        "sfx-s4"
+      ],
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s9",
+      "name": "The small mods: bottles filling at the water tap, and the tent and camp heaters",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosWaterTap/",
+        "mods/PhobosFramework/",
+        "mods/PhobosVehicles/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "after": [
+        "sfx-s4"
+      ],
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s10",
+      "name": "Three soft letter sounds: word by radio, word by post, and warning of a planned attack",
+      "state": "firm",
+      "touches": [
+        "assets/phobos-sounds/exports.json",
+        "mods/PhobosRadioFramework/",
+        "mods/PhobosFramework/",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "go": "waits",
+      "waits": [
+        "a run of the sound model and the owner's picks"
+      ]
+    },
+    {
+      "id": "sfx-s11",
+      "name": "The gate asks of each new machine, vehicle and job: a sound, or a reason for silence",
+      "state": "sketch",
+      "touches": [
+        "scripts/sound-audit.py",
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "after": [
+        "sfx-s4",
+        "sfx-s5",
+        "sfx-s6",
+        "sfx-s7",
+        "sfx-s8"
+      ]
+    },
+    {
+      "id": "sfx-s12",
+      "name": "D'thorga Companion: a few soft sounds beside something seen, off until switched on, silent while a game runs; planned in the Companion's own record",
+      "state": "sketch",
+      "touches": [
+        "record: docs/development/art-and-sound/sound-catalogue.md"
+      ],
+      "after": [
+        "sfx-s4"
+      ]
+    }
+  ]
+}

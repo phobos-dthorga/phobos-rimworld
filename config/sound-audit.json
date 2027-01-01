@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "description": "How python scripts/sound-audit.py reads this repository. homes: the thing a sound of ours was made for; anything else making it borrows it. generic: sounds shared on purpose, as the same physical thing makes them (sound-catalogue.md). silent: what makes no sound on purpose, and why. settled: requests made and turned down, replaced or reworded, so they are not waiting. Every entry is an agent choice from the plan of 1 Jan 2027 unless it names the owner; the owner may revise any.",
+ "handling": ["soundDrop", "soundPickup", "soundInteract", "soundImpactDefault", "destroySound", "soundMeleeHitSharp", "soundMeleeHitBlunt", "soundImpactBullet", "soundImpactMelee"],
+ "machineComps": ["CompProperties_Power", "CompPowerTrader", "CompPowerPlant*", "CompProperties_PhobosPlant", "CompProperties_PhobosMachine", "CompProperties_Refuelable", "CompProperties_Radio"],
+ "homes": {
+  "PhobosChemistry_KilnFire": ["PhobosChemistry_LimeKiln"],
+  "PhobosChemistry_KilnLight": ["PhobosChemistry_LimeKiln"],
+  "PhobosChemistry_KilnCharge": ["PhobosChemistry_LimeKiln"],
+  "PhobosChemistry_KilnDraw": ["PhobosChemistry_LimeKiln"],
+  "PhobosChemistry_HydrogenCell": ["PhobosChemistry_HydrogenCell"],
+  "PhobosChemistry_AirSeparator": ["PhobosChemistry_AirSeparator"],
+  "PhobosChemistry_CryogenicAirPlant": ["PhobosChemistry_CryogenicAirPlant"],
+  "PhobosChemistry_UreaWorks": ["PhobosChemistry_UreaWorks"],
+  "PhobosChemistry_GantryTravel": ["PhobosChemistry_GantryCrane"],
+  "PhobosRadio_StationSquelch": ["PhobosRadio_BaseStation", "PhobosRadio_HfStation", "PhobosRadio_CoastStation"],
+  "PhobosVehicles_SonarPing": ["Phobos_SeabedCrawler", "Phobos_SubmarineTestHull"],
+  "PhobosVehicles_C27JDoor": ["Phobos_C27J"],
+  "PhobosVehicles_C27JEngineStop": ["Phobos_C27J"],
+  "PhobosVehicles_C27JLanding": ["Phobos_C27J"]
+ },
+ "elsewhere": {
+  "PhobosVehicles_DryDockGate": ["PhobosVehicleSystems_DockHorn"]
+ },
+ "generic": ["PhobosChemistry_MachineTrips", "PhobosChemistry_GasLetOut", "PhobosChemistry_GasLeak", "PhobosChemistry_GasValve", "PhobosFramework_YardRingSet", "PhobosMedical_OxygenRegulator", "PhobosRadio_CoaxConnector", "PhobosRadio_SquelchHandheld", "PhobosRadio_SquelchStation", "PhobosRadio_AmplifierFan", "PhobosRadio_AmplifierRelay", "PhobosVehicles_HydraulicPump", "PhobosVehicles_TrailerLegs", "PhobosVehicles_TrailerTentPitch", "PhobosVehicles_TankerHoses", "PhobosVehicles_TankerLeak", "PhobosVehicles_TankerPurge", "PhobosVehicles_TankerRelief"],
+ "silent": [
+  {"kind": "item", "things": ["*"], "reason": "an item lies still; picking it up and setting it down have the game's own sounds"},
+  {"kind": "other thing", "things": ["*"], "reason": "a mote, a faller or a helper the player never meets as a thing"},
+  {"things": ["*Pipe*", "*CraneRail", "*GasLineEnd", "*DataCable*"], "reason": "a pipe, rail or cable: what runs through it is heard at the machine"},
+  {"things": ["*Dipole*", "*_Whip*", "*_Hf*", "*_Mast", "*SkyAntenna*", "*StationTowers"], "reason": "an aerial does nothing anybody can hear; wind in the wires is held as an idea"},
+  {"things": ["*Frame", "*HerFrame"], "reason": "a stage of building: the builders are heard"},
+  {"things": ["*StandIn", "*GeneratorStub", "*TrailerSeptic*", "*DropZoneMarker", "*VehicleHookUp", "*CabinTank", "*HallEngineFlank", "*HallAlternatorEnd", "*HallSwitchPanel"], "reason": "a stand-in or a part of a larger thing, which is what sounds"},
+  {"things": ["*PowerPoint*", "*Radioisotope*", "*SealedNeutronSource"], "reason": "no moving part: silence is the truth, and for the radioisotope generators a selling point"},
+  {"things": ["PhobosMineable*", "PhobosEarthwork_*"], "reason": "ground: mining and digging have the game's own sounds"},
+  {"things": ["*Wall", "*Bulkhead", "PhobosCabinBed*", "*CamperBed*", "*Bunk", "*Swag", "*Litter", "*Seat", "*Stool", "*Table", "*RoofTent", "*AwningPole", "*CargoNet", "*ColdBox", "*Lamp", "*PoleLight", "*Lantern", "*DaylightPanel", "*KitchenBox", "*WaterTank*", "*Radiator"], "reason": "furniture, walls and lamps (the cold box by the owner's choice)"},
+  {"things": ["PhobosWalkInRack", "*NewsRack", "*DryingRack", "*Shelf", "*HarbourBoard", "*BettingBoard", "*QslWall", "*QslCertificate", "*SstvPrint", "*StoresTrunk", "*FieldBin", "*Silo", "*BulkBunker", "*DeepFactoryHopper", "*FuelTank", "*ColdSphere", "*AsphaltTank", "*LandedCargoBundle", "*Shuttle", "*ControlPoint", "*Stack*", "*UnexplodedBomblet", "*AircraftStand", "*SaltPan"], "reason": "a store, a board or something that stands: whoever uses it is heard, not it"},
+  {"kind": "job", "things": ["PhobosFramework_ReadWeather", "PhobosRadio_FillSlip"], "reason": "reading a dial and writing on a slip: the person is seen doing it"},
+  {"things": ["PhobosFactory_AutomatedFabricationBay"], "reason": "its processes play Vanilla Furniture Expanded - Factory's own sounds while it works"},
+  {"things": ["PhobosVehicles_InspectionPit"], "reason": "the work done over it is heard (S115)"},
+  {"things": ["PhobosRadio_RemoteTurret"], "reason": "its gun is heard; its turning is not wanted (owner, 27 Nov 2026)"},
+  {"things": ["PhobosMedical_Steriliser"], "reason": "skipped for now (owner, 11 Nov 2026)"},
+  {"things": ["*TractorT400*Rear"], "reason": "the back half of a tractor whose front half sounds"},
+  {"kind": "job", "things": ["*Board", "*Claim*", "*Take*", "*Bring*", "*Carry*", "*Visit*", "*TalkInPerson", "*TalkBetting", "*WatchMind", "*ReadCards", "*LoadTheDead", "*FileBook", "*FilePaper", "*StandWatch", "*BunkSleep", "*GiveMedicine", "*HandLoad", "*HaulToHatch", "*MoveCargo", "*DeliverUpgradeMaterials", "*ReclaimWreck", "PhobosDose", "*ThroughHatch", "*TendPlant", "*BillCrew", "*FoxHunt", "*OperateCrane"], "reason": "walking, carrying, talking, watching or resting; the crane worker's crane is what sounds"}
+ ],
+ "settled": [
+  {"requests": ["concentrator-hum", "generator-loop", "sonar-ping", "switch-click"], "reason": "the pilot's first tries; the faster model's were picked"},
+  {"requests": ["m-ventilator", "p2-crawler-creak", "p2-crawler-lab"], "reason": "reworded in night-reruns.json, and those shipped"},
+  {"requests": ["s128-hook-latch*"], "reason": "the owner picked a later set, which shipped"},
+  {"requests": ["n7-osprey-*", "n7-rescue-hoist", "n17-c27j-*"], "reason": "real recordings or later tries shipped, or the owner said it was not needed"},
+  {"requests": ["n7-turbo-whistle", "n7-clutch-slip", "n7-exhaust-brake", "n7-inspection-hoist", "n12-hydraulic-pump", "n12-turbo-whistle"], "reason": "made again, and the later tries shipped"},
+  {"requests": ["n16-squelch-vehicle", "n16-squelch-station"], "reason": "the owner picked another wording of the same sound"},
+  {"requests": ["n16-turret-servo"], "reason": "not wanted (owner, 27 Nov 2026)"},
+  {"requests": ["q1-coldbox-hum"], "reason": "the cold box is silent (owner's choice)"},
+  {"requests": ["n41-ballast-vent", "n41-launch-far", "n41-modem"], "reason": "asked for again in night 44, and picked there"},
+  {"requests": ["n41-demolition-shear", "n41-ripper", "n41-slew", "n41-bucket-scrape"], "reason": "the Fossor has its own of each"}
+ ]
+}

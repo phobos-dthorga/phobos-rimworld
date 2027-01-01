@@ -25,6 +25,128 @@ features.
   refuses an engine loop that doesn't, and a SoundDef whose volume differs from the one its sound was levelled through. See
   "Vehicles re-levelled" below.
 
+## Sounds everywhere they fit (the plan of 1 Jan 2027)
+
+**The owner, 1 Jan 2027: "I want SFX to be incorporated into everything where appropriate ^ ^".** This section is the plan. Only the audit tool is
+built; **every sound below waits for the owner's go**, and each pick is made on D'thorga Companion's Picks page. Slices: `config/designs/sfx.json`.
+
+- **See it for yourself:** `python scripts/sound-audit.py` counts everything of ours by mod and kind. `list --state silent` or `--state borrowed` names them,
+  `waiting` lists sounds made and not put in, and `screens` counts buttons, letters and notices. **Trust the tool over the figures here**, which are 1 Jan 2027's.
+- **The audit reads files, never the game:** it says a thing names a sound, not that the sound is heard, or is right.
+- **A sound is never the only sign of something** (the owner is hearing impaired). Each has a partner on screen: a letter, a moving part, a lamp, a line in the inspect pane.
+
+### What it does for play
+
+| Question | Answer |
+| --- | --- |
+| What it lets the player do | Know a room by ear: which machines run, that one has stopped, that somebody is at the bench |
+| What it stops | Nothing. With the volume at nothing, no information is lost |
+| How it changes the way they play | A little: a machine that falls quiet is noticed sooner, and a works feels alive |
+| What outside the thing notices | Only the player. Whether a machine disturbs sleepers is its loudness in the rules, kept apart from its sound. The two generator halls already disturb sleepers and make no sound: that is the worst mismatch |
+
+### What the audit found
+
+Of 931 things, **107 are silent, 28 borrow another machine's sound**, 269 use the game's, 114 have their own, and 413 are silent on purpose with a reason in
+`config/sound-audit.json`. No sound in a mod is unused. **44 picked tries, of 36 subjects, are in no mod**, and 96 more subjects were asked for and have no pick.
+
+| Mod | Silent or borrowing |
+| --- | --- |
+| Chemistry | 24 machines and the bone works borrow; five machines and a valve are silent |
+| Signals and Society | 32 machines: radars, jammers, dishes, very low frequency stations, server rack, desktop, transformer |
+| Framework | Both generator halls, the pumps, the depot bay, the dyno bay, the sleep inducer, the camp heater; 12 jobs |
+| Submarines | Engines and diving of all three hulls (LB96); eight machines and eleven fittings aboard |
+| Farming | The combine has no engine sound; five trailed implements. The tractors lack doors, brakes and fuel (LB133) |
+| The rest | Industry's conveyor, Vehicles' tent heater, loading chute and mooring post, the water tap, Weather's barometer and screen |
+
+Three sounds of this catalogue were wanted from the start and never made: S81 (dyno bay), S82 (depot bay) and S101 (bottles filling).
+
+### The owner's answers (by card, 1 Jan 2027)
+
+| Question | Answer | Also offered |
+| --- | --- | --- |
+| What comes first? | **"Made ones, then Chemistry"**: the made sounds with a home today, then a voice for each of Chemistry's furnaces, kilns, halls and boilers, and the generator halls | Submarine and farm first; radio and computers first |
+| Is D'thorga Companion meant too? | **"Yes, a few, off at first"**: a handful, each beside something seen; one volume setting, off until switched on, silent while a game runs; after the mods, in the Companion's own record | Mods only; yes, and on from the start |
+| Letters? | **"Three soft ones"**: word by radio, word by post, and warning of a planned attack. All others keep the game's chime | Keep the game's chime; more kinds than three |
+
+### Rules for every new sound
+
+The first three are the owner's and older than this plan; the rest are the agent's choices, for the owner to revise.
+
+1. **Quiet and never alarming**, all under the one setting, "D'thorga sounds volume".
+2. **Each machine its own voice.** A sound is shared only where the same physical thing makes it. Sizes of one machine share: the three rotary kilns, the two
+   generator halls, the cell room and the cell hall, the two boilers.
+3. **Every sound has a visible partner**, named in its row here before it is made.
+4. **A machine is heard only while it works**, and its hum fades out within 10 to 20 cells, as the game's machines do; vehicles reach 25 to 70.
+5. **A row of ten is not ten times as loud:** `maxSimultaneous` is 2 for a hum, so a big works stays calm.
+6. **Low and steady wins.** No whine, and nothing that matters only above 4 kHz, where the owner may not hear it.
+7. **A new machine, vehicle or job plans its sound, or a reason for silence, in its own design**, so this list does not grow again.
+
+### What stays silent, and why
+
+| What | Why |
+| --- | --- |
+| Buttons (361 of our 362 plain ones) | The game's own plain buttons are silent too. Switches, windows and letters have the game's sounds already |
+| Pipes, cables, rails, aerials | What runs through them is heard at the machine |
+| Radioisotope generators, sealed sources | Nothing moves: silence is the truth |
+| Furniture, racks, shelves, tanks, signs, walls | Nothing happens in them |
+| Items | Picking up and setting down have the game's sounds |
+| Carrying, visiting, talking, reading, writing | The person is seen doing it, or the game speaks for them |
+| Ways out and ladders | One click and gone, unless a hatch has a wheel to turn |
+| Notices at the top of the screen | The game gives each kind its sound |
+| Sound-deadening tiles (LB100) | About how quiet the submarine is to sonar, not about what the player hears |
+
+### Where the game's own sounds serve (sfx-s3; nothing to make)
+
+These are the agent's suggestions, to be heard in play before they stay.
+
+| Ours | The game's sound |
+| --- | --- |
+| Chipping wood | `Recipe_MakeWoodPlanks_Hand` |
+| Lampblack | `Recipe_Smelt` |
+| Paraffin wax | `Recipe_CookMeal` |
+| Printing ink, ground by hand | `Recipe_MakeStoneBlocks` |
+| Waxing stencil sheets | `Recipe_Tailor` |
+| Resetting a machine or a radio, turning a launch key | `FlickSwitch` |
+| Coupling a trailer, making a dud safe, setting a fuze | `Interact_Repair` |
+| Topping up, loading service supplies | `Metal_Drop`, once, as it goes in |
+
+### What needs our own
+
+About 70 new sounds: an agent's estimate, for planning a night's run. They take S numbers when they are asked for, not before.
+
+| Slice | What | New sounds |
+| --- | --- | --- |
+| **sfx-s2**, first | Sounds already made (below) | none |
+| **sfx-s4**, second | One each for Chemistry's furnaces, kilns, boilers, mills and halls, its steam, chlorine and heavy water plant, hoist, stacker and let-down valve, and the bone works; one for both generator halls | about 28 |
+| sfx-s5 | Fuel, water and line pumps, depot bay (S82), dyno bay (S81), conveyor, loading chute | about 7 |
+| sfx-s6 | Radar turning, a jammer's hiss, a dish moving, a very low frequency transmitter's hum, the computers | about 11 |
+| sfx-s7 | The submarine: engines, diving, surfacing, and the electrolyser, scrubber, still, burner and sauna (LB96) | about 10 |
+| sfx-s8 | The combine, the trailed implements, and the tractors' doors, brakes and fuel (LB133, S141) | about 9 |
+| sfx-s9 | Bottles filling (S101), one small heater | 2 |
+| sfx-s10 | The three letters | 3 |
+
+Four are already written and wait for a run (`requests/heavy-yard-sounds.json`): the arc furnace's arc, the bone works turning, a forging press's strokes
+and a heavy part rolling, which is also the sound of that job. Listen first to night 41's steam turbine, foundry pour, jaw crusher, conveyor and grain auger: they
+were never offered for picking, and may serve in sfx-s4, sfx-s5 and sfx-s8.
+
+### Made already, with a home today (sfx-s2)
+
+| Where | Picked and ready |
+| --- | --- |
+| The silo | Doors opening, its hum, a launch heard from below ground, a launch far away (four tries, one at random). It plays the game's small hiss today |
+| The submarine | Reactor hum, running quietly (two), missile hatch, ballast tanks venting (four), listening on the towed sonar |
+| Radio and computers | A picture coming in by slow-scan, tuning across shortwave, server room, data chirp, the modem (five, one at random) |
+| Pipes | Fire pump |
+
+**Sixteen of night 25's subjects also have a home now, and need a pick first** (three tries each): the weather screen and barometer (S220, S221), the
+transformer (S223), the great dish turning and its tape (S224, S225), the tape recorder (S210 to S214), the wallet, camera and dial (S215, S216, S219), the
+laptop (S231, S232) and a mooring rope (S238). Of the other picked sounds, 18 subjects wait for features not built, and keep their rows further down.
+
+### After these (sketches, nothing promised)
+
+- **sfx-s11:** the gate asks each new machine, vehicle and job for a sound or a reason. Only once the list above is short, or it would stop everybody's work.
+- **sfx-s12:** the Companion's few sounds, planned in its own record.
+
 ## What the L-ATV does, and what we can do
 
 GTek's L-ATV (read 10 Nov 2026 with `query-defs`) has nine SoundDefs: five weapon shots, and four on Vehicle Framework events:

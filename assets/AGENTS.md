@@ -105,6 +105,12 @@ standing rules for every picture and sound the mods ship or the tools generate. 
   GTek's Oshkosh L-ATV, doors and all), and **every vehicle and machine of ours sounds like itself**: a sample is shared only where the same
   physical thing makes it (a switch, a fuel nozzle, a kit, a regulator, the dashboard). Engines, doors, brakes and working machinery are never
   shared, and other mods' vehicles keep their authors' sounds. The plan and every sound's ID are in `docs/development/art-and-sound/sound-catalogue.md`.
+- **Every thing of ours gets a sound where one fits** (owner, 1 Jan 2027: "I want SFX to be incorporated into everything where appropriate ^ ^"). A new
+  machine, vehicle, job or event plans its sound in its own design, or says why it is silent, with that reason in `config/sound-audit.json`. **A sound is
+  never the only sign of something**: the owner is hearing impaired, so each has a partner on screen. Look for a sound already made, and one of the
+  game's that serves, before asking for a new one. Making sounds waits for the owner's go; picks go on the Companion's Picks page.
+  - **Answer what has no sound with `python scripts/sound-audit.py`**, before reading Defs by hand: `list --state silent` or `borrowed`, `waiting`
+    (made, and in no mod), `screens` (buttons and letters). The plan is in the sound catalogue, "Sounds everywhere they fit".
 - **Sounds are made locally and judged by more than the ear** (owner, 10 Nov 2026; `docs/development/art-and-sound/sound-generation.md`): Stable Audio 3
   through `scripts/art-run.py`, under the same safeguards as images, and **ffmpeg for every audio job** (owner: "a much finer tool"), never
   Python audio libraries. A pick is made from the listening page `scripts/art/sound_review.py` writes, with its spectrograms, measured flags
