@@ -293,7 +293,15 @@
         {"repository": "phobos-companion", "path": "scripts/"},
         {"repository": "phobos-companion", "path": "docs/linux-and-servers.md"},
         {"repository": "phobos-companion", "path": "docs/releases.md"}
-      ]
+      ],
+      "tests": [
+        {"repository": "phobos-companion", "row": "157"},
+        {"repository": "phobos-companion", "row": "158"},
+        {"repository": "phobos-companion", "row": "159"},
+        {"repository": "phobos-companion", "row": "160"},
+        {"repository": "phobos-companion", "row": "161"}
+      ],
+      "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.255.0"}]
     },
     {
       "id": "cc-s17",
