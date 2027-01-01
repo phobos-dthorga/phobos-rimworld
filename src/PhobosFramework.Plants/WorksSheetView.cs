@@ -142,6 +142,7 @@ public sealed class WorksSheetView
             PlantCause.Turnaround => "PhobosWorks_WhyTurnaround".Translate(name, time),
             PlantCause.SparesBatteries => "PhobosWorks_WhySparesBatteries".Translate(name, time),
             PlantCause.NoHeat => "PhobosWorks_WhyNoHeat".Translate(name, time),
+            PlantCause.NotCalled => "PhobosWorks_WhyNotCalled".Translate(name, time),
             _ => "PhobosWorks_WhyWarming".Translate(name, time),
         }).Resolve();
     }
@@ -162,6 +163,7 @@ public sealed class WorksSheetView
         PlantCause.Turnaround => "PhobosWorks_NowTurnaround".Translate(),
         PlantCause.SparesBatteries => "PhobosWorks_NowSparesBatteries".Translate(),
         PlantCause.NoHeat => "PhobosWorks_NowNoHeat".Translate(),
+        PlantCause.NotCalled => "PhobosWorks_NowNotCalled".Translate(),
         _ => "PhobosWorks_NowStore".Translate(),
     }).Resolve();
 

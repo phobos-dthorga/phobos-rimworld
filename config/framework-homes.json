@@ -44,7 +44,8 @@
     "VehiclesBiotech": "vehicle part",
     "DubsBadHygiene": "PhobosFramework.Hygiene",
     "AlteredCarbon": "PhobosFramework.AlteredCarbon",
-    "PlantsRimefeller": "PhobosFramework.Plants.Rimefeller"
+    "PlantsRimefeller": "PhobosFramework.Plants.Rimefeller",
+    "PlantsPipes": "PhobosFramework.Plants.Pipes"
   },
   "parts": {
     "world part": {

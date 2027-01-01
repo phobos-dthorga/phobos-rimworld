@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1069.0] - 2027-01-01 - Draft
+
+Batches begun and emptied by hand, neutron sources outside a works, and the dose near them: this mod's part of slice fc-s19.1, slice fc-s19.2, slice fc-s19.3 and slice fc-s2 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC57, FC58, FC63 to FC65 and FC68 to FC70), on the owner's go of 1 Jan 2027, for D'thorga Chemistry 0.53.0. Doses, times and how much is lost are the agent's, for the owner to revise. Two settings are added, both on: "Neutron sources give a dose" and "Batches spoil when they stand".
+
+### Added
+
+- **A works can have batches that somebody begins and somebody empties.** Its window then has three rows: Keep at least, Least skill and One batch now. D'thorga Chemistry's neutroamine kettle is the first.
+- **A batch that stops part-way spoils**, slowly, after six hours. The works and the machine alert say so.
+- **Neutron sources** serve a works near them, one works at a time. Select one to see what it serves and its dose one cell away.
+- **A setting, "Neutron sources give a dose"**, on, under Machines with working parts. Off, they work and harm nobody.
+- **A setting, "Batches spoil when they stand"**, on, beside it. Off, a batch that stops waits and loses nothing.
+- **A works can join pipes made with Vanilla Expanded Framework**, other mods' too.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back once D'thorga Chemistry's neutroamine kettles and neutron sources are taken down.
+
+### For modders
+
+- **byHand** in a plant's batch, with CompProperties_PhobosBatches on its building, makes batches that people begin and empty.
+- **CompProperties_PhobosNeutronSource** makes any building or item a source of neutrons, another mod's too, and CompProperties_PhobosNeutronUser lets a works use one. A device with onCall rests until it is asked.
+- **PipeNet: and a PipeNetDef's name** in a plant's links joins it to that network.
+- **circulates** on a plant's vessel says that what it holds goes round, so that standing full is no fault.
+
 ## [0.1068.0] - 2027-01-01 - Draft
 
 What a travelling hoist does, a hoist inside the generator hall, and what a stacker and its crusher do over a stockyard: this mod's part of slice hm-s5.3 and slice hm-s5.5 (docs/development/machines-and-chemistry/heavy-lifts.md, HM250, HM251, HM254 and HM255), on the owner's go and cards of 1 Jan 2027, for D'thorga Chemistry 0.52.0. Costs, pace, how much work the hall's hoist saves, and how much faster each machine works on crushed stone are the agent's, for the owner to revise. No setting is added, removed or given a new default.

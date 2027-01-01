@@ -12,7 +12,7 @@ Buildings with parts and heat, D'thorga Chemistry, tanks, hoppers, belts and pip
 Part is built; each status says what is left.
 
 - [D'thorga Chemistry](chemistry.md) (3 Dec 2026): lime, urea, plumes, clean-up (CH1 to CH39) and the oil stills (FD1 to FD7). First chain and FD1 to FD4 built.
-- [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026): neutroamine, the medicines and dealings, FC1 to FC65. Game first; fc-s1 built.
+- [The fine chemicals works](chemistry-fine-chemicals.md) (24 Dec 2026): neutroamine, medicines and dealings, FC1 on. Built as far as neutroamine.
 - [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1 to MS24. Built, but the last measuring (ms-s6) and two sketches.
 - [Picturing gargantuan things](huge-pictures.md) (30 Dec 2026): HM75 to HM96. Budget tool, parts by data, measuring run built; figures, three trials left.
 

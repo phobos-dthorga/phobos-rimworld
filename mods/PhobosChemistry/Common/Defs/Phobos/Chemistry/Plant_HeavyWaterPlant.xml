@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The heavy water plant (Chemistry 0.53.0, slice fc-s19.2; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC57). Hydrogen sulphide goes round between a cold
+       tower and a hot one: cold, water takes the heavy hydrogen from the gas, and hot, the gas takes it from the water, so it gathers between them. That the gas is a poison and goes
+       round for ever is the real process. How much it makes is authored: in truth a kilogram of heavy water takes some tens of tonnes of water, and here it takes thirty kilograms. The
+       few that are heavy are drawn from the ground apart (the second well), so that the sums never turn one kind of water into the other. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_HeavyWaterPlant</defName>
+    <label>heavy water plant</label>
+    <description>A foul gas goes round between a cold tower and a hot one, and carries the heavy hydrogen of the water from the one to the other until it gathers.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Water</li>
+        <li>PhobosMatter_HeavyWater</li>
+        <li>PhobosMatter_HydrogenSulphide</li>
+      </substances>
+      <vessels>
+        <!-- 60 kg of water, 24 kg of heavy water, 10 kg of the gas. -->
+        <li><key>water</key><label>water tank</label><litres>70</litres><store>true</store><room>3330</room></li>
+        <li><key>trace</key><label>water going through</label><litres>3</litres><store>true</store><room>100</room></li>
+        <li><key>tank</key><label>heavy water tank</label><litres>25</litres><store>true</store><room>1198</room></li>
+        <li>
+          <key>gas</key><label>gas drum</label><litres>400</litres><store>true</store><room>320</room><circulates>true</circulates><fullBar>18</fullBar>
+          <holds><li><substance>PhobosMatter_HydrogenSulphide</substance><amount>295</amount></li></holds>
+          <!-- As the chlorine bottle of the hydride line: it leaks by blows, and by worn seals. It burns, so a fire near it grows. -->
+          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><seals>seals</seals><sealsBelow>0.4</sealsBelow><sealsPerHour>0.1</sealsPerHour><fireKilograms>10</fireKilograms><fireRadius>3</fireRadius><fireMost>6</fireMost><fireGrowthPerTonne>100</fireGrowthPerTonne></breach>
+        </li>
+        <li><key>hot</key><label>hot tower</label><litres>60</litres><wallKj>60</wallKj></li>
+        <li><key>cold</key><label>cold tower</label><litres>60</litres><wallKj>60</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>heater</key><kind>Heater</kind><to>hot</to><rating>5</rating><setCelsius>130</setCelsius><stopsFull>tank</stopsFull></li>
+        <!-- It carries less as the drum empties, and nothing goes round faster than it does. -->
+        <li><key>blower</key><kind>Mover</kind><from>gas</from><to>hot</to><rating>500</rating><kilowattHoursPerMole>0.003</kilowattHoursPerMole><inletBar>8</inletBar><only><li>PhobosMatter_HydrogenSulphide</li></only><stopsFull>tank</stopsFull></li>
+        <li><key>over</key><kind>Valve</kind><from>hot</from><to>cold</to><rating>4000</rating></li>
+        <li><key>round</key><kind>Mover</kind><from>cold</from><to>gas</to><rating>1000</rating><only><li>PhobosMatter_HydrogenSulphide</li></only></li>
+        <!-- It gathers only while one tower is hot. -->
+        <li><key>feed</key><kind>Mover</kind><from>water</from><rating>556</rating><only><li>PhobosMatter_Water</li></only><pacedBy>blower</pacedBy><watch>hot</watch><watchAbove>105</watchAbove></li>
+        <li><key>gather</key><kind>Mover</kind><from>trace</from><to>tank</to><rating>16.65</rating><only><li>PhobosMatter_HeavyWater</li></only><pacedBy>feed</pacedBy></li>
+        <!-- The water that goes through the hot tower takes its heat with it. -->
+        <li><key>rinse</key><kind>Wall</kind><from>hot</from><rating>0.03</rating></li>
+        <li><key>cooler</key><kind>Wall</kind><from>cold</from><rating>0.05</rating><setCelsius>30</setCelsius></li>
+        <li><key>lagging</key><kind>Wall</kind><from>cold</from><rating>0.004</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>seals</key><label>gas seals</label><description>Keep the gas in every joint it goes by. Worn through, they let it into the room.</description>
+          <wear><perDay>0.02</perDay><device>blower</device></wear>
+        </li>
+        <li>
+          <key>trays</key><label>tower trays</label><description>Where the gas bubbles through the water, tray by tray. Scaled over, less of the heavy hydrogen changes hands.</description>
+          <wear><perDay>0.01</perDay><device>feed</device></wear>
+          <does><li><at>gather</at><figure>Rating</figure><failed>0.1</failed></li></does>
+        </li>
+        <li>
+          <key>fan</key><label>gas blower</label><description>Sends the gas round. Worn, it sends less, and less heavy water gathers.</description>
+          <wear><perDay>0.012</perDay><device>blower</device></wear>
+          <does><li><at>blower</at><figure>Working</figure></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Off, its towers go cold and its gas stays in the drum.</description><start>on</start>
+          <options>
+            <li>
+              <key>off</key><label>off</label><off>true</off>
+              <changes><li><at>heater</at><figure>Working</figure><set>0</set></li><li><at>blower</at><figure>Working</figure><set>0</set></li><li><at>feed</at><figure>Working</figure><set>0</set></li><li><at>gather</at><figure>Working</figure><set>0</set></li></changes>
+            </li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>made</key><label>heavy water made</label><kind>FlowPerDay</kind><device>gather</device><decimals>1</decimals><least>0</least><most>9</most></li>
+        <li><key>power</key><label>power drawn</label><kind>Kilowatts</kind><decimals>1</decimals><least>0</least><most>7</most></li>
+        <li><key>hot</key><label>hot tower</label><kind>Celsius</kind><vessel>hot</vessel><least>-20</least><most>150</most></li>
+        <li><key>cold</key><label>cold tower</label><kind>Celsius</kind><vessel>cold</vessel><least>-20</least><most>100</most></li>
+        <li>
+          <key>gas</key><label>gas in the drum</label><kind>Kilograms</kind><vessel>gas</vessel><substance>PhobosMatter_HydrogenSulphide</substance><decimals>1</decimals><least>0</least><most>11</most>
+          <stages>
+            <li><to>1</to><label>all but gone</label><level>Trouble</level></li>
+            <li><from>1</from><to>4</to><label>low</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li><key>waterLeft</key><label>water left</label><kind>Kilograms</kind><vessel>water</vessel><substance>PhobosMatter_Water</substance><least>0</least><most>61</most></li>
+        <li><key>held</key><label>heavy water in the tank</label><kind>Kilograms</kind><vessel>tank</vessel><substance>PhobosMatter_HeavyWater</substance><decimals>1</decimals><least>0</least><most>24</most></li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. -->
+      <picture>Phobos/Chemistry/Cutaways/HeavyWaterPlant</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>cold</vessel><box><x>112</x><y>172</y><w>154</w><h>716</h></box></li>
+        <li><kind>Smoke</kind><device>round</device><substance>PhobosMatter_HydrogenSulphide</substance><box><x>118</x><y>180</y><w>142</w><h>700</h></box></li>
+        <li><kind>Drips</kind><device>feed</device><substance>PhobosMatter_Water</substance><box><x>124</x><y>278</y><w>130</w><h>600</h></box></li>
+        <li><kind>Space</kind><vessel>hot</vessel><box><x>622</x><y>172</y><w>154</w><h>716</h></box></li>
+        <li><kind>Smoke</kind><device>blower</device><substance>PhobosMatter_HydrogenSulphide</substance><box><x>628</x><y>180</y><w>142</w><h>700</h></box></li>
+        <li><kind>Drips</kind><device>feed</device><substance>PhobosMatter_Water</substance><box><x>634</x><y>278</y><w>130</w><h>600</h></box></li>
+        <li><kind>Space</kind><vessel>tank</vessel><box><x>1036</x><y>542</y><w>280</w><h>342</h></box></li>
+        <li><kind>Liquid</kind><vessel>tank</vessel><device>gather</device><box><x>1036</x><y>556</y><w>280</w><h>328</h></box></li>
+        <li><kind>Wheel</kind><device>blower</device><over>true</over><box><x>404</x><y>821</y><w>72</w><h>72</h></box></li>
+        <li><kind>Flow</kind><device>round</device><substance>PhobosMatter_HydrogenSulphide</substance><over>true</over>
+          <path><li><x>700</x><y>90</y></li><li><x>690</x><y>44</y></li><li><x>200</x><y>44</y></li><li><x>190</x><y>90</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>blower</device><substance>PhobosMatter_HydrogenSulphide</substance><over>true</over><path><li><x>292</x><y>865</y></li><li><x>378</x><y>865</y></li></path></li>
+        <li><kind>Flow</kind><device>blower</device><substance>PhobosMatter_HydrogenSulphide</substance><over>true</over><path><li><x>512</x><y>865</y></li><li><x>604</x><y>865</y></li></path></li>
+        <li><kind>Flow</kind><device>gather</device><substance>PhobosMatter_HeavyWater</substance><over>true</over>
+          <path><li><x>806</x><y>865</y></li><li><x>930</x><y>865</y></li><li><x>960</x><y>826</y></li><li><x>1016</x><y>824</y></li></path>
+        </li>
+      </layers>
+      <tags>
+        <li><at><x>190</x><y>960</y></at><reading>cold</reading></li>
+        <li><at><x>700</x><y>960</y></at><reading>hot</reading></li>
+        <li><at><x>1176</x><y>272</y></at><reading>gas</reading></li>
+        <li><at><x>1176</x><y>720</y></at><reading>held</reading></li>
+        <li><at><x>930</x><y>960</y></at><reading>made</reading></li>
+        <li><at><x>445</x><y>110</y></at><part>seals</part></li>
+        <li><at><x>445</x><y>480</y></at><part>trays</part></li>
+        <li><at><x>440</x><y>960</y></at><part>fan</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>hot</vessel><label>hot tower</label></li>
+        <li><vessel>cold</vessel><label>cold tower</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>512</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Fan</kind><device>blower</device><box><x>368</x><y>62</y><w>82</w><h>82</h></box></li>
+        <li><kind>Steam</kind><device>feed</device><puffs>30</puffs><riseMetres>2</riseMetres><box><x>118</x><y>340</y><w>28</w><h>28</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the air separator's blower. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>blower</li></devices><sound>PhobosChemistry_AirSeparator</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <!-- Its own well, and what of that water is heavy; and its gas, which it makes up again by itself out of the well's sulphur, a few days to a drum. -->
+    <wells>
+      <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>300</kilogramsPerDay></li>
+      <li><vessel>trace</vessel><substance>PhobosMatter_HeavyWater</substance><kilogramsPerDay>10</kilogramsPerDay></li>
+      <li><vessel>gas</vessel><substance>PhobosMatter_HydrogenSulphide</substance><kilogramsPerDay>3</kilogramsPerDay></li>
+    </wells>
+    <hatches>
+      <li><vessel>tank</vessel><substance>PhobosMatter_HeavyWater</substance><gives>true</gives><load>4</load><goods><li><thing>PhobosHeavyWater</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>seals</part><costList><Steel>10</Steel><PhobosPlasticFilm>5</PhobosPlasticFilm></costList><work>1200</work><constructionSkill>7</constructionSkill>
+      </li>
+      <li>
+        <part>trays</part><costList><Steel>40</Steel></costList><work>2000</work><constructionSkill>6</constructionSkill><coolVessel>hot</coolVessel><coolBelow>60</coolBelow>
+      </li>
+      <li>
+        <part>fan</part><costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1200</work><constructionSkill>6</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

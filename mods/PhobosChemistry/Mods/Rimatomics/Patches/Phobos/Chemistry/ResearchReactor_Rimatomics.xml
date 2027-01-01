@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Rimatomics its research reactor serves a neutroamine kettle while it has its power (fc-s19.1, FC58): twice the fusor's neutrons, so a batch takes about half a day. It gives
+       no dose of ours: what it does to people is its own mod's. Nothing of that mod's own is changed. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ResearchReactor"]/comps</xpath>
+    <value>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosNeutronSource">
+        <neutronsPerHour>0.000052</neutronsPerHour>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Vanilla Gravship Expanded - Chapter 1 the neutroamine kettle takes that mod's oxygen too (fc-s2, FC68; the owner's card, "Canisters and their pipe together"): its canisters by hand,
+       20 of them where one of our flasks would do, or from its oxygen pipe, which the kettle joins as any machine of that mod does. A unit of the pipe is one canister, 0.05 kg, as the pipe
+       itself fills canister tanks; 100 units an hour, 5 kg, is authored. Loaded only with that mod; nothing of its own is changed. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_NeutroamineKettle"]/comps</xpath>
+    <value>
+      <li Class="PipeSystem.CompProperties_Resource">
+        <pipeNet>VGE_OxygenNet</pipeNet>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_NeutroamineKettle"]</xpath>
+    <value>
+      <links>
+        <li>
+          <vessel>oxygen</vessel><network>PipeNet:VGE_OxygenNet</network><substance>PhobosMatter_LiquidOxygen</substance><kilograms>0.05</kilograms><unitsPerHour>100</unitsPerHour>
+          <oneWayOfSeveral>true</oneWayOfSeveral>
+        </li>
+      </links>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_NeutroamineKettle"]/hatches/li[vessel="oxygen"]/goods</xpath>
+    <value>
+      <li><thing>VGE_OxygenCanister</thing></li>
+    </value>
+  </Operation>
+</Patch>

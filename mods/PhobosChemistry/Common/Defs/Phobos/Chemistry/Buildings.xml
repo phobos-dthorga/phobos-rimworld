@@ -114,6 +114,8 @@
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
         <looks>
           <li><with><li>PhobosChemistry_UpgradeSecondStack</li></with><texPath>Phobos/Chemistry/Upgrades/Map/SecondStack</texPath><turns>true</turns><drawSize>(0.443,0.861)</drawSize><drawOffset>(-0.054,0,-0.478)</drawOffset><altitude>0.02</altitude></li>
+          <!-- 0.53.0: the heavy water cascade, on the bare plate at the top right. -->
+          <li><with><li>PhobosChemistry_UpgradeHeavyWaterCascade</li></with><texPath>Phobos/Chemistry/Upgrades/Map/HeavyWaterCascade</texPath><turns>true</turns><drawSize>(0.58,0.58)</drawSize><drawOffset>(1.169,0,0.666)</drawOffset><altitude>0.02</altitude></li>
         </looks>
       </li>
     </modExtensions>

@@ -183,6 +183,13 @@ public class FrameworkSettings : ModSettings
     /// first). Off, it only cools.</summary>
     public bool hotKilnBends = true;
 
+    /// <summary>Whether a neutron source gives a dose to those near it (Framework 0.1069.0; FC58, chemistry-fine-chemicals.md; proposed on, as a moderate risk). It needs a mod that
+    /// takes a dose, such as D'thorga Medical. Off, the sources work and harm nobody.</summary>
+    public bool neutronDose = true;
+
+    /// <summary>Whether a batch that stops part-way spoils (Framework 0.1069.0; FC64, chemistry-fine-chemicals.md; proposed on, as a moderate risk). Off, it waits and loses nothing.</summary>
+    public bool batchesSpoil = true;
+
     /// <summary>Whether a blast furnace that goes cold with iron in its hearth loses its lining (Framework 0.1053.0; HM213, blast-furnace.md; the owner's card: moderate
     /// risk, on at first). Off, it only loses its charge.</summary>
     public bool coldFurnaceLosesLining = true;
@@ -403,6 +410,8 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref guideSaid, "PhobosFramework_GuideSaid", false);
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref hotKilnBends, "PhobosFramework_HotKilnBends", true);
+        Scribe_Values.Look(ref neutronDose, "PhobosFramework_NeutronDose", true);
+        Scribe_Values.Look(ref batchesSpoil, "PhobosFramework_BatchesSpoil", true);
         Scribe_Values.Look(ref coldFurnaceLosesLining, "PhobosFramework_ColdFurnaceLosesLining", true);
         Scribe_Values.Look(ref mercuryCellsMayBeBuilt, "PhobosFramework_MercuryCellsMayBeBuilt", true);
         Scribe_Values.Look(ref desksRunWorks, "PhobosFramework_DesksRunWorks", true);
@@ -474,7 +483,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1068.0";
+    public const string ModVersion = "0.1069.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -550,6 +559,10 @@ public class FrameworkMod : SettingsBookMod
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
         Setup.SetupSettings.Tick("framework.hotKilnBends", this, () => "PhobosFramework_SettingHotKilnBends".Translate(),
             () => "PhobosFramework_SettingHotKilnBendsDesc".Translate(), () => Settings.hotKilnBends, v => Settings.hotKilnBends = v, Defaults.hotKilnBends);
+        Setup.SetupSettings.Tick("framework.neutronDose", this, () => "PhobosFramework_SettingNeutronDose".Translate(),
+            () => "PhobosFramework_SettingNeutronDoseDesc".Translate(), () => Settings.neutronDose, v => Settings.neutronDose = v, Defaults.neutronDose);
+        Setup.SetupSettings.Tick("framework.batchesSpoil", this, () => "PhobosFramework_SettingBatchesSpoil".Translate(),
+            () => "PhobosFramework_SettingBatchesSpoilDesc".Translate(), () => Settings.batchesSpoil, v => Settings.batchesSpoil = v, Defaults.batchesSpoil);
         Setup.SetupSettings.Tick("framework.coldFurnaceLosesLining", this, () => "PhobosFramework_SettingColdFurnace".Translate(),
             () => "PhobosFramework_SettingColdFurnaceDesc".Translate(), () => Settings.coldFurnaceLosesLining, v => Settings.coldFurnaceLosesLining = v, Defaults.coldFurnaceLosesLining);
         Setup.SetupSettings.Tick("framework.mercuryCellsMayBeBuilt", this, () => "PhobosFramework_SettingMercuryCells".Translate(),
@@ -899,6 +912,12 @@ public class FrameworkMod : SettingsBookMod
             if (Plants.PlantNetworks.Part is { AnyBlastFurnace: true })
                 list.Check("PhobosFramework_SettingColdFurnace".Translate(), ref s.coldFurnaceLosesLining, Defaults.coldFurnaceLosesLining, "PhobosFramework_SettingColdFurnaceDesc".Translate());
                 list.Check("PhobosFramework_SettingMercuryCells".Translate(), ref s.mercuryCellsMayBeBuilt, Defaults.mercuryCellsMayBeBuilt, "PhobosFramework_SettingMercuryCellsDesc".Translate());
+            // Framework 0.1069.0 (FC58 and FC64): only where there is a neutron source.
+            if (Plants.PlantNetworks.Part is { AnyNeutronSource: true })
+            {
+                list.Check("PhobosFramework_SettingNeutronDose".Translate(), ref s.neutronDose, Defaults.neutronDose, "PhobosFramework_SettingNeutronDoseDesc".Translate());
+                list.Check("PhobosFramework_SettingBatchesSpoil".Translate(), ref s.batchesSpoil, Defaults.batchesSpoil, "PhobosFramework_SettingBatchesSpoilDesc".Translate());
+            }
             // Framework 0.1047.0 (HM481): only where there is a bone works.
             if (Plants.PlantNetworks.Part is { AnyBoneWorks: true })
                 list.Check("PhobosFramework_SettingBoneWorksHumanDead".Translate(), ref s.boneWorksTakesHumanDead, Defaults.boneWorksTakesHumanDead, "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate());

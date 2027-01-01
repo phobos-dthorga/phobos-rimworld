@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.636.3] - 2027-01-01 - Draft
+
+A field for D'thorga Chemistry 0.53.0's new research: toward slice fc-s19 and toward slice fc-s2 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Neutron sources and neutroamine synthesis can be shared in joint research**, in the same field as D'thorga Chemistry's other projects.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.636.2] - 2027-01-01 - Draft
 
 Older pictures cut out again from the same paintings: 23 of this mod's pictures, of 157 in nine mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again. No setting is added, removed or given a new default.

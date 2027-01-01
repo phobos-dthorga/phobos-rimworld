@@ -27,7 +27,7 @@ public static class PlantStandingRule
         void Note(List<int> into, string vessel)
         {
             int at = vessel == "" || vessel == PlantSpec.OpenAir ? -1 : spec.Vessel(vessel);
-            if (at >= 0 && spec.vessels[at].store && !into.Contains(at)) into.Add(at);
+            if (at >= 0 && spec.vessels[at].store && !into.Contains(at) && !(into == products && spec.vessels[at].circulates)) into.Add(at);
         }
         foreach (DeviceSpec device in spec.devices)
         {
@@ -68,14 +68,19 @@ public static class PlantStandingRule
             {
                 string vessel = run.Spec.readings[run.Spec.Reading(need.reading)].vessel;
                 int at = vessel == "" ? -1 : run.Spec.Vessel(vessel);
-                return new PlantStanding(Array.IndexOf(run.Products, at) >= 0 ? PlantCause.Full : PlantCause.NoFeed, at);
+                // Too much of something, and no store it makes into: what a batch made lies in its own vessel until somebody takes it (Framework 0.1069.0).
+                return new PlantStanding(Array.IndexOf(run.Products, at) >= 0 || double.IsNaN(need.atLeast) ? PlantCause.Full : PlantCause.NoFeed, at);
             }
             if (run.NoMoreBatches) return new PlantStanding(PlantCause.SwitchedOff);
+            if (batch.WaitsToBegin) return new PlantStanding(PlantCause.Hands);
         }
+        if (run.Uncalled) return new PlantStanding(PlantCause.NotCalled);
         if (run.WantsLighting()) return new PlantStanding(PlantCause.Hands);
         foreach (int product in run.Products)
         {
-            if (PlantReading.Full(run.Plant.Vessels[product]) >= FullShare) return new PlantStanding(PlantCause.Full, product);
+            // A store that stops its own works a little short of its brim is as full as it gets.
+            double enough = StopsSomething(run, product) ? ProcessPlant.FullEnough : FullShare;
+            if (PlantReading.Full(run.Plant.Vessels[product]) >= enough) return new PlantStanding(PlantCause.Full, product);
         }
         foreach (int feed in run.Feeds)
         {
@@ -88,6 +93,16 @@ public static class PlantStandingRule
         if (sheds >= 0) return new PlantStanding(PlantCause.NoHeat);
         if (turbine >= 0) return new PlantStanding(WhyStill(run, run.Plant.Devices[turbine]));
         return new PlantStanding(heat >= 0 && Rests(run, heat) ? PlantCause.NoTakers : PlantCause.Warming);
+    }
+
+    /// <summary>Whether a device of the plant stops once this store is as good as full.</summary>
+    static bool StopsSomething(PlantRun run, int store)
+    {
+        foreach (ProcessDevice device in run.Plant.Devices)
+        {
+            if (device.StopsFull == store) return true;
+        }
+        return false;
     }
 
     /// <summary>Why a sound turbine that is switched on makes nothing: what it leaves its heat in is full of it, or its steam is not hot enough yet, or none comes.</summary>

@@ -52,6 +52,7 @@
 | Picture | Upgrade | What it does |
 | --- | --- | --- |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/SecondStack.png" width="48" alt=""> | **Second cell stack** | It makes twice the hydrogen from twice the power, and one ammonia converter can use it all |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/HeavyWaterCascade.png" width="48" alt=""> | **Heavy water cascade** | The light part of water splits first, so what is left at the end is heavy water: about 1 kg a day while the cell works at full current, for next to no power of its own |
 
 ## The ammonia converter
 
@@ -60,6 +61,12 @@
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/Refrigerator.png" width="48" alt=""> | **Cold separator refrigerator** | Far more ammonia turns to liquid, the gas goes back to the iron with less ammonia in it, and the iron makes more where there is hydrogen for it |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/IronCollar.png" width="48" alt=""> | **Longer iron bed** | The gas stays with the iron longer, so it comes nearer to the most ammonia there can be at that heat |
 | <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/GasRecovery.png" width="48" alt=""> | **Gas recovery pack** | Hydrogen slips through their walls and goes back to the loop; the argon goes on and out |
+
+## The neutroamine kettle
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="../../mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/NeutroamineKettle_Bed.png" width="48" alt=""> | **Amination bed** | Each batch then takes 6 kg of ammonia instead of 3, and gives 100 neutroamine where it gave 75 |
 
 ## The crude column
 

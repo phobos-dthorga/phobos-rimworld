@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Who sells a sealed neutron source, rarely and one at a time (fc-s19.1, FC58): traders in exotic goods, on the road and in orbit, as a radioisotope generator. Heavy water goes by its
+       trade tag, with our other laboratory chemicals. Counts are authored. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosChemistry_SealedNeutronSource</thingDef>
+        <countRange>-2~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PhobosChemistry_SealedNeutronSource</thingDef>
+        <countRange>-2~1</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

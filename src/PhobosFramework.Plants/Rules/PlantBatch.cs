@@ -46,6 +46,31 @@ public sealed class PlantBatch
     /// <summary>Nothing about it will change until something else does, so the plant may rest.</summary>
     public bool Stands { get; private set; } = true;
 
+    /// <summary>Everything is there for a batch and nobody has begun it (Framework 0.1069.0).</summary>
+    public bool WaitsToBegin { get; private set; }
+
+    /// <summary>Whether somebody must begin each batch.</summary>
+    public bool ByHand => spec.byHand;
+
+    /// <summary>Whether a batch that somebody must begin could be begun now.</summary>
+    public bool CanBegin => spec.byHand && Now == null && !run.ShutOff && !run.NoMoreBatches && Unmet(spec.needs) == null;
+
+    /// <summary>Somebody begins a batch. False, and nothing begun, where none could be.</summary>
+    public bool Begin()
+    {
+        if (!CanBegin) return false;
+        Start();
+        run.Tune();
+        return true;
+    }
+
+    void Start()
+    {
+        kind = run.NextBatch;
+        At = 1;
+        (Stands, WaitsToBegin) = (false, false);
+    }
+
     /// <summary>Puts back what a save held: a step by its key and how far through it. A step the blueprint no longer has leaves no batch under way.</summary>
     public void Restore(string step, double share)
     {
@@ -68,14 +93,14 @@ public sealed class PlantBatch
     public void Move(double hours, bool powered)
     {
         Waiting = null;
+        WaitsToBegin = false;
         Stands = true;
         if (!powered || run.ShutOff) return;
         if (Now is not { } step)
         {
             if (run.NoMoreBatches || (Waiting = Unmet(spec.needs)) != null) return;
-            kind = run.NextBatch;
-            At = 1;
-            Stands = false;
+            if (spec.byHand) WaitsToBegin = true;
+            else Start();
             return;
         }
         if (run.Skips(step.key))

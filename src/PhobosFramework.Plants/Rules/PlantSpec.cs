@@ -116,6 +116,11 @@ public class VesselSpec
     public BreachSpec? breach;
     /// <summary>For a store, a heater of its own that keeps it hot (Framework 0.744.0, <see cref="HeatedStoreRule"/>): an asphalt tank. None, and it keeps the weather's heat.</summary>
     public HeatingSpec? heating;
+    /// <summary>
+    /// For a store, what it holds goes round and comes back (Framework 0.1069.0), a heavy water plant's gas: the plant works with it and makes none, so a full one
+    /// is never why it stands still, and an empty one is.
+    /// </summary>
+    public bool circulates;
     /// <summary>For a gas store, the bar it reads when full.</summary>
     public double fullBar = 1;
     public double catalystKg;
@@ -217,6 +222,13 @@ public class DeviceSpec
     /// must have to spare before it starts. Struck, it burns on at whatever it is turned to; it goes out with the power, and is struck again. 0 for none. One a plant at most.
     /// </summary>
     public double strikes;
+    /// <summary>
+    /// Neutron source: it stands outside the plant, in a building of its own, and the game says how many neutrons it sends (Framework 0.1069.0; <see cref="PlantRun.Neutrons"/>).
+    /// Its rating here is what it is measured against, and its electricity and its heat are that building's. It drives its step while the plant asks and nothing otherwise.
+    /// </summary>
+    public bool linked;
+    /// <summary>It works only while the plant is called for (Framework 0.1069.0; <see cref="PlantRun.Called"/>): a fusor's beam, while a kettle wants its neutrons.</summary>
+    public bool onCall;
 }
 
 public class OutletSpec
@@ -402,6 +414,8 @@ public enum PlantReadingKind
     Step,
     /// <summary>How fouled it is, per cent: at half its turnaround is due (Framework 0.1027.0).</summary>
     Fouled,
+    /// <summary>The neutrons a source outside the plant sends it, per cent of its device's rating (Framework 0.1069.0).</summary>
+    Neutrons,
 }
 
 public enum ReadingLevel

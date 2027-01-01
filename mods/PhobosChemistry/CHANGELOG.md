@@ -4,6 +4,31 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.53.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1069.0. Neutroamine of your own, and the neutrons it wants: slice fc-s19.1, slice fc-s19.2, slice fc-s19.3 and slice fc-s2 (docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC6 to FC8, FC17, FC23, FC57, FC58, FC63 to FC65 and FC68 to FC70), on the owner's go of 1 Jan 2027, "The whole road". Costs, times, doses, prices and every text are the agent's, for the owner to revise. The owner picked the painted pictures, which are AI-generated. Two settings come with it, both on, in D'thorga Framework's settings window: "Neutron sources give a dose" and "Batches spoil when they stand".
+
+### Added
+
+- **The Amortis NK-75 neutroamine kettle makes 75 neutroamine a batch, in about a day**, from three bottles of carborane, liquid oxygen, ammonia and the neutrons of a source within 8 cells. No trader and no animal is needed.
+- **Somebody begins each batch and somebody empties it.** Nobody begins one until you set Keep at least in its window. The better they are at intellectual work, the more a batch gives: 70% at level 6, all of it from level 10.
+- **A batch that stops for more than six hours begins to spoil**, down to half in about a day, as in a power cut. A finished batch always keeps.
+- **An amination bed** for the kettle: 100 neutroamine a batch, for twice the ammonia.
+- **The Amortis NF-8 fusor** makes neutrons from heavy water and 8 kW, and only while a kettle asks for them.
+- **A sealed neutron source** needs no power and can never be switched off. It is bought, for about 900 silver, from traders in exotic goods. A batch then takes about three days.
+- **Neutrons give everybody near them a radiation dose**, with D'thorga Medical. It falls with distance and behind walls: stone stops most of it, steel little. Keep people out while a source works.
+- **Heavy water, three ways**: the Amortis HW-8 heavy water plant, about 8 kg a day; a heavy water cascade on a hydrogen cell, about 1 kg a day; or from traders in chemicals, at about 15 silver a bottle.
+- **The heavy water plant is full of a poison gas**, and leaks it when it is holed or its seals wear out. Build it away from bedrooms: no setting stops it.
+- **Two research projects**: neutron sources, then neutroamine synthesis.
+- **With Dubs Rimatomics**, a powered research reactor is a neutron source too, and the strongest: a batch in about half a day.
+- **With Vanilla Gravship Expanded - Chapter 1**, the kettle takes oxygen from that mod's pipe or its canisters.
+- **With Dubs Bad Hygiene**, the heavy water plant takes its water from the plumbing.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before going back, empty and take down neutroamine kettles, fusors and heavy water plants, take the cascades off hydrogen cells, and sell or use up heavy water and sealed neutron sources.
+
 ## [0.52.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1068.0. A hoist for a roofed hall, and a stacker with a crusher for the stockyard: this mod's part of slice hm-s5.3 and slice hm-s5.5 (docs/development/machines-and-chemistry/heavy-lifts.md, HM250, HM254 and HM255), on the owner's go and cards of 1 Jan 2027: that the hoist lifts heavy parts too, and that kilns work faster on crushed stone. Costs, pace, lift and every text are the agent's, for the owner to revise. The owner picked their painted parts, which are AI-generated; the hoist's beam is a girder of the gantry crane's picture, and the stacker is heard as the gantry crane is. No setting is added, removed or given a new default.

@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/NeutroamineKettle_Bed.png",
+  "source": "assets/phobos-chemistry/generated/amination-bed-cutaway/amination-bed-cutaway-1.png",
+  "source_sha256": "5720789440bfcbeda899869d538f89400eb0053d1210d1eefe6e051c7934e0d0",
+  "target_sha256": "9e3e023dad353316676e814960b485745957e49e46ca179c82d8a26f3cbbadbb",
+  "size": [
+    460,
+    920
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "outlined": true,
+  "white_left": [],
+  "date": "2027-01-01T17:45:43",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

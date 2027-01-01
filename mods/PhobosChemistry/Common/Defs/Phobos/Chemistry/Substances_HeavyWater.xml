@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the heavy water plant works with (Chemistry 0.53.0, slice fc-s19.2; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC57). Both are real. -->
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_HeavyWater</defName>
+    <label>heavy water</label>
+    <description>Water whose hydrogen is the heavy kind: about one drop in six thousand of any river. It pours, freezes and tastes much as water does, and weighs a tenth more.</description>
+    <sources>
+      <formation><kind>Authored</kind><source>Near the published ones for the liquid</source></formation>
+      <entropy><kind>Authored</kind><source>Near the published ones for the liquid</source></entropy>
+      <density><kind>Authored</kind><source>The usual figure, a tenth more than water's</source></density>
+      <heat><kind>Authored</kind><source>The usual 84 J/(mol K), held level</source></heat>
+    </sources>
+    <colour>(126, 190, 232)</colour>
+    <figures>
+      <formula>[2H]2O</formula>
+      <phase>Liquid</phase>
+      <formationKj>-294.6</formationKj>
+      <entropy>75.94</entropy>
+      <density>1.107</density>
+      <heat>
+        <li><from>298</from><to>500</to><a>84</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_HydrogenSulphide</defName>
+    <label>hydrogen sulphide</label>
+    <description>The gas of bad eggs, and a worse poison than most. A little of it stinks; enough of it dulls the nose first, so that nobody smells the rest.</description>
+    <!-- Authored [A]: as chlorine's. All a heavy water plant holds is some seven cells of it at its thickest. -->
+    <toxicKilogramsPerCell>1.5</toxicKilogramsPerCell>
+    <sources>
+      <formation><kind>Authored</kind><source>Near the published ones for the gas</source></formation>
+      <entropy><kind>Authored</kind><source>Near the published ones for the gas</source></entropy>
+      <heat><kind>Authored</kind><source>Near the published ones, held level</source></heat>
+    </sources>
+    <colour>(214, 206, 120)</colour>
+    <figures>
+      <formula>H2S</formula>
+      <phase>Gas</phase>
+      <formationKj>-20.6</formationKj>
+      <entropy>205.8</entropy>
+      <heat>
+        <li><from>298</from><to>700</to><a>36</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+</Defs>

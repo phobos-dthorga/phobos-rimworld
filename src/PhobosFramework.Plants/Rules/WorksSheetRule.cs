@@ -384,7 +384,7 @@ public static class WorksSheetRule
         double hours = -1;
         for (int i = 0; i < units.Count; i++)
         {
-            if (units[i].Cause is PlantCause.None or PlantCause.Working or PlantCause.SwitchedOff or PlantCause.NoTakers or PlantCause.NoHeat || units[i].Hours <= hours) continue;
+            if (units[i].Cause is PlantCause.None or PlantCause.Working or PlantCause.SwitchedOff or PlantCause.NoTakers or PlantCause.NoHeat or PlantCause.NotCalled || units[i].Hours <= hours) continue;
             (best, hours) = (new Holdup(HoldupKind.Alone, Root: i), units[i].Hours);
         }
         return best;

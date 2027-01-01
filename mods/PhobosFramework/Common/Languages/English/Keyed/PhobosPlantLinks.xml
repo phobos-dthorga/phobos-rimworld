@@ -2,6 +2,7 @@
 <LanguageData>
   <!-- What stays in the core of the process plants' texts (Framework 0.958.0; the rest went to the plants part, Mods/Plants): what another mod's network is called, the log's heading, and the plumbing feed's lines, which tie-ins loaded without the plants part ask for. -->
   <!-- A store joined to another mod's network (Framework 0.670.0): {NETWORK} is its name, such as "Rimefeller's oil pipeline". -->
+  <PhobosPlant_PipeNetwork>the {GOOD} pipes</PhobosPlant_PipeNetwork>
   <PhobosPlant_RimefellerPipeline>Rimefeller's oil pipeline</PhobosPlant_RimefellerPipeline>
   <!-- The machine's log, and what people are called for (Framework 0.427.0). -->
   <PhobosPlant_Log>What has happened</PhobosPlant_Log>

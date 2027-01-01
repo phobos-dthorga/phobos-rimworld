@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/SealedNeutronSource.png",
+  "source": "assets/phobos-chemistry/generated/neutron-source-and-bed/neutron-source-and-bed-2.png",
+  "source_sha256": "952cdc6468815e89f62edfe0b02af25ae40b38f846662c734cf1c1a4790b1844",
+  "target_sha256": "9f91743279fc2706ee7aebf8cc9dfd8d6c5d05e52c39f92d6f5faa818bee3e73",
+  "size": [
+    256,
+    256
+  ],
+  "square": 1,
+  "date": "2027-01-01T17:45:16",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

@@ -62,7 +62,7 @@
   <ThingDef ParentName="PhobosChemistry_BoronGoodBase">
     <defName>PhobosCarborane</defName>
     <label>carborane</label>
-    <description>A half-kilogram bottle of white powder: ten atoms of boron and two of carbon in a closed cage. Fire, acid and time do nothing to it, and drug makers pay well for it.</description>
+    <description>A half-kilogram bottle of white powder: ten atoms of boron and two of carbon in a closed cage. Fire, acid and time do nothing to it. A neutroamine kettle takes three to a batch, and drug makers pay well for it.</description>
     <graphicData><texPath>Phobos/Chemistry/Goods/Carborane</texPath></graphicData>
     <statBases>
       <MarketValue>45</MarketValue>

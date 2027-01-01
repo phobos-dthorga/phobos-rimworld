@@ -187,6 +187,8 @@ public static class PlantCheck
             problems.Add(who + " stops for a full " + device.stopsFull + ", which is no store of the plant, or is of a kind that cannot");
         if (device.airFrom != "" && (device.kind != ProcessDeviceKind.Burner || spec.Device(device.airFrom) is var fan && (fan < 0 || spec.devices[fan].kind != ProcessDeviceKind.Mover || spec.devices[fan].from != "")))
             problems.Add(who + " burns with the air of " + device.airFrom + ", which is no mover that brings air in");
+        if (device.linked && device.kind != ProcessDeviceKind.NeutronSource) problems.Add(who + " stands outside the plant, and only a neutron source may");
+        if (device.onCall && device.kind is ProcessDeviceKind.Wall or ProcessDeviceKind.Valve or ProcessDeviceKind.Main) problems.Add(who + " waits to be called, and is of a kind that works by itself");
         if (device.least is < 0 or > 1) problems.Add(who + " burns a least share that is not between 0 and 1");
         // A flame's oxygen comes with the rest of the air, whose heat goes up the flue: with no nitrogen in the plant it would burn far too hot.
         if (device.kind == ProcessDeviceKind.Burner && air < 0.9) problems.Add(who + " burns with air, but the plant's list holds only " + air.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " of what air is");
@@ -302,12 +304,13 @@ public static class PlantCheck
         string who = "the reading " + reading.key;
         bool vessel = reading.kind is PlantReadingKind.Celsius or PlantReadingKind.Bar or PlantReadingKind.Kilograms or PlantReadingKind.Full or PlantReadingKind.GasShare
             or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
-        bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram;
+        bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram or PlantReadingKind.Neutrons;
         bool reaction = reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
         bool substance = reading.kind is PlantReadingKind.GasShare or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted
             or PlantReadingKind.MadePerDay or PlantReadingKind.KilowattHoursPerKilogram;
         if ((vessel || reading.vessel != "") && spec.Vessel(reading.vessel) < 0) problems.Add(who + " reads no vessel of the plant");
         if ((device || reading.device != "") && spec.Device(reading.device) < 0) problems.Add(who + " reads no device of the plant");
+        else if (reading.kind == PlantReadingKind.Neutrons && !spec.devices[spec.Device(reading.device)].linked) problems.Add(who + " reads the neutrons of " + reading.device + ", which is no source that stands outside the plant");
         if ((reaction || reading.reaction != "") && !spec.reactions.Contains(reading.reaction)) problems.Add(who + " reads no reaction of the plant");
         else if (reading.kind == PlantReadingKind.Turned && !nuclear) problems.Add(who + " reads how far a nuclear step has come, of a reaction that is none");
         else if (nuclear && reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.HoldsBar or PlantReadingKind.MadePerDay)

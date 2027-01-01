@@ -2,8 +2,8 @@
 
 **Status (1 Jan 2027):** part built, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
 names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18); borate ore, batch work and the leaching tank
-([fc-s20](#fc-s20-as-built-30-dec-2026)); the other three boron machines and carbide ([fc-s21](#fc-s21-as-built-1-jan-2027)). **Has its go:** neutrons (fc-s19) and the
-first kettle (fc-s2), next. The medicines, dealings and mech serums are sketches. No card waits.
+([fc-s20](#fc-s20-as-built-30-dec-2026)); the other three boron machines and carbide ([fc-s21](#fc-s21-as-built-1-jan-2027)); neutrons and the
+neutroamine kettle ([fc-s19, fc-s2](#fc-s19-and-fc-s2-as-built-1-jan-2027)). The medicines, dealings and mech serums have no go yet. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -24,7 +24,7 @@ check**, and to be read at a source before any figure of it reaches a Def.
 - **The whole record is designed game first** [O, 30 Dec 2026, card `fc-game-first`]: play decides a chain's shape, chemistry names it, and no
   design waits on a figure being read at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the three newest
   plans (fc-s19, fc-s20, fc-s2) are written that way, and **every sketch below is judged by what it asks of a colony when its own plan is written**.
-- **Only `fc-s1`, `fc-s18`, `fc-s20` and `fc-s21` (the whole boron line) are built (1 Jan 2027), and nothing is promised.** Every other row below is a proposal. The first sixteen choices are answered
+- **`fc-s1`, `fc-s18` to `fc-s21` and `fc-s2` are built (1 Jan 2027): the whole road from borate ore to neutroamine. Nothing else is promised.** Every other row below is a proposal. The first sixteen choices are answered
   ([the owner's answers](#the-owners-answers-24-dec-2026)), and sixteen more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
@@ -831,7 +831,7 @@ corner of the works that you must shield, feed and keep people away from." That'
 
 ## The plan for fc-s19 (30 Dec 2026)
 
-**No go yet.** Rows FC57 and FC58: where a colony's neutrons come from, and the danger of standing near them. Written to the owner's aim above,
+**Built** ([as built](#fc-s19-and-fc-s2-as-built-1-jan-2027)). Rows FC57 and FC58: where a colony's neutrons come from, and the danger of standing near them. Written to the owner's aim above,
 not to the physics. Its older answers hold: **all three ways to heavy water** (card `fc-heavy-water`), **the fusor, a sealed source and the
 research reactor tie** (card `fc-neutron-source`), and **a source drives the step** (card `fc-neutron-held`).
 
@@ -989,6 +989,41 @@ this part corrects it. Marks as in the plan; **every size, time, wear and price 
 - **Decaborane is no trader's good, to buy or to sell** [A]: a colony that wants it makes it, and one that does not buys the finished cage.
 - **Two researches, not one** [A]: boron refining covers the two machines that harm nobody, and boron cages (2,600) the two that may.
 
+## fc-s19 and fc-s2 as built (1 Jan 2027)
+
+**Built** in D'thorga Framework 0.1069.0 and D'thorga Chemistry 0.53.0, with D'thorga Signals and Society for the two projects' joint field. The plans stand, except where this part corrects
+them. **Every size, time, dose, cost and price is the agent's** [A], for the owner to revise. Two settings, both on: **"Neutron sources give a dose"** and **"Batches spoil when they stand"**.
+
+| Row | What | How it is built |
+| --- | --- | --- |
+| **FC57** | **Heavy water, three ways** | The cell's cascade: about 1 kg a day. The plant: about 8 kg a day on some 5 kW, with 10 kg of hydrogen sulphide going round in it, which leaks by blows and by worn seals with no setting. Or 15 silver a bottle |
+| **FC58** | **Three sources** | The fusor: 8 kW while a kettle calls it and nothing otherwise, 4 kg of heavy water a batch. The sealed source: bought only, 900 silver, a third of the strength, never off. Rimatomics' research reactor: twice the strength, in data. Each serves **one kettle at a time**, within 8 cells |
+| **FC58** | **The dose** | 0.05 Gy an hour one cell from the fusor, 0.02 from the sealed source, falling with the square of the distance, to 12 cells. Each wall between passes 0.15 (stone), 0.4 (wood), 0.75 (metal) or 0.6 (anything else). A packed or carried sealed source gives it too |
+| **FC63, FC69** | **The chemist's batch** | Keep at least (0, 25, 75, 150; starts at 0), Least skill (6, 8, 10), One batch now. 70% at Intellectual 6, all of it from 10 |
+| **FC64** | **A batch that stands** | Six hours of grace at each stop, then down to half over a day, and never less. One that waits its turn at a busy source does not stand, and a finished one keeps |
+| **FC68** | **Oxygen** | Flasks or our pipe; with Vanilla Gravship Expanded, its canisters or its oxygen pipe |
+| **FC70** | **The time** | By simulation about 23 h on the fusor, 63 h on the sealed source, 13 h on the reactor |
+
+### Two cards, 1 Jan 2027
+
+| Card | The owner's choice | The others offered |
+| --- | --- | --- |
+| How the cascade looks on the cell | **"One more paid picture"** (US$0.121) | A drawn one in code; the second stack's picture again |
+| Which of its two tries | **"Try 2"** | Try 1 |
+
+### What building it found (fc-s19, fc-s2)
+
+- **The sealed source cannot pass the "no reactor" check, and need not**: it draws nothing because it is a grain of something decaying, as a radioisotope generator's is. The check holds for any source
+  that is a works of ours, and counts the heat of making the neutrons as well.
+- **Heavy water is never made from light water in the sums.** It comes from the ground as its own substance, through a well of its own, so that no atom changes unasked. How much a well gives is authored:
+  a real plant passes tens of tonnes of water for a kilogram, and ours passes thirty kilograms.
+- **The gas goes round for ever**, so a store may now say that it `circulates`: standing full is then no fault.
+- **75 neutroamine weigh 1.5 kg, and a batch makes 1.66 kg of the amine. With the bed the 100 weigh 2 kg**, more than the pot holds [A]: the bed is worth a third more, and the sums are not stretched to hide it.
+- **It waits for 6 kg of ammonia in its inlet before any batch**, bed or no bed. Begun with less, the measure would stop half full and the batch would spoil.
+- **The pipe tie serves any network made with Vanilla Expanded Framework's pipe system**, by name, in one small assembly (`PhobosFramework.Plants.Pipes`), not a Gravship one. **No entry in
+  `config/patch-watch.json`**: that list is for a feature we wait for another mod to gain, and we wait for none. An update that changes the pipes shows in `assembly-archive.py compare`.
+- **Two kettles may both be begun when one batch would do**, if two chemists set out at once. At most one batch more than asked.
+
 ## The plan for fc-s20 (30 Dec 2026)
 
 **The ore and the leaching tank have their go; the other three buildings wait for the owner's word once the tank is played** [O, 30 Dec
@@ -1090,7 +1125,7 @@ gas, kept dissolved in a cylinder because it will not be pressed on its own. **T
 ## The plan for fc-s2 (30 Dec 2026)
 
 **It has the owner's go, to be built once what it waits on is built** [O, 30 Dec 2026, by card: "Go, once what it waits on is built"]:
-`fc-s18`, `fc-s19`, `fc-s20`, `fc-s21`, and its pictures picked. **Nothing here is built.** A second round of eleven cards the same day
+`fc-s18`, `fc-s19`, `fc-s20`, `fc-s21`, and its pictures picked. **Built since** ([as built](#fc-s19-and-fc-s2-as-built-1-jan-2027)). A second round of eleven cards the same day
 changed parts of this plan; **[the second round](#the-second-round-30-dec-2026) is the newer word wherever the two differ**, and the
 sentences it overtook are marked where they stand.
 
@@ -1645,7 +1680,7 @@ lots; goods of the game's own kind stay, plain.
 | --- | --- | --- | --- |
 | **ms-s11** | Stepped work in the model | MS21 | A go |
 | **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule ([planned](#the-plan-for-fc-s1-30-dec-2026), 30 Dec 2026) | FC2 to FC5, FC52, FC56 | **The owner's go, and its four cards.** Its two older waits are answered: no measured figure for the cage exists to read, and no Benson method has boron groups |
-| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65, FC68 to FC70 | **It has its go.** fc-s1, ms-s11, fc-s18, fc-s19, fc-s20, fc-s21; its pictures are picked; measured after it stands, not before [O] |
+| **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65, FC68 to FC70 | **Built** (1 Jan 2027: [as built](#fc-s19-and-fc-s2-as-built-1-jan-2027)); measured now that it stands [O] |
 | | **Stop here and play it** | | The owner's verdict |
 | fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
@@ -1663,7 +1698,7 @@ lots; goods of the game's own kind stay, plain.
 | fc-s16 | A check of atoms; a vessel aboard; keys as world goods | FC46, FC47, FC49 | Later |
 | fc-s17 | The mech serums: a closed step each for healer and resurrector serum | FC51 | Not designed; fc-s10 |
 | fc-s18 | Nuclear steps in the engine: isotopes, the neutron, the balance of protons and neutrons, heat from nuclear masses, the share turned | FC53 to FC55, FC59 | **Built** (30 Dec 2026: [as built](#fc-s18-as-built-30-dec-2026)) |
-| fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **It has its go** (1 Jan 2027), and its pictures are picked |
+| fc-s19 | Neutrons of our own: three sources of rising danger, heavy water three ways, and the dose near them ([planned](#the-plan-for-fc-s19-30-dec-2026), 30 Dec 2026) | FC57, FC58 | **Built** (1 Jan 2027: [as built](#fc-s19-and-fc-s2-as-built-1-jan-2027)) |
 | fc-s20 | Boron from the ground: borate ore in the hills and deep down, batch work joined to a works, and the leaching tank ([planned](#the-plan-for-fc-s20-30-dec-2026), 30 Dec 2026) | FC60 to FC62, FC66, FC67 | **Built** (30 Dec 2026: [as built](#fc-s20-as-built-30-dec-2026)) |
 | fc-s21 | The rest of the boron line: the roasting furnace, the hydride line and the cage reactor, a building each, and carbide from the arc furnace | FC62, FC67, FC71 to FC74 | **Built** (1 Jan 2027: [as built](#fc-s21-as-built-1-jan-2027)) |
 
@@ -1728,8 +1763,7 @@ of shield, were proposals of that hour and are not part of this design.
 ### What waits now
 
 **No card waits** (30 Dec 2026). `fc-game-first` was answered the same day, **the whole record**, and is acted on in its
-[note](#game-first-from-30-dec-2026). **fc-s18 is built**. From the second round of that day, goes stand for `fc-s20` (the ore and the leaching tank) and `fc-s2` (once what it
-waits on is built); `fc-s19` and `fc-s21` are planned and wait for theirs. The first
+[note](#game-first-from-30-dec-2026). **Built since, by 1 Jan 2027**: `fc-s18` to `fc-s21`, and `fc-s2`. The first
 kettle's seven choices are answered ([its cards](#the-cards-and-the-owners-answers-for-fc-s2-30-dec-2026)). Four cards were asked that day, for `fc-s1`, and **the owner answered all four the same day**
 ([their answers](#the-cards-and-the-owners-answers-30-dec-2026)): the cage's figures are authored and anchored on the computed
 value, a figure says where it came from one figure at a time, **pgradd is installed and Benson used from the start** (against the

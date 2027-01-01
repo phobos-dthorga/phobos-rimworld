@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The step that puts the amine on the cage (Chemistry 0.52.0, slice fc-s2; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC17 and FC68). By itself ammonia would
+       never join the cage: some 70 kJ a mole stand in the way. Oxygen carries the spare hydrogen off as steam, and then it runs to the end. The neutron step after it is in Reactions.xml. -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_CageAmination</defName>
+    <label>adding the amine</label>
+    <description>Ammonia takes the place of one of the cage's hydrogens, and oxygen carries the hydrogen off as steam.</description>
+    <source>Its balance is the substances' own; the carborane amine's figures are ours. That ammonia and oxygen would do this by themselves is invented. Its speed is authored: an hour or two at 80 °C.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Carborane</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Ammonia</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Oxygen</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarboraneAmine</substance><amount>2</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>2</amount></li>
+      </makes>
+      <basis>Litre</basis>
+      <rate>0.25</rate>
+      <rateCelsius>80</rateCelsius>
+      <activationKj>60</activationKj>
+      <leansOn><li><substance>PhobosMatter_Ammonia</substance></li><li><substance>PhobosMatter_Oxygen</substance></li></leansOn>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

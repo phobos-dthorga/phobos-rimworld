@@ -81,6 +81,26 @@
       ],
       "note": "by its trade tag LabChemicals (row FC67: a colony may buy the cage and skip the whole line); our merchants by the same tag"
     },
+    "PhobosHeavyWater": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (row FC57: one of the owner's three ways to heavy water is to buy it); our merchants by the same tag"
+    },
+    "PhobosChemistry_SealedNeutronSource": {
+      "sellers": [
+        "Caravan_Outlander_Exotic",
+        "Orbital_Exotic"
+      ],
+      "note": "nobody builds one (row FC58); by our patch, one at a time and not always, as a radioisotope generator is sold"
+    },
     "PhobosCalciumCarbide": {
       "sellers": [
         "Base_Outlander_Standard",

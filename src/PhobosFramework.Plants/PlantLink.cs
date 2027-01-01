@@ -33,6 +33,9 @@ public class PlantLink
     /// <summary>For a link both ways, the thing its hatch both ways counts this network's goods as (Chemfuel).</summary>
     [NoTranslate] public string good = "";
     public float unitsPerHour = 10f;
+    /// <summary>One way of several that its store is filled (Framework 0.1069.0), as a kettle's oxygen comes by hand, by our pipe or by this one: off the network, or with the network
+    /// empty, it says nothing, since nobody need be told about a pipe they never laid.</summary>
+    public bool oneWayOfSeveral;
 
     public IEnumerable<string> ConfigErrors(PlantSpec plant)
     {
@@ -68,7 +71,7 @@ public class PlantLink
     public string? Move(PlantRun run, Thing building, double hours)
     {
         if (PlantNetworks.Of(network) is not { } net) return null;
-        if (!net.Joined(building)) return "PhobosPlant_LinkUnjoined".Translate(net.Label.Named("NETWORK")).Resolve();
+        if (!net.Joined(building)) return oneWayOfSeveral ? null : "PhobosPlant_LinkUnjoined".Translate(net.Label.Named("NETWORK")).Resolve();
         if (both) return Even(run, building, hours, net);
         int store = run.Spec.Vessel(vessel);
         if (gives)
@@ -85,7 +88,7 @@ public class PlantLink
             ? run.Stock(store, run.SubstanceOf(substance))
             : run.Stock(store, mixture.Select(part => run.SubstanceOf(part.substance)).ToList(), mixture.Select(part => (double)part.share).ToList());
         double wanted = PlantLinkRule.Units(unitsPerHour, hours, net.Has(building), room / kilograms);
-        if (wanted <= 0) return room / kilograms < 1 ? null : "PhobosPlant_LinkEmpty".Translate(net.Label.Named("NETWORK")).Resolve();
+        if (wanted <= 0) return oneWayOfSeveral || room / kilograms < 1 ? null : "PhobosPlant_LinkEmpty".Translate(net.Label.Named("NETWORK")).Resolve();
         double taken = net.Take(building, wanted);
         if (taken <= 0) return null;
         TakeIn(run, store, taken);

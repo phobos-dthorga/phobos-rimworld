@@ -34,6 +34,8 @@
     <li IfModActiveAll="SmashPhil.VehicleFramework,dubwise.rimefeller">Mods/VehiclesRimefeller/1.7</li>
     <!-- 0.670.0: plants on Rimefeller's oil pipeline (D'thorga Chemistry's crude column). -->
     <li IfModActive="dubwise.rimefeller">Mods/PlantsRimefeller/1.7</li>
+    <!-- 0.1069.0: plants on any pipe network of Vanilla Expanded Framework's (D'thorga Chemistry's neutroamine kettle on Vanilla Gravship Expanded's oxygen). -->
+    <li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">Mods/PlantsPipes/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,OskarPotocki.VanillaFactionsExpanded.Core">Mods/VehiclesPipes/1.7</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,Jaxe.RimHUD">Mods/VehiclesRimHUD/Common</li>
     <li IfModActiveAll="SmashPhil.VehicleFramework,OskarPotocki.VanillaFactionsExpanded.Core">Mods/VehiclesOutposts/Common</li>

@@ -100,6 +100,9 @@ static class Chem
         new("CalciumCarbide", "CaC2", MatterPhase.Solid, -59.8, 70.0, 2.22, new HeatRange(250, 2600, 62.7)),
         new("Acetylene", "C2H2", MatterPhase.Gas, 226.73, 200.93, 0, new HeatRange(298, 1100, 40.68697, 40.73279, -16.17840, 3.669741, -0.658411)),
         new("SlakedLime", "Ca(OH)2", MatterPhase.Solid, -986.09, 83.36, 2.2, new HeatRange(298, 1000, 130.8253, -82.69216, 122.7690, -50.39210, -2.513146)),
+        // A heavy water plant's (Chemistry 0.53.0): authored, near the published ones, with heats held level.
+        new("HeavyWater", "[2H]2O", MatterPhase.Liquid, -294.6, 75.94, 1.107, new HeatRange(298, 500, 84)),
+        new("HydrogenSulphide", "H2S", MatterPhase.Gas, -20.6, 205.8, 0, new HeatRange(298, 700, 36)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

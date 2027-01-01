@@ -36,6 +36,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosFramework.AlteredCarbon` | `mods/PhobosFramework/Mods/AlteredCarbon/` | `PhobosFramework` | none | yes | none |
 | `PhobosFramework.Hygiene` | `mods/PhobosFramework/Mods/DubsBadHygiene/` | `PhobosFramework` | `BadHygiene` | yes | `PhobosFramework.Rules.Tests` |
 | `PhobosFramework.Plants` | `mods/PhobosFramework/Mods/Plants/` | `PhobosFramework` | none | yes | `PhobosFramework.Rules.Tests` |
+| `PhobosFramework.Plants.Pipes` | `mods/PhobosFramework/Mods/PlantsPipes/` | `PhobosFramework` | `PipeSystem` | no | none |
 | `PhobosFramework.Plants.Rimefeller` | `mods/PhobosFramework/Mods/PlantsRimefeller/` | `PhobosFramework` | `Rimefeller` | no | none |
 | `PhobosFramework.Vehicles` | `mods/PhobosFramework/Mods/VehicleFramework/` | `PhobosFramework`, `PhobosFramework.World` | `Vehicles`, `SmashTools`, `SmashTools.PathFinder`, `CoreLib` | yes | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosFramework.Vehicles.Dmse` | `mods/PhobosFramework/Mods/VehiclesDmse/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Fortified`, `Vehicles`, `SmashTools` | yes | none |
@@ -74,7 +75,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles`, `PhobosRadio` | `Vehicles`, `SmashTools`, `CoreLib` | no | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-44 projects (35 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+45 projects (35 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:

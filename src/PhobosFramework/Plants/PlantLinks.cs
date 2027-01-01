@@ -77,6 +77,8 @@ public interface IPhobosPlantsPart
     bool AnyRotaryKiln { get; }
     /// <summary>Whether some mod has a blast furnace (Framework 0.1053.0): its setting is shown only then.</summary>
     bool AnyBlastFurnace { get; }
+    /// <summary>Whether some mod has a neutron source (Framework 0.1069.0): its dose's setting, and that of the batches it serves, are shown only then.</summary>
+    bool AnyNeutronSource { get; }
     /// <summary>Whether some mod has a works whose smoke hangs about at home (Framework 0.1048.0): its setting is shown only then.</summary>
     bool AnySmoky { get; }
     /// <summary>How many times its rating a heated store's heater may be made: the steps the settings window offers, the last the most.</summary>

@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/HeavyWaterCascade.png",
+  "source": "assets/phobos-chemistry/generated/heavy-water-cascade/heavy-water-cascade-2.png",
+  "source_sha256": "05f4a44cb42f9d1bfcb4dda5efb2d25ff23fac49bf2f8eca2325d9380a1f14a5",
+  "target_sha256": "01ad0180bc6165a032593a7e288ead43509467221eb54aa937553b8ffd62bc22",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "outlined": true,
+  "white_left": [],
+  "date": "2027-01-01T18:59:00",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

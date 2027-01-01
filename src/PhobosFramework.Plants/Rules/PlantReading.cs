@@ -68,6 +68,8 @@ public static class PlantReading
                 return run.Batch?.AtOfAll ?? 0;
             case PlantReadingKind.Fouled:
                 return 100 * FoulingRule.Dirt(run.Runs);
+            case PlantReadingKind.Neutrons:
+                return 100 * run.Neutrons / run.Spec.devices[device].rating;
             default:
                 return 0;
         }

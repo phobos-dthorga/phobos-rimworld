@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- With Dubs Bad Hygiene the hydrogen cell takes its water from the plumbing in place of its own shallow well, as our oxygen electrolyser does. It splits about ten litres a day. -->
+  <!-- With Dubs Bad Hygiene the hydrogen cell takes its water from the plumbing in place of its own shallow well, as our oxygen electrolyser does. It splits about ten litres a day.
+       The well of its heavy water cascade stays (0.53.0). -->
   <Operation Class="PatchOperationRemove">
-    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_HydrogenCell"]/wells</xpath>
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_HydrogenCell"]/wells/li[vessel="water"]</xpath>
   </Operation>
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="PhobosChemistry_HydrogenCell"]/description</xpath>

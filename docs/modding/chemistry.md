@@ -114,7 +114,7 @@ catalyst.
 
 ## A nuclear step
 
-**A neutron may turn one element into another** (Framework 0.1018.0). From the same file; no works of ours uses it yet:
+**A neutron may turn one element into another** (Framework 0.1018.0). The neutroamine kettle uses one:
 
 ```xml
 <figures>
@@ -143,6 +143,23 @@ catalyst.
 - **A stronger source is quicker and makes no more**: it stops once the step has turned its share.
 - **A source must draw more than its neutrons give**, or it is an error: no reactors. `bornBy` lists the changes that make its neutrons, each a `from` and a `to`, and their heat
   counts too. Nothing may change its `kilowattHoursPerMole`; upgrades change its `rating`.
+- **The source may stand outside the works** (Framework 0.1069.0), in a building of its own. Write `<linked>true</linked>` on the device, and its
+  `rating` is then what the reading `Neutrons` calls 100%. Two comps join them:
+
+```xml
+<!-- On the works: how far off a source may stand, in cells. -->
+<li Class="Phobos.Framework.Plants.CompProperties_PhobosNeutronUser"><reach>8</reach></li>
+
+<!-- On the source, which may be a works of yours, a thing with no power, or another mod's building with a power comp. -->
+<li Class="Phobos.Framework.Plants.CompProperties_PhobosNeutronSource">
+  <neutronsPerHour>0.000026</neutronsPerHour>
+  <devices><li>beam</li></devices>        <!-- a works: the devices that make them, each with <onCall>true</onCall> -->
+  <graysPerHour>0.05</graysPerHour>       <!-- the dose one cell away; 0 where its own mod gives one -->
+</li>
+```
+
+  **A source serves one works at a time**, and the others wait their turn. The dose goes through the one door every radiation model of ours uses, falls
+  with distance, and each wall cuts it: stone 0.15, wood 0.4, metal 0.75, anything else 0.6.
 - **The reading `Turned`** says how far the step has come, in per cent. `MadePerDay`, `HoldsBar` and `MostGasShare` cannot read one.
 
 ## A machine
@@ -276,6 +293,16 @@ send a message or a letter, stop the works, or slow the work at it. Give the sta
   `<batch>key</batch>` chooses the next; the arc furnace makes steel or carbide so. Step keys must differ across all of them.
 - **`<spares><li>lining</li></spares>`** on a step keeps the heat wear of those parts out of it.
 - **A hot vessel needs a measuring box**: a small store filled first, or it takes more of its charge as it turns it.
+- **Begun and emptied by hand** (Framework 0.1069.0): `<byHand>true</byHand>` in the batch, and on the building the comp below. Skill sets how much it gives, a batch that
+  stands for more than six hours loses some, and the window gains Keep at least, Least skill and One batch now. Its last step waits on the product's own vessel.
+
+```xml
+<li Class="Phobos.Framework.Plants.CompProperties_PhobosBatches">
+  <product>Neutroamine</product><gives>75</gives>     <!-- at most one stack -->
+  <better>PhobosChemistry_UpgradeAminationBed</better><givesBetter>100</givesBetter>
+  <vessel>pot</vessel><readyStep>ready</readyStep>
+</li>
+```
 
 **Loaded by bills, smoky, or a stack**: [Stacks and bone works](stacks-and-bone-works.md).
 
@@ -397,6 +424,9 @@ All that `set` a figure come first, and then all that multiply it.
 - **A store holds the narrowest good that covers it**: a tank of kerosene alone is rocket kerosene, one with the light and heavy cuts too is chemfuel. On a run
   whose ports name a good, a holder whose store that good covers is for that good.
 - **Show the marks while it is placed**: give the building the place worker `Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts`.
+- **Another mod's pipes** (Framework 0.1069.0): a `<links>` entry names a network, `PipeNet:` and the defName of any Vanilla Expanded Framework `PipeNetDef`, with the
+  `kilograms` in one of its units and the `unitsPerHour`. Give the building that mod's own `PipeSystem.CompProperties_Resource` too. `<oneWayOfSeveral>true</oneWayOfSeveral>` keeps
+  it from saying that it isn't joined. The neutroamine kettle does both in `Mods/VanillaGravshipExpanded`.
 - **A gas or liquid of your own** is a `PhobosGasDef` or a `PhobosLiquidDef`. It goes down the same pipes. A liquid pipe of your own is a ThingDef with
   `thingClass` `Phobos.Framework.Plants.Building_PhobosLiquidPipe` and the place worker `Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe`, which serves both.
 

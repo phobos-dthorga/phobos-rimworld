@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1068.0, built 1 January 2027 for House D'thorga.
+Version 0.1069.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -164,6 +164,8 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Machines and power | A furnace gone cold loses its lining | A blast furnace that goes cold with iron in it needs a new lining before it is lit again. You are warned a day and six hours before, and banking prevents it. Off, it only loses the iron in it. Shown while a mod has a blast furnace | On |
 | Machines and power | Mercury cells may be built | A mercury hall makes chlorine and caustic soda cheaply, and slowly poisons whoever works beside it. Off, it is not on the build menu, and one that stands goes on. Shown while a mod has one | On |
 | Machines and power | Works' smoke at home makes people ill | Weeks out of doors in the smoke of a boiler house, an arc furnace or another smoky works give a cough, then a bad one, then asthma for life. A stack, a scrubber, a gas mask or a bed further off prevents it. Off, people only dislike it. Shown while a mod has a smoky works | Off |
+| Machines and power | Neutron sources give a dose | A neutron source gives a radiation dose to everybody near it, less with distance and behind walls. Stone stops most of it, steel little. Needs D'thorga Medical with its radiation on. Off: the sources work and harm nobody | On |
+| Machines and power | Batches spoil when they stand | A batch in the neutroamine kettle that stops part-way loses nothing for six hours, then spoils, down to half in about a day. A finished batch always keeps. Off: a batch that stops waits and loses nothing | On |
 | Machines and power | Heaters in heated tanks and pipes | How strong the heater of a heated tank is, such as the asphalt tank's 2 kW, and the heating cable of a heated pipe: as built, or 2, 3 or 5 times as strong. A stronger one warms a cold tank or a set line sooner; once hot, any draws only what is lost. Shown while a mod has such a tank or pipe | As built |
 | Machines and power | Machines slow and stop when too hot | A computer's chips slow themselves from 85 °C and shut it down at 100 °C, starting again once cooler; off, it still warms its room but never slows or stops for heat | On |
 | Machines and power | How hard hydraulics run | Gentler (half), as built or harsher (twice): how fast a working machine's hydraulic oil heats, its filter fills and its hoses age. As built, steady work holds the oil about 45 °C above the air, a filter lasts about 80 hours of work and hoses about 600. Shown with Vehicle Framework or a machine building | As built |

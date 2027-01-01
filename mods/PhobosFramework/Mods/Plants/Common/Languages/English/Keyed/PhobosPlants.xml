@@ -149,6 +149,7 @@
   <PhobosPlant_CauseWarming>warming up or running out</PhobosPlant_CauseWarming>
   <PhobosPlant_CauseNoTakers>nobody wanted its heat</PhobosPlant_CauseNoTakers>
   <PhobosPlant_CauseNoHeat>no heat came to it</PhobosPlant_CauseNoHeat>
+  <PhobosPlant_CauseNotCalled>nothing asked for its work</PhobosPlant_CauseNotCalled>
   <PhobosPlant_CauseTurnaround>at its turnaround</PhobosPlant_CauseTurnaround>
   <PhobosPlant_CauseSparesBatteries>off to spare the batteries</PhobosPlant_CauseSparesBatteries>
   <PhobosPlant_CauseStore>a store</PhobosPlant_CauseStore>
@@ -191,6 +192,7 @@
   <PhobosWorks_WhyNoFeed>the {UNIT} has had nothing to work with for {TIME}</PhobosWorks_WhyNoFeed>
   <PhobosWorks_WhyWarming>the {UNIT} has been warming up, or running out, for {TIME}</PhobosWorks_WhyWarming>
   <PhobosWorks_WhyNoHeat>no heat has come to the {UNIT} for {TIME}</PhobosWorks_WhyNoHeat>
+  <PhobosWorks_WhyNotCalled>nothing has asked for the {UNIT} for {TIME}</PhobosWorks_WhyNotCalled>
   <PhobosWorks_WhyNoTakers>the {UNIT} has been hot for {TIME} with nobody asking for its heat</PhobosWorks_WhyNoTakers>
   <PhobosWorks_WhyTurnaround>the {UNIT} has been shut for its turnaround for {TIME}</PhobosWorks_WhyTurnaround>
   <PhobosWorks_WhySparesBatteries>the {UNIT} has been off for {TIME} to spare the batteries</PhobosWorks_WhySparesBatteries>
@@ -205,6 +207,7 @@
   <PhobosWorks_NowWarming>warming or running out</PhobosWorks_NowWarming>
   <PhobosWorks_NowNoTakers>nobody wants its heat</PhobosWorks_NowNoTakers>
   <PhobosWorks_NowNoHeat>no heat comes to it</PhobosWorks_NowNoHeat>
+  <PhobosWorks_NowNotCalled>nothing asks for its work</PhobosWorks_NowNotCalled>
   <PhobosWorks_NowTurnaround>at its turnaround</PhobosWorks_NowTurnaround>
   <PhobosWorks_NowSparesBatteries>off to spare the batteries</PhobosWorks_NowSparesBatteries>
   <PhobosWorks_NowStore>a store</PhobosWorks_NowStore>

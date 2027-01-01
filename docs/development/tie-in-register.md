@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **139 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 17,
-  Medical 8, Farming 2, Chemistry 5, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1; 183 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **142 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 18,
+  Medical 8, Farming 2, Chemistry 7, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1; 186 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -45,6 +45,7 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | Vehicle Framework + Dubs Bad Hygiene | Vehicles take water from plumbing; tanker ports for plumbing and septic tanks; the survey truck's groundwater sensor; hidden plumbing beneath a parked trailer that takes water (0.111.0) | C# | `Mods/VehiclesHygiene/1.7` |
 | Vehicle Framework + Rimefeller (`dubwise.rimefeller`) | The drill rig's oil-well job; the parked tanker lays Rimefeller's hidden pipeline and pumps crude and chemfuel through it (0.109.0, SD4) | C# | `Mods/VehiclesRimefeller/1.7` |
 | Rimefeller (`dubwise.rimefeller`) | Names its oil pipeline's crude and chemfuel networks for plant links, so a plant can draw from and give to them; nothing of Rimefeller's changes (0.670.0, FD4) | C# | `Mods/PlantsRimefeller/1.7` |
+| Vanilla Expanded Framework (`OskarPotocki.VanillaFactionsExpanded.Core`) | Names every pipe network made with its pipe system for plant links, as `PipeNet:` and the network's defName, so a plant can draw from and give to it (0.1069.0, FC68) | C# | `Mods/PlantsPipes/1.7` |
 | Vehicle Framework + Vanilla Expanded Framework (`OskarPotocki.VanillaFactionsExpanded.Core`) | Parked tankers and rigs join its pipe networks; vehicles refuel from a chemfuel line | C# | `Mods/VehiclesPipes/1.7` |
 | Vehicle Framework + Vanilla Expanded Framework | The vehicle garage outpost and its button on vehicle caravans | C# + XML | `Mods/VehiclesOutposts` |
 | Vehicles at Work (`shengchipangxieyaotuke.vehiclesatwork`) | Its trips leave out vehicles our systems refuse to move, and a called-off trip gives our reason (0.108.4, SD1, VW1); a vehicle with a depot bay is parked in it when it brings one home, and a bay counts as a lot for its Drive work (0.176.0, VW2); its Drive work fetches drivers for our waiting errands, its drivers lists are obeyed, and its trips leave a waiting truck alone (0.177.0, VW3); its trips stop clear of fires (0.403.0, VW9) | C#, by name; XML (`Mods/VehiclesAtWork`) | `src/PhobosFramework.Vehicles/Service/VehiclesAtWorkPatches.cs` |
@@ -138,8 +139,10 @@ The mod needs D'thorga Framework alone. Its code is there.
 
 | With | What it does | Where |
 | --- | --- | --- |
-| Dubs Bad Hygiene | The hydrogen cell takes its water from the plumbing in place of its own shallow well, as Medical's oxygen electrolyser does: about ten litres a day. In Dubs' lite mode, which has no plumbing, it keeps a well | `Mods/DubsBadHygiene`; `PlantWater.cs` in `src/PhobosFramework.Hygiene` |
+| Dubs Bad Hygiene | The hydrogen cell, and since 0.53.0 the heavy water plant, take their water from the plumbing in place of a shallow well of their own, as Medical's oxygen electrolyser does: about ten litres a day. In Dubs' lite mode, which has no plumbing, it keeps a well | `Mods/DubsBadHygiene`; `PlantWater.cs` in `src/PhobosFramework.Hygiene` |
 | Rimefeller (`dubwise.rimefeller`) | The crude column (0.4.0, FD4): crude from Rimefeller's oil pipeline split into chemfuel back into it, rocket kerosene, asphalt and bottled gas; asphalt burns in the wood-fired generator. Rimefeller's own refinery is untouched | `Mods/Rimefeller`; the pipeline through D'thorga Framework's PlantsRimefeller tie-in |
+| Dubs Rimatomics (`Dubwise.Rimatomics`) | Its research reactor serves a neutroamine kettle with neutrons while it has its power, twice the fusor's (0.53.0, FC58). It gives no dose of ours | `Mods/Rimatomics` |
+| Vanilla Gravship Expanded - Chapter 1 (`vanillaexpanded.gravship`) | The neutroamine kettle takes oxygen from its canisters and from its oxygen pipe (0.53.0, FC68) | `Mods/VanillaGravshipExpanded`; the pipe through D'thorga Framework's PlantsPipes tie-in |
 | D'thorga Industry (`PhobosDthorga.Industry`) | Brown coal and briquettes as a fuel of the works boiler (0.36.0): a coal bunker, a grate and a choice, and what coal is made of. Coal on the stockyard's heap (0.37.0) | `Mods/Industry` |
 | Vehicle Framework | The forging press makes generator crankshafts, drivetrain kits, reduction gearboxes and hydraulic actuators from billet (0.42.0), and what is fitted with them remembers it | `Mods/VehicleFramework`; `VehicleForgedParts.cs` in `src/PhobosFramework.Vehicles` |
 | D'thorga Submarines (`PhobosDthorga.Submarines`) | The press forges the strategic submarine's hull rings (0.42.0) | `Mods/Submarines` |

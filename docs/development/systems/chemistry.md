@@ -1,11 +1,11 @@
 # Chemistry
 
-**Status (1 Jan 2027):** living; written from the code at D'thorga Chemistry 0.51.0 and D'thorga Framework 0.1067.0. Built: borate ore to mine, and the four machines of the boron line; the
+**Status (1 Jan 2027):** living; written from the code at D'thorga Chemistry 0.53.0 and D'thorga Framework 0.1069.0. Built: borate ore to mine, the four machines of the boron line, and the neutroamine kettle with its neutron sources; the
 chain from limestone, wood, water and air to quicklime and urea; the kerosene still, the cryogenic air plant and the crude
 column; the tanks, the sphere and the silo; a pipe for each good and the heated asphalt pipe; the heat mains and the works boiler; fouling and turnarounds; leaks, fires and bursts of tanks;
-the launch silo's own fuel tanks; and three invented substances and a nuclear step that no machine uses yet. **Passed in game by the owner:** no row.
+the launch silo's own fuel tanks. **Passed in game by the owner:** no row.
 **Accepted, seen often:** fourteen rows, listed under [Tests](#tests); the rest have no verdict yet. Leaks from pipes, acids,
-plumes in the ground, asphalt floors, hydrogen from naphtha, a deep column and the fine chemicals works are designs only.
+plumes in the ground, asphalt floors, hydrogen from naphtha, a deep column and the works' medicines are designs only.
 
 This page says how D'thorga Chemistry works now: machines whose insides are worked out from the chemistry, and the pipes and
 tanks between them. **The mod is data; its code is D'thorga Framework's plants part.** Pages beside this one: the machine tab,
@@ -52,6 +52,9 @@ and how to add a machine of your own is in [D'thorga Chemistry for modders](../.
 | Roasting furnace (3×2) | 18 kg of boric acid a batch | About 10 kg of boron glass, in 4.6 hours cold and 3.2 hot | Up to 5 kW; 14 to 21 kWh a batch |
 | Hydride line (3×3) | 6 kg of boron glass, 18.4 kg of chlorine, charcoal, hydrogen and water a batch | About 2.1 kg of decaborane and 59 kg of hydrochloric acid, in about 23 hours | 72 to 78 kWh a batch |
 | Cage reactor (3×2) | 2 kg of decaborane and 1.2 kg of calcium carbide a batch | About 2.35 kg of carborane, in about 8 hours | Under 1 kWh a batch |
+| Neutroamine kettle (3×3) | 1.5 kg of carborane, 5 kg of liquid oxygen, 3 kg of ammonia (6 with its bed) and neutrons a batch | 75 neutroamine at most (100 with its bed), in about 23 hours on a fusor | Under 2 kW |
+| Fusor (3×3) | 4 kg of heavy water a batch | Neutrons for one kettle within 8 cells | 8 kW while it is called |
+| Heavy water plant (3×3) | Water | About 8 kg of heavy water a day | About 5 kW |
 | Arc furnace (5×5), set to carbide | 26 kg of quicklime and about 23 kg of charcoal a batch | About 30 kg of calcium carbide, in 5.8 hours | 108 kWh a batch |
 
 Behind each is a small set of vessels, with devices between them and parts that wear:
@@ -60,6 +63,9 @@ Behind each is a small set of vessels, with devices between them and parts that 
   ([batches](../../modding/chemistry.md#work-done-in-batches)). The limestone goes before the gas is let down: without its pressure the change would run back.
 - **The other three boron machines** work in batches too, and say what they wait for. A hot vessel is charged from a measuring box, or it would take more as it turned it.
   The hydride line and the cage reactor breach as tanks do, and their decaborane bins feed a fire.
+- **The kettle's batches are begun and emptied by hand** (`CompPhobosBatches`, `HandBatchRule`): skill sets the yield, and a batch that stands for over six hours loses some (a setting).
+- **A neutron source is a building of its own** (`CompPhobosNeutronSource`), and a works that takes neutrons finds the strongest free one in reach (`CompPhobosNeutronUser`). Its dose goes through the one
+  door, `RadiationDoses.Give`, from a map component that looks every 625 ticks and does nothing on a map with no source (a setting).
 - **The arc furnace has two kinds of batch**, steel and calcium carbide, chosen by a control. Carbide spares its lining.
 - **The kiln** burns lime where its shaft is hotter than 800 °C, and keeps burning through a power cut: the gas then leaves by a
   relief valve. Its fire is lit by hand and can be banked. Marble is a second good for the same hatch, switched off to start with.
@@ -324,7 +330,7 @@ All in `mods/PhobosChemistry/Common/Defs/Phobos/Chemistry/`, or `Mods/Rimefeller
 - The works boiler and its four parts, in `WorksBoiler.xml` and `Plant_WorksBoiler.xml`; a `PhobosBillDef` asks for the parts by role.
 - Goods: `PhobosRocketKerosene`, `PhobosLiquidOxygen` (loses 1.5 % a day in its flask) and `PhobosAsphalt`, for traders by the
   tag `DThorga_LabChemicals`. **Quicklime and urea are the Framework's**, in its `Soil.xml`, so they outlive this mod.
-- Research, on the D'thorga tab: lime burning (500), heat mains (1,200), boron refining (1,600), boron cages (2,600), nitrogen fixing (3,200), works refinement (2,400), rocket propellants (2,400)
+- Research, on the D'thorga tab: lime burning (500), heat mains (1,200), boron refining (1,600), boron cages (2,600), neutron sources (2,800), neutroamine synthesis (3,600), nitrogen fixing (3,200), works refinement (2,400), rocket propellants (2,400)
   and, with Rimefeller, crude distillation (3,000).
 - The work givers and jobs are the part's own, in `mods/PhobosFramework/Mods/Plants/Common/Defs/`.
 - **Old pipe Defs stay, and cannot be built**, because saves name them; each old piece turns into its good's pipe at the first
@@ -364,7 +370,7 @@ The [settings reference](../settings-reference.md) has each one in full. The fir
 | With | What it does |
 | --- | --- |
 | Rimefeller | Crude column, asphalt tank and pipe, oil burner; asphalt and bottled gas for the works boiler. The fuel tank shares its chemfuel pipeline: Even out, overflow or only give |
-| Dubs Bad Hygiene | The leaching tank, the hydride line, the cage reactor and the works boiler (about 75 litres a day at full fire) take their water from the plumbing. So does the hydrogen cell, about 10 litres a day; in the lite mode it keeps its well |
+| Dubs Bad Hygiene | The leaching tank, the hydride line, the cage reactor, the heavy water plant and the works boiler (about 75 litres a day at full fire) take their water from the plumbing. So does the hydrogen cell, about 10 litres a day; in the lite mode it keeps its well |
 | D'thorga Industry | Brown coal and briquettes in the works boiler, by a patch |
 | D'thorga Signals and Society | The launch silo's kerosene and liquid oxygen tanks; the world line pump draws from our pipes |
 | D'thorga Vehicles | A parked tanker fills from a run and pumps into one, without joining two runs into one |

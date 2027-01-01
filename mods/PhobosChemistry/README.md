@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.52.0, built 1 January 2027 for House D'thorga.
+Version 0.53.0, built 1 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.1067.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.1069.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
   needs electricity, draws it off.
@@ -35,7 +35,7 @@ chapter](../../docs/player-guide/chemistry.md).
   Machines and power).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
-- **With Dubs Bad Hygiene, the hydrogen cell, the boron line, the boilers and the cooling tower need plumbing** joined to a water tower. Without
+- **With Dubs Bad Hygiene, the hydrogen cell, the boron line, the heavy water plant, the boilers and the cooling tower need plumbing** joined to a water tower. Without
   it, each has a shallow well of its own.
 - **Heat mains carry steam and warm water** from what is hot to what wants heat: high steam, low steam and warm water, each with a pipe of
   its own. **Heat goes only from a hotter main to a cooler one, and only through a let-down valve.**
@@ -51,6 +51,9 @@ chapter](../../docs/player-guide/chemistry.md).
 - **Boilers, the arc furnace and the bone works smoke**: stand them 10 cells from beds, or build a stack.
 - **The leaching tank takes the kiln's gas too**: with a urea works on the same kiln, each gets less.
 - **Decaborane burns hard, and the hydride line can leak chlorine**: build it and the cage reactor apart. No setting stops either.
+- **[Neutroamine of your own](../../docs/player-guide/neutroamine.md) wants a neutron source**, and a source gives everybody near it a radiation dose: wall it in with stone.
+  **Nobody begins a batch until you set Keep at least** in the kettle's window.
+- **The heavy water plant leaks a poison gas** when holed or with worn seals. No setting stops it.
 - **A cell hall's worn seals always leak chlorine, a poison gas**: keep a **chlorine absorber**, with power, on its pipe.
 - **A mercury hall slowly poisons whoever works beside it.** The setting **Mercury cells may be built** takes it off the build menu.
 - **A [gantry crane](../../docs/player-guide/gantry-crane.md) needs open sky**, and stops above 11 m/s of wind. **A [travelling hoist](../../docs/player-guide/travelling-hoist.md) needs a roofed hall**, 3 to 9 cells wide.
@@ -123,6 +126,9 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
 | **Leaching tank** | Borate ore and carbon dioxide to boric acid, a batch of about half a day at a time; limestone back for the kiln | 3 by 3 | 240 steel, 6 components, 20 cloth | Boron refining |
 | **[Roasting furnace, hydride line, cage reactor](../../docs/player-guide/boron-line.md)** | Boric acid to boron glass, decaborane and carborane, a batch at a time | 3 by 2, 3 by 3, 3 by 2 | 140, 300 and 200 steel, components; cement, plastic film | Boron refining, boron cages |
+| **[Neutroamine kettle](../../docs/player-guide/neutroamine.md)** | Carborane, liquid oxygen, ammonia and neutrons to 75 neutroamine a batch | 3 by 3 | 260 steel, 30 plasteel, 8 components | Neutroamine synthesis |
+| **Fusor**, **heavy water plant** | Neutrons for the kettle, from heavy water and 8 kW; about 8 kg of heavy water a day | 3 by 3 each | 220 steel, 40 plasteel, 8 components, 1 advanced; 320 steel, 7 components | Neutron sources |
+| **Sealed neutron source** | Fewer neutrons, with no power, and never off | 1 | Bought only | None |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
 | **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia, bottled gas, town gas, furnace gas and chlorine | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Hydrogen valve**, and one for each other gas | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
@@ -165,6 +171,8 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **Evaporator** | Cell room, cell hall | Half-strength caustic soda in drums, on low steam | Heat mains |
 | **Brine bore** | Brine saturator | Salt from the ground, about 34 kg a day | Cell halls |
 | **Second cell stack** | Hydrogen cell | Twice the hydrogen for twice the power | Works refinement |
+| **Heavy water cascade** | Hydrogen cell | About 1 kg of heavy water a day | Neutron sources |
+| **Amination bed** | Neutroamine kettle | 100 neutroamine a batch, for twice the ammonia | Neutroamine synthesis |
 | **Cold separator refrigerator** | Ammonia converter | A third more ammonia, where there is hydrogen to spare | Works refinement |
 | **Longer iron bed** | Ammonia converter | A seventh more, under the same condition | Works refinement |
 | **Gas recovery pack** | Ammonia converter | A fifth more with the purge wide open and one cell; little otherwise | Works refinement |

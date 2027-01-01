@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/HeavyWater/HeavyWater_c.png",
+  "source": "assets/phobos-chemistry/generated/fine-goods-one/fine-goods-one-2.png",
+  "source_sha256": "06f5bc14b10d169bd1a76e5ae025af5499ef4743159d74b39b2fdb5ca6ca2439",
+  "target_sha256": "b74f8319e384a84fc58f833aa34287c4565042cbb4799653445387b1db31da4e",
+  "size": [
+    128,
+    128
+  ],
+  "square": 9,
+  "date": "2027-01-01T17:45:32",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

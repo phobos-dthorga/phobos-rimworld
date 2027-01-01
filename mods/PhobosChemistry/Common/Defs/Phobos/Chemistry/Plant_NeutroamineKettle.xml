@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The neutroamine kettle (Chemistry 0.53.0, slice fc-s2; docs/development/machines-and-chemistry/chemistry-fine-chemicals.md, FC7, FC8, FC17 and FC63 to FC70), the works' own road to
+       neutroamine: ammonia and oxygen put an amine on the boron cage, and neutrons from a source beside it turn one molecule in twenty thousand, which makes it work. Somebody begins each
+       batch and somebody empties it (CompProperties_PhobosBatches on the building). The cage is 1.5 kg a batch. Five kilograms of oxygen and three of ammonia, six with the bed, are authored: the chemistry needs
+       about 0.17 and 0.18, and the rest leaves with the spent gas. Sizes, times and wear are authored. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_NeutroamineKettle</defName>
+    <label>neutroamine kettle</label>
+    <description>Ammonia and oxygen put an amine on the boron cage, and then neutrons do what no chemistry can.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Ammonia</li>
+        <li>PhobosMatter_LiquidAmmonia</li>
+        <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_LiquidOxygen</li>
+        <li>PhobosMatter_Steam</li>
+        <li>PhobosMatter_Helium</li>
+        <li>PhobosMatter_Carborane</li>
+        <li>PhobosMatter_CarboraneAmine</li>
+        <li>PhobosMatter_LithiumAmine</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_OxygenBoiling</li>
+        <li>PhobosReaction_CageAmination</li>
+        <li>PhobosReaction_BoronSplitting</li>
+        <li>PhobosReaction_AmmoniaBoiling</li>
+      </reactions>
+      <vessels>
+        <!-- Two batches of each: 3 kg of cage, 10 kg of oxygen, 12 kg of ammonia, which is a liquid in its pipe and boils in the warm pot. -->
+        <li><key>cage</key><label>carborane hopper</label><litres>6</litres><store>true</store><room>21</room></li>
+        <li><key>oxygen</key><label>oxygen flask</label><litres>10</litres><store>true</store><room>315</room></li>
+        <li><key>ammonia</key><label>ammonia inlet</label><litres>25</litres><store>true</store><room>705</room></li>
+        <!-- What one batch is given, measured out before it begins: 5 kg and 3 kg. -->
+        <li><key>oxygenBox</key><label>oxygen measure</label><litres>6</litres><store>true</store><room>156.3</room></li>
+        <li><key>ammoniaBox</key><label>ammonia measure</label><litres>12</litres><store>true</store><room>176.2</room></li>
+        <li><key>pot</key><label>pot</label><litres>60</litres><wallKj>40</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>cageIn</key><kind>Mover</kind><from>cage</from><to>pot</to><rating>60</rating><working>0</working><unpowered>true</unpowered><only><li>PhobosMatter_Carborane</li></only><mostMoles>10.4</mostMoles></li>
+        <li><key>oxygenOut</key><kind>Mover</kind><from>oxygen</from><to>oxygenBox</to><rating>700</rating><working>0</working><only><li>PhobosMatter_LiquidOxygen</li></only></li>
+        <li><key>ammoniaOut</key><kind>Mover</kind><from>ammonia</from><to>ammoniaBox</to><rating>800</rating><working>0</working><only><li>PhobosMatter_LiquidAmmonia</li></only></li>
+        <li><key>oxygenIn</key><kind>Mover</kind><from>oxygenBox</from><to>pot</to><rating>60</rating><working>0</working><only><li>PhobosMatter_LiquidOxygen</li></only></li>
+        <li><key>ammoniaIn</key><kind>Mover</kind><from>ammoniaBox</from><to>pot</to><rating>68</rating><working>0</working><only><li>PhobosMatter_LiquidAmmonia</li></only></li>
+        <li><key>heater</key><kind>Heater</kind><to>pot</to><rating>1.2</rating><working>0</working><setCelsius>80</setCelsius></li>
+        <!-- Its neutrons come from a source beside it, which says how many: a rating of 20 hours a batch is the fusor's. -->
+        <li>
+          <key>beam</key><kind>NeutronSource</kind><from>pot</from><rating>0.000026</rating><working>0</working><linked>true</linked><reaction>PhobosReaction_BoronSplitting</reaction>
+          <outlets><li><substance>PhobosMatter_Helium</substance><vessel>air</vessel></li></outlets>
+        </li>
+        <!-- Nothing in it may be squeezed: what it does not use goes out past this. -->
+        <li><key>vent</key><kind>Valve</kind><from>pot</from><rating>150</rating><opensAtBar>1.5</opensAtBar></li>
+        <li><key>letDown</key><kind>Valve</kind><from>pot</from><rating>60</rating><working>0</working></li>
+        <!-- The neutrons' work is heat: some 1.8 kW for the fusor's 20 hours, which the jacket gives to the room. -->
+        <li><key>jacket</key><kind>Wall</kind><from>pot</from><rating>0.05</rating><setCelsius>85</setCelsius></li>
+        <li><key>cooler</key><kind>Wall</kind><from>pot</from><rating>0.05</rating><working>0</working></li>
+        <li><key>lagging</key><kind>Wall</kind><from>pot</from><rating>0.003</rating></li>
+      </devices>
+      <batch>
+        <byHand>true</byHand>
+        <needs>
+          <li><reading>cageLeft</reading><atLeast>1.49</atLeast><waits>It waits for carborane: a batch takes three bottles.</waits></li>
+          <li><reading>oxygenLeft</reading><atLeast>4.99</atLeast><waits>It waits for liquid oxygen: a batch takes 5 kg.</waits></li>
+          <!-- What a batch takes with its amination bed: whoever begins one must never find the measure half full. -->
+          <li><reading>ammoniaLeft</reading><atLeast>5.99</atLeast><waits>It waits for ammonia, by pipe: it wants 6 kg in its inlet before it begins.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>charging</key><label>charge</label><hours>0.5</hours><entered>Carborane goes into the neutroamine kettle, and its oxygen and ammonia are measured out.</entered>
+            <changes>
+              <li><at>cageIn</at><figure>Working</figure><set>1</set></li><li><at>oxygenOut</at><figure>Working</figure><set>1</set></li><li><at>ammoniaOut</at><figure>Working</figure><set>1</set></li>
+              <li><at>heater</at><figure>Working</figure><set>1</set></li>
+            </changes>
+            <until>
+              <li><reading>unmade</reading><atLeast>1.48</atLeast></li><li><reading>oxygenReady</reading><atLeast>99</atLeast></li><li><reading>ammoniaReady</reading><atLeast>99</atLeast></li>
+            </until>
+          </li>
+          <li>
+            <key>aminating</key><label>add the amine</label><hours>1</hours><entered>Ammonia and oxygen go into the pot, and the cages begin to take their amine.</entered>
+            <changes><li><at>oxygenIn</at><figure>Working</figure><set>1</set></li><li><at>ammoniaIn</at><figure>Working</figure><set>1</set></li><li><at>heater</at><figure>Working</figure><set>1</set></li></changes>
+            <until>
+              <li><reading>unmade</reading><atMost>0.01</atMost></li><li><reading>oxygenReady</reading><atMost>1</atMost></li><li><reading>ammoniaReady</reading><atMost>1</atMost></li>
+            </until>
+          </li>
+          <li>
+            <key>shining</key><label>neutrons</label><entered>The pot is ready for its neutrons.</entered>
+            <changes><li><at>beam</at><figure>Working</figure><set>1</set></li></changes>
+            <needs><li><reading>neutrons</reading><atLeast>0.5</atLeast><waits>It waits for neutrons: a source beside it must be at work.</waits></li></needs>
+            <until><li><reading>turned</reading><atLeast>99.9</atLeast></li></until>
+          </li>
+          <li>
+            <key>lettingDown</key><label>let down</label><entered>The kettle lets its last gas go, and cools.</entered>
+            <changes><li><at>letDown</at><figure>Working</figure><set>1</set></li><li><at>cooler</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>pot</reading><atMost>50</atMost></li></until>
+          </li>
+          <li>
+            <key>ready</key><label>ready to empty</label><entered>Neutroamine is ready in the kettle.</entered>
+            <needs><li><reading>made</reading><atMost>0.01</atMost><waits>It waits for somebody to empty the pot.</waits></li></needs>
+            <until><li><reading>made</reading><atMost>0.01</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <parts>
+        <li>
+          <key>valves</key><label>measuring valves</label><description>Let oxygen and ammonia into the pot a little at a time. Worn, they let in less, and the amine takes longer to go on.</description>
+          <wear><perDay>0.05</perDay><device>oxygenIn</device></wear>
+          <does><li><at>oxygenIn</at><figure>Working</figure><failed>0.1</failed></li><li><at>ammoniaIn</at><figure>Working</figure><failed>0.1</failed></li></does>
+        </li>
+        <li>
+          <key>stirrer</key><label>stirrer</label><description>Keeps the pot moving, so its heat gets in and out through the jacket. Worn, both take longer.</description>
+          <wear><perDay>0.008</perDay><device>beam</device></wear>
+          <does><li><at>heater</at><figure>Rating</figure><failed>0.2</failed></li><li><at>cooler</at><figure>Rating</figure><failed>0.2</failed></li></does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Last batch finishes what is under way and begins no more. Off holds a batch where it stands, and it begins to spoil.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>last</key><label>last batch</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>batch</label><kind>Step</kind></li>
+        <li><key>turned</key><label>neutrons taken</label><kind>Turned</kind><vessel>pot</vessel><reaction>PhobosReaction_BoronSplitting</reaction><least>0</least><most>100</most></li>
+        <li><key>neutrons</key><label>neutrons coming</label><kind>Neutrons</kind><device>beam</device><least>0</least><most>200</most></li>
+        <li><key>pot</key><label>pot</label><kind>Celsius</kind><vessel>pot</vessel><least>-20</least><most>160</most></li>
+        <li><key>pressure</key><label>pot pressure</label><kind>Bar</kind><vessel>pot</vessel><decimals>1</decimals><least>0</least><most>4</most></li>
+        <li><key>unmade</key><label>carborane still to take its amine</label><kind>Kilograms</kind><vessel>pot</vessel><substance>PhobosMatter_Carborane</substance><decimals>2</decimals><least>0</least><most>1.6</most></li>
+        <li><key>made</key><label>carborane amine in the pot</label><kind>Kilograms</kind><vessel>pot</vessel><substance>PhobosMatter_CarboraneAmine</substance><decimals>2</decimals><least>0</least><most>1.8</most></li>
+        <li>
+          <key>cageLeft</key><label>carborane left</label><kind>Kilograms</kind><vessel>cage</vessel><substance>PhobosMatter_Carborane</substance><decimals>1</decimals><least>0</least><most>3.1</most>
+          <stages><li><to>1.49</to><label>less than a batch</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>oxygenLeft</key><label>liquid oxygen left</label><kind>Kilograms</kind><vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><decimals>1</decimals><least>0</least><most>10.1</most></li>
+        <li><key>ammoniaLeft</key><label>ammonia left</label><kind>Kilograms</kind><vessel>ammonia</vessel><substance>PhobosMatter_LiquidAmmonia</substance><decimals>1</decimals><least>0</least><most>12.1</most></li>
+        <li><key>oxygenReady</key><label>oxygen measured out</label><kind>Full</kind><vessel>oxygenBox</vessel><least>0</least><most>100</most></li>
+        <li><key>ammoniaReady</key><label>ammonia measured out</label><kind>Full</kind><vessel>ammoniaBox</vessel><least>0</least><most>100</most></li>
+      </readings>
+    </plant>
+    <view>
+      <!-- Places are pixels of the painting, from its top left. The spaces are those painted_cutaway.py printed, a little wider, so their edges lie under the lines. -->
+      <picture>Phobos/Chemistry/Cutaways/NeutroamineKettle</picture>
+      <width>1536</width>
+      <height>1024</height>
+      <layers>
+        <li><kind>Space</kind><vessel>cage</vessel><box><x>206</x><y>66</y><w>162</w><h>126</h></box></li>
+        <li><kind>Lumps</kind><vessel>cage</vessel><device>cageIn</device><box><x>208</x><y>76</y><w>158</w><h>114</h></box></li>
+        <li><kind>Space</kind><vessel>pot</vessel><box><x>322</x><y>326</y><w>516</w><h>522</h></box></li>
+        <li><kind>Liquid</kind><vessel>pot</vessel><reaction>PhobosReaction_OxygenBoiling</reaction><fullMoles>90</fullMoles><box><x>326</x><y>400</y><w>508</w><h>444</h></box></li>
+        <li><kind>Lumps</kind><vessel>pot</vessel><device>cageIn</device><fullMoles>17</fullMoles><box><x>330</x><y>560</y><w>500</w><h>282</h></box></li>
+        <li><kind>Smoke</kind><device>oxygenIn</device><substance>PhobosMatter_Steam</substance><box><x>350</x><y>340</y><w>460</w><h>300</h></box></li>
+        <li><kind>Smoke</kind><device>beam</device><substance>PhobosMatter_LithiumAmine</substance><box><x>350</x><y>360</y><w>460</w><h>400</h></box></li>
+        <!-- The neck stays empty: its walls are narrower than the flask, and what is either side of it is open air. -->
+        <li><kind>Space</kind><vessel>oxygen</vessel><box><x>1074</x><y>94</y><w>58</w><h>172</h></box></li>
+        <li><kind>Space</kind><vessel>oxygen</vessel><box><x>1018</x><y>264</y><w>168</w><h>180</h></box></li>
+        <li><kind>Liquid</kind><vessel>oxygen</vessel><device>oxygenOut</device><box><x>1018</x><y>264</y><w>168</w><h>180</h></box></li>
+        <li><kind>Space</kind><vessel>ammoniaBox</vessel><box><x>1014</x><y>660</y><w>178</w><h>166</h></box></li>
+        <li><kind>Liquid</kind><vessel>ammoniaBox</vessel><device>ammoniaOut</device><box><x>1014</x><y>660</y><w>178</w><h>166</h></box></li>
+        <li><kind>Flow</kind><device>oxygenIn</device><substance>PhobosMatter_LiquidOxygen</substance><over>true</over>
+          <path><li><x>1000</x><y>144</y></li><li><x>770</x><y>144</y></li><li><x>748</x><y>170</y></li><li><x>748</x><y>216</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>ammoniaIn</device><substance>PhobosMatter_LiquidAmmonia</substance><over>true</over>
+          <path><li><x>956</x><y>766</y></li><li><x>912</x><y>780</y></li><li><x>912</x><y>810</y></li></path>
+        </li>
+        <li><kind>Flow</kind><device>ammoniaIn</device><substance>PhobosMatter_LiquidAmmonia</substance><over>true</over>
+          <path><li><x>856</x><y>858</y></li><li><x>776</x><y>858</y></li></path>
+        </li>
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Cutaways/NeutroamineKettle_Bed</picture><with>PhobosChemistry_UpgradeAminationBed</with><over>true</over><box><x>1244</x><y>330</y><w>293</w><h>586</h></box></li>
+      </layers>
+      <tags>
+        <li><at><x>440</x><y>110</y></at><reading>cageLeft</reading></li>
+        <li><at><x>1290</x><y>300</y></at><reading>oxygenLeft</reading></li>
+        <li><at><x>1102</x><y>742</y></at><reading>ammoniaLeft</reading></li>
+        <li><at><x>130</x><y>470</y></at><reading>neutrons</reading></li>
+        <li><at><x>130</x><y>710</y></at><reading>turned</reading></li>
+        <li><at><x>660</x><y>960</y></at><reading>pot</reading></li>
+        <li><at><x>440</x><y>960</y></at><reading>pressure</reading></li>
+        <li><at><x>720</x><y>60</y></at><part>stirrer</part></li>
+        <li><at><x>901</x><y>940</y></at><part>valves</part></li>
+      </tags>
+      <portholes>
+        <li><vessel>pot</vessel><label>pot</label></li>
+        <li><vessel>oxygen</vessel><label>oxygen flask</label></li>
+      </portholes>
+    </view>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>512</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Steam</kind><device>oxygenIn</device><puffs>60</puffs><riseMetres>1</riseMetres><box><x>240</x><y>112</y><w>40</w><h>40</h></box></li>
+        <li><kind>Steam</kind><device>letDown</device><puffs>120</puffs><riseMetres>2</riseMetres><box><x>240</x><y>112</y><w>40</w><h>40</h></box></li>
+        <li><kind>Glow</kind><device>beam</device><colour>(190, 150, 235)</colour><box><x>14</x><y>212</y><w>46</w><h>46</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the urea works' pumps and the gas let out. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>oxygenIn</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Begins</kind><devices><li>letDown</li></devices><restHours>6</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <ports>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Takes</role></li>
+      <li><vessel>oxygen</vessel><liquid>PhobosLiquid_LiquidOxygen</liquid><role>Takes</role></li>
+    </ports>
+    <hatches>
+      <li><vessel>cage</vessel><substance>PhobosMatter_Carborane</substance><goods><li><thing>PhobosCarborane</thing></li></goods></li>
+      <li><vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><goods><li><thing>PhobosLiquidOxygen</thing></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>valves</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>900</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>stirrer</part><costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1500</work><constructionSkill>6</constructionSkill><coolVessel>pot</coolVessel><coolBelow>50</coolBelow>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

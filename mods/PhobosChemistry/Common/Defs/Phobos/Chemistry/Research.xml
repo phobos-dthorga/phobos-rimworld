@@ -98,6 +98,45 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
+    <defName>PhobosResearch_NeutronSources</defName>
+    <label>neutron sources</label>
+    <description>Where a works gets neutrons: a fusor that makes them from heavy water and a great deal of electricity, a plant that draws heavy water out of ordinary water, and a cascade that lets a hydrogen cell keep a little of it.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2800</baseCost>
+    <researchViewX>13</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_WorksRefinement</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_NeutroamineSynthesis</defName>
+    <label>neutroamine synthesis</label>
+    <description>Neutroamine with no animal in it: ammonia put onto a cage of boron, and neutrons to make it work. A kettle that does both, a batch at a time, and a column that gets more out of each.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>3600</baseCost>
+    <researchViewX>14</researchViewX>
+    <researchViewY>3.7</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_NeutronSources</li>
+      <li>PhobosResearch_BoronCages</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
     <defName>PhobosResearch_HeatMains</defName>
     <label>heat mains</label>
     <description>Heat carried in pipes to where it is wanted: a works boiler, lagged pipes for steam and warm water, valves that let heat down from one to the next, and radiators that warm rooms.</description>

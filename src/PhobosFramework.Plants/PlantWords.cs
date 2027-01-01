@@ -58,6 +58,7 @@ public static class PlantWords
         PlantCause.Turnaround => "PhobosPlant_CauseTurnaround".Translate(),
         PlantCause.SparesBatteries => "PhobosPlant_CauseSparesBatteries".Translate(),
         PlantCause.NoHeat => "PhobosPlant_CauseNoHeat".Translate(),
+        PlantCause.NotCalled => "PhobosPlant_CauseNotCalled".Translate(),
         _ => "PhobosPlant_CauseStore".Translate(),
     }).Resolve();
 

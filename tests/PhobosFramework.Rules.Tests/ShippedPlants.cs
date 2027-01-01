@@ -55,6 +55,8 @@ public static class ShippedPlants
     public static readonly Dictionary<string, (List<string> plants, List<PlantChange> changes)> Upgrades = new();
     /// <summary>For each building that is a plant's smaller or larger make, the plant and what it changes (Framework 0.1050.0): the shorter rotary kilns.</summary>
     public static readonly Dictionary<string, (string plant, List<PlantChange> changes)> Makes = new();
+    /// <summary>For each building that sends neutrons to a works beside it (Framework 0.1069.0): how many moles an hour, and the nuclear changes that make them.</summary>
+    public static readonly Dictionary<string, (double perHour, List<NuclearChangeFigures> bornBy)> NeutronSources = new();
     /// <summary>What each named Def says its figures come from.</summary>
     public static readonly Dictionary<string, string> Sources = new();
 
@@ -98,6 +100,8 @@ public static class ShippedPlants
         }
     }
 
+    static double Figure(XElement li, string field) => double.Parse(li.Element(field)?.Value ?? "0", CultureInfo.InvariantCulture);
+
     static void Def(XElement def)
     {
         string name = def.Element("defName")?.Value ?? "";
@@ -116,7 +120,6 @@ public static class ShippedPlants
                 break;
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
-                double Figure(XElement li, string field) => double.Parse(li.Element(field)?.Value ?? "0", CultureInfo.InvariantCulture);
                 HeatPorts[name] = def.Elements("ports").Elements("li").Where(li => li.Element("heat") != null)
                     .Select(li => (li.Element("vessel")!.Value, li.Element("heat")!.Value, li.Element("main")?.Value ?? "", Figure(li, "ofLosses"), Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 bool Liquid(XElement li) => li.Element("liquid") != null || li.Element("pipe")?.Value is "Liquid" or "Heated";
@@ -145,6 +148,10 @@ public static class ShippedPlants
                 Liquids[name] = def.Element("substances")!.Elements("li").Select(li => li.Value).ToList();
                 break;
             default:
+                foreach (XElement comp in def.Elements("comps").Elements("li").Where(li => li.Element("neutronsPerHour") != null))
+                {
+                    NeutronSources[name] = (Figure(comp, "neutronsPerHour"), comp.Element("bornBy") is { } born ? Read<List<NuclearChangeFigures>>(born) : new List<NuclearChangeFigures>());
+                }
                 foreach (XElement comp in def.Elements("comps").Elements("li").Where(li => li.Element("plant") != null && li.Element("changes") != null))
                 {
                     Makes[name] = (comp.Element("plant")!.Value, Read<List<PlantChange>>(comp.Element("changes")!));
@@ -189,6 +196,18 @@ public static class ShippedPlants
             case "PhobosPlant_HydrogenCell":
                 Fill("water", "Water", 5500);
                 Fill("gas", "Hydrogen", 0);
+                // What its heavy water cascade draws from, once it is fitted.
+                Fill("trace", "HeavyWater", 15);
+                break;
+            case "PhobosPlant_Fusor":
+                Fill("water", "HeavyWater", 599);
+                run.Called = true;
+                break;
+            case "PhobosPlant_HeavyWaterPlant":
+                Fill("water", "Water", 3300);
+                Fill("trace", "HeavyWater", 50);
+                Fill("gas", "HydrogenSulphide", 290);
+                Array.Clear(run.VesselOf("tank").Moles);
                 break;
             case "PhobosPlant_AirSeparator":
                 Array.Clear(run.VesselOf("gas").Moles);
@@ -229,6 +248,15 @@ public static class ShippedPlants
                 Fill("carbide", "CalciumCarbide", 94);
                 Fill("water", "Water", 540);
                 Array.Clear(run.VesselOf("cage").Moles);
+                break;
+            case "PhobosPlant_NeutroamineKettle":
+                // Begun as soon as it can be, shone on as the fusor would whenever it asks, and emptied when it is ready.
+                Fill("cage", "Carborane", 20);
+                Fill("oxygen", "LiquidOxygen", 312);
+                Fill("ammonia", "LiquidAmmonia", 700);
+                run.Batch!.Begin();
+                run.Neutrons = run.WantsNeutrons ? 0.000026 : 0;
+                if (run.Batch.Now?.key == "ready") Array.Clear(run.VesselOf("pot").Moles);
                 break;
             case "PhobosPlant_RotaryKiln":
                 // Its hoppers and its chemfuel tank kept full, the tank split as its hatch splits it; what it makes taken away, and its steam used.

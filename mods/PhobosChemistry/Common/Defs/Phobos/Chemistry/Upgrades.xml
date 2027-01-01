@@ -64,6 +64,47 @@
     </modExtensions>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
+  <!-- What the cell leaves behind as it splits water is a little richer in heavy water each time; four small cells in a row keep that (fc-s19.2, FC57). Its pace is authored. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeHeavyWaterCascade</defName>
+    <label>heavy water cascade</label>
+    <description>Four small cells, each fed with what the one before it left behind. The light part of water splits first, so what is left at the end is heavy water: about 1 kg a day while the cell works at full current, for next to no power of its own. A fusor wants four times that for a batch.</description>
+    <buildings><li>PhobosChemistry_HydrogenCell</li></buildings>
+    <costList><Steel>50</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>2400</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosResearch_NeutronSources</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_HydrogenCell</li></plants>
+        <changes>
+          <li><at>cascade</at><figure>Rating</figure><set>2.08</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- A second packed column for the cage's amine (fc-s2, FC8): twice the ammonia, and a third more neutroamine. What it gives is the batch's (CompProperties_PhobosBatches on the kettle). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeAminationBed</defName>
+    <label>amination bed</label>
+    <description>A tall column packed with porcelain beads, through which the ammonia climbs past the cages twice. Each batch then takes 6 kg of ammonia instead of 3, and gives 100 neutroamine where it gave 75.</description>
+    <buildings><li>PhobosChemistry_NeutroamineKettle</li></buildings>
+    <costList><Steel>80</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <work>2800</work>
+    <constructionSkill>8</constructionSkill>
+    <researchPrerequisite>PhobosResearch_NeutroamineSynthesis</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_NeutroamineKettle</li></plants>
+        <changes>
+          <li><at>ammoniaBox</at><figure>Room</figure><set>352.4</set></li>
+          <li><at>ammoniaIn</at><figure>Rating</figure><times>2</times></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
   <!-- The refrigerator is in the plant already, switched off: -25 degrees, 1.5 kW of cold at 40 per cent of the best there could be. -->
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosChemistry_UpgradeRefrigerator</defName>

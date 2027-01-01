@@ -31,6 +31,8 @@ public enum PlantCause
     SparesBatteries,
     /// <summary>It works on heat from a main, or takes heat off one, and none comes (Framework 0.1040.0).</summary>
     NoHeat,
+    /// <summary>It works for another building, which asks for nothing of it now (Framework 0.1069.0): a fusor with no batch to shine on.</summary>
+    NotCalled,
 }
 
 /// <summary>By which way something came into a plant's store, or left it.</summary>

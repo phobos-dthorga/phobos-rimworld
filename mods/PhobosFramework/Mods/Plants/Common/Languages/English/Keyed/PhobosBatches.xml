@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Batches that somebody begins and somebody empties (Framework 0.1069.0; src/PhobosFramework.Plants/Batches/). {GOOD} is what it makes, such as "neutroamine". -->
+  <PhobosBatch_Tip>What this machine makes, it makes a batch at a time, one step after another. Somebody begins each batch, and somebody empties it.</PhobosBatch_Tip>
+  <PhobosBatch_KeepAtLeast>Keep at least</PhobosBatch_KeepAtLeast>
+  <PhobosBatch_KeepAtLeastTip>While there is less {GOOD} than this about the colony, counting batches under way, somebody begins another. At 0 none is begun by itself.</PhobosBatch_KeepAtLeastTip>
+  <PhobosBatch_LeastSkill>Least skill</PhobosBatch_LeastSkill>
+  <PhobosBatch_LeastSkillTip>The Intellectual somebody needs to begin a batch by themselves. An order by hand asks for 6, whatever stands here.</PhobosBatch_LeastSkillTip>
+  <PhobosBatch_LeastSkillGives>Intellectual {SKILL} or more. At {SKILL} a batch gives {COUNT} {GOOD} of {WHOLE}.</PhobosBatch_LeastSkillGives>
+  <PhobosBatch_Order>By order</PhobosBatch_Order>
+  <PhobosBatch_Now>One batch now</PhobosBatch_Now>
+  <PhobosBatch_NowTip>Somebody begins one batch, however much there is about the colony. Press again to take it back before they have.</PhobosBatch_NowTip>
+  <PhobosBatch_Who>{PAWN}, Intellectual {SKILL}: {COUNT} {GOOD} of {WHOLE}</PhobosBatch_Who>
+  <!-- Why none can be begun. -->
+  <PhobosBatch_NobodySkilled>Nobody here has Intellectual {SKILL} or more.</PhobosBatch_NobodySkilled>
+  <PhobosBatch_Unskilled>needs Intellectual {SKILL}</PhobosBatch_Unskilled>
+  <PhobosBatch_NotWanted>no batch is wanted now</PhobosBatch_NotWanted>
+  <PhobosBatch_NotEmptied>The last batch must be emptied first.</PhobosBatch_NotEmptied>
+  <PhobosBatch_UnderWay>A batch is under way.</PhobosBatch_UnderWay>
+  <PhobosBatch_SwitchedOff>It is set to begin no batch.</PhobosBatch_SwitchedOff>
+  <PhobosBatch_NoPower>It has no power.</PhobosBatch_NoPower>
+  <PhobosBatch_NotYet>It is not ready for a batch yet.</PhobosBatch_NotYet>
+  <!-- On the building itself, and in its alert and its log. -->
+  <PhobosBatch_Unasked>No batch is asked for. Open its window and set Keep at least, or press One batch now.</PhobosBatch_Unasked>
+  <PhobosBatch_Enough>There is enough {GOOD} about: no batch is wanted.</PhobosBatch_Enough>
+  <PhobosBatch_WaitsFor>Waits for somebody of Intellectual {SKILL} or more to begin a batch.</PhobosBatch_WaitsFor>
+  <PhobosBatch_By>Begun by {PAWN}: it will give {COUNT} {GOOD}.</PhobosBatch_By>
+  <PhobosBatch_Ready>Ready to empty: {COUNT} {GOOD}.</PhobosBatch_Ready>
+  <PhobosBatch_Stands>Its batch has stopped part-way.</PhobosBatch_Stands>
+  <PhobosBatch_StandsGrace>Its batch has stopped part-way: it begins to spoil in {HOURS} h.</PhobosBatch_StandsGrace>
+  <PhobosBatch_Spoils>Its batch is standing and spoiling: it will now give {COUNT} {GOOD}.</PhobosBatch_Spoils>
+  <PhobosBatch_Spoilt>Its batch has stood too long: it will give {COUNT} {GOOD}, and no less.</PhobosBatch_Spoilt>
+  <PhobosBatch_Log>A batch begun by {PAWN} gave {COUNT} {GOOD}</PhobosBatch_Log>
+  <!-- A neutron source, and the kettle it serves (src/PhobosFramework.Plants/Neutrons/). {KETTLE} and {SOURCE} are the buildings' names. -->
+  <PhobosNeutron_Serves>Sends its neutrons to {KETTLE}.</PhobosNeutron_Serves>
+  <PhobosNeutron_Waits>Ready. No kettle wants its neutrons now.</PhobosNeutron_Waits>
+  <PhobosNeutron_Always>Gives off neutrons day and night. It cannot be switched off.</PhobosNeutron_Always>
+  <PhobosNeutron_NotReady>Not ready: no kettle can have its neutrons.</PhobosNeutron_NotReady>
+  <PhobosNeutron_Dose>Radiation one cell away: {DOSE} Gy an hour</PhobosNeutron_Dose>
+  <PhobosNeutron_Open>Its neutrons get out: wall it in with stone</PhobosNeutron_Open>
+  <PhobosNeutron_From>Its neutrons come from {SOURCE}.</PhobosNeutron_From>
+  <PhobosNeutron_Turn>Waits its turn: every neutron source in reach serves another kettle.</PhobosNeutron_Turn>
+  <PhobosNeutron_None>No neutron source stands within {CELLS} cells of it.</PhobosNeutron_None>
+</LanguageData>

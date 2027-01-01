@@ -255,9 +255,9 @@ public class PlantBookTests
         foreach (KeyValuePair<string, PlantSpec> plant in ShippedPlants.Plants)
         {
             (int[] products, _) = PlantStandingRule.StoresOf(plant.Value);
-            // What makes only heat has a main in place of such a store (the works boiler, HM115), and so has what only sheds it (the cooling tower, HM123). A turbine makes electricity.
+            // What makes only heat has a main in place of such a store (the works boiler, HM115), and so has what only sheds it (the cooling tower, HM123). A turbine makes electricity, and what waits to be called (the fusor, FC58) makes neutrons.
             PlantRun run = Make(plant.Key);
-            Assert.True((products.Length > 0 || run.HeatProduct >= 0 || run.Sheds >= 0 || run.Turbine >= 0) == plant.Value.devices.Count > 0, plant.Key);
+            Assert.True((products.Length > 0 || run.HeatProduct >= 0 || run.Sheds >= 0 || run.Turbine >= 0 || plant.Value.devices.Exists(device => device.onCall)) == plant.Value.devices.Count > 0, plant.Key);
         }
         Assert.Equal(PlantCause.None, After(Make(Silo), 1).Cause);
     }

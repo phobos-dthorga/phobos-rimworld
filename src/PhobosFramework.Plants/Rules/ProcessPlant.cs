@@ -312,7 +312,7 @@ public sealed class ProcessPlant
     }
 
     /// <summary>The share of its room at which a store stops what it <see cref="ProcessDevice.StopsFull"/>: short of the brim, for what is still on its way.</summary>
-    const double FullEnough = 0.95;
+    public const double FullEnough = 0.95;
 
     /// <summary>The share of its rating a device may do by what it watches.</summary>
     double Watched(ProcessDevice device)

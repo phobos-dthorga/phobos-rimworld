@@ -1,0 +1,20 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/HeavyWaterCascade.png",
+  "source": "assets/phobos-chemistry/generated/heavy-water-cascade/heavy-water-cascade-2.png",
+  "source_sha256": "05f4a44cb42f9d1bfcb4dda5efb2d25ff23fac49bf2f8eca2325d9380a1f14a5",
+  "target_sha256": "17079db7e031f3e9f7c238f3d70869aeb49044e467c5be7d6513f524f626c68e",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "outlined": true,
+  "white_left": [],
+  "date": "2027-01-01T18:10:30",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

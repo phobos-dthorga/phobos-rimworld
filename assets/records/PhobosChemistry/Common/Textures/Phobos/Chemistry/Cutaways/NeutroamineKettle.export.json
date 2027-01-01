@@ -1,0 +1,38 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/NeutroamineKettle.png",
+  "source": "assets/phobos-chemistry/generated/kettle-cutaway/kettle-cutaway-2.png",
+  "source_sha256": "37a9332f13c006ff8a9c523afeb539b2f84468220feb0f516bd982546f32c5b6",
+  "target_sha256": "136454fd6965ee0bc44109a4f50cb60d6c7de9af91e5015dcf7f25b9299e6792",
+  "size": [
+    1536,
+    1024
+  ],
+  "spaces": [
+    [
+      0.1387,
+      0.0703,
+      0.097,
+      0.1123
+    ],
+    [
+      0.2148,
+      0.3252,
+      0.3262,
+      0.498
+    ],
+    [
+      0.6628,
+      0.6484,
+      0.1107,
+      0.1553
+    ],
+    [
+      0.6654,
+      0.0957,
+      0.1042,
+      0.334
+    ]
+  ],
+  "date": "2027-01-01T17:45:04",
+  "tool": "painted_cutaway.py: magenta spaces and background white to alpha"
+}

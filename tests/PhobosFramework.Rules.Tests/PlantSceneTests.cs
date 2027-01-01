@@ -12,14 +12,15 @@ public class PlantSceneTests
 {
     const string Kiln = "PhobosPlant_LimeKiln", Cell = "PhobosPlant_HydrogenCell", Separator = "PhobosPlant_AirSeparator", Converter = "PhobosPlant_AmmoniaConverter",
         Urea = "PhobosPlant_UreaWorks", Tank = "PhobosPlant_LeachingTank", Boiler = "PhobosPlant_WorksBoiler", House = "PhobosPlant_BoilerHouse", Turbine = "PhobosPlant_TurbineHouse",
-        Tower = "PhobosPlant_CoolingTower", Roaster = "PhobosPlant_RoastingFurnace", Hydride = "PhobosPlant_HydrideLine", Cage = "PhobosPlant_CageReactor";
+        Tower = "PhobosPlant_CoolingTower", Roaster = "PhobosPlant_RoastingFurnace", Hydride = "PhobosPlant_HydrideLine", Cage = "PhobosPlant_CageReactor", Kettle = "PhobosPlant_NeutroamineKettle",
+        Fusor = "PhobosPlant_Fusor", HeavyWater = "PhobosPlant_HeavyWaterPlant";
 
     static PlantRun AtWork(double hours, bool lit = true) => AtWork(Kiln, hours, lit);
 
     static PlantRun AtWork(string plant, double hours, bool on = true, bool upgraded = false)
     {
         PlantRun run = ShippedPlants.Make(plant);
-        if (upgraded) run.Fit(ShippedPlants.Upgrades.Values.Where(upgrade => upgrade.plants.Contains(plant)).SelectMany(upgrade => upgrade.changes).ToList());
+        if (upgraded) FitAll(run, plant);
         double air = PlantSpec.Kelvin(15);
         for (double done = 0; done < hours; done += 0.1)
         {
@@ -30,10 +31,14 @@ public class PlantSceneTests
         return run;
     }
 
+    static void FitAll(PlantRun run, string plant) =>
+        run.Fit(ShippedPlants.Upgrades.Values.Where(upgrade => upgrade.plants.Contains(plant)).SelectMany(upgrade => upgrade.changes).ToList());
+
     /// <summary>A works that goes in batches, some way into one of its steps.</summary>
-    static PlantRun AtStep(string plant, int step, double share)
+    static PlantRun AtStep(string plant, int step, double share, bool upgraded = false)
     {
         PlantRun run = ShippedPlants.Make(plant);
+        if (upgraded) FitAll(run, plant);
         for (double done = 0; done < 60 && !(run.Batch!.Step == step && StepRule.Share(run.Batch.At) >= share); done += 0.1)
         {
             ShippedPlants.Feed(plant, run);
@@ -315,10 +320,12 @@ public class PlantSceneTests
             (Roaster, "cold", 1.0, "", 0.0, "furnace"), (Roaster, "roasting", 3.9, "", 0.0, "furnace"), (Roaster, "running", 4.05, "lining", 0.0, "furnace"),
             (Hydride, "cold", 1.0, "", 0.0, "furnace"), (Hydride, "gassing", 2.6, "", 0.0, "furnace"), (Hydride, "cooking", 3.4, "", 0.0, "furnace"),
             (Cage, "cold", 1.0, "", 0.0, "reactor"), (Cage, "closing", 2.6, "", 0.0, "reactor"),
+            (Kettle, "cold", 1.0, "", 0.0, "pot"), (Kettle, "aminating", 2.4, "", 0.0, "pot"), (Kettle, "shining", 3.5, "", 0.0, "pot"), (Kettle, "ready", 5.0, "", 0.0, "pot"), (Kettle, "upgraded", 2.4, "", 0.0, "pot"),
+            (Fusor, "cold", 0.0, "", 0.0, "chamber"), (Fusor, "working", 6.0, "", 0.0, "chamber"), (HeavyWater, "cold", 0.0, "", 0.0, "hot"), (HeavyWater, "working", 30.0, "", 0.0, "hot"),
         })
         {
             // For one that goes in batches, the hours are the step it is at, and how far through it.
-            PlantRun run = name != "cold" && ShippedPlants.Plants[plant].batch != null ? AtStep(plant, (int)hours, hours % 1) : AtWork(plant, hours, name != "cold", name == "upgraded");
+            PlantRun run = name != "cold" && ShippedPlants.Plants[plant].batch != null ? AtStep(plant, (int)hours, hours % 1, name == "upgraded") : AtWork(plant, hours, name != "cold", name == "upgraded");
             if (worn != "") run.SetHealth(run.Spec.Part(worn), 0.2);
             if (bin > 0) run.VesselOf("sacks").Moles[run.SubstanceOf("PhobosMatter_Urea")] = bin;
             PlantScene scene = Scene(run, plant, name == "upgraded");

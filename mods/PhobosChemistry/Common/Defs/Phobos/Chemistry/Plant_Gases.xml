@@ -12,11 +12,15 @@
         <li>PhobosMatter_Steam</li>
         <li>PhobosMatter_Hydrogen</li>
         <li>PhobosMatter_Oxygen</li>
+        <li>PhobosMatter_HeavyWater</li>
       </substances>
       <reactions><li>PhobosReaction_WaterSplitting</li></reactions>
       <vessels>
         <li><key>water</key><label>water tank</label><litres>110</litres><store>true</store><room>6000</room></li>
         <li><key>gas</key><label>hydrogen outlet</label><litres>250</litres><store>true</store><room>120</room><fullBar>12</fullBar></li>
+        <!-- The heavy water cascade's (Chemistry 0.53.0, fc-s19.2): what the cell leaves behind, and 8 kg of heavy water. -->
+        <li><key>trace</key><label>water left behind</label><litres>1</litres><store>true</store><room>20</room></li>
+        <li><key>heavy</key><label>heavy water flask</label><litres>8</litres><store>true</store><room>400</room></li>
         <li><key>cell</key><label>lye tank</label><litres>25</litres><wallKj>20</wallKj></li>
       </vessels>
       <devices>
@@ -29,6 +33,8 @@
             <li><substance>PhobosMatter_Oxygen</substance><vessel>air</vessel></li>
           </outlets>
         </li>
+        <!-- About a kilogram a day while the cell works at full current; authored, as the heavy water plant's pace is. -->
+        <li><key>cascade</key><kind>Mover</kind><from>trace</from><to>heavy</to><rating>0</rating><needs>PhobosChemistry_UpgradeHeavyWaterCascade</needs><only><li>PhobosMatter_HeavyWater</li></only><pacedBy>stack</pacedBy></li>
         <li><key>cooler</key><kind>Wall</kind><from>cell</from><rating>0.05</rating><setCelsius>70</setCelsius></li>
         <li><key>lagging</key><kind>Wall</kind><from>cell</from><rating>0.003</rating></li>
       </devices>
@@ -87,6 +93,7 @@
             <li><from>0.1</from><to>10</to><label>low</label><level>Watch</level></li>
           </stages>
         </li>
+        <li><key>heavy</key><label>heavy water in the flask</label><kind>Kilograms</kind><vessel>heavy</vessel><substance>PhobosMatter_HeavyWater</substance><decimals>1</decimals><least>0</least><most>8.1</most></li>
       </readings>
     </plant>
     <!-- Places are pixels of the picture of the building, from its top left. -->
@@ -107,7 +114,11 @@
     <!-- Its own shallow well and pump (authored), so that it works on any ground and with no plumbing. -->
     <wells>
       <li><vessel>water</vessel><substance>PhobosMatter_Water</substance><kilogramsPerDay>60</kilogramsPerDay></li>
+      <li><vessel>trace</vessel><substance>PhobosMatter_HeavyWater</substance><kilogramsPerDay>1.5</kilogramsPerDay><needs>PhobosChemistry_UpgradeHeavyWaterCascade</needs></li>
     </wells>
+    <hatches>
+      <li><vessel>heavy</vessel><substance>PhobosMatter_HeavyWater</substance><gives>true</gives><load>2</load><needs>PhobosChemistry_UpgradeHeavyWaterCascade</needs><goods><li><thing>PhobosHeavyWater</thing></li></goods></li>
+    </hatches>
     <services>
       <li>
         <part>plates</part><costList><Steel>40</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>2400</work><constructionSkill>7</constructionSkill><coolVessel>cell</coolVessel><coolBelow>45</coolBelow>
@@ -152,13 +163,15 @@
           <kind>Flow</kind><device>cooler</device><substance>PhobosMatter_Water</substance><over>true</over>
           <path><li><x>1226</x><y>778</y></li><li><x>1132</x><y>778</y></li></path>
         </li>
+        <!-- The cascade stands on the cell's lid, beside the pipe its oxygen leaves by. -->
+        <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/HeavyWaterCascade</picture><with>PhobosChemistry_UpgradeHeavyWaterCascade</with><over>true</over><box><x>644</x><y>82</y><w>170</w><h>170</h></box></li>
         <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/SecondStack</picture><with>PhobosChemistry_UpgradeSecondStack</with><over>true</over><box><x>1212</x><y>165</y><w>288</w><h>346</h></box></li>
       </layers>
       <tags>
         <li><at><x>200</x><y>100</y></at><reading>water</reading></li>
         <li><at><x>792</x><y>880</y></at><reading>lye</reading></li>
         <li><at><x>1250</x><y>150</y></at><reading>made</reading></li>
-        <li><at><x>792</x><y>200</y></at><reading>power</reading></li>
+        <li><at><x>908</x><y>200</y></at><reading>power</reading></li>
         <li><at><x>690</x><y>60</y></at><reading>oxygen</reading></li>
         <li><at><x>368</x><y>900</y></at><part>pump</part></li>
         <li><at><x>792</x><y>700</y></at><part>plates</part></li>

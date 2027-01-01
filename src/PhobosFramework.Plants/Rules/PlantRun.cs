@@ -92,6 +92,51 @@ public sealed class PlantRun
         }
     }
 
+    double neutrons;
+    /// <summary>
+    /// The moles of neutrons an hour that a source outside it sends into its linked device (Framework 0.1069.0; <see cref="DeviceSpec.linked"/>). The game sets it at each look,
+    /// so it is not saved.
+    /// </summary>
+    public double Neutrons
+    {
+        get => neutrons;
+        set
+        {
+            if (neutrons == value) return;
+            neutrons = Math.Max(0, value);
+            Tune();
+        }
+    }
+
+    bool called;
+    /// <summary>Whether something outside it wants what it does (Framework 0.1069.0): its devices that wait for a call work only then. Set at each look, so not saved.</summary>
+    public bool Called
+    {
+        get => called;
+        set
+        {
+            if (called == value) return;
+            called = value;
+            Tune();
+        }
+    }
+
+    /// <summary>Whether it is a plant that waits to be called, and nobody calls.</summary>
+    public bool Uncalled => !called && Spec.devices.Exists(static device => device.onCall);
+
+    /// <summary>Whether its linked source is wanted now: the step that uses neutrons runs, and it has its electricity.</summary>
+    public bool WantsNeutrons
+    {
+        get
+        {
+            for (int d = 0; d < Spec.devices.Count; d++)
+            {
+                if (Spec.devices[d].linked && Plant.Devices[d].Working > 0) return true;
+            }
+            return false;
+        }
+    }
+
     /// <summary>Whether it is set to work now, struck or not.</summary>
     public bool WantsArc => Strikes >= 0 && strikeWorking > 0;
 
@@ -392,6 +437,8 @@ public sealed class PlantRun
             if (!switched[d]) Plant.Devices[d].Working = powered || !needsPower[d] ? Spec.devices[d].working : 0;
             // Shut for its turnaround, nothing in it works but its walls and its reliefs.
             if (Stopped && Plant.Devices[d].Kind is not (ProcessDeviceKind.Wall or ProcessDeviceKind.Valve)) Plant.Devices[d].Working = 0;
+            if (Spec.devices[d].onCall && !called) Plant.Devices[d].Working = 0;
+            if (Spec.devices[d].linked) Plant.Devices[d].Rating = neutrons;
             if (d != Strikes) continue;
             strikeWorking = Plant.Devices[d].Working;
             if (!struck) Plant.Devices[d].Working = 0;

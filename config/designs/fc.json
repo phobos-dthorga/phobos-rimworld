@@ -54,14 +54,23 @@
     "mods/PhobosChemistry/Common/Defs/",
     "mods/PhobosChemistry/Mods/VanillaGravshipExpanded/",
     "src/PhobosFramework.Plants/",
-    "src/PhobosFramework.Plants.GravshipExpanded/",
+    "src/PhobosFramework.Plants.Pipes/",
     "config/trade-stock.json",
-    "config/patch-watch.json",
     "docs/development/tie-in-register.md",
     "docs/player-guide/",
     "record: docs/development/machines-and-chemistry/chemistry-fine-chemicals.md"
    ],
    "state": "firm",
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1069.0"
+    },
+    {
+     "mod": "PhobosChemistry",
+     "version": "0.53.0"
+    }
+   ],
    "go": {
     "date": "2026-12-30",
     "words": "Go, once what it waits on is built (by card, in the session that planned it a second time)"
@@ -337,6 +346,16 @@
      "id": "fc-s19.1",
      "name": "The three sources: a fusor of our own, linked to the works; a sealed source that is always on; and Rimatomics' research reactor read as a source, in data",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1069.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.53.0"
+      }
+     ],
      "rows": [
       "FC58"
      ],
@@ -351,6 +370,16 @@
      "id": "fc-s19.2",
      "name": "Heavy water three ways: the hydrogen cell's cascade upgrade, a plant of its own with a poisonous gas, and bought by the drum",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1069.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.53.0"
+      }
+     ],
      "rows": [
       "FC57"
      ],
@@ -363,6 +392,16 @@
      "id": "fc-s19.3",
      "name": "The dose near a source: a pass an hour, falling with distance and cut by what the walls are made of, through the one dose door, behind the setting \"Neutron sources give a dose\", on",
      "state": "firm",
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1069.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.53.0"
+      }
+     ],
      "rows": [
       "FC58"
      ],

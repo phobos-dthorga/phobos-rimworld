@@ -55,4 +55,6 @@ public class PlantBatchSpec
     /// <summary>What must be there before a batch begins.</summary>
     public List<PlantStepNeed> needs = new();
     public List<PlantStepSpec> steps = new();
+    /// <summary>Somebody must begin each batch (Framework 0.1069.0): with everything there, it waits to be started (<see cref="PlantBatch.Begin"/>).</summary>
+    public bool byHand;
 }

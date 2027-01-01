@@ -141,6 +141,45 @@
     <canBeDoneByMechs>false</canBeDoneByMechs>
   </WorkGiverDef>
 
+  <!-- Batches begun and emptied by hand (Framework 0.1069.0, FC63): beginning one is a few minutes' work that then goes on for a day, so it comes before the rest. -->
+  <JobDef>
+    <defName>PhobosFramework_BeginBatch</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosBeginBatch</driverClass>
+    <reportString>beginning a batch in TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>PhobosFramework_EmptyBatch</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosEmptyBatch</driverClass>
+    <reportString>emptying TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>PhobosFramework_BeginBatch</defName>
+    <label>begin batches</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosBeginBatch</giverClass>
+    <workType>Research</workType>
+    <verb>begin a batch in</verb>
+    <gerund>beginning a batch in</gerund>
+    <priorityInType>114</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>PhobosFramework_EmptyBatch</defName>
+    <label>empty finished batches</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosEmptyBatch</giverClass>
+    <workType>Hauling</workType>
+    <verb>empty</verb>
+    <gerund>emptying</gerund>
+    <priorityInType>139</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
   <WorkGiverDef>
     <defName>PhobosFramework_WatchWorks</defName>
     <label>watch over a works from a computer</label>

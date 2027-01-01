@@ -95,7 +95,7 @@ The window shows the steps in a row, with the one under way filled as far as it 
 **Closes decaborane into carborane.** 3 by 2: 200 steel and 6 components. A batch takes about eight hours and hardly any electricity.
 
 - **It makes its own gas**: water drips on calcium carbide inside it. Nobody handles a gas cylinder.
-- **Once it is carborane, it is safe**: it never burns, and never spoils. For now it is a good to sell.
+- **Once it is carborane, it is safe**: it never burns, and never spoils. Sell it, or make [neutroamine](neutroamine.md) of it: three bottles a batch.
 
 ### Calcium carbide
 

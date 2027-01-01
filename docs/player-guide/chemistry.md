@@ -11,7 +11,7 @@ In the game each machine's name begins with its maker's, **Amortis**: this guide
 
 ## The five-minute version
 
-**What it is**: a works that makes lime and fertiliser from stone, wood, water and air, and a rocket's propellants from chemfuel and air.
+**What it is**: machines that make lime, fertiliser and rocket propellants.
 
 1. **Research lime burning** and build a **lime kiln** (Architect > D'thorga > Chemistry).
 2. **Keep limestone and wood in a stockpile.** Somebody lights the kiln, and lime comes out.
@@ -19,17 +19,16 @@ In the game each machine's name begins with its maker's, **Amortis**: this guide
 4. **Join them with the pipe of each gas**: the urea works makes about 10 kg of urea a day.
 5. For a launch silo, **research rocket propellants** and build a **kerosene still** and a **cryogenic air plant**.
 
-**What bites**: a cold works takes about half a day to come to its best. For the night, set the kiln's fire to **banked** and the
-urea works to **idling**: do not switch them off. Rain spoils quicklime and urea.
+**What bites**: a cold works takes about half a day to come to its best, so never switch it off for the night. Rain spoils quicklime and urea: store them
+under a roof.
 
 ## Read this first (gotchas)
 
 - **Needs D'thorga Framework.** With **D'thorga Farming** your fields use what it makes; without it, quicklime and urea are goods to sell.
-- **Build the lime kiln first, and alone if you like.** It needs no electricity and little research. The other four machines only pay as a whole.
-- **The urea works needs the kiln's gas**, and the kiln's blower needs electricity to draw it off. No burning kiln, no urea.
-- **A cold works takes about half a day to come to its best.** For the night, set the kiln's fire to **banked** and the urea works to **idling**. Do not switch them off.
+- **Build the lime kiln first, and alone if you like.** It needs no electricity. The other four machines only pay as a whole.
+- **The urea works needs the kiln's gas**, and the kiln's blower needs electricity to draw it off.
+- **A cold works takes about half a day to come to its best.** For the night, set the kiln's fire to **banked** and the urea works to **idling**.
 - **The hydrogen cell sets the pace.** A second kiln, separator or converter gains nothing until the cell has its **second stack**.
-- **Rain spoils quicklime and urea.** Store them under a roof.
 
 ## Burning lime
 
@@ -101,7 +100,7 @@ Laying the pipes:
 ## Boron, and what it becomes
 
 **Borate ore** lies in some hills and deep down. Four machines turn it into boric acid, boron glass, decaborane and carborane:
-[the boron line](boron-line.md) has a page of its own.
+[the boron line](boron-line.md) has a page of its own. It leads to [neutroamine of your own](neutroamine.md).
 
 ## Rocket propellants
 
@@ -455,7 +454,7 @@ machine**. It then reaches every machine and tank joined to that one by pipes. S
 | **Ammonia converter** | Bed heat: 400 to 550 °C | Hotter is quicker, turns less of the gas, and kills the iron, fast above 500. **450 is a good place to stay** |
 | | Purge: shut, **a little**, wide | Shut, argon gathers until it crowds out the rest. Wide, good gas is lost |
 | **Urea works** | Off, **idling**, on | Idling keeps the pans hot |
-| **The [boron line](boron-line.md)** | Off, last batch, **on** | Off holds a batch half done |
+| **The [boron line](boron-line.md)**, the [neutroamine kettle](neutroamine.md) | Off, last batch, **on** | Off holds a batch half done, and the kettle's spoils |
 
 **Its smoke may be seen.** Towns within about 30 km, and parties on the road, learn that a works runs here. A machine says from how far.
 A banked or idling one shows less, rain and fog hide it, and it never brings a raid by itself.
@@ -518,9 +517,10 @@ urea works to idle), at 25% they go off, and they come back by themselves as the
 | **Cold separator refrigerator** (converter) | Once there is hydrogen to spare, or in a hot country | A third more ammonia |
 | **Longer iron bed** (converter) | Once there is hydrogen to spare | A seventh more |
 | **Gas recovery pack** (converter) | With the purge wide and one cell | A fifth more; little otherwise |
+| **Heavy water cascade** (cell), **amination bed** (kettle) | With a [neutroamine kettle](neutroamine.md) | Heavy water for a fusor; a third more neutroamine |
 | **Evaporator**, **brine bore** | With a [cell hall](salt-and-chlorine.md) | Drums of caustic soda; salt from the ground |
 
-The kiln's three need lime burning; the others need **works refinement**. **The oil burner takes asphalt only once fitted**: lay a heated
+The kiln's three need lime burning, the cascade neutron sources, and the bed neutroamine synthesis; the others need **works refinement**. **The oil burner takes asphalt only once fitted**: lay a heated
 asphalt pipe against any side of the kiln, and light it when asked.
 
 ## Honest exaggerations

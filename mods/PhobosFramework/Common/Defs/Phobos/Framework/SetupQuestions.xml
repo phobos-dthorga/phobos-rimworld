@@ -449,6 +449,28 @@
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_NeutronDose</defName>
+    <label>Should neutron sources make people ill?</label>
+    <description>The works' road to neutroamine needs a neutron source. Whoever spends time near one takes a radiation dose, unless stone walls stand between. Nothing happens unless you build or buy one. Off, the sources harm nobody.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>84.8</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.neutronDose</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_BatchesSpoil</defName>
+    <label>Should a batch left standing spoil?</label>
+    <description>A batch of neutroamine takes about a day. If the power or its neutron source fails part-way, nothing is lost for six hours; then it spoils, down to half in about a day. Off, it waits and loses nothing.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>84.9</order>
+    <gentle>false</gentle>
+    <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
+    <setting>framework.batchesSpoil</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_ColdFurnace</defName>
     <label>Should a blast furnace gone cold lose its lining?</label>
     <description>A blast furnace that goes cold with iron in it, as in a long power cut or a siege, needs a new lining: days of building, sand and cement. You are warned a day before, and banking it keeps it hot for most of a week. Off, it only loses the iron in it.</description>

@@ -1831,7 +1831,8 @@
           {
             "title": "The hydrogen cell",
             "things": [
-              "PhobosChemistry_UpgradeSecondStack"
+              "PhobosChemistry_UpgradeSecondStack",
+              "PhobosChemistry_UpgradeHeavyWaterCascade"
             ]
           },
           {
@@ -1840,6 +1841,12 @@
               "PhobosChemistry_UpgradeRefrigerator",
               "PhobosChemistry_UpgradeIronBed",
               "PhobosChemistry_UpgradeGasRecovery"
+            ]
+          },
+          {
+            "title": "The neutroamine kettle",
+            "things": [
+              "PhobosChemistry_UpgradeAminationBed"
             ]
           },
           {

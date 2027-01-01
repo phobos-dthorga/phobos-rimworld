@@ -29,6 +29,8 @@ public sealed class Window_PhobosPlant : KitPanel
     readonly PhobosPlantDef def;
     readonly PlantScene? scene;
     readonly Texture2D? painting;
+    /// <summary>A sibling comp's own rows under the settings (Framework 0.1069.0): batches begun by hand.</summary>
+    readonly IPlantWindowRows? rows;
     /// <summary>The readings' figures in words, made again only when the plant has been looked at.</summary>
     readonly string[] values;
     int valuesOf = -1, chosen, bookSpan;
@@ -50,6 +52,7 @@ public sealed class Window_PhobosPlant : KitPanel
             scene = new PlantScene(run, def.view, i => colours[i], comp.Fitted);
             painting = ContentFinder<Texture2D>.Get(def.view.picture, reportFailure: false);
         }
+        rows = comp.parent.AllComps.OfType<IPlantWindowRows>().FirstOrDefault();
         resizeable = true;
     }
 
@@ -83,16 +86,21 @@ public sealed class Window_PhobosPlant : KitPanel
         DrawTitle(new Rect(inRect.x, inRect.y, inRect.width - KitText.CloseXRoom, TitleHeight), run);
         float top = inRect.y + TitleHeight + Gap, height = inRect.yMax - top;
         var left = new Rect(inRect.x, top, inRect.width - SideWidth - Gap, height);
-        float controls = def.plant.controls.Count * (ControlHeight + 4f) + (run.Batch == null ? 0f : StepsHeight + 4f);
+        float controls = def.plant.controls.Count * (ControlHeight + 4f) + (run.Batch == null ? 0f : StepsHeight + 4f) + (rows?.RowsHeight ?? 0f);
         float picture = scene == null ? 0f : Mathf.Min(left.width * (float)(def.view.height / def.view.width), left.height - controls - LeastGraph - 2 * Gap);
         if (scene != null) DrawPicture(new Rect(left.x, left.y, left.width, picture), run);
         float y = left.y + picture + (picture > 0f ? Gap : 0f);
         if (run.Batch is { } batch)
         {
-            PlantSteps.Draw(new Rect(left.x, y, left.width, StepsHeight), batch.Steps, batch.At, batch.Waiting?.waits ?? comp.ArcWaits, ControlLabelWidth, batch.Making);
+            PlantSteps.Draw(new Rect(left.x, y, left.width, StepsHeight), batch.Steps, batch.At, batch.Waiting?.waits ?? comp.ArcWaits, ControlLabelWidth, batch.Making, batch.ByHand);
             y += StepsHeight + 4f;
         }
         DrawControls(ref y, left, run);
+        if (rows != null)
+        {
+            rows.DrawRows(new Rect(left.x, y, left.width, rows.RowsHeight));
+            y += rows.RowsHeight;
+        }
         DrawGraph(new Rect(left.x, y + 4f, left.width, left.yMax - y - 4f));
         DrawSide(new Rect(left.xMax + Gap, top, SideWidth, height), run);
     }
