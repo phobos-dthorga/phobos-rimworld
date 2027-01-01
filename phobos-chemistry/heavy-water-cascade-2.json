@@ -1,0 +1,51 @@
+{
+  "file": "heavy-water-cascade-2.png",
+  "sha256": "05f4a44cb42f9d1bfcb4dda5efb2d25ff23fac49bf2f8eca2325d9380a1f14a5",
+  "date": "2027-01-01T18:07:52",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ONE ORIGINAL game sprite: a small machine part seen from straight above. Image 1 is our approved hydrogen cell, on which this part is bolted: match its camera, outline weight, shading, dark steel, blue paint and copper only; draw a completely different object.\n\nSquare canvas, the object centred and filling about 85 percent of it. It is a square dark grey steel base plate with a bolt in each corner. On it stand FOUR round column tops in a two by two square, each a PERFECT CIRCLE of blue painted steel with a round grey bolted lid in its middle: the first at the top left is the LARGEST, and each next one going clockwise is clearly SMALLER than the one before it. Short thick bright copper pipes join the first column to the second, the second to the third, and the third to the fourth. It is drawn large and simple, with few details, so that it still reads when it is made very small.\n\nMaterials: dark grey steel, blue painted steel, bright copper.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/heavy-water-cascade-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1118,
+    "input_tokens_details": {
+      "image_tokens": 704,
+      "text_tokens": 414
+    },
+    "output_tokens": 1756,
+    "output_tokens_details": {
+      "image_tokens": 1756,
+      "text_tokens": 0
+    },
+    "total_tokens": 2874
+  },
+  "cost_usd": 0.0604,
+  "cost_is_estimate": false,
+  "reported_quality": "high",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 32.5,
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/HydrogenCell.png",
+      "sha256": "89894d1749b63d9f614840b3d290e9523c9eccf2f74052bbffe3d307a919f36e",
+      "role": "our own hydrogen cell, seen from above, on which this small part is bolted: match its camera, outline weight, shading, dark steel, blue paint and copper only; do not copy its shape"
+    }
+  ]
+}
