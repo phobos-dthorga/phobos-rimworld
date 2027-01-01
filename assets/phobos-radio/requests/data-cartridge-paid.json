@@ -1,0 +1,27 @@
+[
+ {
+  "name": "data-cartridge",
+  "title": "A data cartridge: a home's files, to carry (DF10)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/TapeModern.png",
+    "role": "our approved computer part from the same game: match its outline weight, shading and finish only; draw a completely different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_DataCartridge: a cartridge of a home's files, lying in a stockpile or carried",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Computers/DataCartridge.png",
+   "size": "one cell, drawn at 0.6; 128 by 128 px",
+   "why": "in the game world, so the paid service; the owner's card df-copies-tape of 1 Jan 2027, \"A data cartridge of its own\": a paid picture, two tries. It must not be mistaken for the voice tape, which is a small cassette with two reels"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate an ORIGINAL game item sprite of: ONE nearly square slab of thick dark teal plastic with chunky rounded corners, lying flat. Across its upper edge a wide bright steel sliding shutter. In the middle of the slab ONE single large round raised disc with a small toothed steel hub at its centre, and only one. Along the lower edge a broad blank orange stripe and two deep grip ridges at each side. Solid, rugged and heavy, made to be dropped.\n\nIt has ONE round disc, never two, and no window with tape showing. Image 1 is our approved computer part from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, plain pure white background, the object centred and filling about 80 percent of it.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, brand names, people, animals or plants anywhere. No ground, no scenery and no shadow outside the object."
+ }
+]

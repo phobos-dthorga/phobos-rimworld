@@ -245,7 +245,6 @@
       "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["the hoist's and the stacker's pictures: both have their go (card hm-hoist-stacker, 1 Jan 2027), out of what is left of the US$8; figures shown to the owner first if they need more"],
       "rows": ["HM29-HM32", "HM230-HM238", "HM250-HM256"],
       "pieces": [
         {

@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), heavy parts with their gang and heavy stages (hm-s3.1 and
 hm-s3.3: Framework 0.1043.0), and the carriage on rails with the gantry crane (hm-s5.1 and hm-s5.2: Framework 0.1054.0, Chemistry 0.48.0). Rows HM230 to HM259. **Designed only:** a
-travelling hoist and a stacker over the stockyard (hm-s5.3, hm-s5.5: go 1 Jan 2027), and the low loader's deck (hm-s3.2). **Waits on:** their two pictures, and the low loader (ll-s1).
+travelling hoist and a stacker over the stockyard (hm-s5.3, hm-s5.5: go 1 Jan 2027, pictures picked, code begun), and the low loader's deck (hm-s3.2). **Waits on:** the low loader (ll-s1).
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are
@@ -93,6 +93,34 @@ Picture budget (picture-budget, kit 1.387.0, RimWorld's rule): 6 pieces, 6 files
 | HM254 | **The stacker and reclaimer** is the carriage of HM230 over the yard: with power it stacks and feeds plants beside the yard straight from the heap. Without one, hands work the loading end | **Changes** hauling into one machine | None |
 | HM255 | **A crusher at its head** (UH16, parked): chunks go in whole and join the heap as kilograms of their stone. **No new material is made**, which was the reason it was parked [code]. **What people then carry out is not decided**; the lean [A] is that a crushed heap only feeds the machines beside it. The kiln takes limestone chunks already [code], so the crusher waits for the rotary kiln | **Lets** limestone chunks feed a kiln without a stonecutter | None |
 | HM256 | **Brown coal warms in the heap** if it lies long unturned: coals of that kind are known to catch by themselves in store [S]. The reclaimer turns it. It falls under the pit fire's setting ([the open cut](../world/open-cut.md)) | **Changes** coal into a thing used, not hoarded. **Noticed by** the yard's line, days before | Low: seen coming |
+
+### The owner's answers on the hoist, the stacker and the crusher (1 Jan 2027)
+
+| Asked by card | The owner's answer |
+| --- | --- |
+| What a crusher is good for (HM255) | **"Kilns work faster on it"**: a kiln or a blast furnace fed from a crushed heap works about 15% faster [A]. Crushed stones of one kind share a bay, so limestone and marble no longer take two. Only machines beside the yard are fed from it. No new item |
+| Whether the hoist lifts heavy parts (HM250) | **"Yes, heavy parts too"**: one machine for a roofed hall. Goods between its machines, and heavy parts to any spot or build beneath its beam with no gang. The gantry stays the only one for open sky |
+| The pictures | Stacker's bridge: **number 1**. The sheet of parts (digging wheel, crusher, winch, wall truck): **set 1**. US$0.43 was spent on these and the data cartridge together |
+
+**Picture budget** (picture-budget, kit 1.391.0, RimWorld's rule): 7 pieces, 7 files; 2.77 MiB packed, 11.1 MiB unpacked. Arithmetic, not read from a graphics card.
+
+### How the hoist is to be built (hm-s5.3) [A]
+
+- **It is the gantry crane with other rails**: the gantry's own code, with no wind, no rails to lay and nobody at the levers. Its post is one cell, against a wall, under a roof.
+- **Its hall** is worked out, never laid: 3 to 9 clear cells between two walls that hold the roof, 4 to 40 cells along. Two hoists may not cross.
+- **What it carries, first to last**: heavy parts; what a machine beneath wants, the emptiest first, out of another machine or from a stack that lies there; what a machine has made, to
+  storage beneath; loose goods, to better storage beneath. Up to 1,000 kg a trip.
+- **The player's rules for haulers are its rules too**: which goods, which levels, storage and its priority, and forbidden or reserved things. It brings nothing from outside its hall.
+- **The generator hall's hoist** (HM251) is an upgrade of the hall that shortens the main bearings' work.
+
+### How the stacker and the crusher are to be built (hm-s5.5) [A]
+
+- **The stacker's post**, 2 x 2, touches a stockyard's edge, not its loading end. One to a yard. It runs on the yard's own kerbs.
+- **It feeds each machine beside the yard straight from the heap**, the emptiest first, up to 500 kg a trip: 180 ticks to dig, 120 to give. Stores that go both ways are left alone.
+- **It turns warm coal by itself**, 20 tonnes an hour, and builders are not called while it works.
+- **It draws** 2 kW while it moves and 80 W while it stands. Without power it stops, and hands work the loading end as before. Taken down, its load goes back to the heap.
+- **The crusher is its upgrade.** What it feeds counts as crushed in the machine's store: from half of the store the machine works faster, until less than 0.4 of it is crushed.
+- **The heap still counts chunks**, so a shared bay keeps its own count for each stone, and each can still be put out as chunks.
 
 ### The stockyard as built (hm-s5.4, 31 Dec 2026)
 

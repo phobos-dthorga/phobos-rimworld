@@ -25,7 +25,7 @@ The owner, 1 Jan 2027, with a picture of the mail window: "there's not many plac
 | What should make storage matter | **Big things worth recording**: sizes stay true, and what fills disks is what you choose to keep, each useful while you keep it | Smaller disks; leave storage roomy |
 | Which recordings come first (`df-recordings-first`) | **All of them, with the data behind research too** | Raw satellite pictures (the agent's lean); radio; radar; scans of patients |
 | How copies go to another home (`df-copies-far`) | **By themselves, each night**: the other home is chosen once; what is new goes each night, of the kinds picked for copying, only when the link has nothing else to carry | Only what is starred; only on a button |
-| What a tape of copies is (`df-copies-tape`) | **A data cartridge of its own**: a new item with its own picture, made at a machining table, sold by traders | The tapes we have; no tape |
+| What a tape of copies is (`df-copies-tape`) | **A data cartridge of its own**: a new item with its own picture, made at a machining table, sold by traders. **Its picture is picked** (1 Jan 2027): number 2 of `assets/phobos-radio/requests/data-cartridge-paid.json`, not cut yet | The tapes we have; no tape |
 
 **Earlier answers that still hold**: with no store, everything works as today (a station with a small memory that fills was offered and not chosen); a full store does what its setting says; a failed disk loses its files; never a second routing or bandwidth model.
 
