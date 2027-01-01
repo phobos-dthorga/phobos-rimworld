@@ -25,10 +25,10 @@ storage, or gathers loose things by itself.** Part of D'thorga Vehicles. [Back t
    out. If both sides are blocked, it says so.
 3. **A colonist on Research work runs the survey**, at their research speed. The engine idles at about 6 to 8 chemfuel a day, or the
    truck runs at 700 W off a grid within 6 cells of its power point.
-4. **Select the set-up truck to see what it has found**: the game's own deposits, odds and sizes.
+4. **Select the set-up truck to see what it has found**: the deep ore of this very ground, and how much is left of it.
 
 **A first find takes about 7 hours**, ten times quicker than the game's scanner. Each later find on the same map takes longer than the
-last (one and a half times, up to eight times).
+last (one and a half times, up to eight times), and longer still once [the ground runs down](prospecting.md#what-lies-deep-runs-down).
 
 **Pictures of the upgrades** are in [the catalogue](vehicle-upgrades.md#datum-survey-truck).
 

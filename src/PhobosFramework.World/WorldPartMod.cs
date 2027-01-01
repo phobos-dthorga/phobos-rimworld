@@ -54,10 +54,8 @@ public class WorldPartMod : Mod
 
         public (double lumps, double share)? OreAt(RimWorld.Planet.PlanetTile tile, string ore)
         {
-            if (GroundSheets.Of(tile) is not { } sheet) return null;
-            foreach (GroundOreShare each in sheet.Ores)
-                if (each.Ore == ore) return (sheet.OreRichness.Value, each.Share);
-            return (sheet.OreRichness.Value, 0);
+            // The share is of all the ore that ever lay here, so mining one metal out never makes another look like a main one (Framework 0.1062.0).
+            return GroundSheets.OresOf(tile) is { } ground ? (ground.Lumps * ground.Richness, ground.ShareOf(ore) * ground.Held) : null;
         }
     }
 }

@@ -56,7 +56,7 @@ public sealed class SurveyScenes : IScenes
             {
                 new(1, Where(23, "northeast"), Ground("boreal forest", "mountainous"), Exact("31%", 24), GroundGrade.Rich, ProspectMark.Known, true),
                 new(2, Where(9, "west"), Ground("temperate forest", "large hills"), "PhobosProspect_SaysLooked".Translate().Resolve(), GroundGrade.Rich, ProspectMark.Known, false),
-                new(3, Where(4, "south"), Ground("temperate forest", "small hills"), Deep("1,800") + "; " + Exact("12%", 6), GroundGrade.Fair, ProspectMark.Known, true),
+                new(3, Where(4, "south"), Ground("temperate forest", "small hills"), "PhobosProspect_ExactMined".Translate("38%".Named("SHARE")).Resolve() + "; " + Deep("1,800") + "; " + Exact("12%", 6), GroundGrade.Fair, ProspectMark.Known, true),
                 new(4, Where(112, "northwest"), Ground("arid shrubland", "flat"), "PhobosProspect_SaysLooked".Translate().Resolve(), GroundGrade.Poor, ProspectMark.Known, false),
             };
             for (int i = 0; i < 20; i++) rows.Add(rows[i % 4]);

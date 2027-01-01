@@ -10,8 +10,8 @@ namespace Phobos.Framework.WorldMap;
 
 /// <summary>
 /// The ore on a new map is what its ground sheet says (Framework 0.1057.0; PR7 in docs/development/world/prospecting.md; the owner, by card: "Yes, on new maps"). The game draws each
-/// lump's kind by one table for the whole world; here the same draw is weighed by the tile's own shares, so ground surveyed as silver country holds silver. How many lumps there are, how
-/// large each is and where it lies stay the game's. A map already made is not touched, nor is one in space or underground. With Realistic Ore Generation that mod lays the ore, and this stands down.
+/// lump's kind by one table for the whole world; here the same draw is weighed by the tile's own shares, so ground surveyed as silver country holds silver. How
+/// large each is and where it lies stay the game's. How many there are is the game's own number, by how rich the ground is and less what was mined there before (Framework 0.1062.0; PR20 to PR22). A map already made is not touched, nor is one in space or underground. With Realistic Ore Generation that mod lays the ore, and this stands down.
 /// <para>Cost: one reading of the tile and one walk over the rocks for each map made; nothing after.</para>
 /// </summary>
 static class OreTruth
@@ -33,6 +33,23 @@ static class OreTruth
         KeyValuePair<ThingDef, float> drawn = weights.RandomElementByWeightWithFallback(one => one.Key.building.mineableThing is { } ore && ore.BaseMarketValue > maxValue ? 0f : one.Value);
         if (drawn.Key?.building.mineableThing is { } got) laid[got.defName] = laid.TryGetValue(got.defName, out int had) ? had + 1 : 1;
         return drawn.Key;
+    }
+
+    /// <summary>How many lumps a step is to lay, for the number the game chose: by the ground's richness and what is left of it; a step with one ore of its own, by what is left of that.</summary>
+    public static int Count(GenStep_ScatterLumpsMineable step, int games)
+    {
+        if (games <= 0 || Making is not { } map) return games;
+        if (step.forcedDefToScatter?.building?.mineableThing is { } only)
+            return GroundSheets.OresOf(map.Tile)?.LeftOf(only.defName) is < 1.0 and var left ? UnityEngine.Mathf.RoundToInt((float)(games * System.Math.Max(GroundStoreRule.SurfaceTraces, left))) : games;
+        if (map != weighed) Weigh(map);
+        if (reading == null || weights.Count == 0) return games;
+        int count = UnityEngine.Mathf.RoundToInt((float)(games * reading.Richness * reading.Held));
+        if (Seen.Wants("framework.ore-amount", null, reading.Held < 1.0 ? "mined" : "new"))
+            Seen.Note("framework.ore-amount", null, map.Tile + ": " + count + " lumps", reading.Held < 1.0 ? "mined" : "new", new[]
+            {
+                new KeyValuePair<string, double>("game", games), new KeyValuePair<string, double>("lumps", count), new KeyValuePair<string, double>("richness", reading.Richness), new KeyValuePair<string, double>("held", reading.Held),
+            });
+        return count;
     }
 
     static void Weigh(Map map)
@@ -83,6 +100,19 @@ static class Patch_GenStep_ScatterLumpsMineable_ChooseThingDef_Ground
         if (__instance.forcedDefToScatter != null || OreTruth.Choose(__instance.maxValue) is not { } chosen) return true;
         __result = chosen;
         return false;
+    }
+}
+
+/// <summary>
+/// How many lumps of ore a new map gets goes by how rich its ground is, half to double, and by what was mined there before (Framework 0.1062.0; PR20, PR22). A postfix on the game's own number.
+/// Only the game's own step, and never one with a lump of a set size, which a quest promised.
+/// </summary>
+[HarmonyPatch(typeof(GenStep_ScatterLumpsMineable), "CalculateFinalCount")]
+static class Patch_GenStep_ScatterLumpsMineable_CalculateFinalCount_Ground
+{
+    static void Postfix(GenStep_ScatterLumpsMineable __instance, ref int __result)
+    {
+        if (__instance.GetType() == typeof(GenStep_ScatterLumpsMineable) && __instance.forcedLumpSize <= 0) __result = OreTruth.Count(__instance, __result);
     }
 }
 

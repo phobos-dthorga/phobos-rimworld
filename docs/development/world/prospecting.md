@@ -1,6 +1,6 @@
 # Finding what the ground holds
 
-**Status (1 Jan 2027):** designed with the owner by card, and all nine slices are built: what is known and the survey desk, true ore on new maps, an area surveyed on one order, survey sheets, estimates, the Datum's deep readings, and telling satellites apart. Test rows 4255 to 4273 wait for the owner. The slices are in `config/designs/pr.json`.
+**Status (1 Jan 2027):** designed with the owner by card, and all thirteen slices are built: the survey desk, true ore on new maps, areas surveyed on one order, sheets, estimates, the Datum's deep readings and telling satellites apart; then rich and lean ground, ground that stays mined, deep ore in bodies, veins and traces, and no stutter with Realistic Ore Generation. Test rows 4255 to 4273 and 4300 to 4306 wait for the owner. The slices are in `config/designs/pr.json`.
 
 **In one line:** one survey desk that knows, shows and orders every survey, a map picture of any one resource, and ore on a new map that is what the survey said.
 
@@ -32,6 +32,17 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 | Painting the icons | "I'm happy to pay for these": the paid route | Drawn by script; the PC's own painter |
 | Which pictures | Recon 1, mail 1, desk button 2. **Telescope: both** ("Can we use both, somehow?"), so those launched take one or the other, whichever fewer wear | One telescope alone |
 
+**The second round**, the same day, after the owner asked what Realistic Ore Generation gives them and took three of its ideas with "Yes, let's do them":
+
+| Question | Chosen [O] | Also offered |
+| --- | --- | --- |
+| How much the amount of ore may change from place to place | **Half to double**, smooth across the world, on new maps only | A quarter to three times; leave the amount to the hills |
+| How deep ore runs down | **Bodies, veins and traces, and trace metals everywhere**, after "I feel we should take after how Rimfeller does things", "Maybe Rimfeller for some types of ores, and not for others?" and "Some ores exist as trace quantities no matter how far you seemingly mine them out" | One way for every ore; all of it stops at nothing |
+| Whether rested ground fills up again | **No, traces are enough** | Slowly, over years |
+| Ground already mined | **Always remembered, no setting**, each ore by itself | A setting; only after a year away |
+
+**That mod itself stays off in the owner's game** on the agent's advice: it draws each tile's ore apart from its neighbours', so a survey would say nothing of the ground next to it.
+
 ## Rows
 
 | Row | What | Whose |
@@ -53,6 +64,16 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 | PR15 | **One icon for each kind of satellite**, red for other factions' recon satellites | [O] |
 | PR16 | **A button for which satellites the map shows**; it hides icons only, and nothing stops working | [O] |
 | PR17 | **The Satellites page**: each recon satellite's memory, what it is asked for, its senses, sweep and region, without finding it on the map | [O] |
+| PR18 | **The game's ground scanner finds what lies under the tile**, as the Datum does since PR14, so the two never disagree | [A] |
+| PR19 | **Towns' own mines go by the hills as before**, so no town's mine changes | [A] |
+| PR20 | **Rich and lean ground**: a field of the world's own, smooth from tile to tile, gives a new map from half to double the lumps its hills usually hold. Over a world it comes to the game's own number | [O] |
+| PR21 | **Only a look or a survey tells.** Where to look never uses it. A surveyed tile's text says so once it is fifteen parts in a hundred off ordinary | [A] |
+| PR22 | **Ground stays mined.** When a map goes, the share of each ore still standing is kept for its tile. A map made there again holds that share, and never less than traces. A lump a quest promised is never made smaller | [O], traces [A] |
+| PR23 | **Deep down, common ores lie in great bodies and precious ones in a few veins.** An ore at least a third as common as the commonest is a body: steel, in the game itself. A Def may name others | [O], the line [A] |
+| PR24 | **A body gives less and less over its last third; veins stay as large until they are gone; traces never end.** Finds take longer, and no lump is larger than what is left. A scanner and the tile say how much is left of what was found | [O] |
+| PR25 | **What was found and never drilled is in the ground still** when a map goes, so it goes back. A lump a survey halt read comes out of the same store: leaving and coming back finds no second one | [A] |
+| PR26 | **Trace metals in a great body**: drilling steel brings up a little of the other metals in those hills, as silver and gold come out of copper mines. Gathered, never by chance | [O], amount [A] |
+| PR27 | **With Realistic Ore Generation all of this stands down**, and the desk asks it only of ground already known, one tile at a time | [O] |
 
 **The figures of the wide orders** [A], for the owner to revise:
 
@@ -76,11 +97,24 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 | How far it reaches | A lone known tile speaks for two tiles around it, several together for more, never past six. Each counts the less for being farther off |
 | What lies deep | One ore, the one there is most of by the ground, its lump the larger the nearer the heart of its country |
 
+**The figures of rich ground and of what is left** [A], for the owner to revise:
+
+| What | Figure |
+| --- | --- |
+| How much ordinary ground holds deep down | About 40 ordinary lumps, all ores together: two years of one of the game's scanners that never stops. Rich ground holds more, lean ground less |
+| The most veins of one precious ore | 10 ordinary lumps; the fewest of any ore is one |
+| Where a body starts to give less | At a third left |
+| Traces | Deep down a tenth as often, and a quarter as large. In the hills, a twentieth of the lumps |
+| The longest a find can take | Ten times as long as in new ground |
+| Trace metals | A twentieth of what the drilled metal is worth, shared by how much of each those hills hold, put down five at a time |
+
+**Two simplifications**: a map from before this is counted as it stands and starts whole, and only drilling brings up trace metals, not digging the hills.
+
 **Three choices made while building them** [A]:
 
 - **An estimate never uses what a look could not see.** Ground only seen from above counts as the middle of its grade, so an estimate gives away no exact figure.
 - **A bought sheet cannot be sold on**, or one sheet sold to three towns would pay for itself.
-- **What a Datum finds on a map follows the same ground** as its survey halt, or the halt would have named an ore the map then did not give. The game's own ground scanner is left alone.
+- **What a Datum finds on a map follows the same ground** as its survey halt, or the halt would have named an ore the map then did not give. The game's own ground scanner was left alone at first; since PR18 it follows the ground too.
 
 **Readings made before this keep what they said**, though the ground may now say another ore: the player was told so, and may have built on it.
 
@@ -101,8 +135,9 @@ Found on 1 Jan 2027 in the code and in the owner's own game:
 - **A flight and a satellite's region** cost nothing between looks. A region costs one angle for each tile still to picture, at each look.
 - **An estimate** goes round ten known tiles a tick once people have done the work: about a hundred ticks for a thousand tiles.
 - **The Sheets page** goes over the ground round twelve towns once every ten seconds while it is open, and never otherwise.
+- **What is left in the ground** is counted once when a map is made and once when it goes, a walk over its cells of about a millisecond, and at most once an hour while its own tile is looked at. How long a find takes is kept until something is found.
 - **An ore reading leaves out the year's temperatures**, which are most of a full ground sheet's cost.
 
 ## For another game
 
-The two levels, the grades, the area walk, the passes of a flight, the size of a strip and the estimate are sums with no game in them, in `Rules/`. A next game gives its own map of places and neighbours.
+The two levels, the grades, the area walk, the passes of a flight, the size of a strip, the estimate, and what is left of a store are sums with no game in them, in `Rules/`. A next game gives its own map of places and neighbours.

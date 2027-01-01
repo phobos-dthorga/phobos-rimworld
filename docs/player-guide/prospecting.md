@@ -90,9 +90,28 @@ nothing else: every satellite goes on working. One you have selected is always s
 
 ## Ore on a new map
 
-**A map holds what its ground was surveyed to hold.** Settle or camp on silver country and most of its ore is silver. How many lumps there are
-goes by the hills, as it always has. **Maps you already have do not change.**
+**A map holds what its ground was surveyed to hold.** Settle or camp on silver country and most of its ore is silver. **Maps you already have do not change.**
 
-With Realistic Ore Generation, that mod decides the ore and its own scanners do the surveying.
+**How much there is** goes by the hills, and by how rich the ground is: from half to double. A survey says so, and a tile's neighbours are much alike.
+
+**Ground stays mined.** Leave a map, come back a year later, and each ore is there only as far as you left it. The desk and the tile say how much
+is left. A few traces always remain.
+
+## What lies deep runs down
+
+A ground scanner and a [Datum](ore-trucks.md#datum-survey-truck) both find what lies under their own tile. Ordinary ground lasts one ground
+scanner about two years of steady work.
+
+| | How it runs down |
+| --- | --- |
+| **Common ores**, such as steel | One great body. Finds come as fast as ever until a third is left, then slower and smaller |
+| **Precious ores**, such as silver | A few veins, each as large as the last, until they are gone |
+| **Every ore, after that** | Traces: a small lump now and then, for ever |
+
+- **Select the scanner to see what is left** of what was found, and how much longer finds take.
+- **Drilling a great body of metal brings up a little silver, gold and other metals** of those hills, in small piles by the drill.
+- **What you found and never drilled stays in the ground** if you leave.
+
+With Realistic Ore Generation, that mod decides the ore, its own scanners do the surveying, and it keeps its own account of mined ground.
 
 <!-- guide covers: window survey desk at the-survey-desk -->

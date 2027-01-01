@@ -40,7 +40,7 @@ public static class PitGround
 
     static (PitSeam, bool) LookAt(PhobosPitExtension pit, PlanetTile tile)
     {
-        if (!GameComponent_PhobosGroundSurveys.Surveyable(tile) || GroundSheets.OresOf(tile) is not { } sheet) return default;
+        if (!GameComponent_PhobosGroundSurveys.Surveyable(tile) || GroundSheets.RockOf(tile) is not { } sheet) return default;
         Tile land = Find.WorldGrid[tile];
         Vector3 at = Find.WorldGrid.GetTileCenter(tile);
         PitFigures f = pit.figures;

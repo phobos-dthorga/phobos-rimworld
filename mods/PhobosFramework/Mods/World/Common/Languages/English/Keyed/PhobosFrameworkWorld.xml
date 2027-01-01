@@ -54,6 +54,11 @@
   <PhobosLand_Rich>rich</PhobosLand_Rich>
   <PhobosFramework_CrossingLine>On the land of {FACTION} with no passage treaty: {SHARE} slower.</PhobosFramework_CrossingLine>
   <PhobosFramework_CrossingBorderLine>Entering the land of {FACTION} with no passage treaty: {HOURS} hours at the border, then {SHARE} slower.</PhobosFramework_CrossingBorderLine>
+  <!-- What is left in the ground (0.1062.0). -->
+  <PhobosGround_Left>{WHAT} {SHARE} left</PhobosGround_Left>
+  <PhobosGround_Traces>{WHAT} only traces left</PhobosGround_Traces>
+  <PhobosGround_DeepLeft>Deep down, of what was found here: {ORES}.</PhobosGround_DeepLeft>
+  <PhobosGround_Slower>The ground is running down: a find takes about {TIMES} times as long as in new ground.</PhobosGround_Slower>
   <PhobosWayFinding_LostLine>Finding its way in the dark: {SHARE} slower.</PhobosWayFinding_LostLine>
   <PhobosSeason_SnowComes>Snow reaches the ground {PLACE} in about {DAYS} days.</PhobosSeason_SnowComes>
   <PhobosSeason_SnowLifts>The snow {PLACE} lifts in about {DAYS} days.</PhobosSeason_SnowLifts>

@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1062.0] - 2027-01-01 - Draft
+
+Rich and lean ground, ground that stays mined, and deep ore that runs down: this mod's part of slice pr-s10, slice pr-s11, slice pr-s12 and slice pr-s13 (docs/development/world/prospecting.md, PR18 to PR27), on the owner's cards of 1 Jan 2027. How long ground lasts and what its traces give are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Some ground is rich and some is lean.** A new map holds from half to double the ore its hills usually do, and neighbouring tiles are much alike. Over the whole world it comes to the same as before. Maps you already have do not change.
+- **Ground stays mined.** Leave a map and come back later, and each ore is there only as far as you left it. Steel dug out is gone; the silver you never touched is still there. A few traces always remain.
+- **What lies deep down runs out, slowly.** Steel lies in a great body: finds come as fast as ever until a third is left, then slower and smaller. Precious ores lie in a few veins, each as large as the last, until they are gone. After that every ore still turns up now and then as a small trace.
+- **Drilling a great body of metal brings up a little of the ground's other metals**, silver and gold among them, in small piles beside the drill. It works with the game's deep drill and with the Kelly drill rig.
+- **A ground scanner or a Datum survey truck says what is left** of what was found under it, and how much longer finds take.
+
+### Changed
+
+- **The game's ground scanner finds what lies under its own tile**, as the Datum already did: on silver country, mostly silver.
+- **The Datum's finds also slow down as the ground runs down**, by this or by its own slowing on one map, whichever is more.
+- With Realistic Ore Generation none of this applies: that mod keeps its own account of the ground.
+
+### For modders
+
+- **PhobosGroundSheetDef** takes two new lists, bodies and veins, of the things drilled: name your ore in one to say how it lies deep. Without it, an ore at least a third as common deep down as the commonest is a body.
+- **DeepStock** is the door for a machine of yours that finds or drills deep ore: how much slower finds are, how large a lump may be, and what was found or drilled.
+
+### Save compatibility
+
+- Safe to update mid-game. A map you have now is counted as it stands, and its ground starts whole deep down. After going back, what was mined is forgotten.
+
 ## [0.1061.0] - 2027-01-01 - Draft
 
 What lies deep under a tile is the ground's own, no longer drawn: this mod's part of slice pr-s8 (docs/development/world/prospecting.md, PR14), on the owner's card of 1 Jan 2027. How large a lump is, and how strongly one ore leads, are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.

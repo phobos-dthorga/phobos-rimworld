@@ -349,6 +349,8 @@ public sealed class CompPhobosDrillRig : CompPhobosRigWork
         IEnumerable<IntVec3> reach = GenRadial.RadialCellsAround(hole, Props.storageReach, true).Where(c => !footprint.Contains(c));
         StorageNearby.Place(thing, map, reach, Vehicle.Faction, hole, p => p != hole && !footprint.Contains(p), out Building_Storage? into);
         if (into != null) Seen.Note("vehicles.rig-into-storage", Vehicle, into.LabelShort);
+        // The ground's other metals, a little at a time, out of a great body (Framework 0.1062.0, PR26).
+        if (isOre) Phobos.Framework.WorldMap.DeepStock.Drilled(map, ore, amount * portionYield, hole);
         // Seen in play (Framework 0.293.0, row 14): a portion drilled, wherever it went.
         Seen.Note("vehicles.drill-portion", Vehicle, ore.defName);
         VehicleWorkSounds.Play(Vehicle, "Portion");

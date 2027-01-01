@@ -121,6 +121,9 @@
   <PhobosIndustry_GroundNotSurveyed>Its ground is not surveyed.</PhobosIndustry_GroundNotSurveyed>
   <PhobosIndustry_GroundShare>{WHAT} {SHARE}</PhobosIndustry_GroundShare>
   <PhobosIndustry_GroundOres>Of the ore in its rock: {ORES}.</PhobosIndustry_GroundOres>
+  <PhobosIndustry_GroundRich>Rich ground: about {TIMES} times the ore such hills usually hold.</PhobosIndustry_GroundRich>
+  <PhobosIndustry_GroundLean>Lean ground: about {TIMES} times the ore such hills usually hold.</PhobosIndustry_GroundLean>
+  <PhobosIndustry_GroundMined>Mined here before: {ORES}.</PhobosIndustry_GroundMined>
   <PhobosIndustry_GroundLasts>{PLACE} here would last about {TIME}.</PhobosIndustry_GroundLasts>
   <PhobosIndustry_GroundGood>How good its ground is, against the best there is: {GOODS}.</PhobosIndustry_GroundGood>
   <PhobosIndustry_GroundPoor>Its ground is too poor for a mine, a farm, a mill or a salvage yard.</PhobosIndustry_GroundPoor>

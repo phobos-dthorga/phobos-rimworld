@@ -1,3 +1,4 @@
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -48,8 +49,12 @@ public sealed class MapComponent_PhobosReadGround : MapComponent
         if (laid) return;
         laid = true;
         if (WorldComponent_PhobosRoadWork.Current?.ReadingAt(map.Tile) is not { ore: { } ore } reading) return;
-        int cells = Mathf.CeilToInt(reading.units / (float)Mathf.Max(1, ore.deepCountPerCell));
-        if (DeepLumps.Scatter(map, ore, cells, out IntVec3 centre) && Seen.Wants("vehicles.read-ground", null))
+        // Out of the tile's store since 0.1062.0 (PR23), and no more than is left: leaving and coming back never finds the same lump twice.
+        int cells = Mathf.CeilToInt(reading.units / (float)Mathf.Max(1, ore.deepCountPerCell) * DeepStock.LumpSize(map, ore));
+        double before = DeepStock.Under(map, ore);
+        if (!DeepLumps.Scatter(map, ore, cells, out _)) return;
+        DeepStock.Found(map, ore, before);
+        if (Seen.Wants("vehicles.read-ground", null))
             Seen.Note("vehicles.read-ground", null, ore.label + ", " + cells + " cells");
     }
 

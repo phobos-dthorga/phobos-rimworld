@@ -455,7 +455,7 @@ public interface IPhobosWorldPart
     bool SkiesInUse { get; }
     /// <summary>
     /// The lumps of ore for every 10,000 cells a tile's ground holds, and the share of them that is this ore, by the defName of the thing dug (Framework 0.1053.0; a
-    /// ground sheet's own figures, IN26). Null where the tile has no ground sheet.
+    /// ground sheet's own figures, IN26; since 0.1062.0 by how rich the ground is, and less what was mined). Null where the tile has no ground.
     /// </summary>
     (double lumps, double share)? OreAt(RimWorld.Planet.PlanetTile tile, string ore);
 }
@@ -470,7 +470,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1061.0";
+    public const string ModVersion = "0.1062.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 

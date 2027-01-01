@@ -226,6 +226,7 @@ static class SurveyWords
 {
     // The line last made, for the tile it was made for: a selected tile's text is asked for every frame. Not saved.
     static PlanetTile lineFor = PlanetTile.Invalid;
+    static int lineAt;
     static string? line;
 
     internal static void Forget() => (lineFor, line) = (PlanetTile.Invalid, null);
@@ -236,8 +237,9 @@ static class SurveyWords
     public static string? Line(PlanetTile tile)
     {
         // Where another mod keeps the surveys, its answer may change while the tile is selected, so nothing is kept.
-        if (tile == lineFor && !RealisticOres.Active) return line;
-        (lineFor, line) = (tile, Make(tile));
+        // Its ore may be being mined, so an hour at the most (0.24.0).
+        if (tile == lineFor && !RealisticOres.Active && Find.TickManager.TicksGame < lineAt + GenDate.TicksPerHour) return line;
+        (lineFor, line, lineAt) = (tile, Make(tile), Find.TickManager.TicksGame);
         return line;
     }
 
@@ -245,7 +247,10 @@ static class SurveyWords
 
     /// <summary>What a survey truck read deep under a tile (PR14); empty where none did, or where it found nothing.</summary>
     internal static string Deep(PlanetTile tile) => DeepGround.Known(tile) is { Ore: { } ore, Units: > 0 } deep
-        ? "PhobosProspect_Deep".Translate(deep.Units.ToString("N0").Named("UNITS"), ore.label.Named("WHAT")).Resolve() : "";
+        ? "PhobosProspect_Deep".Translate(deep.Units.ToString("N0").Named("UNITS"), ore.label.Named("WHAT")).Resolve() + Found(tile) : Found(tile).TrimStart();
+
+    /// <summary>What is left of what was found deep under a tile (0.24.0, PR24), after a space; empty where nothing was.</summary>
+    static string Found(PlanetTile tile) => DeepGround.Says(tile) is { Length: > 0 } left ? " " + "PhobosGround_DeepLeft".Translate(left.Named("ORES")).Resolve() : "";
 
     static string? Upper(PlanetTile tile)
     {
@@ -260,9 +265,15 @@ static class SurveyWords
             return seen.Length > 0 ? seen + " " + not : not;
         }
         if (seen.Length > 0) said.Add(seen);
-        if (GroundSheets.Of(tile) is { Ores.Count: > 0 } sheet)
-            said.Add("PhobosIndustry_GroundOres".Translate(sheet.Ores.Take(3).Select(static ore =>
+        if (GroundSheets.OresOf(tile) is { Shares.Count: > 0 } sheet)
+        {
+            said.Add("PhobosIndustry_GroundOres".Translate(sheet.Shares.Take(3).Select(static ore =>
                 "PhobosIndustry_GroundShare".Translate((DefDatabase<ThingDef>.GetNamedSilentFail(ore.Ore)?.label ?? ore.Ore).Named("WHAT"), Percent(ore.Share)).Resolve()).ToCommaList(useAnd: true).Named("ORES")).Resolve());
+            if (GroundStoreRule.Notable(sheet.Richness))
+                said.Add((sheet.Richness > 1.0 ? "PhobosIndustry_GroundRich" : "PhobosIndustry_GroundLean").Translate(sheet.Richness.ToString("0.0").Named("TIMES")).Resolve());
+            if (sheet.Left.Where(static one => one.Value < 0.995).OrderBy(static one => one.Value).ToList() is { Count: > 0 } mined)
+                said.Add("PhobosIndustry_GroundMined".Translate(mined.Select(static one => DeepGround.LeftSays(DefDatabase<ThingDef>.GetNamedSilentFail(one.Key)?.label ?? one.Key, one.Value)).ToCommaList(useAnd: true).Named("ORES")).Resolve());
+        }
         var good = new List<(string What, double Ground)>();
         IndustryPlaceFigures f = rules.figures;
         foreach (PhobosPlaceKindDef kind in PhobosPlaceKindDef.Opened)
@@ -469,6 +480,11 @@ static class GroundSurveyStartup
         AreaSurveys.Register(new CaravanSurveyors());
         DeepGround.Read += static tile => GameComponent_PhobosGroundSurveys.Current?.ReadDeep(tile);
         TileLines.Register(SurveyWords.Line);
+        WorldComponent_PhobosGroundStock.Changed += static tile =>
+        {
+            SurveyWords.Forget();
+            ProspectPicture.Learned(new[] { tile.tileId });
+        };
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
             if (def.worldObjectClass != null && typeof(Caravan).IsAssignableFrom(def.worldObjectClass) && !def.comps.Exists(static comp => comp is WorldObjectCompProperties_PhobosGroundSurvey))
                 def.comps.Add(new WorldObjectCompProperties_PhobosGroundSurvey());

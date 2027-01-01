@@ -83,8 +83,27 @@ public static class GroundSheets
     /// A surface tile's ore alone, as its sheet says it (Framework 0.1057.0; docs/development/world/prospecting.md), with no sheet worked out and nothing kept: for a list or a
     /// picture of many tiles, a few microseconds each. Null where there is no ground. With Realistic Ore Generation it is as dear as that mod's own answer, so ask of few.
     /// </summary>
-    public static GroundOreReading? OresOf(PlanetTile tile) => FactsOf(tile) is { } facts
-        ? GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, Ores, RealisticOres.At(tile).Surface) : null;
+    /// <remarks>Since 0.1062.0 with how rich the ground is and less what was mined of it (PR20, PR22), but with Realistic Ore Generation, whose word stands alone.</remarks>
+    public static GroundOreReading? OresOf(PlanetTile tile)
+    {
+        if (FactsOf(tile) is not { } facts) return null;
+        GroundOreReading ground = GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, Ores, RealisticOres.At(tile).Surface);
+        return RealisticOres.Active ? ground : GroundStoreRule.With(ground, Richness(facts), WorldComponent_PhobosGroundStock.LeftIn(tile));
+    }
+
+    /// <summary>
+    /// What anybody can tell of a surface tile's ore from the map alone (Framework 0.1062.0, PR27): its hills, its rocks and how they lean. Never the shares, so Realistic Ore Generation is
+    /// not asked, whose first answer for a tile walks the whole world. For looking over thousands of tiles.
+    /// </summary>
+    public static (double Lumps, IReadOnlyList<string> Rocks, IReadOnlyDictionary<string, double> Leans)? RockOf(PlanetTile tile) => FactsOf(tile) is { } facts
+        && GroundSheetRule.OresOnly(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, NoOres) is { } rock ? (rock.Lumps, rock.Rocks, rock.Leans) : null;
+
+    static readonly IReadOnlyList<GroundOre> NoOres = new List<GroundOre>();
+
+    static double Richness(GroundTileFacts facts) => GroundStoreRule.Richness(facts.WorldSeed, facts.X, facts.Y, facts.Z);
+
+    /// <summary>How rich a surface tile's ground is beside what its hills usually hold, half to double; 1 where that is not ours to say.</summary>
+    internal static double RichnessOf(PlanetTile tile) => !RealisticOres.Active && FactsOf(tile) is { } facts ? Richness(facts) : 1.0;
 
     /// <summary>
     /// What lies deep under a surface tile (Framework 0.1061.0; PR14 in docs/development/world/prospecting.md): each deep ore's share, the most first, and how large its lumps are

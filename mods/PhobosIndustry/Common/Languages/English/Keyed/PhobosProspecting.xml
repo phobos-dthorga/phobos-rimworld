@@ -94,6 +94,7 @@
   <PhobosProspect_WhereNoHome>Far from any home</PhobosProspect_WhereNoHome>
   <PhobosProspect_Ground>{BIOME}, {HILLS}</PhobosProspect_Ground>
   <PhobosProspect_ExactOre>{SHARE} of the ore, about {LUMPS} lumps a map</PhobosProspect_ExactOre>
+  <PhobosProspect_ExactMined>{SHARE} left</PhobosProspect_ExactMined>
   <PhobosProspect_ExactSeam>{TONNES} in the ground</PhobosProspect_ExactSeam>
   <PhobosProspect_SaysLooked>Seen from above</PhobosProspect_SaysLooked>
   <PhobosProspect_SaysCould>Its rock and hills could hold it</PhobosProspect_SaysCould>

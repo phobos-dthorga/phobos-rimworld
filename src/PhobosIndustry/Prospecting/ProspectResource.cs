@@ -16,7 +16,8 @@ namespace Phobos.Industry.Prospecting;
 /// <param name="Figure">The exact figure: an ore's share of all ore here, or a seam's kilograms.</param>
 /// <param name="Lumps">For an ore, all ore lumps for every 10,000 cells here; else 0.</param>
 /// <param name="Deep">About how much of it a survey truck read deep under the tile (0.23.0); 0 where none did.</param>
-public readonly record struct ProspectReading(double Ratio, double Figure, double Lumps, int Deep = 0)
+/// <param name="Left">For an ore, how much of it is left in the hills, 0 to 1, where it was mined (0.24.0).</param>
+public readonly record struct ProspectReading(double Ratio, double Figure, double Lumps, int Deep = 0, double Left = 1.0)
 {
     public GroundGrade Grade => ProspectRule.Grade(Ratio);
 }
@@ -95,19 +96,22 @@ public abstract class ProspectResource
         internal ProspectReading From(GroundOreReading ores)
         {
             double share = ores.ShareOf(Good.defName);
-            return new ProspectReading(ProspectRule.OreRatio(ores.Lumps, share, ordinary), share, ores.Lumps);
+            // By how rich the ground is and what is left of it since 0.24.0 (PR20, PR22).
+            return new ProspectReading(ProspectRule.OreRatio(ores.Present, share, ordinary), share, ores.Present, Left: ores.LeftOf(Good.defName));
         }
 
         public override ProspectReading Read(PlanetTile tile) => GroundSheets.OresOf(tile) is { } ores ? From(ores) : default;
 
-        public override bool Could(PlanetTile tile) => GroundSheets.OresOf(tile) is { } ores && ProspectRule.Could(ores.Lumps, ores.LeanOf(Good.defName));
+        public override bool Could(PlanetTile tile) => GroundSheets.RockOf(tile) is { } rock && ProspectRule.Could(rock.Lumps, rock.Leans.TryGetValue(Good.defName, out double lean) ? lean : 1.0);
 
         public override string Exact(in ProspectReading reading)
         {
             string deep = reading.Deep > 0 ? "PhobosProspect_ExactDeep".Translate(reading.Deep.ToString("N0").Named("UNITS")).Resolve() : "";
+            // First in the line, for a narrow row cuts its end off.
+            string mined = reading.Left < 0.995 ? "PhobosProspect_ExactMined".Translate(((float)reading.Left).ToStringPercent("F0").Named("SHARE")).Resolve() + "; " : "";
             if (deep.Length > 0 && ProspectRule.Grade(ProspectRule.OreRatio(reading.Lumps, reading.Figure, ordinary)) == GroundGrade.None) return deep;
             int size = Find.World.info.initialMapSize.x;
-            return (deep.Length > 0 ? deep + "; " : "") + "PhobosProspect_ExactOre".Translate(((float)reading.Figure).ToStringPercent("F0").Named("SHARE"),
+            return mined + (deep.Length > 0 ? deep + "; " : "") + "PhobosProspect_ExactOre".Translate(((float)reading.Figure).ToStringPercent("F0").Named("SHARE"),
                 ProspectRule.OnMap(reading.Lumps, reading.Figure, (double)size * size).ToString("0").Named("LUMPS")).Resolve();
         }
     }

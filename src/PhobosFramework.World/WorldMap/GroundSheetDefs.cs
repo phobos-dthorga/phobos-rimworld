@@ -43,6 +43,25 @@ public class PhobosGroundSheetDef : Def
 {
     public List<PhobosGroundEntry> rocks = new();
     public List<PhobosGroundEntry> features = new();
+    /// <summary>Ores that lie deep in great bodies, or only in a few veins, by the thing drilled (Framework 0.1062.0, PR23), where how common the game makes them says otherwise.</summary>
+    [NoTranslate] public List<string> bodies = new(), veins = new();
+
+    static Dictionary<string, DeepKind>? deepKinds;
+
+    /// <summary>What a Def says of how an ore lies deep; null where none names it. One named in both lists is a body.</summary>
+    internal static DeepKind? DeepKindOf(string ore)
+    {
+        if (deepKinds == null)
+        {
+            deepKinds = new Dictionary<string, DeepKind>();
+            foreach (PhobosGroundSheetDef def in DefDatabase<PhobosGroundSheetDef>.AllDefsListForReading)
+            {
+                foreach (string name in def.veins) deepKinds.TryAdd(name, DeepKind.Vein);
+                foreach (string name in def.bodies) deepKinds[name] = DeepKind.Body;
+            }
+        }
+        return deepKinds.TryGetValue(ore, out DeepKind kind) ? kind : null;
+    }
 
     public override IEnumerable<string> ConfigErrors()
     {

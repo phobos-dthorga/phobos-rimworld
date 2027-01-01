@@ -144,7 +144,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
-| `PhobosFramework.World` | 22 | 12 | 0 | 0 |
+| `PhobosFramework.World` | 28 | 12 | 0 | 0 |
 | `PhobosMedical` | 12 | 0 | 6 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
@@ -169,7 +169,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-380 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 35 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+386 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 35 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -516,7 +516,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework.World</code>: 22 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework.World</code>: 28 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.World/`) |
 | --- | --- | --- |
@@ -524,8 +524,14 @@ Every HarmonyPatch attribute was read.
 | `Caravan_PathFollower.CostToMove` | postfix | `WorldMap/WayFinding.cs` |
 | `Caravan_PathFollower.SetupMoveIntoNextTile` | postfix | `WorldMap/WayFinding.cs` |
 | `CaravanVisitUtility.SettlementVisitedNow` | postfix | `WorldMap/PortCallOrders.cs` |
+| `CompDeepDrill.TryProducePortion` | prefix, postfix | `WorldMap/DeepStock.cs` |
+| `CompDeepScanner.ChooseLumpThingDef` | postfix | `WorldMap/DeepStock.cs` |
+| `CompDeepScanner.DoFind` | finalizer | `WorldMap/DeepStock.cs` |
+| `CompScanner.CompInspectStringExtra` | postfix | `WorldMap/DeepStock.cs` |
+| `CompScanner.TickDoesFind` | prefix | `WorldMap/DeepStock.cs` |
 | `Dialog_Trade.SetupPlayerCaravanVariables` | prefix | `Trade/RemoteTrader.cs` |
 | `FactionDialogMaker.FactionDialogFor` | postfix | `Dispatches/DispatchConsole.cs` |
+| `GenStep_ScatterLumpsMineable.CalculateFinalCount` | postfix | `WorldMap/OreTruth.cs` |
 | `GenStep_ScatterLumpsMineable.ChooseThingDef` | prefix | `WorldMap/OreTruth.cs` |
 | `GenStep_ScatterLumpsMineable.Generate` | postfix | `WorldMap/OreTruth.cs` |
 | `GravshipUtility.PreLaunchConfirmation` | postfix | `Dispatches/GravshipLaunchNotes.cs` |

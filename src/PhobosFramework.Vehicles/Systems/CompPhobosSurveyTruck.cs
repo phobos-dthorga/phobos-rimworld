@@ -107,7 +107,7 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
     float FastFactor => Vehicle.GetStatValue(RigDefOf.Phobos_SurveyFastFactor);
     float BatteryCapacity => Vehicle.GetStatValue(RigDefOf.Phobos_BatteryCapacity);
     int FindsHere => Vehicle.Map.GetComponent<MapComponent_PhobosSurvey>()?.finds ?? 0;
-    float CurveNow => LongRange ? 1f : SurveyRule.TimeFactor(FindsHere, Props.curveStep, Props.curveCap);
+    float CurveNow => LongRange ? 1f : Mathf.Max(SurveyRule.TimeFactor(FindsHere, Props.curveStep, Props.curveCap), DeepStock.Slower(Vehicle.Map));
     float GuaranteedDays => (LongRange ? Props.longRangeGuaranteedDays : Props.guaranteedDays) * CurveNow;
 
     /// <summary>Whether the truck's own electrics are carrying this right now.</summary>
@@ -310,7 +310,9 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
         Dictionary<ThingDef, float> under = DeepGround.Weights(map.Tile);
         ThingDef ore = under.Count > 0 ? under.RandomElementByWeight(one => one.Value * SensorFactor(one.Key)).Key
             : DefDatabase<ThingDef>.AllDefs.RandomElementByWeight(def => def.deepCommonality * SensorFactor(def));
-        int cells = Mathf.CeilToInt(ore.deepLumpSizeRange.RandomInRange);
+        // Never more than is left of it, and taken from the tile's store (Framework 0.1062.0, PR23).
+        int cells = Mathf.CeilToInt(ore.deepLumpSizeRange.RandomInRange * DeepStock.LumpSize(map, ore));
+        double before = DeepStock.Under(map, ore);
         if (!DeepLumps.Scatter(map, ore, cells, out IntVec3 centre))
         {
             Tell("PhobosVehicleSystems_SurveyNoGround".Translate().Resolve(), MessageTypeDefOf.NeutralEvent);
@@ -318,6 +320,7 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
         }
         MapComponent_PhobosSurvey? record = map.GetComponent<MapComponent_PhobosSurvey>();
         if (record != null) record.finds++;
+        DeepStock.Found(map, ore, before);
         Find.LetterStack.ReceiveLetter("PhobosVehicleSystems_SurveyFoundLabel".Translate(ore.LabelCap.Named("ORE")),
             "PhobosVehicleSystems_SurveyFoundText".Translate(ore.label.Named("ORE"), worker.Named("FINDER")),
             LetterDefOf.PositiveEvent, new LookTargets(centre, map));
@@ -388,6 +391,7 @@ public sealed class CompPhobosSurveyTruck : CompPhobosRigWork
         if (note != null) lines.Add(note);
         else if (power.Recharging) lines.Add("PhobosVehicleSystems_SurveyRecharging".Translate().Resolve());
         lines.Add("PhobosVehicleSystems_SurveyProgress".Translate((daysWorking / GuaranteedDays).ToStringPercent().Named("PROGRESS")).Resolve());
+        if (!LongRange && DeepStock.Line(Vehicle.Map) is { Length: > 0 } ground) lines.Add(ground);
         foreach (SurveyExtra extra in Props.extras)
         {
             string? line = extra.InspectLine(this);

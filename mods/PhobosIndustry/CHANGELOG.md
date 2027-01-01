@@ -4,6 +4,29 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.24.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1062.0. The survey desk shows rich ground and what is left of mined ground: this mod's part of slice pr-s10, slice pr-s11, slice pr-s12 and slice pr-s13 (docs/development/world/prospecting.md, PR20 to PR27), on the owner's cards of 1 Jan 2027. Words are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A surveyed tile says whether its ground is rich or lean**, and how many times the usual ore it holds.
+- **Ground you mined says what is left of each ore**, in the tile's own text and in the desk's list. Its grade falls with it.
+- **A tile says what is left deep underground** of what was found there.
+
+### Changed
+
+- **Poor, fair and rich now go by how rich the ground is too**, so a tile you surveyed before may change its grade once.
+- **What an old survey halt read deep down shrinks as it is found and drilled.**
+
+### Fixed
+
+- **With Realistic Ore Generation, picking a resource at the desk no longer makes the world map stutter.** The first answer for each tile there goes over the whole world, so the desk now asks only about ground you know, a few tiles a second. Where to look needs no answer from it at all.
+
+### Save compatibility
+
+- Safe to update or go back mid-game.
+
 ## [0.23.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1061.0 and D'thorga Signals and Society 0.633.0. The last of finding what the ground holds: slice pr-s6, slice pr-s7 and this mod's part of slice pr-s8 (docs/development/world/prospecting.md, PR12 to PR14), on the owner's cards of 1 Jan 2027: survey sheets, estimates, and the Datum's readings with the rest. Prices, hours and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

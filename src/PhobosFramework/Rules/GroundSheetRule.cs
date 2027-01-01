@@ -105,12 +105,29 @@ public sealed class GroundSheet
 /// A tile's ore and nothing else (Framework 0.1057.0; PR5 to PR7 in docs/development/world/prospecting.md): the sheet's own ore, without the climate and the year's
 /// temperatures that make a sheet dear, for whoever asks of thousands of tiles.
 /// </summary>
-/// <param name="Lumps">Ore lumps for every 10,000 cells of a map here.</param>
-/// <param name="Shares">Which ore, largest share first.</param>
+/// <param name="Lumps">Ore lumps for every 10,000 cells of a map, by the hills and the features alone: what anybody can see.</param>
+/// <param name="Shares">Which ore is there now, largest share first.</param>
 /// <param name="Rocks">The tile's rocks, by name.</param>
 /// <param name="Leans">How the rocks lean each ore they lean at all: what anybody can tell from the rock, with no survey.</param>
 public sealed record GroundOreReading(double Lumps, IReadOnlyList<GroundOreShare> Shares, IReadOnlyList<string> Rocks, IReadOnlyDictionary<string, double> Leans)
 {
+    /// <summary>How much beside what the hills usually hold (Framework 0.1062.0; PR20): 1 for ordinary, and what only a look at the ground can tell.</summary>
+    public double Richness { get; init; } = 1.0;
+
+    /// <summary>How much of all the ore that ever lay here is there still, 0 to 1 (PR22).</summary>
+    public double Held { get; init; } = 1.0;
+
+    /// <summary>How much is left of each ore that was mined here, 0 to 1; an ore not named is whole.</summary>
+    public IReadOnlyDictionary<string, double> Left { get; init; } = Nothing;
+
+    static readonly IReadOnlyDictionary<string, double> Nothing = new Dictionary<string, double>();
+
+    /// <summary>The ore lumps a map made here now would hold for every 10,000 cells.</summary>
+    public double Present => Lumps * Richness * Held;
+
+    /// <summary>How much is left of an ore, 0 to 1.</summary>
+    public double LeftOf(string ore) => Left.TryGetValue(ore, out double left) ? left : 1.0;
+
     /// <summary>An ore's share of the tile's ore, 0 where it has none.</summary>
     public double ShareOf(string ore)
     {

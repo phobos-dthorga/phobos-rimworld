@@ -40,13 +40,15 @@ public static class ProspectPicture
     public const int CountryTiles = 60, MostCountry = 14000;
     /// <summary>The least time between two drawings while the picture grows, in seconds [A].</summary>
     const float DrawEvery = 0.5f;
+    /// <summary>The time between two known tiles with Realistic Ore Generation, in seconds [A]: each one's first answer there walks the whole world (PR27).</summary>
+    const float DearEvery = 0.15f;
 
     static readonly Dictionary<int, ProspectCell> cells = new();
     static readonly Queue<int> toRead = new();
     static ProspectResource? chosen;
     static World? world;
     static bool changed, countryDone;
-    static float drawnAt;
+    static float drawnAt, dearAt;
 
     /// <summary>Goes up when what is drawn changed.</summary>
     public static int Version { get; private set; }
@@ -122,9 +124,14 @@ public static class ProspectPicture
         float until = Time.realtimeSinceStartup + BudgetMs / 1000f;
         while (toRead.Count > 0 && Time.realtimeSinceStartup < until)
         {
-            int id = toRead.Dequeue();
-            var tile = new PlanetTile(id, layer);
+            var tile = new PlanetTile(toRead.Peek(), layer);
             GroundKnown known = surveys.KnownOf(tile);
+            if (known != GroundKnown.Not && RealisticOres.Active)
+            {
+                if (Time.realtimeSinceStartup < dearAt + DearEvery) return;
+                dearAt = Time.realtimeSinceStartup;
+            }
+            int id = toRead.Dequeue();
             if (known != GroundKnown.Not && what.Known(tile) is var reading && (!what.OnlyDeep || reading.Deep > 0)) cells[id] = new ProspectCell(ProspectMark.Known, known, reading);
             else if (surveys.EstimateOf(what.Key, id) is { } guess) cells[id] = new ProspectCell(ProspectMark.Estimate, known, new ProspectReading(guess.Ratio, 0.0, 0.0));
             else if (what.Could(tile)) cells[id] = new ProspectCell(ProspectMark.Could, known, default);

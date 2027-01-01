@@ -267,6 +267,129 @@
      "version": "0.1057.0"
     }
    ]
+  },
+  {
+   "id": "pr-s10",
+   "name": "Rich and lean ground: half to double the ore on new maps",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "\"Yes, let's do them\"; by card, 1 Jan 2027: \"Half to double\""
+   },
+   "rows": [
+    "PR19-PR21"
+   ],
+   "touches": [
+    "src/PhobosFramework.World/Rules/GroundStoreRule.cs",
+    "src/PhobosFramework.World/WorldMap/OreTruth.cs",
+    "src/PhobosIndustry/Places/GroundSurvey.cs",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s2"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1062.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.24.0"
+    }
+   ]
+  },
+  {
+   "id": "pr-s11",
+   "name": "Deep ore in bodies, veins and traces, with trace metals out of a great body",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Bodies, veins and traces, and trace metals everywhere\""
+   },
+   "rows": [
+    "PR18",
+    "PR23-PR26"
+   ],
+   "touches": [
+    "src/PhobosFramework.World/WorldMap/DeepStock.cs",
+    "src/PhobosFramework.World/WorldMap/DeepGround.cs",
+    "src/PhobosFramework.Vehicles/Systems/CompPhobosSurveyTruck.cs",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s8"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1062.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.24.0"
+    }
+   ]
+  },
+  {
+   "id": "pr-s12",
+   "name": "Ground stays mined when a map goes, each ore by itself",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "By card, 1 Jan 2027: \"Always, no setting\""
+   },
+   "rows": [
+    "PR22"
+   ],
+   "touches": [
+    "src/PhobosFramework.World/WorldMap/GroundStock.cs",
+    "src/PhobosIndustry/Prospecting/",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s10"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1062.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.24.0"
+    }
+   ]
+  },
+  {
+   "id": "pr-s13",
+   "name": "No stutter at the survey desk with Realistic Ore Generation",
+   "state": "firm",
+   "go": {
+    "date": "2027-01-01",
+    "words": "\"Yes, let's do them\", of the three ideas and this fix"
+   },
+   "rows": [
+    "PR27"
+   ],
+   "touches": [
+    "src/PhobosIndustry/Prospecting/ProspectPicture.cs",
+    "src/PhobosFramework.World/WorldMap/GroundSheets.cs",
+    "record: docs/development/world/prospecting.md"
+   ],
+   "after": [
+    "pr-s1"
+   ],
+   "built": [
+    {
+     "mod": "PhobosFramework",
+     "version": "0.1062.0"
+    },
+    {
+     "mod": "PhobosIndustry",
+     "version": "0.24.0"
+    }
+   ]
   }
  ]
 }
