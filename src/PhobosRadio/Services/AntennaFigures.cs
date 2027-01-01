@@ -45,6 +45,7 @@ public readonly struct AntennaFigures
         gain = FedUpright ? UprightGainDbi : view.Figure(RadioUpgrades.GainDbi, props.gainDbi);
         // Radio 0.194.0 (RU8): coils that lose nothing leave the hats nothing to save.
         added = view.Figure(RadioUpgrades.ColdCoils, 0f) >= 1f ? 0f : view.Figure(RadioUpgrades.GainAddedDb, 0f);
+        added -= antenna.SootDb;
         fanLoss = view.Figure(RadioUpgrades.FanBandLossDb, 0f);
         // Radio 0.466.0: an aerial an upgrade adds for receive-only bands (the MF whip) has its own gain there; NaN with none.
         hearsOnlyGain = view.Figure(RadioUpgrades.ReceiveAerialGainDbi, float.NaN);

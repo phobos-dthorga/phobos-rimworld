@@ -105,6 +105,8 @@ still waiting to be fixed when written up here.
 | People run from a fire and stop in a fridge right beside it | You asked how cold the cell is, and another mod answered for the inside of the box standing there | For the air somebody stands in, ask `GenTemperature.TryGetTemperatureForCell` |
 | A condition never leaves older people, long after what caused it has healed | Its score adds something that never goes away, such as age, and nothing asks whether the cause is still there | Ask whether the cause is there first; let the score say only how bad it is |
 | An artificial eye gets a cataract, or an artificial heart a tumour | Your code picked the body part by its kind, and never asked whether it is still flesh | Skip a part where `PartOrAnyAncestorHasDirectlyAddedParts` is true |
+| "Exception ticking world pawn", about a pack animal that carries a building of yours in its crate | A packed building's comps go on ticking, with no map under them | `if (!parent.Spawned) return;` first in every tick that looks at the map |
+| "Tried to get relation between faction ... and itself", though you only ask about towns | The colony's own home is a `Settlement` too, with the player's faction | Ask for `Faction: { IsPlayer: false }` |
 | The one line you are waiting for never comes, though the code runs | A sample keeps the first ten of a kind, and yours is one in hundreds | Never pick one thing out of a sampled set; give it a line of its own |
 | A check or a tool reports nothing wrong after files were moved | The lists that name those files by path still point at the old folders | Hold every such path to a file on disk with a test |
 
@@ -1586,6 +1588,42 @@ if (pawn.health.hediffSet.PartOrAnyAncestorHasDirectlyAddedParts(part)) continue
 
 It is true for the part itself and for anything under a fitted part, such as the hand of an artificial arm. **A save can hold what the fault already gave**: take it away once at load, and only what the game itself could never have
 put there. Ours was radiation's late effects. Fixed in Medical 0.57.5.
+
+## A building that ticks inside its crate
+
+**What you see:** "Exception ticking world pawn Muffalo", once, while a caravan travels. The game then hides every further error from that animal. The trace ends in a comp of yours, though no building of yours stands anywhere near.
+
+**Why:** a thing ticks what it holds, and a packed building is held by its crate (`MinifiedThing`, which ticks normally). So its comps tick in a stockpile, in a pod and on a pack animal. `parent.Spawned` is false and `parent.Map` is
+`null` there, and the error travels up through the crate to whoever carries it.
+
+**The fix:** ask first, in `CompTick`, `CompTickRare` and `CompTickLong` alike:
+
+```csharp
+public override void CompTickRare()
+{
+    base.CompTickRare();
+    if (!parent.Spawned) return;
+    Fill();
+}
+```
+
+**Look at every building that has a `minifiedDef`**, not only the one in the log. Ours was the water bottle tap. Fixed in Water Tap 0.6.2. `tests/test_packed_buildings_tick.py` now lists each such tick of ours that has no check, so a new one is read by somebody.
+
+## Your own home taken for a town
+
+**What you see:** "Tried to get relation between faction House D'thorga and itself", when a player with two homes uses something meant for towns.
+
+**Why:** a player's home on the world map is a `Settlement`, as a town is. Only its faction tells them apart, so `place is Settlement { Faction: { } faction }` is true for both. Goodwill, hostility and relations with oneself do not exist, and the
+game says so in red.
+
+**The fix:** ask for somebody else's settlement by name.
+
+```csharp
+if (place is Settlement { Faction: { IsPlayer: false } faction } town) AskTheTown(town, faction);
+else AskOurOwn(place.Map);
+```
+
+**Test anything that is for towns with a second home of your own.** Ours was a patient's readings sent from home to home. Fixed in Signals and Society 0.634.0.
 
 ## Catching these before players do
 

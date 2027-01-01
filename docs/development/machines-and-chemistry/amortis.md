@@ -1,8 +1,8 @@
 # Amortis: the company that makes the huge machines (31 Dec 2026)
 
 **Status (1 Jan 2027):** the name, the scope and the voice are the owner's. **Built (slice hm-s18):** every huge and process machine of D'thorga Chemistry 0.47.0 and D'thorga Industry
-0.20.0 has its Amortis name and text. Each new machine gets its own from the session that builds it. **To be designed, then shown to the owner before anything
-is built:** the company in play, as a faction in orbit with five loops (hm-s20), and its letters with it (hm-s19).
+0.20.0 has its Amortis name and text. Each new machine gets its own from the session that builds it. **Designed, for
+the owner to look at before anything is built:** the company in play, a faction in orbit (hm-s20), and its letters (hm-s19), [in full below](#slices-hm-s19-and-hm-s20-in-full-the-company-in-play-hm504-to-hm537-1-jan-2027).
 
 **The marks:** **[O]** the owner's words or choice; **[A]** the agent's, for the owner to revise.
 
@@ -163,3 +163,145 @@ Invoices nobody owes, safety bulletins that count production days lost, condolen
 when somebody trained on its machines leaves, thanks after a battle from a holder of shares in both sides, a change of name that alters nothing. To settle: how seldom they come; that they follow what truly
 happened; that they go through the mail the mods have; the storyteller's part; a setting to stop them; and that no letter can be taken for a real warning. **One session designs hm-s19 and hm-s20
 together**, not the one that builds hm-s18.
+
+## Slices hm-s19 and hm-s20, in full: the company in play (HM504 to HM537, 1 Jan 2027)
+
+Designed on 1 Jan 2027 from the two sketches above, which keep the owner's words and the rules. Nothing is made. **All of it is [A] but where marked**, for the owner to look at first.
+**[code]** marks what was read that day.
+
+### What was found, and what it changes [code]
+
+- **The orbit is there, and needs no DLC.** Our satellites' base puts a thing round the world by the clock, and the long-range radar already watches such things. The station is one more of them.
+- **A faction with no town is a new thing for us.** About ten of our own systems would take it in by mistake: treaties, wars, aircraft sales, road ambushes, air zones, orders to strike. Six
+  others ask for a town and would never find it. So one shared question, "has it any town?", comes first, and each of those asks it (HM505).
+- **Attack plans need a town to start from.** Amortis can never plan one. Hired hands can: a real, hostile faction with a town of its own, which the kit already lets be given a cause.
+- **Bearings find nothing in orbit today.** "Its bearing creeps across the sky" is a large piece for one clue, so that clue waits (HM512).
+- **No machine needs a box added to it.** Whether a machine has its box is one line in a list, kept only for those whose box was touched. A thousand machines cost nothing.
+- **Nothing counts who was harmed by a works.** The mercury lost to the ground is counted, in grams. "They knew" begins with that (HM526).
+- **Letters need no faction.** A sender is a name and a stamp, and the player can already block one.
+
+### The company (piece hm-s20.1)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM504 | **A real faction with no town and no people on the ground.** It is hidden until it is named, then stands in the Factions tab. It is never hostile, never allied, and its goodwill stays where it is: "Amortis has customers" | **Stops** it being one more neighbour to please | Low |
+| HM505 | **One shared question: has this faction a town?** Treaties, wars, sales, ambushes, air zones and false claims ask it, and pass over one that has none. Useful for other mods' town-less factions too | **Stops** a megacorp selling you a used Hind, or declaring war for a field | Low: many small edits, each tested |
+| HM506 | **An older world gains it at its next load**, once, with no letter and nothing moved. Taking the mod out takes it along, as our clients' factions do | **Lets** the owner's own save have it | Low |
+| HM507 | **The station: one true orbit**, from the world's seed, low enough to pass over several times a day. It is a mark on the world map only once placed. It has no map and cannot be struck: "fully insured" | **Lets** a radar or a pass be planned for | None |
+| HM508 | **The box, and the chirp.** While any Amortis machine runs, its box sends its hours up as the station passes. Nothing is drawn by lot: a works that stands is silent | **Lets** you prove it is the machine: stop it, and listen | None |
+
+### Finding it
+
+**Any two clues that fit together give the next step: heard, timed, placed, named.** Each is one fact, noted once.
+
+| Row | Clue | By what, already there | First build |
+| --- | --- | --- | --- |
+| HM509 | The box itself | A builder opening a machine for its turnaround, or taking an Amortis machine down | Yes |
+| HM510 | The chirp | Any radio station on that map, as the station passes: one line in its log | Yes |
+| HM511 | The net nobody owns | An intercept desk files it as "a net with no name". The rule that names a net after five calls leaves this one out | Yes |
+| HM512 | Its place in the sky | A radar with space surveillance; a telescope; your own satellite passing near. **Bearings wait** | Radar first |
+| HM513 | Who knew | A trader in orbit, asked; an old client's people | Yes, the trader |
+| HM514 | **With none of these, it writes first**: an ordinary incident any storyteller may pick, once the colony has three Amortis machines and a year behind it. It asks "how are you finding the product?" | The mail, or the game's own letter with no radio | Yes |
+
+- **HM515. The name of the signal in the game is "the meter".** The great telescope's is "the signal nobody can explain" and the two never share a word.
+- **HM516. Leave it, cut it, or feed it lies**, for each machine or all. **Left:** they know your hours, and their offers fit them. **Cut:** they know nothing, and a registered machine's terms are
+  broken. **Lies:** a clever colonist at a computer, once; offers come for a works you have not got. Found out only by somebody who really looks: an inspector (HM523).
+
+### Reclamation: they buy what is written off (piece hm-s20.2)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM517 | **A ship of theirs calls, as traders do**, when the storyteller sends one. It buys slag, scrap, wastepacks, worn machines packed up, spent electrodes and wrecks, and sells heavy parts, catalysts and seals | **Lets** a yard be cleared for silver. **Stops** nothing: slag still goes in the arc furnace | None |
+| HM518 | **The price is fair, always**: the market's, with no haggling either way | **Changes** who you think the villain is | None |
+| HM519 | **It buys the dead, by your order only**, under the setting and the consent rules the bone works already has. They ask nothing, and give a receipt | **Noticed by** whoever saw it, as at the bone works | As the bone works' |
+
+### The terms (piece hm-s20.3)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM520 | **Register a machine, or don't.** Every machine is built and run without it, for ever [O: no sealed gates]. Registering is a button on the machine | **Lets** a player say no and lose nothing | None |
+| HM521 | **A paper is one good thing and one clause, both on one page before signing**, with what breaking it costs, in silver, as a figure | **Stops** a trap nobody could see | None |
+| HM522 | **The first four papers**, below | **Lets** each be weighed | Low |
+| HM523 | **A clause is broken by a fact they can know**: the meter told them, or an inspector stood there. An inspector comes as a guest, looks at real things, and can be shown round, misled or kept out | **Changes** what the box is worth | Low |
+| HM524 | **Broken, it costs what you gained** [O], in one bill, with a season to pay. Pay and it is over. So is the paper | **Stops** ruin by small print | Low |
+| HM525 | **Unpaid, it is a cause for hired hands** [O]: one more named reason in the attack kit, for a faction already your enemy. **It never makes a raid, its day or its size.** Behind the setting "Unpaid Amortis bills give raiders a reason", off at first as every high risk is | **Noticed by** whoever reads their papers first | High; **off** |
+
+| Paper | You get | The clause | How it comes to bite |
+| --- | --- | --- | --- |
+| **Parts on account** | The machine's next heavy part, landed by pod, at half its worth | Every other machine of that kind is registered too | The day you build the second |
+| **Better figures** | A tune for that machine nobody else can fit: 8% more for the same feed | Its goods are not given away. Sold is fine | The day a client is starving |
+| **Trained hands** | Two colonists learn that machine's trade, as from months of work | Neither leaves the colony without notice | A marriage, a banishment, a hostage swap |
+| **Quiet years** | 2,000 silver, once | Nothing harmful about the machine is printed or told | When the gazette's own reporter falls ill |
+
+**What is over the top is checked**: none of the four is the only way to its good thing, and the best play with none of them is never worse than today's.
+
+### They knew (piece hm-s20.4)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM526 | **When a machine's own book shows harm**: mercury in the ground, gas let out, smoke a town remembers. Amortis knows the same day, if the box is in | **Lets** the book be evidence | None |
+| HM527 | **It offers silver for silence, once for each harm**, and says in the same letter what the harm is. Plainly: this is how some players will first learn of it | **Lets** you mend it sooner | None |
+| HM528 | **Take it, refuse it, or tell those downwind yourself.** Telling costs goodwill now, and far less than being found out. Refusing costs nothing | **Changes** what honesty is worth | Low |
+| HM529 | **Somebody real always knows**: whoever was ill, whoever opened the machine, whoever wrote the page. If one of them comes to live elsewhere, it is known there [O, FC42]. No roll | **Stops** a secret being free | Moderate, seen coming |
+
+### It owns a little of everybody; the last clause (slice hm-s21, a sketch)
+
+- **HM530. It holds shares**, in the one book of holders the market has: in your colony, and in towns (`sx-s11`). What it earns is a true sum.
+- **HM531. It sells to both sides of a war that is really being fought**, and the intercept desk can read it. What a side gains must be something the war already counts, or it is not built.
+- **HM532. Expose it, buy it, or become it.** Each needs all the others to have been played first. Designed once the owner has met the company.
+
+### Its letters (slice hm-s19)
+
+| Row | What |
+| --- | --- |
+| HM533 | **A letter answers something that truly happened**, and is never sent for its own sake. It asks the mail's one budget for room, and is dropped if there is none: a joke can wait for ever |
+| HM534 | **One kind is never sent twice in a year**, and no more than one letter comes in a quadrum. They begin once the company is named |
+| HM535 | **None can be taken for a warning.** Its stamp and colour are its own; a letter that touches on a real danger says so in plain words first, and the game's own alert has already come |
+| HM536 | **"Letters from Amortis", a tick, on at first.** Blocking the sender does the same |
+| HM537 | **With no radio station there are no letters**, but for the one that says hello (HM514) |
+
+| What happened | The letter [A, drafts for the owner's ear] |
+| --- | --- |
+| A machine burst or burned | "We understand your WB-20 has concluded its service early. On a scale from satisfied to very satisfied, would you recommend it?" |
+| Somebody died at a machine | "Please accept our condolences and the enclosed catalogue. Page four has guards. They are an option, not an admission." |
+| A turnaround finished in good time | "Your machine has been looked after. This has been noted as unusual." |
+| A turnaround two runs late | "You have saved nine days of production. So far." |
+| Five or more killed in a battle here | "Thank you for your continued activity. Amortis holds an interest in both parties and wishes each of them every success." |
+| The third machine of a kind | "Three! Statistically you are now a region." |
+| Somebody skilled left the colony | "A reminder that what Mara Voss knows about ammonia is licensed. What she feels about it is her own." |
+| A year with no accident | "Zero incidents reported. Our auditors have asked whether you are reporting them." |
+| Its fifth year with you | "We are now Amortis Renewal Group. Nothing has changed, including the address, the terms, and what you owe, which is nothing. We checked twice." |
+
+### The screen: a page named Amortis
+
+It opens once the company is named, beside the Ledger's other pages. **By the seven lines:** parts named **The company**, **Your machines**, **Papers**, **What they know** (1); a word beside every colour
+(2); "costs 1,150 silver to leave" (3); a paper unsigned shows both halves side by side (4); "paper" for what is signed, "clause" for its condition, "box" for the box (5); arrow keys go down the
+machines (6); with nothing signed, "You owe Amortis nothing. They find this restful too." (7).
+
+### Cost, settings, pictures
+
+- **Cost**: the meter is one sum as the station passes, over machines already in a list. Clues are noted on events. Nothing ticks. Measured with the timing report before and after.
+- **Settings**: "Letters from Amortis" (on); "Unpaid Amortis bills give raiders a reason" (off). The company itself has none: unmet, it does nothing.
+- **Pictures**: a faction mark, a stamp and the station's mark on the map. All three can be drawn plainly from shapes, for nothing. A portrait of the station waits for a picture night.
+
+### Checked against the other designs
+
+| Record | How it meets this |
+| --- | --- |
+| [Storyteller timers](../world/storyteller-timers.md) | First contact, a ship and an inspector are ordinary incidents. Letters are not: they answer events, inside the mail's budget |
+| [Faction attacks](../world/faction-attacks.md) | One named reason, for a real enemy with a town. No plan is ever Amortis's own |
+| [The stock market](../world/stock-market.md) | HM530 uses its one book of holders (SX21, SX25) and waits for sx-s11 |
+| [The bone works](works-grim-side.md), [dealings](chemistry-fine-chemicals.md#part-four-dealings) | HM519 and HM529 use their consent rules and witnesses. None is asked of the owner again |
+| [Your own halls](../world/world-industry.md#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027) | A hall on a pilot's plans may be registered like its pilot. Not in the first build |
+| [Places that sleep](../world/places-that-sleep.md) | The station has no map to sleep |
+
+### Pieces, in order
+
+| Piece | What | Waits on |
+| --- | --- | --- |
+| hm-s20.1 | **The company and how it is found** (HM504 to HM516) | the owner's look at this, and their go |
+| hm-s19 | **Its letters** (HM533 to HM537) | hm-s20.1 |
+| hm-s20.2 | **Reclamation** (HM517 to HM519) | hm-s20.1 |
+| hm-s20.3 | **The terms** (HM520 to HM525) | hm-s20.1 |
+| hm-s20.4 | **They knew** (HM526 to HM529) | hm-s20.3, for the clauses it uses |
+| hm-s21 | Shares and both sides; the last clause (HM530 to HM532) | a sketch, until the company has been met |

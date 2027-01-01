@@ -33,7 +33,7 @@ public class CompProperties_PhobosStack : CompProperties
 }
 
 /// <summary>A stack on a map. Which units it serves is worked out by <see cref="MapComponent_PhobosStacks"/>, and never saved.</summary>
-public class CompPhobosStack : ThingComp
+public class CompPhobosStack : ThingComp, IPhobosSmokeTop
 {
     /// <summary>The upgrade figure of a scrubber: the share of the smoke it lets by.</summary>
     public const string PassesFigure = "smokePasses";
@@ -45,6 +45,16 @@ public class CompPhobosStack : ThingComp
     public double Metres => TallThings.Of(parent);
     /// <summary>The share of the smoke that leaves it, 1 with no scrubber.</summary>
     public double Passes => UpgradeView.Now(parent).Figure(PassesFigure, 1f);
+    /// <summary>What leaves it now, for an aerial at its top (Framework 0.1063.0).</summary>
+    public double SmokeNow
+    {
+        get
+        {
+            double sum = 0;
+            for (int i = 0; i < Serves.Count; i++) sum += StackRule.Smoke(Serves[i].SmokePuffs);
+            return sum <= 0 ? 0 : sum * Passes;
+        }
+    }
     /// <summary>Where its smoke leaves it, from its middle.</summary>
     public Vector3 Mouth => TallThings.InPicture(parent, parent.GetComp<CompPhobosHeight>()?.Top ?? Vector3.zero);
 

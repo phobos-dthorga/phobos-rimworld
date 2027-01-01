@@ -1,8 +1,8 @@
 # World industry: halls, mines and towns that act for themselves (17 Dec 2026)
 
-**Status (30 Dec 2026):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
-that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), dealings (wi-s6)
-and visits (wi-s7), all sketches. **Waits on:** the owner's picks of the places' pictures, and a go for the later slices.
+**Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
+that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
+in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. **Waits on:** the owner's picks of the places' pictures, and a go for wi-s5.
 
 **Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
 
@@ -275,7 +275,7 @@ Each is a simplification for the game, from the source beside it.
 them, D'thorga Chemistry's lime among them. Otherwise the ground feeds the family (fuels, metals, chemicals), never a good that is not there.
 **Iron ore, salt and charcoal would be such goods** once Chemistry's blast furnace and cell hall are built (designs, 30 Dec 2026: HM191 and HM184
 in [the blast furnace](../machines-and-chemistry/blast-furnace.md), HM143 in [the cell hall](../machines-and-chemistry/cell-hall.md)); the towns'
-mines keep their names and their steel (HM192). A mine of the player's own on a world tile has no row yet (HM197), and is noted for wi-s5.
+mines keep their names and their steel (HM192). A mine of the player's own on a world tile is [the open cut's](open-cut.md) kind (HM375, which answers HM197).
 
 ### Why some halls stand at the mine
 
@@ -299,6 +299,97 @@ stand there is our inference**; the pages read say both things but not the link 
 | IN39 | **War takes it**: a hall in a town that turns hostile is **shut, not stolen**; peace returns it, a fallen town loses it [A] | **Changes** what a quarrel costs you | On the event | Moderate, seen coming; a setting, on |
 | IN40 | **Raids on your halls**: rare, opening a map, **behind a setting that starts off**, as the owner chose for farms. Through the attack kit's one gate (FA110) | **Lets** a player who wants it defend one | The raid itself | High; **off** |
 | IN41 | **You can break a neighbour's trade**: sell cheaply what their hall makes and it closes (IN1's end). **They know who did it** | **Lets** you win without a shot. **Noticed by** their goodwill | - | Low |
+
+## Your halls, in full (wi-s5; IN55 to IN74, 1 Jan 2027)
+
+Designed on 1 Jan 2027, nothing made. It fills in IN33 to IN36, IN38 and IN39, and leaves the room
+[a works built from a pilot's plans](scale-up.md) asks for (HM454). **[code]** marks what was read in our code that day.
+
+### What was found, and what it changes [code]
+
+- **The open cut already is half of this.** A pit holds people on a world tile, feeds them from a larder, hires hands by the day from a purse, and does one
+  sum a day. Its people part is lifted out and shared, never written twice.
+- **Nothing of ours sells goods by itself for silver.** Only the power line to a town pays without a visit: it owes, and sends silver by pod. Selling is the new work here.
+- **A price moves a quadrum late.** What a hall sells today does not lower today's price. So a hall needs a limit of its own on what it sells in a quadrum (IN64).
+- **Towns are small beside a colony.** A town makes about 10 silver a person a quadrum, over twenty families. A hundred people need about 50 silver of
+  one family [sum]. Ten hands working for themselves would make more than ten such towns lack. **What the towns can take is measured on a real
+  save first, before any pay is set** (piece 1).
+- **IN34 and IN38 cannot both hold as written.** People who "earn what they would at home" add about 80 silver a day each; the yardstick, two growers on an
+  outpost's farm, comes to about 17 a day each [sum: 1,800 rice at 1.1 silver, over 60 days and two people]. IN38 wins below, and the owner is asked (card `wi5-pay`).
+
+### The ledger
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| IN55 | **One hall, one entry**: what it makes, its size, its tile, how it was founded, its people, food and purse, its store in and out, and six quadrums of figures, as a plant's book keeps | **Lets** every hall be read the same way, wherever it stands | None |
+| IN56 | **What it makes is a recipe of its own kind**: goods in, goods out, work, power, smoke. **From the kinds of hall towns build**, so another author's kind is yours to build too; **or from a pilot's plans** (HM442). The ledger never asks which | **Lets** scale-up be a door into this, not a second system | None |
+| IN57 | **You choose the good**, out of the kind's family and only among those your colony could make: its research is done. A town's hall makes a family; yours makes helmets | **Stops** a hall as a way round research | None |
+| IN58 | **No cap, and not among the 40** (HM454, and the open cut's rule): the 40 were asked of the owner for other factions' places. A hall is one sum a day and a mark on the map | **Stops** your own works being closed to make room for a stranger's mine | None |
+| IN59 | **One sum a day**: food, pay, work, goods in, goods out, smoke. In that order, so nobody works unfed. Each hall has its own hour, so ten never fall together | **Stops** halls costing the game its speed | None |
+
+### People and pay
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| IN60 | **The pit's way for both** [code]: your own settle there with a caravan, eat from the store, and are called out again; hired hands are a number, come from towns near by, and are paid each evening from the purse. Nobody of yours is ever lost by a sum | **Lets** one thing be learnt once | Low |
+| IN61 | **A town sends four hands in all, not four to each of your places.** A pit and a hall share them, the nearer first [A]. Today each pit counts for itself [code], and two pits may hire the same four | **Stops** a village sending a hundred. **Changes** the pit a little, told in its changelog | Low |
+| IN62 | **A person adds worth, by skill**: 24 silver a day at skill 8, up to 34 at 20, 12 at none [A]. A hired hand adds 20 and is paid 15. Worth out is worth in and that added, less carriage | **Stops** the money loop: a hired hand leaves you about 5 a day | Low: measured first |
+
+### Goods in, goods out
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| IN63 | **Three ways in**: what you bring, by caravan or a supply round; what your own pit sends by belt; and **Buy what it lacks**, from towns with some to spare, at their price and the carriage, from the purse. A tick, off at first [A] | **Lets** a hall run by itself, or wholly from your own ground. **Noticed by** the town that sells: it counts as taken there | Low |
+| IN64 | **Three ways out**: keep it there; **fill what home lacks first**, for a caravan to fetch; **sell to towns**. A hall sells where it pays best after carriage, never more in a quadrum than that town lacks of the family, and never more than its shop's own silver | **Stops** endless silver: when they have enough, the store fills and the hall stops, and says so | Low |
+| IN65 | **The silver lands in the hall's purse**, pays the hands and the goods bought, and what is over a mark you set goes to your credit union account, or is kept until you fetch it. No pod falls from nowhere [A] | **Lets** a hall feed itself. **Changes** what an account is worth | None |
+| IN66 | **Every sale and purchase goes in the colony's own trade book**, the one way towns hear of it. A hall is **never also added** to what the town makes | **Stops** the same goods counting twice | None |
+
+### The four ways to found
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| IN67 | **On empty land**: built in stages by a caravan, as a pit is. On land a faction holds it asks leave first, as a power line does, and a friend gives it for a fee paid once | **Changes** what land is worth owning | Low |
+| IN68 | **In a client's town**: an order that travels. You send the goods, its people build and work it, and it keeps a tenth. It takes one of the town's own places for a hall, so a village holds one and a city three [code] | **Changes** what a client is for. **Noticed by** its people, who have the work | Low |
+| IN69 | **In a friendly town**: the same, by agreement. Its least share runs from a third at goodwill 20 to a tenth at 100 [A, from IN35a]. Each hundredth you offer above that comes back as goodwill, half as much as a gift of that silver would buy | **Lets** a good year buy a friend | Low |
+| IN70 | **Beside an outpost**: its people work there half their time, as they already do at a pit next door, and they eat their own food | **Lets** an idle outpost be useful | None |
+| IN71 | **Taken down, it gives back half** of what it was built from, and everybody and everything in it. One in a town may be sold to the town, which then has a hall of its own | **Stops** a hall being a trap for silver | None |
+
+### When it goes wrong
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| IN72 | **War shuts it, and nobody is taken.** In a town, or on a faction's land, that turns hostile: hired hands go home, your people leave as a caravan with food for the road, and the goods stay. Peace opens it again. A town that falls takes the hall with it | **Changes** what a quarrel costs. A setting, on [O] | Moderate, seen coming |
+| IN73 | **It stops for one named reason at a time**: no food, no pay, no goods in, no room, nobody, no power, shut by war. It starts again by itself | **Lets** a loss be mended | None |
+| IN74 | **Far off, you know what you last heard.** With no radio station or line that reaches it, its page says "as of 3 days ago", as a pit's does | **Changes** what a repeater is worth ([relays](../radio/radio-advice-and-relays.md)) | None |
+
+**Nothing random happens to a hall** [A]. An accident, a strike or a thief at one is an ordinary incident for the storyteller, and none is designed here.
+
+### Where it is set: the Ledger's page "Your halls"
+
+One line a hall: what it makes, how it does, what it brought last quadrum. Chosen, it shows its figures and every choice in one place: who works there, hands
+to hire, the good, buy or not, sell or keep, the town's share. **By the seven lines:** parts named **People**, **Goods in**, **Goods out**, **Silver** (1); a word beside
+each colour (2); "18 a day", "340 silver last quadrum" (3); moving a figure shows the quadrum it would give before you press (4); "hall" and never "factory" or "plant"
+(5); the list goes by the arrow keys (6); empty, it says the four ways to start one and which you could take today (7). The pit keeps its own window, and has a line here
+that opens it.
+
+### Saves, other mods and removal
+
+- **Old saves gain it with nothing to convert.** The pit's people move into the shared helper under the keys they have.
+- **D'thorga Industry holds the code**: two users of the helper, both its own. Paying into an account and asking a shop's silver need one public door each in Signals and Society.
+- **Taken out of the game**, the uninstall step closes every hall first, and sends its people, goods and silver home.
+- **A kind of hall whose mod is gone** shuts, "nobody knows how to make it any more", and keeps its goods and people to be fetched.
+
+### Pieces, in order
+
+| Piece | What | Waits on |
+| --- | --- | --- |
+| wi-s5.1 | **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | the owner's go |
+| wi-s5.2 | **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | the owner's go |
+| wi-s5.3 | **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74) | 1 and 2; a mark for the map, cut from art we have |
+| wi-s5.4 | **Buying and selling**, and the silver's way home (IN63 to IN66) | 3 |
+| wi-s5.5 | **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71) | 4 |
+
+After wi-s5.3 the [scale-up](scale-up.md) slices can begin. **Pictures:** none paid for. **Settings:** the one IN39 already had.
 
 ## Part F: waste, smoke and wasters (IN42 to IN45)
 

@@ -97,7 +97,7 @@ public sealed class PlantScenes : IScenes
 
     static BookPage Year()
     {
-        var page = new BookPage { Power = 212, Fuel = 14210, Given = 5120, Lost = 3.2 };
+        var page = new BookPage { Power = 212, Fuel = 14210, Given = 5120, Lost = 3.2, HandHours = 88, MendHours = 21, Dirt = 0.47, Worn = 0.62 };
         page.In["limestone"] = 7320;
         page.In["wood"] = 3105;
         page.Out["quicklime"] = 4102;

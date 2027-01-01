@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** the survey and hub of list `hm`. **Designed in full, in twelve records of their own:** slices hm-s1 to hm-s15; what is built is in
 each record and in `config/designs/hm.json`. **Both waves [below](#the-order-to-build-in-31-dec-2026) are built.** **Asks its own go still:** hm-s3.2,
-hm-s5.3, hm-s5.5, hm-s9, hm-s10.6, hm-s12.4 and hm-s13.4. **Sketches:** hm-s16, and hm-s17 on the back bench.
+hm-s5.3, hm-s5.5, hm-s9, hm-s10.6 and hm-s13.4. **Sketches:** hm-s16, and hm-s17 on the back bench.
 
 ## The order to build in (31 Dec 2026)
 
@@ -24,7 +24,7 @@ The order and the split are the agent's [A]. **At most three sessions at once, e
 - **The human dead** [O, by card] has its go, after the bone works. Its rules stand: a tick that is off on every bill, the witnesses, and its setting.
 - **Everything huge or for a process is made by Amortis** [O], a company that sees life as one more source of profit. Every new machine takes its name and its
   description by [its record](amortis.md): a brochure whose every claim is true. The machines that exist are slice hm-s18; the company in play, a faction in orbit, and its
-  letters are sketches to design, hm-s20 and hm-s19.
+  letters are designed, hm-s20 and hm-s19, and wait for the owner's look.
 - **A good ships with its first use**: no billet before the arc furnace, no salt before the hall (card `hm-salt-first`), no heavy part before a stage that wants it.
 
 ## The twelve full designs (30 Dec 2026)
@@ -47,8 +47,9 @@ for more of them, and chose all ten that were left. Each record works out its ro
 | [Tall things have height](tall-things.md) | hm-s12 | HM45 to HM49 | HM410 to HM431, HM500 to HM503 |
 | [From a pilot plant to a world works](../world/scale-up.md) | hm-s9 | HM37 to HM40 | HM440 to HM459 |
 | [The bone works, and the works as a prize](works-grim-side.md) | hm-s13 | HM71, HM74 | HM470 to HM488 |
+| [Amortis, the company in play](amortis.md) | hm-s19, hm-s20 | none | HM504 to HM537 |
 
-**The next free row is HM504.**
+**The next free row is HM538.**
 
 **What the eight later records put right in the rows below:** the submarine has no `PhobosStagedBuildDef` and her dock's gate does not
 move in the picture (HM23, HM30); the sling's drawing needs a vehicle, so a crane needs its own (HM29 to HM32); the lime kiln's oil burner is an upgrade
@@ -346,7 +347,7 @@ The deep column's trays (FD7) are the same thought for a column; it stays FD7's.
 | HM37 | **Bench, pilot plant, works.** A process is proved small at home, then built huge on a world tile, and **the huge works runs as the pilot ran** | **Lets** a colony own a works too large for any map. **Stops** a far works being a number typed by us | None |
 | HM38 | **What the pilot logs**: its yield, its heat and power for each tonne, its wear and its stoppages, from the machines' one log | **Changes** a home plant into a thing worth tuning before it is copied (card `hm-pilot-figures`) | None |
 | HM39 | **Scale by real rules.** A plant's cost rises more slowly than its size: the "six-tenths" rule, by which twice the size costs about half as much again; the exponent runs from about 0.3 to 1 by the kind of plant [S, lecture notes; the 1947 article it is credited to was not read, so the credit is **unverified**]. Heat lost falls with size, as surface falls against volume [C] | **Lets** size pay, as it does in life | None |
-| HM40 | **The works on a world tile** is one of your own halls (IN33, wi-s5): a ledger with no tick, inside the cap of 40 places, with a map only on a visit (wi-s7). Asleep it is a ledger of what it did awake, as [places that sleep](../world/places-that-sleep.md) has it | **Noticed by** the towns that buy from it, and by raiders (IN40, behind its setting) | Low |
+| HM40 | **The works on a world tile** is one of your own halls (IN33, wi-s5): a ledger with no tick, **not counted in the cap of 40** (IN58, HM454), with a map only on a visit (wi-s7) | **Noticed by** the towns that buy from it, and by raiders (IN40, behind its setting) | Low |
 
 ### The open cut and its dredger (hm-s10; HM41 to HM44)
 

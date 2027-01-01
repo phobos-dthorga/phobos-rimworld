@@ -12,7 +12,7 @@ Part is built; each status says what is left.
 - [A living economy](living-economy.md) (9 Dec 2026): booms and recessions from honest data. Slice 1, prices, stock and trips built.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 and 7's step 1 built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. All built but two sketches.
-- [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN54. Slices 1 to 4 built.
+- [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN74. Slices 1 to 4 built, your own halls designed.
 - [World lines](world-lines.md) (22 Dec 2026): one kit for all that is laid across the world map; WL1 to WL29. Slices 1 to 5 and 8 built.
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Rest and settling up built; PS10 not.
 - [Finding what the ground holds](prospecting.md) (1 Jan 2027): surveys, the survey desk, true ore, ground that runs out; PR1-PR27, all built.

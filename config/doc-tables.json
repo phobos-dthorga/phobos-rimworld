@@ -1381,6 +1381,8 @@
           "PhobosRadio_UpgradeColdCoils": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfColdCoil.png",
           "PhobosRadio_UpgradeYagiBoom": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts/HfYagiHeadLong.png",
           "PhobosRadio_UpgradeLinkBeam": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastLinkBeam/02.png",
+          "PhobosRadio_UpgradeStackAerial": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/StackAerial.png",
+          "PhobosRadio_UpgradeStackLinkBeam": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/MastLinkBeam/02.png",
           "PhobosRadio_UpgradeDishLaser": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/Microwave/DishLaser.png"
         },
         "cuts": {
@@ -1393,6 +1395,8 @@
             "PhobosRadio_UpgradeMastMfWhip",
             "PhobosRadio_UpgradeMastDirectionFinder",
             "PhobosRadio_UpgradeLinkBeam",
+            "PhobosRadio_UpgradeStackAerial",
+            "PhobosRadio_UpgradeStackLinkBeam",
             "PhobosRadio_UpgradeDishLaser",
             "PhobosRadio_UpgradeTroposcatter",
             "PhobosRadio_UpgradeCoastWeatherRadar",
@@ -1489,6 +1493,15 @@
               "PhobosRadio_UpgradeMarineAntenna",
               "PhobosRadio_UpgradeMastMfWhip",
               "PhobosRadio_UpgradeMastDirectionFinder"
+            ]
+          },
+          {
+            "title": "A chimney stack's aerial",
+            "words": "These fit D'thorga Chemistry's stacks. See [An aerial on a stack](stacks-and-bone-works.md#an-aerial-on-a-stack).",
+            "things": [
+              "PhobosRadio_UpgradeStackAerial",
+              "PhobosRadio_UpgradeStackHardline",
+              "PhobosRadio_UpgradeStackLinkBeam"
             ]
           },
           {

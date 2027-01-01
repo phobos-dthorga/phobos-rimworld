@@ -1,8 +1,8 @@
 # From a pilot plant to a world works: the design of slice hm-s9 (30 Dec 2026)
 
-**Status (30 Dec 2026):** designed, nothing made; rows HM440 to HM457, slice hm-s9 in three pieces. **Designed:** a pilot's figures
+**Status (1 Jan 2027):** rows HM440 to HM457, slice hm-s9. **Built:** a plant's book holds hands, dirt and wear (hm-s9.4). **Not built:** the three pieces below. **Designed:** a pilot's figures
 taken from its own book, a works of any size on a world tile that runs as the pilot ran, less what size does to its heat, and what the
-towns' prices make of it. **Waits on:** your own halls (wi-s5, a sketch), the book of the works (hm-s2.1), and the owner's go.
+towns' prices make of it. **Waits on:** your own halls on empty land (wi-s5.3, designed 1 Jan 2027, no go yet), and the owner's go.
 
 **What this is:** the full design of "Scale-up as play" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM37 to HM40 there).
@@ -18,8 +18,8 @@ unsourced; **[mine]** the agent's arithmetic.
 - **No plant keeps such a figure today** [code]: readings last 48 hours. The book of the works (HM330) is what this copies.
 - **A works that floods the market lowers its own price, already** [code, `ColonyTradeBook`, Framework 0.937.0]: what the colony brings a
   town counts as had there, by family, and moves its price as low as 0.8. So size has a natural end, with nothing new to build.
-- **It is one of your own halls** (wi-s5). That slice is a sketch: **it is designed before this is built**, and this record says what it
-  must leave room for (HM454).
+- **It is one of your own halls** (wi-s5, [designed in full](world-industry.md#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027) on 1 Jan 2027). HM454's asks are met there: a
+  ledger filled from plans (IN56), a size (IN55), and not among the 40 (IN58).
 
 ## The pilot (hm-s9.1; HM440 to HM444)
 
@@ -27,7 +27,7 @@ unsourced; **[mine]** the agent's arithmetic.
 | --- | --- | --- | --- |
 | HM440 | **Any plant of ours may be a pilot.** After a whole working year its pane offers **Draw up the plans** | **Lets** a colony own a works too large for any map. **Changes** a home plant into a thing worth tuning before it is copied | None |
 | HM441 | **A working year is four quadrums in the book in which it worked at least half the time** [A]. Fewer, and the button is greyed: "2 of 4 working quadrums" | **Stops** a copy of one lucky week | None |
-| HM442 | **The plans are figures, set down once**: for each kilogram made, the feed, power, fuel, heat, water and hands; its stoppages as a share of the year; its dirt and wear. **The book as built (Framework 0.1025.0) holds the goods, power, fuel, heat and hours, but no hands, dirt or wear** [code]: those are added to it first. The plans are a thing, a roll of drawings, that can be kept, copied, given, sold or stolen | **Lets** a design be a good. **Noticed by** a town that would like it (HM445's price) | None |
+| HM442 | **The plans are figures, set down once**: for each kilogram made, the feed, power, fuel, heat, water and hands; its stoppages as a share of the year; its dirt and wear. **The book holds all of these since Framework 0.1063.0** (hm-s9.4): hands by the hour, with the fetching counted in, dirt in runs between turnarounds, and wear in parts worn through. So a pilot's year is being written before the plans can be drawn. The plans are a thing, a roll of drawings, that can be kept, copied, given, sold or stolen | **Lets** a design be a good. **Noticed by** a town that would like it (HM445's price) | None |
 | HM443 | **Later plans from the same pilot are later figures.** A works already built keeps the plans it was built from, and may be refitted to better ones in a turnaround | **Lets** tuning at home still pay, years after | None |
 | HM444 | **The pilot may be taken down once its plans are drawn** | **Stops** a plant kept for a piece of paper | None |
 
@@ -49,7 +49,7 @@ unsourced; **[mine]** the agent's arithmetic.
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | HM453 | **One sum a day**: feed in, goods out, by its plans and what it really has. It never ticks and has no map | **Stops** a works costing the game its speed | None |
-| HM454 | **What it asks of wi-s5**: a hall whose ledger is filled from plans, not from a kind; a size; its own place in the list. **It is not counted among the 40 places other factions may hold** [A], for the reason in [the open cut](open-cut.md#the-pit-hm-s101-hm370-to-hm375) | Told there when that slice is designed | None |
+| HM454 | **What it asks of wi-s5**: a hall whose ledger is filled from plans, not from a kind; a size; its own place in the list. **It is not counted among the 40 places other factions may hold** [A], for the reason in [the open cut](open-cut.md#the-pit-hm-s101-hm370-to-hm375) | **Met** by IN55, IN56 and IN58 (1 Jan 2027) | None |
 | HM455 | **It sells into towns by the colony's own trade book**, so its goods press its price down like any the colony brings. Past what the towns in reach use, the pane says "they cannot use more: price at its lowest" | **Stops** endless silver. The rule that returns stay under the vanilla economy's (IN38) is held by the replay, run with a works of fifty times before this ships | None |
 | HM456 | **Asleep and awake are not two things here**: it has no map until visits are built (wi-s7), so nothing need be settled up | **Stops** a third way of resting. The hub's row said "asleep it is a ledger", which matched nothing built | None |
 | HM457 | **Struck, starved or cut off, it stops and says which**, and starts again by itself. War shuts it, "not stolen" (IN39) | **Lets** a loss be mended | Low |
@@ -93,7 +93,7 @@ The world map's mark for a works in three sizes, and the roll of plans as an ite
 - **Other mods' plants.** Only ours keep a book. Another author's plant on our engine keeps one too, with nothing to write.
 - **Other games.** The six-tenths rule, the skin and the inside, and the slider hold no game.
 - **The game changing.** No patch.
-- **Leaving a save.** The works goes with the mod, as our other places do. **What it leaves is written when wi-s5 is.**
+- **Leaving a save.** The works goes with the mod, as our other places do. **What it leaves is wi-s5's**: closed first, its people, goods and silver sent home.
 
 ## Sources
 

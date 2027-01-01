@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- An aerial on a stack (Radio 0.634.0, slice hm-s12.4; docs/development/machines-and-chemistry/tall-things.md, HM424 to HM428). Loads only with D'thorga Chemistry, whose stacks
+       they are. The comps that read these figures are added to the stacks by Patches/StackAerials.xml. Costs and work are authored. -->
+
+  <!-- The full-size ground-plane's own gain. The stack gives the height. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeStackAerial</defName>
+    <label>stack aerial</label>
+    <description>A full-size ground-plane bolted to the top of the stack, with a coax cable down to the foot, for hand-helds and distant stations on VHF and UHF. Lay coax from the foot of the stack to a base station. At this height it sees much further than a mast does, though the long cable takes some of the signal. Shortwave gains nothing here. Soot settles on it while the stack smokes, and builders wipe it down once nothing does.</description>
+    <buildings>
+      <li>PhobosChemistry_StackBrick</li>
+      <li>PhobosChemistry_StackGreat</li>
+    </buildings>
+    <costList>
+      <Steel>65</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>2400</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>stackAerial</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- HM426. The cable lies in the ladder's cage, so the stack looks the same with either: its card shows the cable. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeStackHardline</defName>
+    <label>hardline riser</label>
+    <description>Half-inch copper hardline in place of the coax between the stack's foot and its aerial. It loses a third of what the coax does, which matters most on UHF and on the tallest stacks.</description>
+    <iconPath>Phobos/Radio/UI/CoaxHardlineIcon</iconPath>
+    <buildings>
+      <li>PhobosChemistry_StackBrick</li>
+      <li>PhobosChemistry_StackGreat</li>
+    </buildings>
+    <prerequisite>PhobosRadio_UpgradeStackAerial</prerequisite>
+    <costList>
+      <Steel>120</Steel>
+    </costList>
+    <work>2000</work>
+    <constructionSkill>7</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LinearAmplifiers</researchPrerequisite>
+    <figures>
+      <li><name>stackHardline</name><value>1</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- The mast's link beam (PhobosRadio_UpgradeLinkBeam), on the stack aerial's pole: the same beam and the same 10.5 dBi. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosRadio_UpgradeStackLinkBeam</defName>
+    <label>stack link beam</label>
+    <description>A small five-element beam clamped under the stack's aerial and aimed once, at one far place: a repeater, another home, a town. Along that way the stack sends and hears several times as strongly; every other way it is as it was. Aim it with its own button.</description>
+    <buildings>
+      <li>PhobosChemistry_StackBrick</li>
+      <li>PhobosChemistry_StackGreat</li>
+    </buildings>
+    <prerequisite>PhobosRadio_UpgradeStackAerial</prerequisite>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <work>1500</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosRadio_LocalRadio</researchPrerequisite>
+    <figures>
+      <li><name>linkBeamDbi</name><value>10.5</value></li>
+    </figures>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

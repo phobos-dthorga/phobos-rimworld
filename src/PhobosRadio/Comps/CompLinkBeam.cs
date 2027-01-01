@@ -53,13 +53,16 @@ public class CompLinkBeam : ThingComp, IPhobosUpgradePicture
     /// to another home keeps its place, and so turns).</summary>
     float? Bearing => parent.Spawned && Refusal(target) == null ? SpacePath.Heading(parent.Map.Tile, target) : null;
 
+    /// <summary>What soot on it costs, in dB: as on the antenna it is clamped under (Radio 0.634.0).</summary>
+    float Soot => parent.GetComp<CompAntenna>()?.SootDb ?? 0f;
+
     /// <summary>Whether it is fitted and aimed.</summary>
     public bool Works => Gain > 0f && Bearing != null;
 
     /// <summary>What the antenna and the beam together gain toward a bearing on a band, where the antenna alone gains <paramref name="plain"/>.</summary>
     public float GainToward(BandDef band, double bearing, float plain, float tunedDb) =>
         band.path == BandPath.Hf || !band.upgradeFigure.NullOrEmpty() || Bearing is not { } aimed ? plain
-            : Math.Max(plain, (float)BeamRule.GainDbi(Gain + tunedDb, aimed, bearing, Props.halfPowerWidthDegrees, Props.frontToBackDb));
+            : Math.Max(plain, (float)BeamRule.GainDbi(Gain + tunedDb - Soot, aimed, bearing, Props.halfPowerWidthDegrees, Props.frontToBackDb));
 
     internal void NoteUse(BandDef band, double? toward, float plain)
     {

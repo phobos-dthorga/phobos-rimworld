@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.634.0] - 2027-01-01 - Draft
+
+Needs D'thorga Framework 0.1063.0. An aerial on a stack: slice hm-s12.4 (docs/development/machines-and-chemistry/tall-things.md, HM424 to HM428), on the owner's word of 1 Jan 2027: "I want to get quite a number of parts of it done as rapidly as achievable". Costs, work, the soot's figures and every text are the agent's, for the owner to revise. The picture is the mod's own ground-plane without its footing. No setting is added, removed or given a new default.
+
+### Added
+
+- **A chimney stack can carry an aerial at its top**, with D'thorga Chemistry. Fit the stack aerial, lay coax from the stack's foot to a base station, and hand-helds and distant stations are heard from 30, 60 or 90 m up.
+- **The long cable up the stack takes some of the signal**, more on UHF. A hardline riser cuts that to a third.
+- **A link beam can be clamped under it** and aimed at one far place, as on a mast.
+- **Soot settles on the aerial while the stack smokes** and slowly weakens it. Builders wipe it down by themselves once nothing smokes into that stack. A scrubber makes the soot ten times slower to gather.
+
+### Fixed
+
+- **A patient's readings go to the better doctor at your other home again**: sending them gave a red error about your faction's relation with itself, and that kind of mail then stopped until the next load.
+
+### Save compatibility
+
+- Safe to update mid-game. Stacks already built can take the upgrades. Before going back, take the aerial off: an older version would forget it.
+
 ## [0.633.0] - 2027-01-01 - Draft
 
 Needs D'thorga Framework 0.1059.0. Mapping a region from orbit: slice pr-s5 (docs/development/world/prospecting.md, PR11), on the owner's cards of 1 Jan 2027: all four wide orders. Figures and words are the agent's, for the owner to revise. No setting is added, removed or given a new default.

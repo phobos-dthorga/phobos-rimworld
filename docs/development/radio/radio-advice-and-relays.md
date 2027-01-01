@@ -249,6 +249,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by an aerial on a stack** ([hm-s12.4](../machines-and-chemistry/tall-things.md#the-aerial-as-built-hm-s124-1-jan-2027), built in Radio 0.634.0): a station's repeater works
+through it as through a mast, from 30 to 90 m up. It needs nothing new of them.
+
 **Leaned on by the warnings of raids on foot** ([RH3, RH4 and RH13](../archive/raid-warnings.md#as-built), built in Radio 0.546.0): a listening post, another home, a halted
 caravan and a radar truck each get their word home through the repeaters, by the one search the listening post had (`TownEars.CarriesHome`). It needs nothing new of them.
 

@@ -136,7 +136,7 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
     public override void CompTickRare()
     {
         base.CompTickRare();
-        if (!HasPower || SkyMounts.Target(this) is not { Up: true } target) return;
+        if (!parent.Spawned || !HasPower || SkyMounts.Target(this) is not { Up: true } target) return;
         string kind = target.BounceTo != null ? "bounce" : target.Still ? "geostationary" : "passing";
         if (!Seen.Wants("radio.sky-mount", parent, kind)) return;
         (float at, float high) = SkyMounts.AimAt(parent.Map.Tile, target);

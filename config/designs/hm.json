@@ -457,6 +457,15 @@
       "rows": ["HM37-HM40", "HM440-HM457"],
       "pieces": [
         {
+          "id": "hm-s9.4",
+          "name": "A plant's book holds hands, dirt and wear too, so a pilot's year is written before its plans can be drawn (built first)",
+          "go": {"date": "2027-01-01", "words": "Continue working for the next two hours on things you consider important"},
+          "rows": ["HM442"],
+          "touches": ["src/PhobosFramework.Plants/"],
+          "tests": ["4324"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1063.0"}]
+        },
+        {
           "id": "hm-s9.1",
           "name": "The pilot: plans drawn from a plant's own book after a working year",
           "rows": ["HM440-HM444"],
@@ -556,7 +565,6 @@
       "name": "Tall things have height: a stack lifts smoke off the yard, pilots steer round it, a plume is seen from far, and it may carry an aerial",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Build slices hm-s12.1 and hm-s12.3 of \"Huge machines and process machinery\" in phobos-rimworld, in that order"},
-      "waits": ["the aerial (hm-s12.4) asks its own go"],
       "rows": ["HM45-HM49", "HM410-HM428"],
       "pieces": [
         {
@@ -592,8 +600,11 @@
         {
           "id": "hm-s12.4",
           "name": "An aerial on a stack (after hm-s12.2; the radio rules are read first)",
+          "go": {"date": "2027-01-01", "words": "I want to get quite a number of parts of it done as rapidly as achievable"},
           "rows": ["HM424-HM428"],
-          "touches": ["src/PhobosRadio/"]
+          "touches": ["src/PhobosRadio/", "mods/PhobosRadioFramework/Mods/PhobosChemistry/"],
+          "tests": ["4320", "4321", "4322", "4323"],
+          "built": [{"mod": "PhobosFramework", "version": "0.1063.0"}, {"mod": "PhobosRadioFramework", "version": "0.634.0"}]
         },
         {
           "id": "hm-s12.5",
@@ -754,16 +765,49 @@
     {
       "id": "hm-s19",
       "name": "Letters from Amortis: invoices, safety bulletins and condolences that follow what truly happened, with a setting",
-      "state": "sketch",
-      "after": ["hm-s18"],
-      "waits": ["its design, written with hm-s20's and shown to the owner before anything is built"]
+      "state": "firm",
+      "go": "waits",
+      "after": ["hm-s20.1"],
+      "rows": ["HM533-HM537"],
+      "touches": ["src/PhobosRadio/Services/"]
     },
     {
       "id": "hm-s20",
       "name": "Amortis in play: a faction in orbit, registered machines and their clauses, silence for silver, shares in everybody, reclamation, and a long ending",
-      "state": "sketch",
+      "state": "firm",
+      "go": "waits",
       "after": ["hm-s18", "sx-s2"],
-      "waits": ["a design, shown to the owner before anything is built (31 Dec 2026, by card: all five loops, an orbital faction, a broken clause as a reason for a raid)"]
+      "rows": ["HM504-HM529"],
+      "pieces": [
+        {
+          "id": "hm-s20.1",
+          "name": "The company and how it is found: a faction with no town, its station, the box and the clues",
+          "rows": ["HM504-HM516"]
+        },
+        {
+          "id": "hm-s20.2",
+          "name": "Reclamation: a ship that buys what is written off (after hm-s20.1)",
+          "rows": ["HM517-HM519"]
+        },
+        {
+          "id": "hm-s20.3",
+          "name": "The terms: papers with one good thing and one clause (after hm-s20.1)",
+          "rows": ["HM520-HM525"]
+        },
+        {
+          "id": "hm-s20.4",
+          "name": "They knew: silver for silence (after hm-s20.3)",
+          "rows": ["HM526-HM529"]
+        }
+      ]
+    },
+    {
+      "id": "hm-s21",
+      "name": "Amortis, further on: it owns a little of everybody and arms both sides, and the last clause: expose it, buy it or become it",
+      "state": "sketch",
+      "after": ["hm-s20"],
+      "rows": ["HM530-HM532"],
+      "waits": ["the owner having met the company in play"]
     }
   ]
 }

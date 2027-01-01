@@ -45,6 +45,7 @@ unsourced; **[mine]** the agent's arithmetic.
   forgets nothing. After a load the figures are worked out over the hours counted since.
 - **What passes says how it came** (`Passage`): by pipe, by hand, from its well, from another mod's network, or used by the building itself. The flow sheet
   draws its lines from that.
+- **Hands, mending, dirt and wear joined it in Framework 0.1063.0** (hm-s9.4), for [the plans of a pilot](../world/scale-up.md) (HM442). A job counts from its start to its end.
 - **It is in the plant's window**, under Book; the figures are drawn by `PlantBooks`, whose picture is the scene `plant-book-year`.
 
 ## The flow sheet (hm-s2.2; HM334 to HM339)

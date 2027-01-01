@@ -436,9 +436,8 @@ Select a machine and press **Look inside**.
 - **Readings**: click one for its last two days. A coloured word beside it says when it is not as it should be.
 - **Parts**: each has a **Mend** button, with what mending it takes in its tooltip.
 - **Goods**: what haulers bring and take, each with a switch.
-- **Book**: what came in, what went out, the power and heat, and how the time went, for this quadrum, the last one or the last year. **Read it when a
-  machine makes less than you hoped**: "Full, 40%" wants a haul or a bigger tank, "No power, 40%" wants batteries. A machine you had before the book
-  starts one now, and says since when.
+- **Book**: what came in, what went out, the power and heat, people's time, its dirt and wear, and how the time went, for this quadrum, the last one or the last year. **Read it when a
+  machine makes less than you hoped**: "Full, 40%" wants a haul or a bigger tank, "No power, 40%" wants batteries. It says since when it is kept.
 - **Porthole**: the molecules. A few dozen stand for them all, in their true shares, and move faster the hotter it is. Each ring is
   a reaction: **orange gives heat, blue takes it**.
 

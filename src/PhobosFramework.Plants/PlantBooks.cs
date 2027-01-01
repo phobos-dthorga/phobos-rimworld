@@ -36,6 +36,31 @@ public static class PlantBooks
         book.Turn(Find.TickManager.TicksAbs, (int)(local / GenDate.TicksPerQuadrum), Find.TickManager.TicksGame / (double)GenDate.TicksPerHour);
     }
 
+    /// <summary>A job at a plant has ended: the hours it took go in the plant's book, fetching and walking counted in (Framework 0.1063.0, HM442).</summary>
+    public static void HandsLeft(CompPhobosPlant? comp, int startTick)
+    {
+        if (comp?.Run is not { } run || startTick < 0) return;
+        double hours = (Find.TickManager.TicksGame - startTick) / (double)GenDate.TicksPerHour;
+        run.Book.Worked(hours, mending: false);
+        See(comp, "hands", hours);
+    }
+
+    /// <summary>Somebody did this much work of mending on a plant: the time it took them, at their own speed.</summary>
+    public static void Mended(CompPhobosPlant comp, Pawn pawn, float amount)
+    {
+        float aTick = pawn.GetStatValue(StatDefOf.ConstructionSpeed) * StagedBuildRule.WorkPerTickAtSpeedOne;
+        if (comp.Run is not { } run || !(aTick > 0f)) return;
+        double hours = amount / aTick / GenDate.TicksPerHour;
+        run.Book.Worked(hours, mending: true);
+        See(comp, "mending", hours);
+    }
+
+    static void See(CompPhobosPlant comp, string what, double hours)
+    {
+        if (hours > 0 && Seen.Wants("framework.plant-book-people", comp.parent, what))
+            Seen.Note("framework.plant-book-people", comp.parent, comp.parent.def.defName, what, new[] { new KeyValuePair<string, double>("hours", hours) });
+    }
+
     /// <summary>The book's section of a plant's window: which span, since when, and its lines.</summary>
     public static void Draw(ref float y, float width, CompPhobosPlant comp, ref int span)
     {
@@ -75,6 +100,12 @@ public static class PlantBooks
         Energy(lines, "PhobosPlant_BookToMains".Translate(), page.ToMains, null);
         Energy(lines, "PhobosPlant_BookFromMains".Translate(), page.FromMains, null);
         if (lines.Count > before) lines.Insert(before, new Line("PhobosPlant_BookEnergy".Translate(), "", KitColours.Quiet));
+        before = lines.Count;
+        People(lines, "PhobosPlant_BookHandHours".Translate(), page.HandHours, "PhobosPlant_BookHandHoursTip".Translate());
+        People(lines, "PhobosPlant_BookMendHours".Translate(), page.MendHours, "PhobosPlant_BookMendHoursTip".Translate());
+        Share(lines, "PhobosPlant_BookDirt".Translate(), page.Dirt, "PhobosPlant_BookDirtTip".Translate());
+        Share(lines, "PhobosPlant_BookWorn".Translate(), page.Worn, "PhobosPlant_BookWornTip".Translate());
+        if (lines.Count > before) lines.Insert(before, new Line("PhobosPlant_BookUpkeep".Translate(), "", KitColours.Quiet));
         double hours = page.AllHours();
         if (!works || hours <= 0) return lines;
         lines.Add(new Line("PhobosPlant_BookHours".Translate(), "", KitColours.Quiet));
@@ -101,6 +132,16 @@ public static class PlantBooks
     static void Energy(List<Line> lines, string label, double kilowattHours, string? tip)
     {
         if (kilowattHours >= 0.05) lines.Add(new Line(label, "PhobosPlant_BookKilowattHours".Translate(Figure(kilowattHours).Named("VALUE")).Resolve(), Color.white, tip));
+    }
+
+    static void People(List<Line> lines, string label, double hours, string tip)
+    {
+        if (hours >= 0.05) lines.Add(new Line(label, Time(hours), Color.white, tip));
+    }
+
+    static void Share(List<Line> lines, string label, double share, string tip)
+    {
+        if (share >= 0.005) lines.Add(new Line(label, ((float)share).ToStringPercent(), Color.white, tip));
     }
 
     public static string Kilograms(double kilograms) => "PhobosPlant_Kilograms".Translate(Figure(kilograms).Named("VALUE")).Resolve();

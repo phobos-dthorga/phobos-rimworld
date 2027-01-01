@@ -472,6 +472,7 @@ public sealed class PlantRun
             brings = FoulingRule.Brings(Spec.fouling!, pace, hours);
         RunsPerDay = FoulingRule.Smoothed(RunsPerDay, brings * 24 / hours, hours);
         Runs += brings;
+        Book.Aged(brings, 0);
         if (Runs >= FoulingRule.FailsAt(Failures) && WearFactor > 0)
         {
             Failures++;
@@ -578,7 +579,10 @@ public sealed class PlantRun
                 if (wear.harmedBy != null) lost *= 1 + Settled(p) / (wear.harmedBy.amount * Plant.Vessels[wearVessel[p]].Litres);
                 if (!double.IsNaN(wear.startAbove)) lost += Start(p, celsius, wear);
             }
-            if (partCatalyst[p] < 0) Health[p] = Math.Max(0, Health[p] - lost * WearFactor);
+            if (partCatalyst[p] >= 0) continue;
+            double before = Health[p];
+            Health[p] = Math.Max(0, before - lost * WearFactor);
+            Book.Aged(0, before - Health[p]);
         }
     }
 

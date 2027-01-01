@@ -5,6 +5,18 @@ yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.6.2] - 2027-01-01 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **A packed bottle tap no longer stops the animal that carries it**: in a pack animal's load, the tap went on looking for a map to count bottles on. That gave a red error and held the animal back while it travelled.
+
+### Save compatibility
+
+- Safe both ways. An animal already held back is well again from the next load.
+
 ## [0.6.1] - 2026-12-17 - Draft
 
 No setting is new or changed.

@@ -144,6 +144,7 @@ public class JobDriver_PhobosLoadTheDead : JobDriver
     {
         this.FailOnDestroyedNullOrForbidden(TargetIndex.B);
         this.FailOn(() => !HumanDead.Allowed);
+        AddFinishAction(_ => PlantBooks.HandsLeft(job.GetTarget(TargetIndex.B).Thing?.TryGetComp<CompPhobosPlant>(), startTick));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch).FailOnDespawnedOrNull(TargetIndex.A);
         Toil aside = ToilMaker.MakeToil(nameof(JobDriver_PhobosLoadTheDead));
         aside.initAction = () => Body?.Strip(notifyFaction: false);

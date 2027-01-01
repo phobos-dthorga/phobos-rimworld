@@ -3,8 +3,8 @@
 **Status (31 Dec 2026):** rows HM410 to HM431 and HM500 to HM503, slice hm-s12 in five pieces. **Built:** hm-s12.1, a height in metres and red lights from
 30 m (Framework 0.1020.0, Signals and Society 0.618.0, Chemistry 0.32.0); hm-s12.3, pilots who steer round and a plume others learn from
 (Framework 0.1021.0); hm-s12.2, stacks, haze and scrubbers (Framework 0.1046.0, Chemistry 0.43.0, Industry 0.19.0); hm-s12.5, smoke that makes
-people ill, off by default (Framework 0.1048.0). **Designed, no go:** an aerial on
-a stack (hm-s12.4).
+people ill, off by default (Framework 0.1048.0); an aerial on
+a stack (hm-s12.4: Framework 0.1063.0, Signals and Society 0.634.0), without the microwave dish.
 
 **What this is:** the full design of "Tall things have height" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM45 to HM49 there).
@@ -144,6 +144,23 @@ are left out. **With D'thorga Medical** the cough is heard, by Medical's own set
 | HM427 | **Soot and heat wear it** about twice as fast [A], and **it is mended only while the stack is cold** | **Changes** a turnaround into the day the aerial is seen to | None |
 | HM428 | **The works is a noisy neighbour**: the arc furnace and rectifiers below are judged by the machine noise layers as ever (HM311). The best height may have the worst hearing | **Lets** a player find that out, and move one of them | None |
 
+### The aerial as built (hm-s12.4, 1 Jan 2027)
+
+**The go**: the owner's message of 1 Jan 2027, sent as they went out: "I want to get quite a number of parts of it done as rapidly as achievable", with questions to wait in
+Companion. The session read that as the go for a finished design that costs no money. Every figure is [A] unless it says otherwise.
+
+- **Three upgrades** on both stacks: the **stack aerial** (a full-size ground-plane, VHF and UHF, 2 dBi), the **hardline riser**, and the **stack link beam** (the mast's own, 10.5 dBi,
+  aimed once). The last two need the first. They load only where D'thorga Chemistry is, from `mods/PhobosRadioFramework/Mods/PhobosChemistry`.
+- **The link budget is untouched**: the aerial is one more antenna on the coax, at the stack's own height (30, 60 or 90 m). With no aerial the stack is not in the net at all.
+- **The cable up it** is the radio's own coax or half-inch hardline. Plain coax costs 2.4, 4.8 and 7.2 dB at 146 MHz, and 4.2, 8.4 and 12.6 at 446; hardline a third of that [mine, from the
+  radio's table]. So on UHF a tall stack with plain coax loses more than it gains near home, and the riser is what makes it pay.
+- **HM427 is soot alone.** No antenna of ours wears today, so "twice as fast" had nothing to be twice of. Instead a coat grows with the smoke that leaves the stack: full after 40 days
+  of one whole unit's, 3 dB at worst, a tenth as fast behind a scrubber. Builders wipe it off by themselves from a quarter on, with Construction 4, **only while nothing smokes into the stack**.
+- **Repeaters**: a station with the repeater upgrade uses this aerial as it uses a mast's: see [Relays](../radio/radio-advice-and-relays.md).
+- **Cost**: one sum over the units a stack serves each 250 ticks, and the links worked out again at each tenth of a coat, at most ten times in 40 days. Nothing each frame: its picture is
+  printed into the map. Not measured.
+- **Left out**: the microwave dish (its set, its bands and its aim are a building's own), other mods' tall buildings, and the cooling tower, which smokes nothing and has no ladder to its rim.
+
 **A stack and lightning** [A]: "lightning finds tall masts" (RN21) is designed for masts, with an arrestor. When it is built, it reads
 HM410's height, so stacks share it. Nothing is added here.
 
@@ -179,7 +196,7 @@ first (HM77).
 | `ventilation-and-hydrogen.md` | Vents and workstation fumes, put off; the record is behind the code in places | Nothing: HM414 is outdoors only, and touches no room gas |
 | `world/faction-attacks.md` FA16, FA22, FA24 | Ways of learning; unknown is no target | Nothing: HM420 is a Def for that list |
 | `world/world-industry.md` | Halls' smoke lands downwind | Nothing: HM416 adds the colony's works as a source |
-| `radio/` records and `src/PhobosRadio/AGENTS.md` | No row on an aerial on a stack; performance first | Nothing: read again before hm-s12.4, as the hub asked. An aerial is one more station at a greater height, with no new sum |
+| `radio/` records and `src/PhobosRadio/AGENTS.md` | No row on an aerial on a stack; performance first | Read again before it was built. The aerial is one more antenna at a greater height, with no new sum; `radio-advice-and-relays.md` links back |
 | `archive/` RN21 | Lightning and masts | Nothing: told above |
 | The aircraft records | Attack runs of 15 to 60 m; cruise at 60 m | Nothing: HM417 and HM418 add one check at the order |
 | `works-heat.md` HM127, `blast-furnace.md` HM220, `cell-hall.md` | Plumes seen from far | Nothing: each is a user of HM420 |

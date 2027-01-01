@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1063.0] - 2027-01-01 - Draft
+
+A plant's book says what the plant asks of people and what its work costs it: slice hm-s9.4 (docs/development/world/scale-up.md, HM442), the first step towards works copied from a plant of your own. With it, what a stack tells whatever stands on it: this mod's part of slice hm-s12.4 (docs/development/machines-and-chemistry/tall-things.md, HM427). No setting is added, removed or given a new default.
+
+### Added
+
+- **A plant's book keeps four more figures**, under People and upkeep: the time people spent feeding, emptying, lighting and adjusting it, the time spent mending it, the dirt it built up, and the wear on its parts. They are shown for this quadrum, the last one or the last year, as the rest of the book is.
+
+### Save compatibility
+
+- Safe to update mid-game. A book you have now goes on, and the new figures count from today.
+
+### For modders
+
+- **IPhobosSmokeTop** says how much smoke leaves a building's top now. A stack answers it, and D'thorga Signals and Society's stack aerial reads it. Put it on a comp of your own chimney and the same aerial gathers soot there.
+
 ## [0.1062.0] - 2027-01-01 - Draft
 
 Rich and lean ground, ground that stays mined, and deep ore that runs down: this mod's part of slice pr-s10, slice pr-s11, slice pr-s12 and slice pr-s13 (docs/development/world/prospecting.md, PR18 to PR27), on the owner's cards of 1 Jan 2027. How long ground lasts and what its traces give are the agent's figures, for the owner to revise. No setting is added, removed or given a new default.

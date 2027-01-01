@@ -70,6 +70,11 @@ public sealed class BookPage
     public double MadePower;
     /// <summary>Kilograms boiled off, leaked or let out.</summary>
     public double Lost;
+    /// <summary>
+    /// What it asked of people and what it cost itself (Framework 0.1063.0; docs/development/world/scale-up.md, HM442): the hours people spent on it by hand, fetching for it
+    /// counted in; the hours of mending and turnarounds; the runs between turnarounds its dirt built up by; and the health its parts lost, one being a part worn through.
+    /// </summary>
+    public double HandHours, MendHours, Dirt, Worn;
     /// <summary>The hours of each cause.</summary>
     public readonly double[] Hours = new double[Enum.GetValues<PlantCause>().Length];
 
@@ -84,7 +89,7 @@ public sealed class BookPage
     }
 
     /// <summary>Whether anything is written on it.</summary>
-    public bool Empty => In.Count + Out.Count == 0 && Power + Fuel + Given + Taken + ToMains + FromMains + MadePower + Lost <= 0 && AllHours() <= 0;
+    public bool Empty => In.Count + Out.Count == 0 && Power + Fuel + Given + Taken + ToMains + FromMains + MadePower + Lost + HandHours + MendHours + Dirt + Worn <= 0 && AllHours() <= 0;
 
     /// <summary>Adds another page to this one: a year from its quadrums.</summary>
     public void Add(BookPage other)
@@ -99,6 +104,10 @@ public sealed class BookPage
         FromMains += other.FromMains;
         MadePower += other.MadePower;
         Lost += other.Lost;
+        HandHours += other.HandHours;
+        MendHours += other.MendHours;
+        Dirt += other.Dirt;
+        Worn += other.Worn;
         for (int i = 0; i < Hours.Length; i++) Hours[i] += other.Hours[i];
     }
 
@@ -160,7 +169,8 @@ public sealed class PlantBook
     /// <summary>What is less than this passed nowhere, kilograms.</summary>
     const double Trace = 1e-9;
     const string PageLine = "page", SinceLine = "since", InWord = "in.", OutWord = "out.", HoursWord = "hours.", PowerWord = "power", FuelWord = "fuel", GivenWord = "given",
-        TakenWord = "taken", ToMainsWord = "tomains", FromMainsWord = "frommains", MadePowerWord = "madepower", LostWord = "lost";
+        TakenWord = "taken", ToMainsWord = "tomains", FromMainsWord = "frommains", MadePowerWord = "madepower", LostWord = "lost",
+        HandHoursWord = "handhours", MendHoursWord = "mendhours", DirtWord = "dirt", WornWord = "worn";
 
     readonly List<BookPage> pages = new();
     readonly List<PlantStream> streams = new();
@@ -253,6 +263,22 @@ public sealed class PlantBook
         else page.FromMains -= kilowattHours;
     }
 
+    /// <summary>Somebody spent these hours on it: by hand, or mending it.</summary>
+    public void Worked(double hours, bool mending)
+    {
+        if (Open is not { } page || !(hours > 0)) return;
+        if (mending) page.MendHours += hours;
+        else page.HandHours += hours;
+    }
+
+    /// <summary>What its own work did to it: the runs its dirt built up by, and the health a part lost.</summary>
+    public void Aged(double dirt, double worn)
+    {
+        if (Open is not { } page) return;
+        page.Dirt += Math.Max(0, dirt);
+        page.Worn += Math.Max(0, worn);
+    }
+
     /// <summary>It stood so for these hours. A store has no hours.</summary>
     public void Stood(PlantCause cause, double hours)
     {
@@ -300,6 +326,10 @@ public sealed class PlantBook
             Add(line, FromMainsWord, page.FromMains);
             Add(line, MadePowerWord, page.MadePower);
             Add(line, LostWord, page.Lost);
+            Add(line, HandHoursWord, page.HandHours);
+            Add(line, MendHoursWord, page.MendHours);
+            Add(line, DirtWord, page.Dirt);
+            Add(line, WornWord, page.Worn);
             for (int i = 0; i < page.Hours.Length; i++) Add(line, HoursWord + (PlantCause)i, page.Hours[i]);
             lines.Add(line.ToString());
         }
@@ -341,6 +371,10 @@ public sealed class PlantBook
         else if (word == FromMainsWord) page.FromMains = value;
         else if (word == MadePowerWord) page.MadePower = value;
         else if (word == LostWord) page.Lost = value;
+        else if (word == HandHoursWord) page.HandHours = value;
+        else if (word == MendHoursWord) page.MendHours = value;
+        else if (word == DirtWord) page.Dirt = value;
+        else if (word == WornWord) page.Worn = value;
     }
 
     /// <summary>Six figures: a tonne to the gram, and short in a save.</summary>

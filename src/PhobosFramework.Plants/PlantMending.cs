@@ -130,6 +130,7 @@ public sealed class PlantMending : MendWork
     public override bool Work(Pawn pawn, float amount)
     {
         if (!ReadyForWork) return false;
+        PlantBooks.Mended(comp, pawn, amount);
         workDone += amount;
         if (workDone < TotalWork) return false;
         Finish();

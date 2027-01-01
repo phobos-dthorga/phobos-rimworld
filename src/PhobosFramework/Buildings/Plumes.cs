@@ -31,6 +31,15 @@ public interface IPhobosPlumeWatch
 }
 
 /// <summary>
+/// A comp of a building whose top smokes (Framework 0.1063.0, HM427): a stack says how much leaves it now, for whatever else stands up there.
+/// </summary>
+public interface IPhobosSmokeTop
+{
+    /// <summary>The smoke that leaves its top now, after any scrubber: 1 for one whole unit's, 0 while nothing it serves smokes.</summary>
+    double SmokeNow { get; }
+}
+
+/// <summary>
 /// What the colony's own works send up, for whoever counts where smoke lands (Framework 0.1046.0, HM416): the plants part answers, and D'thorga Industry asks.
 /// </summary>
 public interface IPhobosHomeSmoke

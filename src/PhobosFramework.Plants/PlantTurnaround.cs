@@ -282,6 +282,7 @@ public sealed class PlantTurnaround : MendWork, IBuildingWork, IBuildingWorkHand
     public override bool Work(Pawn pawn, float amount)
     {
         if (!ReadyForWork) return true;
+        PlantBooks.Mended(comp, pawn, amount);
         workDone += amount;
         if (workDone < WorkOf(stage)) return false;
         if (stage == TurnaroundStage.Closing) Finish();

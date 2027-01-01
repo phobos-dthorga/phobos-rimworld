@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- An aerial on D'thorga Chemistry's stacks (Radio 0.634.0, slice hm-s12.4; docs/development/machines-and-chemistry/tall-things.md, HM424 to HM428). Until the upgrade is fitted
+       these comps do nothing and say nothing. The picture is the full-size ground-plane's own without its footing
+       (scripts/art/cut_stack_aerial.py), and its pole stands behind the rim of the stack's mouth. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_StackBrick"]/comps</xpath>
+    <value>
+      <!-- Its height is the stack's own. Its coax joins at the stack's foot, on any side. -->
+      <li Class="Phobos.Radio.CompProperties_StackAerial">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>2</gainDbi>
+        <riser>PhobosRadio_Coax</riser>
+        <betterRiser>PhobosRadio_CoaxHardline</betterRiser>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_LinkBeam">
+        <heightCells>3.2</heightCells>
+        <raisedHeightCells>3.2</raisedHeightCells>
+        <drawCells>1.5</drawCells>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_StackBrick"]/modExtensions/li[@Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension"]/looks</xpath>
+    <value>
+      <li><with><li>PhobosRadio_UpgradeStackAerial</li></with><texPath>Phobos/Radio/Things/StackAerial</texPath><drawSize>(1.5,2.25)</drawSize><drawOffset>(0.15,0,3.3)</drawOffset><altitude>-0.015</altitude></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_StackGreat"]/comps</xpath>
+    <value>
+      <!-- Its height is the stack's own. Its coax joins at the stack's foot, on any side. -->
+      <li Class="Phobos.Radio.CompProperties_StackAerial">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <gainDbi>2</gainDbi>
+        <riser>PhobosRadio_Coax</riser>
+        <betterRiser>PhobosRadio_CoaxHardline</betterRiser>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_FeedlinePort">
+        <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
+      </li>
+      <li Class="Phobos.Radio.CompProperties_LinkBeam">
+        <heightCells>5.05</heightCells>
+        <raisedHeightCells>6.65</raisedHeightCells>
+        <drawCells>1.5</drawCells>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_StackGreat"]/modExtensions/li[@Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension"]/looks</xpath>
+    <value>
+      <li><with><li>PhobosRadio_UpgradeStackAerial</li></with><without><li>PhobosChemistry_UpgradeStackTaller</li></without><texPath>Phobos/Radio/Things/StackAerial</texPath><drawSize>(1.5,2.25)</drawSize><drawOffset>(0.25,0,5.15)</drawOffset><altitude>-0.015</altitude></li>
+      <li><with><li>PhobosRadio_UpgradeStackAerial</li><li>PhobosChemistry_UpgradeStackTaller</li></with><texPath>Phobos/Radio/Things/StackAerial</texPath><drawSize>(1.5,2.25)</drawSize><drawOffset>(0.25,0,6.75)</drawOffset><altitude>-0.015</altitude></li>
+    </value>
+  </Operation>
+</Patch>

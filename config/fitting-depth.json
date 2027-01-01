@@ -1135,6 +1135,21 @@
       "depth": "partial",
       "note": "makes the glass part armoured glass: what breaks it, what it throws and what re-glazes it follow its kind",
       "code": "src/PhobosFramework.Vehicles/Service/Glass.cs"
+    },
+    "PhobosRadio_UpgradeStackAerial": {
+      "depth": "full",
+      "note": "an antenna in the link budget at the stack's height, with its own cable loss, and soot that gathers and is wiped off",
+      "code": "src/PhobosRadio/Comps/CompStackAerial.cs"
+    },
+    "PhobosRadio_UpgradeStackHardline": {
+      "depth": "flat",
+      "note": "another cable's loss per metre in the same sum",
+      "code": "src/PhobosRadio/Comps/CompStackAerial.cs"
+    },
+    "PhobosRadio_UpgradeStackLinkBeam": {
+      "depth": "partial",
+      "note": "the mast's link beam: a gain by bearing, aimed once",
+      "code": "src/PhobosRadio/Comps/CompLinkBeam.cs"
     }
   }
 }

@@ -87,6 +87,7 @@ public class JobDriver_PhobosFeedPlant : JobDriver
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
+        AddFinishAction(_ => PlantBooks.HandsLeft(job.GetTarget(Building).Thing?.TryGetComp<CompPhobosPlant>(), startTick));
         this.FailOnDespawnedNullOrForbidden(Building);
         this.FailOnBurningImmobile(Building);
         yield return Toils_Goto.GotoThing(Goods, PathEndMode.ClosestTouch).FailOnDespawnedNullOrForbidden(Goods).FailOnSomeonePhysicallyInteracting(Goods);
@@ -118,6 +119,7 @@ public abstract class JobDriver_PhobosAtPlant : JobDriver
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOnBurningImmobile(TargetIndex.A);
+        AddFinishAction(_ => PlantBooks.HandsLeft(Comp, startTick));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.WaitWith(TargetIndex.A, Ticks, useProgressBar: true, maintainPosture: true).FailOn(() => Comp is not { Run: not null } comp || !Wanted(comp));
         Toil act = ToilMaker.MakeToil("PhobosAtPlant");
@@ -161,6 +163,7 @@ public class JobDriver_PhobosTendPlant : JobDriver
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOnBurningImmobile(TargetIndex.A);
+        AddFinishAction(_ => PlantBooks.HandsLeft(Comp, startTick));
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         SkillDef skill = Comp?.Tending.Skill ?? SkillDefOf.Intellectual;
         Toil tend = ToilMaker.MakeToil("PhobosTendPlant");

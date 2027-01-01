@@ -56,7 +56,7 @@ public static class FeedlineService
         foreach (var connector in port.PipeNet.connectors)
         {
             var antenna = connector.parent.DefComp<CompAntenna>();
-            if (antenna != null) result.Add(antenna);
+            if (antenna is { Fitted: true }) result.Add(antenna);
         }
         return result;
     }

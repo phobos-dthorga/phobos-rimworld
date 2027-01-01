@@ -128,6 +128,15 @@
   <PhobosPlant_BookToMains>Heat given to the mains</PhobosPlant_BookToMains>
   <PhobosPlant_BookFromMains>Heat taken from the mains</PhobosPlant_BookFromMains>
   <PhobosPlant_BookKilowattHours>{VALUE} kWh</PhobosPlant_BookKilowattHours>
+  <PhobosPlant_BookUpkeep>People and upkeep</PhobosPlant_BookUpkeep>
+  <PhobosPlant_BookHandHours>Work by hand</PhobosPlant_BookHandHours>
+  <PhobosPlant_BookHandHoursTip>The time people spent feeding, emptying, lighting and adjusting it. Fetching and walking are counted in.</PhobosPlant_BookHandHoursTip>
+  <PhobosPlant_BookMendHours>Mending</PhobosPlant_BookMendHours>
+  <PhobosPlant_BookMendHoursTip>The time people spent mending its parts and on its turnarounds.</PhobosPlant_BookMendHoursTip>
+  <PhobosPlant_BookDirt>Dirt built up</PhobosPlant_BookDirt>
+  <PhobosPlant_BookDirtTip>100% is what it gathers from one turnaround to the next.</PhobosPlant_BookDirtTip>
+  <PhobosPlant_BookWorn>Wear on its parts</PhobosPlant_BookWorn>
+  <PhobosPlant_BookWornTip>All its parts together. 100% is one part worn out.</PhobosPlant_BookWornTip>
   <PhobosPlant_BookHours>How the time went</PhobosPlant_BookHours>
   <PhobosPlant_BookShare>{TIME}, {SHARE}</PhobosPlant_BookShare>
   <PhobosPlant_CauseWorking>worked</PhobosPlant_CauseWorking>

@@ -95,6 +95,134 @@
    "from": "docs/development/medical/the-dead-brought-back.md",
    "slices": ["sv-s24.3"],
    "asked": "2027-01-01"
+  },
+  {
+   "id": "am-company-build",
+   "question": "Amortis in play is designed in full. What shall be built first?",
+   "context": "Amortis is the company whose name is on your huge machines. The design makes it a real faction with no town and one station in orbit. You find it by clues: a sealed box a builder comes across in a machine, a short signal each time something passes overhead, a radio net nobody owns. Then it writes to you, buys what is written off, and offers papers: one good thing and one clause, both read before signing. Nothing ever needs a signature. Drafts of its letters are in the design, under 'Its letters'.",
+   "options": [
+    {
+     "id": "find-letters",
+     "label": "Finding it, and its letters",
+     "detail": "You meet the company and hear its voice before any deal is built. The least work that shows whether you like it."
+    },
+    {
+     "id": "plus-reclaim",
+     "label": "Those, and the ship that buys scrap and wrecks",
+     "detail": "Also something useful to do with slag, worn machines and wastepacks."
+    },
+    {
+     "id": "all-four",
+     "label": "Everything but the two sketches",
+     "detail": "Also the papers with clauses, and silver for silence. Much more to try at once."
+    },
+    {
+     "id": "change",
+     "label": "I want to change the design first",
+     "detail": "Say what, and nothing is built until it reads right."
+    }
+   ],
+   "lean": "find-letters",
+   "why": "The joke stands or falls on its voice, and the clues are fun by themselves. The papers are easier to get right once you have met it.",
+   "from": "docs/development/machines-and-chemistry/amortis.md",
+   "asked": "2027-01-01",
+   "slices": ["hm-s20.1", "hm-s19"]
+  },
+  {
+   "id": "wi5-halls-go",
+   "question": "Your own industrial halls out in the world are designed. How far shall they be built?",
+   "context": "A hall is a place of yours on the world map that makes one kind of goods by a daily sum, with no second map. Your people live there or hired hands come by the day, as at a coal pit. It can be built on empty land, in a client's town, in a friendly town for a share, or beside an outpost. Your huge works copied from a plant at home (scale-up) can only be built on top of this.",
+   "options": [
+    {
+     "id": "empty-land",
+     "label": "On empty land first, then scale-up",
+     "detail": "Pieces 1 to 3: what towns can take is measured, the pit's people are shared, and a hall stands on empty land. You carry goods in and out. Then the works copied from a pilot plant."
+    },
+    {
+     "id": "with-selling",
+     "label": "Also buying and selling by itself",
+     "detail": "Piece 4 too, before scale-up: a hall buys what it lacks and sells where it pays."
+    },
+    {
+     "id": "whole",
+     "label": "All five pieces, then scale-up",
+     "detail": "Also halls in clients' and friends' towns. The longest wait before scale-up."
+    },
+    {
+     "id": "not-yet",
+     "label": "Not yet",
+     "detail": "The design stays as it is."
+    }
+   ],
+   "lean": "with-selling",
+   "why": "Without selling, a hall is one more place to haul to. A works too large for a map needs the selling anyway, so it is not extra work.",
+   "from": "docs/development/world/world-industry.md",
+   "asked": "2027-01-01",
+   "slices": ["wi-s5.1", "wi-s5.2", "wi-s5.3", "wi-s5.4"]
+  },
+  {
+   "id": "wi5-pay",
+   "question": "How well should your own halls pay?",
+   "context": "Two of our older rows disagree. One says your people at a hall earn what they would at a bench at home, about 80 silver a day each. The other says a hall must stay near what an outpost's farm gives, about 17 a day each. Hired hands cost 15 a day.",
+   "options": [
+    {
+     "id": "modest",
+     "label": "Modest: 24 a day for a fair worker",
+     "detail": "Up to 34 for the best. A hired hand leaves you about 5 a day. A hall is worth it for cheap inputs and goods you need, less for silver."
+    },
+    {
+     "id": "generous",
+     "label": "Generous: about 40 a day",
+     "detail": "A hired hand leaves you about 18 a day. Ten of them bring about 2,700 silver a quadrum, if the towns can take the goods."
+    },
+    {
+     "id": "home",
+     "label": "As at home: about 80 a day",
+     "detail": "Halls out-earn everything else you have. Nobody need work at a bench again."
+    },
+    {
+     "id": "setting",
+     "label": "Modest, with a setting to raise it",
+     "detail": "The same figures, and a slider for players who want more."
+    }
+   ],
+   "lean": "modest",
+   "why": "It keeps a reason to work at home, and the towns are small: they could not buy much more anyway. What they can really take is measured before the figure is set.",
+   "from": "docs/development/world/world-industry.md",
+   "asked": "2027-01-01",
+   "slices": ["wi-s5.3"]
+  },
+  {
+   "id": "hm-hoist-stacker",
+   "question": "The last two cranes need pictures: the hoist between two walls, and the stacker over the stockyard. Shall they be made?",
+   "context": "The hoist carries billets and forgings between machines under a roof, so a heavy shop feeds itself. The stacker heaps coal and ore in the stockyard and feeds the plants beside it. The gantry crane's code already moves them; only the pictures are missing. You gave US$8 for the two waves' pictures, and US$4.78 of it was spent.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Both, out of what is left of the US$8",
+     "detail": "About US$3.22 is left. The budget is worked out and shown to you before anything is bought."
+    },
+    {
+     "id": "stacker",
+     "label": "The stacker only",
+     "detail": "It does the heavier hauling of the two."
+    },
+    {
+     "id": "free",
+     "label": "Both, painted on your own PC for nothing",
+     "detail": "On a night you say the graphics card may be used. Less likely to match the gantry."
+    },
+    {
+     "id": "neither",
+     "label": "Neither",
+     "detail": "Hands go on working the stockyard, and billets are hauled."
+    }
+   ],
+   "lean": "both",
+   "why": "They finish the cranes, they use a carriage that is already built, and the ceiling you gave should cover them.",
+   "from": "docs/development/machines-and-chemistry/heavy-lifts.md",
+   "asked": "2027-01-01",
+   "slices": ["hm-s5.3", "hm-s5.5"]
   }
  ]
 }

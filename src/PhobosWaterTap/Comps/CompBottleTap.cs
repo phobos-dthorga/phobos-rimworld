@@ -91,6 +91,7 @@ public class CompBottleTap : ThingComp
     public override void CompTickRare()
     {
         base.CompTickRare();
+        if (!parent.Spawned) return;    // packed in its crate it still ticks, on a pack animal too, and there is no map to count bottles on
         TapService.Fill(this);
     }
 

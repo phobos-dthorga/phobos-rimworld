@@ -96,6 +96,15 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote, IPhobosTall
     Thing IPhobosTall.TallThing => parent;
     double IPhobosTall.TallMetres => RadioUpgrades.Figure(parent, RadioUpgrades.HeightMetres, Props.heightMetres);
 
+    /// <summary>Whether it is there to be used (Radio 0.634.0): false for a stack's aerial whose upgrade is not fitted.</summary>
+    public virtual bool Fitted => true;
+    /// <summary>Whether its building has its height from this comp, and not from one of its own.</summary>
+    protected virtual bool OwnHeight => true;
+    /// <summary>Cable of its own between its building's foot and the antenna, beside the coax laid to it; none where the coax is all there is.</summary>
+    public virtual FeedSegment? Riser => null;
+    /// <summary>What soot on it costs each way, in dB.</summary>
+    public virtual float SootDb => 0f;
+
     private readonly List<BandDef> bands = new();
     /// <summary>Which feeding <see cref="bands"/> was last filled for (1 as an upright, 2 otherwise; 0 for not yet): a cache, not saved,
     /// worked out again after any comp signal (an upgrade fitted or taken off) and at a spawn (Radio 0.580.0: the list was filled again at
@@ -122,14 +131,14 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote, IPhobosTall
         base.PostSpawnSetup(respawningAfterLoad);
         bandsFor = 0;
         DirectionFinding.MastChanged(parent);
-        TallThings.Join(this);
+        if (OwnHeight) TallThings.Join(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
         DirectionFinding.MastChanged(parent);
-        TallThings.Leave(this, map);
+        if (OwnHeight) TallThings.Leave(this, map);
     }
 
     public override void PostExposeData()
@@ -202,7 +211,7 @@ public class CompAntenna : ThingComp, IPhobosUpgradeNote, IPhobosTall
     /// <summary>While selected, the map shows this antenna's coverage (Radio 0.2.0); the picture's own service does the work.</summary>
     public override void PostDrawExtraSelectionOverlays()
     {
-        if (!parent.Spawned || parent.Faction != RimWorld.Faction.OfPlayer) return;
+        if (!parent.Spawned || !Fitted || parent.Faction != RimWorld.Faction.OfPlayer) return;
         RadioCoverage.For(parent.Map).Show(parent);
         UI.RadioCoaxView.Draw(parent);
         // Radio 0.331.0: a mast's direction-finding array draws its bearings while it is selected.

@@ -99,6 +99,16 @@ Some of these fit another desk too.
 | <img src="images/signals-upgrades/PhobosRadio_UpgradeMastMfWhip.png" width="48" alt=""> | **MF whip** | A short fibreglass whip on a side arm of the mast, with a small amplifier at its foot, for the medium waves ships use: 518 kHz and the 2 MHz marine band | Mast antenna |
 | <img src="images/signals-upgrades/PhobosRadio_UpgradeMastDirectionFinder.png" width="48" alt=""> | **Direction-finding array** | It takes a bearing on every radar, jammer and transmitter of other people it hears, on the map and across the world | Mast antenna |
 
+## A chimney stack's aerial
+
+These fit D'thorga Chemistry's stacks. See [An aerial on a stack](stacks-and-bone-works.md#an-aerial-on-a-stack).
+
+| Picture | Upgrade | What it does |
+| --- | --- | --- |
+| <img src="images/signals-upgrades/PhobosRadio_UpgradeStackAerial.png" width="48" alt=""> | **Stack aerial** | Lay coax from the foot of the stack to a base station |
+| <img src="../../mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CoaxHardlineIcon.png" width="48" alt=""> | **Hardline riser** | It loses a third of what the coax does, which matters most on UHF and on the tallest stacks |
+| <img src="images/signals-upgrades/PhobosRadio_UpgradeStackLinkBeam.png" width="48" alt=""> | **Stack link beam** | Along that way the stack sends and hears several times as strongly; every other way it is as it was |
+
 ## Dipoles and the inverted L: taller masts
 
 These fit every dipole hung flat, the shortened ones too, and the inverted L.

@@ -222,7 +222,8 @@ public sealed class SatelliteMailReadings : SatelliteMailWorker
     public override string? Refusal(Map home, MapParent far)
     {
         if (base.Refusal(home, far) is { } none) return none;
-        if (far is not Settlement { Faction: { } faction } town)
+        // A home of ours is a settlement as well, with our own faction: it has no terms to ask for.
+        if (far is not Settlement { Faction: { IsPlayer: false } faction } town)
             return MailedAdvice.LevelAt(far.Map) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(far.LabelCap.Named("PLACE")).Resolve();
         if (MailedHelpTerms.Refusal(faction) is { } refuses) return refuses;
         return MailedAdvice.LevelAt(town) > MailedAdvice.LevelAt(home) ? null : "PhobosRadioAway_NoBetterDoctor".Translate(town.LabelCap.Named("PLACE")).Resolve();

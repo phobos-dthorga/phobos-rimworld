@@ -87,6 +87,20 @@ public static class RadioDebugActions
         Log.Message("[PhobosRadio] Net marked for recompute.");
     }
 
+    /// <summary>Radio 0.634.0: a full coat of soot on the aerial of each selected stack, for testing how it weakens and is wiped down.</summary>
+    [DebugAction(Category, "Soot up selected stack's aerial", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+    private static void SootStackAerial()
+    {
+        int sooted = 0;
+        foreach (object selected in Find.Selector.SelectedObjects)
+        {
+            if (selected is not Thing thing || thing.TryGetComp<CompStackAerial>() is not { Fitted: true } aerial) continue;
+            aerial.DebugSoot();
+            sooted++;
+        }
+        Log.Message(sooted == 0 ? "[PhobosRadio] Select a stack with an aerial first." : $"[PhobosRadio] Sooted {sooted} aerial(s).");
+    }
+
     /// <summary>Radio 0.144.0: finishes the leg every piece of satellite mail is on, for testing.</summary>
     [DebugAction(Category, "Satellite mail: finish this leg", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void FinishMailLegs() => Log.Message($"[PhobosRadio] Satellite mail moved on one leg; {SatelliteMail.FinishLegs()} piece(s) still under way.");

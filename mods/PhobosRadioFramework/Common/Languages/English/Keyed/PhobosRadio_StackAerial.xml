@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Radio 0.634.0: an aerial at the top of a stack (docs/development/machines-and-chemistry/tall-things.md, HM424 to HM427). -->
+  <PhobosStackAerial_Line>Aerial {METRES} m up.</PhobosStackAerial_Line>
+  <PhobosStackAerial_Riser>The cable up to it loses {LOSSES}.</PhobosStackAerial_Riser>
+  <PhobosStackAerial_RiserBand>{DB} dB on {BAND}</PhobosStackAerial_RiserBand>
+  <PhobosStackAerial_Soot>A little soot on the aerial ({SHARE}).</PhobosStackAerial_Soot>
+  <PhobosStackAerial_SootWaits>Soot weakens the aerial ({SHARE}). It can be wiped down once nothing smokes into this stack.</PhobosStackAerial_SootWaits>
+  <PhobosStackAerial_SootCleaning>Soot weakens the aerial ({SHARE}). Waiting for a builder to wipe it down.</PhobosStackAerial_SootCleaning>
+</LanguageData>

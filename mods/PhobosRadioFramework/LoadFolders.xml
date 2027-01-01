@@ -48,6 +48,8 @@
     <li IfModActive="VanillaExpanded.VBooksE">Mods/VanillaBooksExpanded</li>
     <!-- Radio 0.405.0: old newspapers pulped back at D'thorga Farming's pulp vat (the colony gazette, GZ15). -->
     <li IfModActive="PhobosDthorga.Farming">Mods/PhobosFarming</li>
+    <!-- Radio 0.634.0: an aerial on D'thorga Chemistry's stacks. -->
+    <li IfModActive="PhobosDthorga.Chemistry">Mods/PhobosChemistry</li>
     <!-- Radio 0.599.0: aboard a gravship in Hard Burn's fights, a surveillance radar of ours is a sensor and a jammer countermeasures;
          0.602.0: its stations sell our jammers, missiles and satellites, rarely. -->
     <li IfModActive="cjessop.hardburnoverhaul">Mods/HardBurn</li>

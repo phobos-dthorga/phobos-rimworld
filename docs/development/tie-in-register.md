@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **137 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 16,
-  Medical 8, Farming 2, Chemistry 5, Signals and Society 12, Water Tap 1, Weather 1, Submarines 1; 181 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **138 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 16,
+  Medical 8, Farming 2, Chemistry 5, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1; 182 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -176,6 +176,7 @@ Hard dependencies: D'thorga Framework and Vanilla Expanded Framework.
 | Other mod (packageId) | What the tie-in does | Where |
 | --- | --- | --- |
 | Vehicle Framework (`SmashPhil.VehicleFramework`) | Radios fitted to vehicles (0.10.0): a vehicle whose def names a radio fitting is built with that radio, and joins the radio net once its upgrade is done; its own assembly, `src/PhobosRadio.Vehicles` ([autonomous vehicles by radio](archive/autonomous-vehicles.md), step 2). Since 0.15.0 (step 6) also the remote control kit fitting for any vehicle with a D'thorga loadout, in `Common`. Since 0.170.0 the satellite dome, in `RoadSky` | `Mods/VehicleFramework/Common`, `Mods/VehicleFramework/1.7`, `Mods/VehicleFramework/RoadSky` |
+| D'thorga Chemistry (`PhobosDthorga.Chemistry`) | An aerial, its hardline riser and a link beam on its stacks (0.634.0; [an aerial on a stack](machines-and-chemistry/tall-things.md#the-aerial-as-built-hm-s124-1-jan-2027)). XML only; the comps are the radio's own | `Mods/PhobosChemistry` |
 | Combat Extended (`CETeam.CombatExtended`) | The remote gun turret (0.19.0) as Combat Extended's own turret, keeping the radio's firing rule, with its .50 BMG from a 200-round magazine in place of the steel belt; its own assembly, `src/PhobosRadio.CombatExtended` ([autonomous vehicles by radio](archive/autonomous-vehicles.md), the base turret). Its mortars offered to an aircraft of ours that marks a target (0.601.0, [PV5](other-mods/potemkinvillager-updates-2026-12-29.md)): Combat Extended's own marker, over our radio link | `Mods/CombatExtended/Common`, `Mods/CombatExtended/1.7` |
 | The Dead Man's Switch II (`Aoba.DeadManSwitch.Core`) | Jam the call (0.46.0): while radio jamming drowns it, a reinforcement uplink or fire support uplink cannot call for help when its base's alarm trips; a postfix on Fortified Features Framework's `CompAlertEffector.CanFire`; its own assembly, `src/PhobosRadio.DeadMansSwitch` ([electronic warfare](signals-and-defence/electronic-warfare.md), EW18) | `Mods/DeadMansSwitch/Common`, `Mods/DeadMansSwitch/1.7` |
 | InterRim Ballistic Missile (`kazepsi.irbm`) | Radar (0.74.0): our radars see its missiles in flight and warn of one inbound, and IRBM counts a missile our radars see as detected (a postfix on its `RadarUtility.IsMissileDetected` that only adds a detection). Our interceptor silos meet its warheads (0.515.0, TB25: [the tubes record](archive/strategic-submarine-tubes.md)), stopping an engaged one before it arrives; its own assembly, `src/PhobosRadio.Irbm` ([radar and air defence](signals-and-defence/radar-and-air-defence.md)) | `Mods/IRBM/1.7` |

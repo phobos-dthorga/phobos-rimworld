@@ -638,11 +638,40 @@
     {
       "id": "wi-s5",
       "name": "Your halls as ledgers, the four ways to found, each hall's workers and share set in the Ledger",
-      "state": "sketch",
-      "rows": [
-        "IN33-IN36",
-        "IN38",
-        "IN39"
+      "state": "firm",
+      "go": "waits",
+      "rows": ["IN33-IN36", "IN38", "IN39", "IN55-IN74"],
+      "pieces": [
+        {
+          "id": "wi-s5.1",
+          "name": "What towns could take, measured, and the rule with its tests: work, pay, buying, selling, shares; the replay of ten halls over fifty years",
+          "rows": ["IN38", "IN62", "IN64"],
+          "touches": ["src/PhobosIndustry/Rules/", "tools/EconomyReplay/"]
+        },
+        {
+          "id": "wi-s5.2",
+          "name": "The people of a pit, shared, and hands counted once for each town",
+          "rows": ["IN34", "IN60", "IN61"],
+          "touches": ["src/PhobosIndustry/Pits/"]
+        },
+        {
+          "id": "wi-s5.3",
+          "name": "A hall on empty land: stages, the daily sum, the store, bring and fetch, the Ledger's page (after wi-s5.1 and wi-s5.2)",
+          "rows": ["IN33", "IN34", "IN36", "IN39", "IN55-IN63", "IN67", "IN70-IN74"],
+          "touches": ["src/PhobosIndustry/", "config/works.json"]
+        },
+        {
+          "id": "wi-s5.4",
+          "name": "Buying and selling, and the silver's way home (after wi-s5.3)",
+          "rows": ["IN63-IN66"],
+          "touches": ["src/PhobosIndustry/", "src/PhobosRadio/Services/"]
+        },
+        {
+          "id": "wi-s5.5",
+          "name": "In a town: client, friend, share, sale to the town (after wi-s5.4)",
+          "rows": ["IN35", "IN68", "IN69", "IN71"],
+          "touches": ["src/PhobosIndustry/", "src/PhobosRadio/Services/ClientStates/"]
+        }
       ]
     },
     {

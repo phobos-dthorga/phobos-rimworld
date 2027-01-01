@@ -408,6 +408,8 @@ public sealed class RadioEndpoint
     public static RadioEndpoint ViaAntenna(CompRadio station, CompAntenna antenna, FeedPath path)
     {
         var feedline = path.Segments;
+        // Radio 0.634.0 (HM426): an aerial up a stack has the stack's height of cable more. The path's own list is kept and shared, so it is copied.
+        if (antenna.Riser is { } riser) feedline = new List<FeedSegment>(feedline) { riser };
         var bands = new List<BandDef>();
         // Since Radio 0.49.0 each with the bands its upgrades add (the aviation transceiver and antennas).
         var antennaBands = antenna.Bands;

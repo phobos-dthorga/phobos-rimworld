@@ -64,6 +64,19 @@ Switch on **Works' smoke at home makes people ill**: Options, Mod settings, D'th
 **With D'thorga Industry and pollution in the game**, your own smoke counts for the land around you, as the smoke of towns' halls does. A stack
 sends more of it downwind to the neighbours. Industry's setting **Halls and places pollute** covers both.
 
+### An aerial on a stack
+
+With **D'thorga Signals and Society**, a stack makes a fine radio mast.
+
+1. Fit the **stack aerial** in the stack's Upgrades window.
+2. Lay **coax** from the stack's foot to a base station.
+
+- **Height is reach**, on VHF and UHF. **Shortwave gains nothing.**
+- **The cable up the stack costs signal**, most on UHF. On a great stack, fit the **hardline riser** too.
+- The **stack link beam** is aimed once, at one far place.
+- **Soot weakens the aerial** while the stack smokes. Builders wipe it down, but **only while nothing smokes into it**: let the fires out now and then, or fit a **scrubber**.
+- **Keep the radio's noise in mind**: an arc furnace beside the stack is loud to it.
+
 ## The bone works
 
 It takes **any animal's body, or a giant insect's, whole**: fresh, rotten or dried out.
@@ -114,4 +127,5 @@ Nothing ever needs either of them. Bulk traders and outlander towns buy both, an
 - The shares of fat are those of whole dead animals. Bone, and what is lost, are our own figures.
 
 <!-- guide covers: PhobosChemistry_StackBrick, PhobosChemistry_StackGreat, PhobosChemistry_UpgradeStackTaller, PhobosChemistry_UpgradeScrubber at a-stack -->
+<!-- guide covers: PhobosRadio_UpgradeStackAerial, PhobosRadio_UpgradeStackHardline, PhobosRadio_UpgradeStackLinkBeam at an-aerial-on-a-stack -->
 <!-- guide covers: PhobosChemistry_BoneWorks, PhobosTallow, PhobosBoneMeal, PhobosResearch_Rendering at the-bone-works -->

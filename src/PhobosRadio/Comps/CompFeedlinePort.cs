@@ -18,6 +18,8 @@ public class CompFeedlinePort : CompResource
     public override string CompInspectStringExtra()
     {
         if (!parent.Spawned) return string.Empty;
+        // Radio 0.634.0: a stack with no aerial has nothing for a cable to join.
+        if (parent.TryGetComp<CompAntenna>() is { Fitted: false }) return string.Empty;
         // A port alone is a net of one (the framework makes one for every connector), so that is what no cable looks like.
         if (PipeNet == null || PipeNet.connectors.Count <= 1) return "PhobosRadio_PortNoCable".Translate();
         var isStation = parent.TryGetComp<CompRadio>()?.Props.isStation == true;

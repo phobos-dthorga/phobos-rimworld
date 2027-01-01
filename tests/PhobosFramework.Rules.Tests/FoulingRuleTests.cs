@@ -142,6 +142,12 @@ public class FoulingRuleTests
         output.WriteLine($"at full due in {FoulingRule.DaysTo(full.Runs, 1, full.RunsPerDay):F0} days, at double in {FoulingRule.DaysTo(twice.Runs, 1, twice.RunsPerDay):F0}");
         Assert.InRange(1 / full.RunsPerDay, 100, 145);
         Assert.InRange(twice.RunsPerDay / full.RunsPerDay, 1.8, 2.2);
+        // Its book has the same dirt (HM442).
+        double before = full.Runs;
+        full.Book.Turn(0, 0, 0);
+        Keep(Column, full, 1, static _ => { });
+        Assert.True(full.Runs > before);
+        Assert.Equal(full.Runs - before, full.Book.Pages[^1].Dirt, 9);
         for (int look = 0; look < 240; look++) standing.Advance(0.1, PlantSpec.Kelvin(15), false);
         Assert.Equal(0, standing.Runs);
     }

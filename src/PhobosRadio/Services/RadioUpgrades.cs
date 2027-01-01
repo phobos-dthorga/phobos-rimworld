@@ -105,6 +105,8 @@ public static class RadioUpgrades
     public const string PhasedArray = "phasedArray";
     /// <summary>1 with missiles kept beside a launcher's rails (Radio 0.192.0, RU31): as many again, and half the time between launches.</summary>
     public const string ReadyRack = "readyRack";
+    /// <summary>1 when a stack has an aerial at its top (Radio 0.634.0, HM424), and 1 when the cable up to it is hardline (HM426; <see cref="CompStackAerial"/>).</summary>
+    public const string StackAerial = "stackAerial", StackHardline = "stackHardline";
     /// <summary>1 when a terminal listens for the echoes of others' broadcasts (Radio 0.192.0, RU23; <see cref="Services.PassiveRadar"/>).</summary>
     public const string PassiveRadar = "passiveRadar";
     /// <summary>The satellite tracking upgrade (Radio 0.105.0): 1 when the station follows a satellite's Doppler shift.</summary>

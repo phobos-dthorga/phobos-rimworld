@@ -132,6 +132,9 @@ public class PlantBookTests
         book.Mains(-4);
         book.Stood(PlantCause.Working, 40);
         book.Stood(PlantCause.NoFeed, 2.5);
+        book.Worked(6.5, mending: false);
+        book.Worked(1.25, mending: true);
+        book.Aged(0.03, 0.125);
         List<string> lines = book.Write();
         var back = new PlantBook();
         back.Read(lines.Concat(new[] { "page x", "page 22092 hours.Gone 4 in.A none", "nonsense" }).ToList());
@@ -140,6 +143,7 @@ public class PlantBookTests
         Assert.Equal((12.5, 300, 41, 2, 3), (page.Power, page.Fuel, page.Given, page.Taken, page.Lost));
         Assert.Equal((18.5, 4), (page.ToMains, page.FromMains));
         Assert.Equal(7.25, page.MadePower);
+        Assert.Equal((6.5, 1.25, 0.03, 0.125), (page.HandHours, page.MendHours, page.Dirt, page.Worn));
         Assert.Equal(42.5, page.AllHours());
         Assert.Equal(1234567, back.Since);
         Assert.True(back.Pages[1].Empty);
@@ -161,6 +165,42 @@ public class PlantBookTests
         }
         BookPage all = book.Sum(0, 3);
         Assert.Equal((20, 3, 0, 0), (all.ToMains, all.FromMains, all.Given, all.Taken));
+    }
+
+    [Fact]
+    public void Peoples_hours_dirt_and_wear_make_a_page_and_add_up_to_a_year()
+    {
+        var book = new PlantBook();
+        // Before the first look there is no page to write on.
+        book.Worked(3, mending: false);
+        book.Aged(1, 1);
+        for (int quadrum = 0; quadrum < 5; quadrum++)
+        {
+            book.Turn(quadrum, quadrum, quadrum * 360);
+            Assert.True(book.Pages[^1].Empty);
+            book.Worked(quadrum + 1, mending: quadrum == 0);
+            book.Worked(-5, mending: false);
+            book.Worked(double.NaN, mending: false);
+            book.Aged(0.1, 0.2);
+            Assert.False(book.Pages[^1].Empty);
+        }
+        BookPage year = book.Sum(1, PlantBook.Year);
+        Assert.Equal((2 + 3 + 4, 1), (year.HandHours, year.MendHours));
+        Assert.Equal(0.4, year.Dirt, 9);
+        Assert.Equal(0.8, year.Worn, 9);
+    }
+
+    [Fact]
+    public void A_plant_writes_its_own_wear_and_it_is_what_its_parts_lost()
+    {
+        PlantRun run = Make(Kiln);
+        Fill(run, "stone", FirstOf(run, "stone"), 0.9);
+        Fill(run, "wood", FirstOf(run, "wood"), 0.9);
+        double[] health = Enumerable.Range(0, run.Spec.parts.Count).Select(run.HealthOf).ToArray();
+        After(run, 48);
+        double lost = Enumerable.Range(0, run.Spec.parts.Count).Sum(part => health[part] - run.HealthOf(part));
+        Assert.True(lost > 0);
+        Assert.Equal(lost, run.Book.Pages[^1].Worn, 9);
     }
 
     [Fact]
