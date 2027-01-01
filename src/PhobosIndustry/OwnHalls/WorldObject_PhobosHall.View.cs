@@ -59,7 +59,7 @@ public partial class WorldObject_PhobosHall
     {
         var menu = new List<FloatMenuOption>();
         int each = Work?.Count ?? 1;
-        foreach (int count in new[] { 0, 5, 10, 25, 50, 100, 250, 500, 1000, 2500 })
+        foreach (int count in IsWorks ? new[] { 0, 100, 250, 500, 1000, 2500, 5000, 10000, 25000 } : new[] { 0, 5, 10, 25, 50, 100, 250, 500, 1000, 2500 })
         {
             if (count > 0 && count < each) continue;
             string label = count == 0 ? (sells ? "PhobosHall_KeepNone" : "PhobosHall_KeepAll").Translate().Resolve() : "PhobosHall_KeepCount".Translate(count.Named("COUNT")).Resolve();
@@ -105,11 +105,12 @@ public partial class WorldObject_PhobosHall
     /// <summary>The orders that can be given from anywhere, as the Ledger shows them: a name, what it does and why it cannot be given, if it cannot.</summary>
     internal IEnumerable<(string Label, string Desc, string Icon, string? Refused, Action Act)> Orders()
     {
-        yield return ("PhobosHall_Good".Translate().Resolve(), "PhobosHall_GoodDesc".Translate().Resolve(), "UI/Designators/Claim", HallKind == null ? HallWords.Why(this, Rules.HallStop.Unknown) : null, AskGood);
-        yield return ("PhobosHall_Keep".Translate().Resolve(), (sells ? "PhobosHall_KeepDescSells" : "PhobosHall_KeepDesc").Translate().Resolve(), "UI/Commands/Halt", recipe == null ? HallWords.Why(this, Rules.HallStop.NoGood) : null, AskKeep);
+        // What a works makes is its plans'.
+        if (!IsWorks) yield return ("PhobosHall_Good".Translate().Resolve(), "PhobosHall_GoodDesc".Translate().Resolve(), "UI/Designators/Claim", HallKind == null ? HallWords.Why(this, Rules.HallStop.Unknown) : null, AskGood);
+        yield return ("PhobosHall_Keep".Translate().Resolve(), (sells ? "PhobosHall_KeepDescSells" : "PhobosHall_KeepDesc").Translate().Resolve(), "UI/Commands/Halt", Work == null ? HallWords.Why(this, IsWorks ? Rules.HallStop.Unknown : Rules.HallStop.NoGood) : null, AskKeep);
         yield return ("PhobosHall_Trade".Translate().Resolve(), "PhobosHall_TradeDesc".Translate().Resolve(), "UI/Commands/Trade", TownTrade.Refusal, AskTrade);
         if (InTown) yield return ("PhobosHall_Share".Translate().Resolve(), "PhobosHall_ShareDesc".Translate(TownName.Named("TOWN")).Resolve(), "UI/Commands/OfferGifts", OfferRefusal, AskShare);
-        yield return ((off ? "PhobosHall_Open" : "PhobosHall_Close").Translate().Resolve(), (off ? "PhobosHall_OpenDesc" : "PhobosHall_CloseDesc").Translate().Resolve(), off ? "UI/Commands/ForceCaravanToDepart" : "UI/Commands/PauseCaravan", null, AskClose);
+        yield return ((IsWorks ? off ? "PhobosGreatWorks_Open" : "PhobosGreatWorks_Close" : off ? "PhobosHall_Open" : "PhobosHall_Close").Translate().Resolve(), (off ? "PhobosHall_OpenDesc" : "PhobosHall_CloseDesc").Translate().Resolve(), off ? "UI/Commands/ForceCaravanToDepart" : "UI/Commands/PauseCaravan", null, AskClose);
     }
 
     // ---- Buttons of its own ----
@@ -164,7 +165,8 @@ public partial class WorldObject_PhobosHall
         if (!Build.Finished) yield return new Command_Action { defaultLabel = "DEV: Finish this stage", action = () => FinishStage() };
         yield return new Command_Action { defaultLabel = "DEV: A day goes by", action = () => { Day(); Said(); } };
         yield return new Command_Action { defaultLabel = "DEV: 100 silver, 50 food", action = () => People.DevGive(100, 50f) };
-        if (recipe != null) yield return new Command_Action { defaultLabel = "DEV: Goods for 20 batches", action = () => DevGoods(20) };
+        if (Work != null) yield return new Command_Action { defaultLabel = "DEV: Goods for 20 batches", action = () => { DevGoods(20); Said(); } };
+        if (Design is { Components: > 0 }) yield return new Command_Action { defaultLabel = "DEV: A quadrum's wear", action = () => { DevWear(); Said(); } };
     }
 
     // ---- Buttons of a caravan that stands here ----
@@ -186,6 +188,7 @@ public partial class WorldObject_PhobosHall
             yield return SettledPeople.Asked("PhobosHall_Bring".Translate(), "PhobosHall_BringDesc".Translate().Resolve(), "UI/Commands/AddToCaravan", moving ?? useless, () => BringMenu(caravan, brings));
             yield return SettledPeople.Asked("PhobosPit_Load".Translate(), "PhobosHall_LoadDesc".Translate().Resolve(), "UI/Designators/Haul", moving ?? (store.Piles.Count == 0 ? "PhobosPit_LoadNothing".Translate().Resolve() : null), () => LoadMenu(caravan));
         }
+        if (RefitButton(caravan, moving) is { } refit) yield return refit;
         foreach (Gizmo gizmo in People.CaravanButtons(caravan, moving)) yield return gizmo;
         if (radio || Hall.radioCost.Count == 0) yield break;
         var set = new Command_Action
@@ -233,7 +236,7 @@ public class WITab_PhobosHall : KitWorldTab
 {
     public WITab_PhobosHall() => labelKey = "PhobosHall_Tab";
 
-    WorldObject_PhobosHall? Hall => SelObject as WorldObject_PhobosHall;
+    protected WorldObject_PhobosHall? Hall => SelObject as WorldObject_PhobosHall;
 
     public override bool IsVisible => Hall != null;
 
@@ -245,4 +248,10 @@ public class WITab_PhobosHall : KitWorldTab
     {
         if (Hall is { } hall) WITab_PhobosPit.Draw(rect, hall.Page);
     }
+}
+
+/// <summary>The same page for a works, under its own name (0.31.0).</summary>
+public class WITab_PhobosWorks : WITab_PhobosHall
+{
+    public WITab_PhobosWorks() => labelKey = "PhobosGreatWorks_Tab";
 }

@@ -89,9 +89,8 @@ public sealed class GameComponent_PhobosSmoke : GameComponent
             if (each is WorldObject_PhobosPit { WorksSmoke: > 0.0 } pit && pit.Tile.Layer == surface && which(pit.Tile.tileId))
                 yield return new SmokeSource(KeyOf(pit), pit.Tile, pit.Label, pit.WorksSmoke, 0.0);
             // A hall of its own, as a town's large one of the same kind, by how many work there (0.27.0; world industry IN59).
-            else if (each is OwnHalls.WorldObject_PhobosHall { WorksSmoke: > 0.0, HallKind: { } own } hall && hall.Tile.Layer == surface && which(hall.Tile.tileId)
-                && PhobosHallKindDef.Of(own.defName) is { } figures && figures.SmokeAt(HallSize.Large) * hall.WorksSmoke is > 0.0 and double smoke)
-                yield return new SmokeSource(KeyOf(hall), hall.Tile, hall.Label, smoke, figures.MetalsShare);
+            else if (each is OwnHalls.WorldObject_PhobosHall { WorksSmoke: > 0.0 } hall && hall.Tile.Layer == surface && which(hall.Tile.tileId) && hall.Smokes is { Smoke: > 0.0 } own)
+                yield return new SmokeSource(KeyOf(hall), hall.Tile, hall.Label, own.Smoke, own.Metals);
     }
 
     static SmokeSource? OfHalls(Settlement town, GameComponent_PhobosHalls halls)

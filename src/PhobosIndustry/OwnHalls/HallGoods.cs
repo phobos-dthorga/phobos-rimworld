@@ -3,23 +3,31 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.Rules;
+using Phobos.Industry.ScaleUp;
 using RimWorld;
 using Verse;
 
 namespace Phobos.Industry.OwnHalls;
 
 /// <summary>
-/// What a hall makes, as a day's sum reads it (D'thorga Industry 0.27.0; IN56): goods in, goods out, work, skill and power. Made from a recipe of a bench; the sum never asks where it came from.
+/// What a hall makes, as a day's sum reads it (D'thorga Industry 0.27.0; IN56): goods in, goods out, work, skill and power. Made from a recipe of a bench, or from a pilot plant's plans (0.31.0); the sum never
+/// asks where it came from.
 /// </summary>
 public sealed class HallWork
 {
-    public RecipeDef Recipe { get; }
-    /// <summary>What it is for: the recipe's first product.</summary>
-    public ThingDef Makes => Recipe.products[0].thingDef;
-    public int Count => Recipe.products[0].count;
+    /// <summary>The recipe of a bench, or null for a works'.</summary>
+    public RecipeDef? Recipe { get; }
+    /// <summary>The works it is a run of, or null for a hall's.</summary>
+    public WorksDesign? Design { get; }
+    /// <summary>How many days at full work one run of a works takes; 0 for a hall's batch, whose work is its worth.</summary>
+    public int Days { get; }
+    /// <summary>What a batch gives, what it is for first.</summary>
+    public IReadOnlyList<ThingDefCountClass> Products { get; }
+    public ThingDef Makes => Products[0].thingDef;
+    public int Count => Products[0].count;
     /// <summary>For each ingredient, the goods it could be.</summary>
     public IReadOnlyList<IReadOnlyList<HallNeed>> Ingredients { get; }
-    public SkillDef Skill => Recipe.workSkill ?? SkillDefOf.Crafting;
+    public SkillDef Skill => Recipe?.workSkill ?? SkillDefOf.Crafting;
     /// <summary>What a working place draws, in watts: nothing where one of the benches that make it needs no power.</summary>
     public float WattsEach { get; }
 
@@ -28,6 +36,7 @@ public sealed class HallWork
     internal HallWork(RecipeDef recipe, IEnumerable<ThingDef> benches)
     {
         Recipe = recipe;
+        Products = recipe.products;
         var all = new List<IReadOnlyList<HallNeed>>();
         foreach (IngredientCount ingredient in recipe.ingredients)
         {
@@ -48,29 +57,46 @@ public sealed class HallWork
         WattsEach = benches.Select(static bench => bench.GetCompProperties<CompProperties_Power>()?.PowerConsumption ?? 0f).Select(static watts => Math.Max(0f, watts)).DefaultIfEmpty(0f).Min();
     }
 
-    /// <summary>Whether a good could go into it.</summary>
+    /// <summary>
+    /// A works' run, by its plans (0.31.0; HM453): the shortest in which everything comes out in whole pieces, or near enough, so that what it takes and makes is what its plans say.
+    /// </summary>
+    internal HallWork(WorksDesign design)
+    {
+        Design = design;
+        List<PlanPick> makes = design.Plans.makes.SelectMany(static good => good.picks).ToList();
+        List<PlanGood> takes = design.Plans.takes.Where(static good => good.Usual != null).ToList();
+        WorksRun run = ScaleUpRule.Run(makes.Select(design.Made).Concat(takes.Select(good => design.Taken(good, good.Usual!))).ToList());
+        Days = run.Days;
+        Products = makes.Select((pick, at) => new ThingDefCountClass(pick.thing, run.Pieces[at])).ToList();
+        Ingredients = takes.Select(good => (IReadOnlyList<HallNeed>)good.picks.Select(pick =>
+            new HallNeed(pick.thing.defName, (int)Math.Clamp(Math.Round(design.Taken(good, pick) * Days), 1.0, int.MaxValue / 4), HallGoods.Worth(pick.thing), pick.thing.BaseMass)).ToList()).ToList();
+        uses.AddRange(takes.SelectMany(static good => good.picks).Select(static pick => pick.thing));
+        if (design.Components > 0) uses.Add(ThingDefOf.ComponentIndustrial);
+    }
+
+    /// <summary>Whether a good could go into it, or mend it.</summary>
     public bool Uses(ThingDef good) => uses.Contains(good);
 
     /// <summary>What the goods are made of when a batch is made from these: null for one that is always made of the same.</summary>
     public ThingDef? StuffOf(ThingDef product, HallBatch batch)
     {
         if (!product.MadeFromStuff) return null;
-        if (Recipe.productHasIngredientStuff)
+        if (Recipe?.productHasIngredientStuff == true)
             foreach (HallNeed take in batch.Takes)
                 if (DefDatabase<ThingDef>.GetNamedSilentFail(take.Good) is { IsStuff: true } stuff) return stuff;
         return GenStuff.DefaultStuffFor(product);
     }
 
-    public double WorthOut(HallBatch batch) => Recipe.products.Sum(one => one.count * HallGoods.Worth(one.thingDef, StuffOf(one.thingDef, batch)));
-    public double KilogramsOut(HallBatch batch) => Recipe.products.Sum(one => one.count * (double)HallGoods.Mass(one.thingDef, StuffOf(one.thingDef, batch)));
+    public double WorthOut(HallBatch batch) => Products.Sum(one => one.count * HallGoods.Worth(one.thingDef, StuffOf(one.thingDef, batch)));
+    public double KilogramsOut(HallBatch batch) => Products.Sum(one => one.count * (double)HallGoods.Mass(one.thingDef, StuffOf(one.thingDef, batch)));
 
-    /// <summary>What the work on one batch is worth (<see cref="OwnHallRule.WorkOn"/>).</summary>
-    public double WorkOn(HallBatch batch) => OwnHallRule.WorkOn(WorthOut(batch), batch.Worth, Recipe.WorkAmountForStuff(StuffOf(Makes, batch)));
+    /// <summary>What the work on one batch is worth (<see cref="OwnHallRule.WorkOn"/>), or for a works how many days it takes.</summary>
+    public double WorkOn(HallBatch batch) => Recipe == null ? Days : OwnHallRule.WorkOn(WorthOut(batch), batch.Worth, Recipe.WorkAmountForStuff(StuffOf(Makes, batch)));
 
     /// <summary>Whether somebody is skilled enough for it.</summary>
-    public bool Masters(Pawn pawn) => Recipe.skillRequirements is not { Count: > 0 } asks || asks.TrueForAll(ask => pawn.skills?.GetSkill(ask.skill) is { TotallyDisabled: false } has && has.Level >= ask.minLevel);
-    public bool HiredMaster(OwnHallFigures f) => Recipe.skillRequirements is not { Count: > 0 } asks || asks.TrueForAll(ask => f.hiredSkill >= ask.minLevel);
-    public string? SkillText => Recipe.skillRequirements is not { Count: > 0 } asks ? null : asks.Select(static ask => ask.skill.LabelCap + " " + ask.minLevel).ToCommaList(useAnd: true);
+    public bool Masters(Pawn pawn) => Recipe?.skillRequirements is not { Count: > 0 } asks || asks.TrueForAll(ask => pawn.skills?.GetSkill(ask.skill) is { TotallyDisabled: false } has && has.Level >= ask.minLevel);
+    public bool HiredMaster(OwnHallFigures f) => Recipe?.skillRequirements is not { Count: > 0 } asks || asks.TrueForAll(ask => f.hiredSkill >= ask.minLevel);
+    public string? SkillText => Recipe?.skillRequirements is not { Count: > 0 } asks ? null : asks.Select(static ask => ask.skill.LabelCap + " " + ask.minLevel).ToCommaList(useAnd: true);
 }
 
 /// <summary>

@@ -31,6 +31,10 @@ static class PlansWords
 
     static PlansLine Line(string key, string figure, bool mind = false) => new(key.Translate().Resolve(), figure, mind);
 
+    /// <summary>What a works takes and makes in a day of full work: "40 quicklime a day, from 75 limestone chunks and 12 coal".</summary>
+    public static string ADay(WorksDesign design) => "PhobosGreatWorks_ADay".Translate(Goods(design.Plans.makes.SelectMany(static good => good.picks).Select(pick => (pick.thing, design.Made(pick)))).Named("MADE"),
+        Goods(design.Plans.takes.Where(static good => good.Usual != null).Select(good => (good.Usual!.thing, design.Taken(good, good.Usual)))).Named("GOODS")).Resolve();
+
     /// <summary>The pilot's year, as it was written down.</summary>
     public static List<PlansLine> Pilot(WorksPlans plans) => new()
     {
@@ -89,22 +93,27 @@ static class PlansWords
 /// </summary>
 public sealed class Dialog_PhobosPlans : KitDialog
 {
-    const float LabelWide = 130f, SizeWide = 130f, StepWide = 30f, LineGap = 3f, PartGap = 8f, SumGap = 6f, ControlHigh = 28f;
+    const float LabelWide = 130f, SizeWide = 130f, StepWide = 30f, LineGap = 3f, PartGap = 8f, SumGap = 6f, ControlHigh = 28f, BuildWide = 180f;
 
     readonly string title;
     readonly IReadOnlyList<PlansLine> pilot;
     readonly Func<int, bool, PlansShown> ask;
+    readonly Func<string?>? refused;
+    readonly Action<int, bool>? build;
     readonly KitScroll scroll = new();
     PlansShown shown;
     int step;
     bool cooled;
 
-    public Dialog_PhobosPlans(WorksPlans plans, PlanetTile at) : this(plans.Name.CapitalizeFirst(), PlansWords.Pilot(plans), Asker(plans, at), 10) { }
+    /// <param name="caravan">Whoever carries them: a works can then be begun where it stands.</param>
+    public Dialog_PhobosPlans(WorksPlans plans, PlanetTile at, Caravan? caravan = null) : this(plans.Name.CapitalizeFirst(), PlansWords.Pilot(plans), Asker(plans, at), 10,
+        caravan == null || !WorksFounding.Possible ? null : () => WorksFounding.Refusal(caravan), caravan == null ? null : (size, cooled) => WorksFounding.Ask(caravan, new WorksDesign(plans, size, cooled))) { }
 
     /// <summary>For a picture of it with no game.</summary>
-    public Dialog_PhobosPlans(string title, IReadOnlyList<PlansLine> pilot, Func<int, bool, PlansShown> ask, int size)
+    /// <param name="refused">Why it cannot be built here, or null where it can; no button with nothing to ask.</param>
+    public Dialog_PhobosPlans(string title, IReadOnlyList<PlansLine> pilot, Func<int, bool, PlansShown> ask, int size, Func<string?>? refused = null, Action<int, bool>? build = null)
     {
-        (this.title, this.pilot, this.ask) = (title, pilot, ask);
+        (this.title, this.pilot, this.ask, this.refused, this.build) = (title, pilot, ask, refused, build);
         step = ScaleUpRule.Sizes.ToList().IndexOf(ScaleUpRule.Nearest(size));
         shown = ask(ScaleUpRule.Sizes[step], cooled);
     }
@@ -121,7 +130,7 @@ public sealed class Dialog_PhobosPlans : KitDialog
         float Worth(int size) => new WorksDesign(plans, size, cooled: false).Cost.Sum(static good => good.thingDef.BaseMarketValue * good.count);
     }
 
-    protected override Vector2 WantedSize => new(680f, 800f);
+    protected override Vector2 WantedSize => new(680f, refused == null ? 800f : 840f);
 
     protected override string? Title => title;
 
@@ -142,7 +151,7 @@ public sealed class Dialog_PhobosPlans : KitDialog
             Turn(step + (Event.current.keyCode == KeyCode.RightArrow ? 1 : -1), cooled);
             Event.current.Use();
         }
-        float foot = Text.CalcHeight(shown.Sum, body.width) + SumGap * 2f;
+        float button = refused == null ? 0f : ControlHigh + SumGap, foot = Text.CalcHeight(shown.Sum, body.width) + SumGap * 2f + button;
         Rect view = scroll.Begin(new Rect(body.x, body.y, body.width, body.height - foot));
         float y = Part(0f, view.width, "PhobosGreatWorks_PartPilot", pilot);
         y = KitRows.SectionBar(new Rect(0f, y, view.width, KitRows.SectionHeight), null, "PhobosGreatWorks_PartWorks".Translate()) + LineGap;
@@ -151,7 +160,8 @@ public sealed class Dialog_PhobosPlans : KitDialog
         y = Part(y, view.width, "PhobosGreatWorks_PartMarket", shown.Market);
         scroll.End(y);
         Widgets.DrawLineHorizontal(body.x, body.yMax - foot + SumGap / 2f, body.width);
-        Widgets.Label(new Rect(body.x, body.yMax - foot + SumGap, body.width, foot - SumGap), shown.Sum);
+        Widgets.Label(new Rect(body.x, body.yMax - foot + SumGap, body.width, foot - SumGap - button), shown.Sum);
+        if (refused != null && KitButtons.Act(new Rect(body.xMax - BuildWide, body.yMax - ControlHigh, BuildWide, ControlHigh), "PhobosGreatWorks_Build".Translate(), refused(), "PhobosGreatWorks_BuildTip".Translate())) build?.Invoke(ScaleUpRule.Sizes[step], cooled);
     }
 
     /// <summary>The size, smaller and larger beside a slider, and the extra cooling under it where it would do anything.</summary>

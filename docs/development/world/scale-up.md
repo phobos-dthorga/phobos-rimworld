@@ -1,8 +1,8 @@
 # From a pilot plant to a world works: the design of slice hm-s9 (30 Dec 2026)
 
-**Status (2 Jan 2027):** rows HM440 to HM463, slice hm-s9. **Built:** a plant's book holds hands, dirt and wear (hm-s9.4), and a roll of plans drawn from it, with the window that
-reads it for a works of any size (hm-s9.1, D'thorga Industry 0.30.0). **Not built:** the works itself (hm-s9.2) and its days (hm-s9.3), which ship together: a works
-that could be built but not run would stand idle.
+**Status (2 Jan 2027):** rows HM440 to HM469, slice hm-s9, **all built**: a plant's book holds hands, dirt and wear (hm-s9.4); a roll of plans drawn from it, with the window that reads it
+(hm-s9.1, D'thorga Industry 0.30.0); and the works, built and run by its plans (hm-s9.2 and hm-s9.3, 0.31.0). **Left:** a mark of its own on the world map, goods that come
+by pipe (card `hm9-piped-feeds`), and a belt from a pit into it.
 
 **What this is:** the full design of "Scale-up as play" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM37 to HM40 there).
@@ -64,6 +64,30 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM455 | **It sells into towns by the colony's own trade book**, so its goods press its price down like any the colony brings. Past what the towns in reach use, the pane says "they cannot use more: price at its lowest" | **Stops** endless silver. The rule that returns stay under the vanilla economy's (IN38) is held by the replay, run with a works of fifty times before this ships | None |
 | HM456 | **Asleep and awake are not two things here**: it has no map until visits are built (wi-s7), so nothing need be settled up | **Stops** a third way of resting. The hub's row said "asleep it is a ledger", which matched nothing built | None |
 | HM457 | **Struck, starved or cut off, it stops and says which**, and starts again by itself. War shuts it, "not stolen" (IN39) | **Lets** a loss be mended | Low |
+
+### As built (D'thorga Industry 0.31.0; 2 Jan 2027)
+
+| Row | What | Lets, stops, changes, who notices | Risk |
+| --- | --- | --- | --- |
+| HM464 | **It is founded from the plans' own window**, opened from a caravan on empty land: the size shown is the size built. Only leave to build is paid at once; the first stage's goods are brought like the rest, since no caravan carries all of it. The roll is kept [A] | **Lets** one roll found many. **Stops** a stage paid for by a caravan that happens to carry it | None |
+| HM465 | **Five stages**: the goods of walls and frames 35, 40, 15, 5 and 5 in a hundred, those of what stands inside 0, 10, 40, 35 and 15; each takes one person as long. Places and room only with the last. **Places are half as many again as it wants** [A] | **Lets** the less skilled make up for it in numbers | None |
+| HM466 | **Work is counted in days of full work, never in silver.** Its crew does a share of a day, 1 at most, by the same skill curve as a hall's; power cuts it in the same way. A run is the shortest of 1 to 15 days in which every good comes out within 3% of whole pieces. The setting for how well halls pay does not touch it [A] | **Stops** a works making more than its pilot did | None |
+| HM467 | **Wear**: components by its plans, used as they are worn. A whole quadrum's worth waiting stops it; caravans may bring two quadrums' worth, and a works that buys fetches its own [A] | **Changes** a works left alone | Low |
+| HM468 | **A refit takes five days** and only newer plans of the same kind of plant; what it was built from stays as it was [A] | **Lets** tuning at home pay for years (HM443) | None |
+| HM469 | **By-products over ten days' make are tipped** and the page says so; it has room for 15 days of feed and 20 of goods, 3 t at the least [A] | **Stops** slag nobody wants filling it | None |
+
+**Replayed before it shipped** (HM455; `python scripts/economy-replay.py --set industry.own.halls=1 --set industry.own.times=50 --set industry.own.people=2 --set
+industry.own.hired=2`, 90 quadrums of the newest save, 2 Jan 2027) [measured]:
+
+| Two people and two hired hands | Sold a quadrum | Left a quadrum |
+| --- | --- | --- |
+| A hall | 5,377 silver | 370 |
+| **The same fifty times over** | **5,377** | **665**, all of the gain in wages |
+| Three such works | 6,371 | 797 |
+
+**So size sells nothing more near one home**: the nine towns in reach take what they lack, and their shops hold so much silver. The world's own booms, trade and hard times did not move;
+prices did by a thousandth. **What the replay cannot say**: it sells goods families made at a bench's worth. A plant whose feed costs little keeps more of the same sales, up to the 6,800 a
+quadrum that those towns have in all.
 
 ## The four questions, for the whole
 

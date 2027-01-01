@@ -29,7 +29,7 @@ Each waits for the owner's go unless its status says otherwise.
 - [A stock market, and betting on the world](stock-market.md) (31 Dec 2026): shares and betting; SX1 to SX36, sx-s1 to s4 and s7 to s9 built.
 - [World travel speeds](world-travel-speeds.md) (9 Dec 2026): land vehicles and boats at real speeds by road, ground, grade and load, WT1-WT9. Design only.
 - [The open cut and its dredger](open-cut.md) (30 Dec 2026): a coal pit, briquettes, fires, a town on the coal: HM370-HM399. Pit, works, fire built.
-- [From a pilot plant to a world works](scale-up.md) (30 Dec 2026): a home plant's figures, copied at any size: HM440-HM463. Plans built.
+- [From a pilot plant to a world works](scale-up.md) (30 Dec 2026): a home plant copied at any size: HM440-HM469. Built.
 
 ## Kept current
 

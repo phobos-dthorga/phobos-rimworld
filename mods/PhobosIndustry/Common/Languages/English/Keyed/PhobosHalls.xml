@@ -10,7 +10,7 @@
   <!-- Founding one. -->
   <PhobosHall_Found>Build a hall</PhobosHall_Found>
   <PhobosHall_FoundDesc>Build a hall of your own here: a foundry, a tailors' hall, a machine shop and so on. It is built in stages, from what your caravans bring. Your people and hired hands turn goods you bring into dearer ones there.</PhobosHall_FoundDesc>
-  <PhobosHall_NoGround>A hall needs dry ground to stand on.</PhobosHall_NoGround>
+  <PhobosHall_NoGround>There is no dry ground here to build on.</PhobosHall_NoGround>
   <PhobosHall_LandHostile>{FACTION} hold this land, and you are at war with them.</PhobosHall_LandHostile>
   <PhobosHall_LandCool>{FACTION} hold this land, and will not have you build on it at {GOODWILL} goodwill.</PhobosHall_LandCool>
   <PhobosHall_LeaveShort>{FACTION} hold this land and ask {SILVER} silver for leave to build. The caravan does not carry it.</PhobosHall_LeaveShort>
@@ -28,10 +28,10 @@
   <PhobosHall_CannotWorkYet>Nobody can work in it yet.</PhobosHall_CannotWorkYet>
   <PhobosHall_CanWork>There is room for {PLACES} people to work, and for {HOLDS} of goods.</PhobosHall_CanWork>
   <PhobosHall_ChooseNow>Choose what it should make.</PhobosHall_ChooseNow>
-  <PhobosHall_StageDoneLabel>Hall: a stage done</PhobosHall_StageDoneLabel>
+  <PhobosHall_StageDoneLabel>A stage is built</PhobosHall_StageDoneLabel>
   <PhobosHall_StageDone>At the {HALL}, {STAGE} is done. {CAN}\n\nNext comes {NEXT}. Bring {COST}.</PhobosHall_StageDone>
   <PhobosHall_DoneLabel>Hall finished</PhobosHall_DoneLabel>
-  <PhobosHall_Done>At the {HALL}, {STAGE} is done, and the hall is complete. {CAN}</PhobosHall_Done>
+  <PhobosHall_Done>At the {HALL}, {STAGE} is done, and nothing is left to build. {CAN}</PhobosHall_Done>
 
   <!-- Why it stands still: one reason at a time, with what mends it. -->
   <PhobosHall_Stopped>The {HALL} has stopped. {WHY}</PhobosHall_Stopped>
@@ -62,7 +62,7 @@
   <PhobosHall_PartIn>Goods in</PhobosHall_PartIn>
   <PhobosHall_PartOut>Goods out</PhobosHall_PartOut>
   <PhobosHall_PartSilver>Silver</PhobosHall_PartSilver>
-  <PhobosHall_Silent>No word comes from here. A radio would tell you how it does ({COST}, brought by a caravan); so would a power line to the hall.</PhobosHall_Silent>
+  <PhobosHall_Silent>No word comes from here. A radio would tell you how it does ({COST}, brought by a caravan); so would a power line to this tile.</PhobosHall_Silent>
   <PhobosHall_MadeFrom>Each batch takes {GOODS}.</PhobosHall_MadeFrom>
   <PhobosHall_Skill>Somebody there needs {SKILL}.</PhobosHall_Skill>
   <PhobosHall_Power>Each place where somebody works draws {WATTS} from the power line.</PhobosHall_Power>
@@ -84,7 +84,7 @@
   <PhobosHall_ChooseNone>Nothing by that name.</PhobosHall_ChooseNone>
   <PhobosHall_NeedsPower>needs power</PhobosHall_NeedsPower>
   <PhobosHall_Keep>Most to keep</PhobosHall_Keep>
-  <PhobosHall_KeepDesc>The hall stops when it has this many of what it makes, and goes on when some are fetched.</PhobosHall_KeepDesc>
+  <PhobosHall_KeepDesc>It stops when it has this many of what it makes, and goes on when some are fetched.</PhobosHall_KeepDesc>
   <PhobosHall_KeepAll>As many as there is room for</PhobosHall_KeepAll>
   <PhobosHall_KeepCount>{COUNT}</PhobosHall_KeepCount>
   <PhobosHall_Close>Close the hall</PhobosHall_Close>
@@ -99,25 +99,25 @@
   <PhobosHall_StayDesc>Somebody of the caravan stays to live at the {HALL}, and works there every day. They need food left for them. When it runs out they set out as a caravan of their own. You can call them out at any time.</PhobosHall_StayDesc>
   <PhobosHall_StayNoSkill>cannot do this work ({SKILL})</PhobosHall_StayNoSkill>
   <PhobosHall_StayOne>{PERSON} ({SKILL} {LEVEL}): adds {SILVER} silver of work a day</PhobosHall_StayOne>
-  <PhobosHall_OutDesc>People who live in the hall set out from it as a caravan, with food from its larder for the road.</PhobosHall_OutDesc>
-  <PhobosHall_StarvedLabel>Hall left for want of food</PhobosHall_StarvedLabel>
+  <PhobosHall_OutDesc>People who live here set out as a caravan, with food from the larder for the road.</PhobosHall_OutDesc>
+  <PhobosHall_StarvedLabel>Left for want of food</PhobosHall_StarvedLabel>
   <PhobosHall_LastLabel>Only the hall is left</PhobosHall_LastLabel>
 
   <!-- Buying and selling (0.28.0). -->
   <PhobosHall_Trade>Buy and sell</PhobosHall_Trade>
-  <PhobosHall_TradeDesc>Let the hall sell what it makes to towns, and buy what it lacks from them, by itself. Carters do the carrying, and their pay comes off the price. Choose where the silver goes too.</PhobosHall_TradeDesc>
+  <PhobosHall_TradeDesc>It sells what it makes to towns, and buys what it lacks from them, by itself. Carters do the carrying, and their pay comes off the price. Choose where the silver goes too.</PhobosHall_TradeDesc>
   <PhobosHall_IsOn>{WHAT}: on</PhobosHall_IsOn>
   <PhobosHall_IsOff>{WHAT}: off</PhobosHall_IsOff>
   <PhobosHall_Sell>Sell what it makes</PhobosHall_Sell>
-  <PhobosHall_SellDesc>Each day it sells what it has to towns within {TILES} tiles, the best paid first. A town buys no more than it lacks, and pays from the silver in its shop. The hall keeps as many as Most to keep says.</PhobosHall_SellDesc>
+  <PhobosHall_SellDesc>Each day it sells what it has to towns within {TILES} tiles, the best paid first. A town buys no more than it lacks, and pays from the silver in its shop. It keeps as many as Most to keep says.</PhobosHall_SellDesc>
   <PhobosHall_Buy>Buy what it lacks</PhobosHall_Buy>
   <PhobosHall_BuyDesc>Each day it buys goods for {DAYS} days of work from towns with some to spare, with the silver that lies here. Pay for the hired hands is kept back.</PhobosHall_BuyDesc>
   <PhobosHall_KeepSilver>Silver: {NOW}</PhobosHall_KeepSilver>
   <PhobosHall_KeepSilverAll>all of it stays here</PhobosHall_KeepSilverAll>
   <PhobosHall_KeepSilverOver>Keep {SILVER} here, and pay the rest into your account</PhobosHall_KeepSilverOver>
-  <PhobosHall_KeepSilverDesc>Once a quadrum the hall can pay its silver into your nearest credit union account. Five days' pay for the hired hands always stays.</PhobosHall_KeepSilverDesc>
+  <PhobosHall_KeepSilverDesc>Once a quadrum it can pay its silver into your nearest credit union account. Five days' pay for the hired hands always stays.</PhobosHall_KeepSilverDesc>
   <PhobosHall_KeepNone>None: sell them all</PhobosHall_KeepNone>
-  <PhobosHall_KeepDescSells>The hall keeps this many of what it makes for you to fetch, and sells the rest.</PhobosHall_KeepDescSells>
+  <PhobosHall_KeepDescSells>It keeps this many of what it makes for you to fetch, and sells the rest.</PhobosHall_KeepDescSells>
   <PhobosHall_BuysLine>It buys what it lacks, for {DAYS} days of work at a time.</PhobosHall_BuysLine>
   <PhobosHall_SellsAll>It sells them all.</PhobosHall_SellsAll>
   <PhobosHall_SellsOver>It keeps {COUNT} here and sells the rest.</PhobosHall_SellsOver>
@@ -134,33 +134,33 @@
 
   <!-- A caravan at the hall. -->
   <PhobosHall_Bring>Bring goods</PhobosHall_Bring>
-  <PhobosHall_BringDesc>Leave goods here for the hall to work with. It uses the cheapest it has first, and keeps a third of its room free for what it makes.</PhobosHall_BringDesc>
+  <PhobosHall_BringDesc>Leave goods here to be worked with. It uses the cheapest it has first, and keeps a third of its room free for what it makes.</PhobosHall_BringDesc>
   <PhobosHall_BringNoGood>Choose what the hall should make first.</PhobosHall_BringNoGood>
   <PhobosHall_BringNone>The caravan carries nothing it could use. Each batch takes {GOODS}.</PhobosHall_BringNone>
   <PhobosHall_BringFull>there is no more room for goods to work with</PhobosHall_BringFull>
   <PhobosHall_BringAll>Everything it could use</PhobosHall_BringAll>
   <PhobosHall_BringCount>Leave {COUNT} {WHAT}</PhobosHall_BringCount>
   <PhobosHall_Brought>{CARAVAN} left {COUNT} {WHAT} at the {HALL}.</PhobosHall_Brought>
-  <PhobosHall_LoadDesc>Take goods from the hall: what it made, or what was left of what you brought.</PhobosHall_LoadDesc>
+  <PhobosHall_LoadDesc>Take goods from here: what it made, or what was left of what you brought.</PhobosHall_LoadDesc>
   <PhobosHall_LoadCount>Take {COUNT} {WHAT}</PhobosHall_LoadCount>
   <PhobosHall_Loaded>{CARAVAN} has loaded {COUNT} {WHAT}.</PhobosHall_Loaded>
-  <PhobosHall_RadioDesc>Set up a radio at the hall, so that you can read from home how it does and what waits. Takes {COST}.</PhobosHall_RadioDesc>
+  <PhobosHall_RadioDesc>Set up a radio here, so that you can read from home how it does and what waits. Takes {COST}.</PhobosHall_RadioDesc>
   <PhobosHall_RadioUp>The {HALL} has a radio now: you can read from home how it does and what waits.</PhobosHall_RadioUp>
 
   <!-- A quarrel over the land. -->
-  <PhobosHall_ShutLabel>Hall shut by war</PhobosHall_ShutLabel>
+  <PhobosHall_ShutLabel>Shut by war</PhobosHall_ShutLabel>
   <PhobosHall_Shut>The {HALL} stands on land that {FACTION} hold, and you are at war with them now. Nobody works there until there is peace. Its goods stay where they are.</PhobosHall_Shut>
   <PhobosHall_ShutPeople>Your people who lived there have set out as a caravan, and wait for your word.</PhobosHall_ShutPeople>
-  <PhobosHall_OpenedLabel>Hall open again</PhobosHall_OpenedLabel>
+  <PhobosHall_OpenedLabel>Open again</PhobosHall_OpenedLabel>
   <PhobosHall_Opened>Nobody at war with you holds the land under the {HALL} any more, so it can be worked again. Hired hands come back by themselves. Your own people do not: bring them there.</PhobosHall_Opened>
 
   <!-- Its end. -->
   <PhobosHall_Down>Take it down</PhobosHall_Down>
-  <PhobosHall_DownDesc>Take the hall down. You get back {GOODS}, and the people, goods and silver in it go with your caravan here.</PhobosHall_DownDesc>
+  <PhobosHall_DownDesc>Take it all down. You get back {GOODS}, and the people, goods and silver in it go with your caravan here.</PhobosHall_DownDesc>
   <PhobosHall_DownConfirm>Take the {HALL} down?\n\nYou get back {GOODS}. Everybody and everything in it joins a caravan here, which may then be too heavy to move.</PhobosHall_DownConfirm>
   <PhobosHall_TakenDown>{CARAVAN} has taken the {HALL} down, and carries what was in it.</PhobosHall_TakenDown>
   <PhobosHall_Leave>Give it up</PhobosHall_Leave>
-  <PhobosHall_LeaveDesc>Give the hall up. Nobody of yours is there, so everything in it is lost. With a caravan there you could take it down instead and keep it all.</PhobosHall_LeaveDesc>
+  <PhobosHall_LeaveDesc>Give it all up. Nobody of yours is there, so everything in it is lost. With a caravan there you could take it down instead and keep it all.</PhobosHall_LeaveDesc>
   <PhobosHall_LeaveConfirm>Give the {HALL} up? Nobody of yours is there, so {WEIGHT} of goods and {SILVER} silver are lost with it.</PhobosHall_LeaveConfirm>
 
   <!-- The Ledger's page. -->

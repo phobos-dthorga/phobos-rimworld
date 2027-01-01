@@ -77,6 +77,10 @@ public enum HallStop
     Room,
     /// <summary>It has as many as it should keep.</summary>
     Enough,
+    /// <summary>A works is being refitted to newer plans (0.31.0).</summary>
+    Refit,
+    /// <summary>What wore out in a works waits for parts (0.31.0).</summary>
+    Parts,
 }
 
 /// <summary>How a hall stands, for <see cref="OwnHallRule.Stop"/>.</summary>
@@ -84,7 +88,8 @@ public enum HallStop
 /// <param name="Unpaid">Hands are wanted, and there is no silver for even one.</param>
 /// <param name="Wanted">How many more batches it should make.</param>
 /// <param name="Fed">How many batches there are goods for, and <paramref name="Room"/> how many there is room for.</param>
-public readonly record struct HallState(bool War, bool Known, bool Off, bool Built, bool Chosen, bool Hungry, bool Unpaid, bool Anybody, bool Skilled, bool Powered, int Wanted, int Fed, int Room);
+/// <param name="Refitting">A works is being changed to newer plans, and <paramref name="Mended"/> whether what wore out in one has been mended.</param>
+public readonly record struct HallState(bool War, bool Known, bool Off, bool Built, bool Chosen, bool Hungry, bool Unpaid, bool Anybody, bool Skilled, bool Powered, int Wanted, int Fed, int Room, bool Refitting = false, bool Mended = true);
 
 /// <summary>
 /// The sums of a hall of the colony's own (D'thorga Industry 0.25.2; IN55 to IN74). Game-free, with tests, and no chance anywhere. <b>What goes out is worth what went in and the work put into it</b>: so
@@ -200,9 +205,9 @@ public static class OwnHallRule
 
     /// <summary>Why a hall stands still, the first reason that holds; none while it works.</summary>
     public static HallStop Stop(in HallState now) =>
-        now.War ? HallStop.War : !now.Known ? HallStop.Unknown : now.Off ? HallStop.Off : !now.Built ? HallStop.Building : !now.Chosen ? HallStop.NoGood
+        now.War ? HallStop.War : !now.Known ? HallStop.Unknown : now.Off ? HallStop.Off : !now.Built ? HallStop.Building : now.Refitting ? HallStop.Refit : !now.Chosen ? HallStop.NoGood
             : !now.Anybody ? now.Hungry ? HallStop.Food : now.Unpaid ? HallStop.Pay : HallStop.Nobody
-            : !now.Skilled ? HallStop.Skill : !now.Powered ? HallStop.Power : now.Wanted <= 0 ? HallStop.Enough : now.Fed <= 0 ? HallStop.Inputs : now.Room <= 0 ? HallStop.Room : HallStop.None;
+            : !now.Skilled ? HallStop.Skill : !now.Mended ? HallStop.Parts : !now.Powered ? HallStop.Power : now.Wanted <= 0 ? HallStop.Enough : now.Fed <= 0 ? HallStop.Inputs : now.Room <= 0 ? HallStop.Room : HallStop.None;
 
     static int Whole(double pieces, int most) => double.IsNaN(pieces) || pieces <= 0.0 ? 0 : pieces >= most ? most : (int)Math.Floor(pieces + 1e-9);
 

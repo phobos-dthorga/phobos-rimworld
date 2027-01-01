@@ -27,6 +27,8 @@ public class PhobosHallExtension : DefModExtension
     public bool inTown;
     /// <summary>How many of the town's people work in it at most, by the town's size: a village, a town, a large town, a city.</summary>
     public List<int> townHands = new();
+    /// <summary>It is a works copied from a pilot plant (0.31.0; docs/development/world/scale-up.md, HM445 to HM457): its stages here give only their names, pictures and skill, and what each takes is its plans'.</summary>
+    public bool works;
     public OwnHallFigures figures = new();
     /// <summary>What a radio for it takes, brought by a caravan, so that it can be read from afar (IN74).</summary>
     public List<ThingDefCountClass> radioCost = new();
@@ -57,9 +59,13 @@ public class PhobosHallExtension : DefModExtension
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (string error in figures.Errors()) yield return error;
-        foreach (string error in SiteStage.Errors(stages)) yield return error;
+        if (works)
+        {
+            if (stages.Count != ScaleUpRule.Stages) yield return "a works needs " + ScaleUpRule.Stages + " stages";
+        }
+        else foreach (string error in SiteStage.Errors(stages)) yield return error;
         if (stages.Exists(static stage => stage is not HallStage)) yield return "a hall's stages need Class=\"Phobos.Industry.OwnHalls.HallStage\"";
-        else if (stages.Count > 0 && stages[^1] is HallStage { places: <= 0 } or HallStage { holds: <= 0f }) yield return "a hall's last stage must have places and hold something";
+        else if (!works && stages.Count > 0 && stages[^1] is HallStage { places: <= 0 } or HallStage { holds: <= 0f }) yield return "a hall's last stage must have places and hold something";
         if (inTown && townHands.Count == 0 || townHands.Exists(static hands => hands < 0)) yield return "a hall in a town needs townHands, none below 0";
         if (leaveSilver < 0 || givesBack is < 0f or > 1f) yield return "leaveSilver must not be below 0, and givesBack from 0 to 1";
         if (hireTiles < 0f || handsEachTown < 0 || mostHired < 0 || hungryDays < 1 || buyDays < 1 || payDaysKept < 0) yield return "the hired hands' figures must not be below 0, and hungryDays and buyDays not below 1";

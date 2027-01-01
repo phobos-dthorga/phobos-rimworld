@@ -24,7 +24,8 @@ public sealed class HallScenes : IScenes
         scenes.Part("hall-ledger-town", "The Ledger's page with a hall in a friendly town", new Vector2(980f, 660f), static rect => HallLedger.Draw(rect.ContractedBy(10f), TownRows(), 4, new HallLedgerDetail(InTown(), TownOrders()), ""));
         scenes.Part("hall-ledger-empty", "The Ledger's page before there is a hall or a pit", new Vector2(980f, 300f), static rect => HallLedger.Draw(rect.ContractedBy(10f), new List<HallLedgerRow>(), -1, null,
             Say("LedgerNone", "150 wood and 50 steel".Named("COST"), 12.Named("PLACES"))));
-        scenes.Window("works-plans", "Plans drawn from a steel converter, read for a works thirty times its size", static () => new Dialog_PhobosPlans("Steel works", Pilot(), Planned, 30));
+        scenes.Window("works-plans", "Plans drawn from a steel converter, read for a works thirty times its size by a caravan that could build it", static () => new Dialog_PhobosPlans("Steel works", Pilot(), Planned, 30, static () => null));
+        scenes.Part("works-page", "A steel works at work, a little short of hands", new Vector2(Width, 720f), static rect => WITab_PhobosPit.Draw(rect.ContractedBy(KitTab.Margin), WorksAtWork()));
         scenes.Window("hall-goods", "The choice of what a hall makes", static () => new Dialog_PhobosHallGoods(Say("ChooseTitle", "tailors' hall".Named("HALL")), Goods(), Say("ChooseMore", 6.Named("COUNT"))));
     }
 
@@ -72,6 +73,16 @@ public sealed class HallScenes : IScenes
         Part("In", "640 cloth and 90 devilstrand.", Say("BuysLine", 3.Named("DAYS"))),
         Part("Out", "5 dusters.", Say("LineStore", T("0.3").Named("KEPT"), T("8").Named("MOST")), Say("SellsOver", 5.Named("COUNT")) + " " + Say("TownsWant", 14.Named("COUNT"))),
         Part("Silver", Say("SilverGoes", 500.Named("SILVER"), "Port Kell".Named("TOWN")), Quadrum("QuadrumNow", 7, "1,420", "610", "360", "450"), Quadrum("QuadrumLast", 9, "1,830", "790", "430", "610") + " " + Say("FiguresSold", 9.Named("PIECES"), Silver("1,690").Named("SILVER")) + " " + Say("FiguresBought", Silver("540").Named("SILVER")) + " " + Say("FiguresHome", Silver("700").Named("SILVER"))),
+    });
+
+    static PitPage WorksAtWork() => new("Steel works", new List<PitPagePart>
+    {
+        Part("Making", Say("Makes", "steel".Named("WHAT"), Say("PerDay", "1,080".Named("COUNT")).Named("PACE")), W("Title", 30.Named("SIZE"), "steel converter".Named("PILOT")) + ".",
+            W("RunDay", "1,440 pig iron and 57 liquid oxygen".Named("GOODS"), "1,299 steel and 210 slag".Named("MADE")), W("FullPower", "4.2 kW".Named("WATTS")), W("WearLine", 6.Named("COUNT"), 9.Named("HERE")), W("TipLine", 10.Named("DAYS"))),
+        Part("People", W("Wants", 6.Named("COUNT"), 9.Named("PLACES"), "83%".Named("SHARE")), Pit("PageHired", 4.Named("COUNT"), 6.Named("WANTED"), 4.Named("MOST")), Pit("PagePurse", 420.Named("SILVER"), "7 days".Named("TIME")), Pit("PageLives", 2.Named("COUNT"), "Twik and Agnesh".Named("PEOPLE")), Pit("PageLarder", "31".Named("DAYS"))),
+        Part("In", "9,600 pig iron, 380 liquid oxygen and 9 components.", Say("BuysLine", 3.Named("DAYS"))),
+        Part("Out", "2,140 steel and 1,900 slag.", Say("LineStore", T("14").Named("KEPT"), T("41").Named("MOST")), Say("SellsOver", 1000.Named("COUNT")) + " " + Say("TownsWantNone")),
+        Part("Silver", Quadrum("QuadrumNow", 11900, "22,600", "18,200", "360", "4,040")),
     });
 
     static PitPage Silent() => new("Foundry", new List<PitPagePart>

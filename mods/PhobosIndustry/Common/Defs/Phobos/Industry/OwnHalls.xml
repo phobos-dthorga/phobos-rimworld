@@ -120,4 +120,58 @@
       </li>
     </modExtensions>
   </WorldObjectDef>
+
+  <!-- A works: a pilot plant copied large (0.31.0; docs/development/world/scale-up.md, slices hm-s9.2 and hm-s9.3). Its plans say what it takes, makes and costs, how many work in it and what it holds, so its
+       stages here give names, pictures and skill alone. Every figure is authored [A]. In the save under this defName: never rename it. -->
+  <WorldObjectDef>
+    <defName>PhobosIndustry_Works</defName>
+    <label>works</label>
+    <description>A works of your own, copied many times over from a plant of yours by its plans. It has no map to walk. It makes what its pilot made, and wants people, power and what the pilot took, in proportion.</description>
+    <worldObjectClass>Phobos.Industry.OwnHalls.WorldObject_PhobosHall</worldObjectClass>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>45</expandingIconPriority>
+    <selectable>true</selectable>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <inspectorTabs>
+      <li>Phobos.Industry.OwnHalls.WITab_PhobosWorks</li>
+    </inspectorTabs>
+    <modExtensions>
+      <li Class="Phobos.Industry.OwnHalls.PhobosHallExtension">
+        <works>true</works>
+        <stages>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the ground works</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <skill>4</skill>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the frame</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <skill>5</skill>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>the vessels</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <skill>6</skill>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>pipes and wiring</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <skill>6</skill>
+          </li>
+          <li Class="Phobos.Industry.OwnHalls.HallStage">
+            <label>instruments and the first run</label>
+            <picture>Phobos/Industry/World/Hall</picture>
+            <skill>6</skill>
+          </li>
+        </stages>
+        <radioCost>
+          <ComponentIndustrial>2</ComponentIndustrial>
+          <Steel>40</Steel>
+        </radioCost>
+        <leaveSilver>250</leaveSilver>
+        <givesBack>0.5</givesBack>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
 </Defs>

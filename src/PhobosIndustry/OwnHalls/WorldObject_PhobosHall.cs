@@ -62,18 +62,18 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
 
     public PhobosHallExtension Hall => def.GetModExtension<PhobosHallExtension>() ?? None;
     public OwnHallFigures F => Hall.figures;
-    public SiteBuild Build => build ??= new SiteBuild(Hall.stages, "PhobosHall");
+    public SiteBuild Build => build ??= new SiteBuild(Stages, "PhobosHall");
     HallStage? Standing => Build.Standing as HallStage;
     public PhobosHallKindDef? HallKind => DefDatabase<PhobosHallKindDef>.GetNamedSilentFail(kind);
 
     /// <summary>It goes by the name of its kind: "foundry".</summary>
-    public override string Label => InTown ? "PhobosHall_InTown".Translate((HallKind?.label ?? base.Label).Named("HALL"), TownName.Named("TOWN")).Resolve() : HallKind?.label ?? base.Label;
+    public override string Label => Design is { } works ? works.Plans.Name : InTown ? "PhobosHall_InTown".Translate((HallKind?.label ?? base.Label).Named("HALL"), TownName.Named("TOWN")).Resolve() : HallKind?.label ?? base.Label;
 
     public int Places => Standing?.places ?? 0;
     public double Holds => Standing?.holds ?? 0.0;
     public HallStore Store => store;
     public RecipeDef? Recipe => recipe;
-    public HallWork? Work => recipe == null ? null : HallGoods.Work(recipe);
+    public HallWork? Work => IsWorks ? WorksRuns : recipe == null ? null : HallGoods.Work(recipe);
     /// <summary>How many of its goods it makes before it stops; 0 for no end but its room.</summary>
     public int Keep => keep;
     public bool Off => off;
@@ -105,20 +105,21 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     public SettledPeople People => people ??= new SettledPeople(this);
     WorldObject IPeopledPlace.Spot => this;
     /// <summary>In a town only the town's own people are hired, and as many as its size gives (IN68).</summary>
-    public PeopleTerms Terms => InTown ? Hall.Terms with { HireTiles = 0.5f, HandsEachTown = TownHands, MostHired = TownHands } : Hall.Terms;
+    public PeopleTerms Terms => InTown ? Hall.Terms with { HireTiles = 0.5f, HandsEachTown = TownHands, MostHired = TownHands } : Design is { } works ? Hall.Terms with { MostHired = works.Places } : Hall.Terms;
     string? IPeopledPlace.NoUse(Pawn pawn) => Work is { } work && !Fit(pawn, work) ? "PhobosHall_StayNoSkill".Translate(work.Skill.label.Named("SKILL")).Resolve() : null;
 
     string IPeopledPlace.WouldDo(Pawn pawn)
     {
         if (Work is not { } work) return pawn.LabelShortCap;
+        if (work.Design != null) return "PhobosGreatWorks_StayOne".Translate(pawn.LabelShortCap.Named("PERSON"), work.Skill.label.Named("SKILL"), Level(pawn, work).Named("LEVEL"), (OwnHallRule.Worth(Level(pawn, work), F) / F.worthMiddling).ToString("0.#").Named("HANDS"), work.Design.Hands.Named("WANTED")).Resolve();
         return "PhobosHall_StayOne".Translate(pawn.LabelShortCap.Named("PERSON"), work.Skill.label.Named("SKILL"), Level(pawn, work).Named("LEVEL"), OwnHallRule.Worth(Level(pawn, work), F, Pays).ToString("0").Named("SILVER")).Resolve();
     }
 
-    string? IPeopledPlace.HiredWouldDo(int hands) => "PhobosHall_HiredAdd".Translate((hands * F.hiredWorth * Pays).ToString("0").Named("SILVER")).Resolve();
+    string? IPeopledPlace.HiredWouldDo(int hands) => Design is { } works ? "PhobosGreatWorks_HiredDo".Translate((hands * F.hiredWorth / F.worthMiddling).ToString("0.#").Named("HANDS"), works.Hands.Named("WANTED")).Resolve() : "PhobosHall_HiredAdd".Translate((hands * F.hiredWorth * Pays).ToString("0").Named("SILVER")).Resolve();
 
     PeopleWords IPeopledPlace.Words => new(
         InTown ? "PhobosHall_HireTownDesc".Translate(TownName.Named("TOWN"), F.payPerDay.ToString("0").Named("PAY"), TownHands.Named("EACH")).Resolve() : "PhobosHall_HireDesc".Translate(F.payPerDay.ToString("0").Named("PAY"), Hall.hireTiles.ToString("0").Named("TILES"), Hall.handsEachTown.Named("EACH")).Resolve(),
-        "PhobosHall_StayDesc".Translate(Label.Named("HALL")).Resolve(), "PhobosHall_OutDesc".Translate().Resolve(), "PhobosHall_StarvedLabel".Translate().Resolve(), "PhobosHall_LastLabel".Translate().Resolve());
+        "PhobosHall_StayDesc".Translate(Label.Named("HALL")).Resolve(), "PhobosHall_OutDesc".Translate().Resolve(), "PhobosHall_StarvedLabel".Translate().Resolve(), (IsWorks ? "PhobosGreatWorks_LastLabel" : "PhobosHall_LastLabel").Translate().Resolve());
 
     static bool Fit(Pawn pawn, HallWork work) => CaravanHands.CanWork(pawn) && pawn.skills?.GetSkill(work.Skill) is { TotallyDisabled: false };
 
@@ -137,20 +138,25 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         return new HallHands(own, next, Math.Clamp(People.Hired, 0, places - own.Count - next.Count));
     }
 
-    /// <summary>What those hands add in a day, in silver.</summary>
-    double DayWorth(HallHands hands, HallWork work) => OwnHallRule.DayWorth(hands.Own.Select(pawn => (double)Level(pawn, work)), hands.Next.Select(pawn => (double)Level(pawn, work)), hands.Hired, F, Pays);
+    /// <summary>What those hands add in a day, in silver; in a works, how much of its full day they do (0.31.0), which no setting changes.</summary>
+    double DayWorth(HallHands hands, HallWork work) => work.Design is { } works ? ScaleUpRule.Crew(Worth(hands, work, 1.0) / F.worthMiddling, works.Hands) : Worth(hands, work, Pays);
+
+    double Worth(HallHands hands, HallWork work, double pays) => OwnHallRule.DayWorth(hands.Own.Select(pawn => (double)Level(pawn, work)), hands.Next.Select(pawn => (double)Level(pawn, work)), hands.Hired, F, pays);
 
     bool Skilled(HallHands hands, HallWork work) => hands.Own.Any(work.Masters) || hands.Next.Any(work.Masters) || hands.Hired > 0 && work.HiredMaster(F);
 
     // ---- Power ----
 
     /// <summary>What it asks of the lines, in watts: what a bench for its goods draws, for each who would work there.</summary>
-    public float WantsFromLines => off || shut || Places == 0 || PoweredByTown || Work is not { WattsEach: > 0f } work ? 0f : Hands(work, Places).All * work.WattsEach;
+    public float WantsFromLines => off || shut || refitLeft > 0 || Places == 0 || PoweredByTown || Work is not { } work || work.Design == null && work.WattsEach <= 0f ? 0f : Draws(Hands(work, Places), work);
+
+    /// <summary>What those hands draw at work: each what a bench does, or a works by how much of its day they do.</summary>
+    float Draws(HallHands hands, HallWork work) => work.Design is { } works ? works.Watts * (float)DayWorth(hands, work) : hands.All * work.WattsEach;
 
     /// <summary>The part of the power it needs that reaches it, 0 to 1.</summary>
     double Powered(HallHands hands, HallWork work)
     {
-        float wants = hands.All * work.WattsEach;
+        float wants = Draws(hands, work);
         return wants <= 0f || PoweredByTown ? 1.0 : Math.Clamp((WorldComponent_PhobosPowerLines.Current?.At(Tile)?.Gets ?? 0f) / wants, 0f, 1f);
     }
 
@@ -172,8 +178,9 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             HallWork? work = Work;
             HallHands hands = work == null ? new HallHands(Array.Empty<Pawn>(), Array.Empty<Pawn>(), 0) : Hands(work, Places);
             HallBatch? batch = work == null ? null : HallStoreRule.Pick(work.Ingredients, store.Count);
-            return OwnHallRule.Stop(new HallState(War: shut || AtWar, Known: HallKind != null, Off: off, Built: Places > 0, Chosen: work != null, Hungry: People.Hungry, Unpaid: People.Unpaid || arrears, Anybody: hands.All > 0,
-                Skilled: work != null && Skilled(hands, work), Powered: work != null && Powered(hands, work) > 0.0, Wanted: work == null ? 0 : Wanted(work), Fed: batch?.Fed ?? 0, Room: batch == null ? 0 : Room(work!, batch)));
+            return OwnHallRule.Stop(new HallState(War: shut || AtWar, Known: IsWorks ? work != null : HallKind != null, Off: off, Built: Places > 0, Chosen: work != null, Hungry: People.Hungry, Unpaid: People.Unpaid || arrears, Anybody: hands.All > 0,
+                Skilled: work != null && Skilled(hands, work), Powered: work != null && Powered(hands, work) > 0.0, Wanted: work == null ? 0 : Wanted(work), Fed: batch?.Fed ?? 0, Room: batch == null ? 0 : Room(work!, batch),
+                Refitting: refitLeft > 0, Mended: Mended));
         }
     }
 
@@ -222,14 +229,17 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         Quarrel();
         bool turned = quadrums.Count > 0 && quadrums[^1].quadrum != Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum;
         TownsShare(turned);
+        RefitDay();
         BuyGoods();
+        Mend();
         HallStop stop = Stop;
         bool worked = stop is HallStop.None && MakeGoods();
-        if (daysRun > 0 || worked) busy = PitRule.Lately(busy, worked ? Hands(Work!, Places).All / (double)Math.Max(1, Hall.MostPlaces) : 0.0, daysRun);
+        if (daysRun > 0 || worked) busy = PitRule.Lately(busy, !worked ? 0.0 : IsWorks ? FullDay : Hands(Work!, Places).All / (double)Math.Max(1, Hall.MostPlaces), daysRun);
+        if (worked) Wears();
         if (!worked && daysRun > 0) lately = PitRule.Lately(lately, 0.0, daysRun);
         if (worked || daysRun > 0) daysRun++;
         // Nobody is kept waiting at a hall where there is nothing to do and nothing to come.
-        if (shut || off || Places == 0 || recipe == null) People.SendHiredHome();
+        if (shut || off || Places == 0 || Work == null) People.SendHiredHome();
         else
         {
             int before = People.Purse;
@@ -237,6 +247,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             if (before > People.Purse) ThisQuadrum.paid += before - People.Purse;
         }
         SellGoods();
+        Tip();
         TownsShare(turned: false);
         SilverHome(turned);
         Tell();
@@ -261,7 +272,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             if (batches > 0)
             {
                 foreach (HallNeed take in batch.Takes) store.Take(DefDatabase<ThingDef>.GetNamed(take.Good), null, take.Each * batches);
-                foreach (ThingDefCountClass product in work.Recipe.products) store.Put(product.thingDef, work.StuffOf(product.thingDef, batch), product.count * batches);
+                foreach (ThingDefCountClass product in work.Products) store.Put(product.thingDef, work.StuffOf(product.thingDef, batch), product.count * batches);
                 weighed += (work.KilogramsOut(batch) - batch.Kilograms) * batches;
                 spare -= each * batches;
                 made += work.WorthOut(batch) * batches;
@@ -277,7 +288,14 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         (now.made, now.used, now.pieces) = (now.made + made, now.used + used, now.pieces + pieces);
         lately = PitRule.Lately(lately, pieces, daysRun);
         if (pieces == 0) return worked;
-        bool held = store.CountAll(work.Makes) - have == pieces && Math.Abs(store.Kilograms - weighed) < 0.05;
+        bool held = store.CountAll(work.Makes) - have == pieces && Math.Abs(store.Kilograms - weighed) < 0.05 + weighed * 1e-6;
+        if (work.Design != null)
+        {
+            if (Seen.WantsResult("industry.works-day", held))
+                Seen.Result("industry.works-day", held, null, Label + ": " + pieces + " " + work.Makes.label, null, new[]
+                    { new KeyValuePair<string, double>("pieces", pieces), new KeyValuePair<string, double>("size", size), new KeyValuePair<string, double>("people", hands.All), new KeyValuePair<string, double>("crew", DayWorth(hands, work)) });
+            return worked;
+        }
         if (Seen.WantsResult("industry.hall-day", held))
             Seen.Result("industry.hall-day", held, null, Label + ": " + pieces + " " + work.Makes.label, null, new[]
             {
@@ -333,8 +351,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         Find.World.renderer.Notify_StaticWorldObjectPosChanged();
         Learn();
         if (quietly) return;
-        string can = Places == 0 ? "PhobosHall_CannotWorkYet".Translate().Resolve() : "PhobosHall_CanWork".Translate(Places.Named("PLACES"), HallWords.Weight(Holds).Named("HOLDS")).Resolve() + (recipe == null ? " " + "PhobosHall_ChooseNow".Translate().Resolve() : "");
-        Find.LetterStack.ReceiveLetter((Build.Finished ? "PhobosHall_DoneLabel" : "PhobosHall_StageDoneLabel").Translate(), Build.Stage is { } next
+        string can = Places == 0 ? (IsWorks ? "PhobosGreatWorks_CannotWorkYet" : "PhobosHall_CannotWorkYet").Translate().Resolve() : "PhobosHall_CanWork".Translate(Places.Named("PLACES"), HallWords.Weight(Holds).Named("HOLDS")).Resolve() + (Work == null ? " " + "PhobosHall_ChooseNow".Translate().Resolve() : "");
+        Find.LetterStack.ReceiveLetter((!Build.Finished ? "PhobosHall_StageDoneLabel" : IsWorks ? "PhobosGreatWorks_DoneLabel" : "PhobosHall_DoneLabel").Translate(), Build.Stage is { } next
             ? "PhobosHall_StageDone".Translate(Label.Named("HALL"), stage.label.Named("STAGE"), next.label.Named("NEXT"), next.CostText.Named("COST"), can.Named("CAN"))
             : "PhobosHall_Done".Translate(Label.Named("HALL"), stage.label.Named("STAGE"), can.Named("CAN")), LetterDefOf.PositiveEvent, Look);
         if (built && Seen.Wants("industry.hall-stage", null, Build.Finished ? "finished" : "stage"))
@@ -384,6 +402,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     /// <summary>How many more of a good there is room for, as goods to work with.</summary>
     internal int RoomFor(ThingDef good)
     {
+        // Parts to mend a works with: two quadrums' of them, and no more.
+        if (IsPart(good)) return Math.Max(0, Design!.Components * 2 - store.Count(good));
         double inputs = store.Piles.Where(pile => pile.stuff == null && Work?.Uses(pile.good) == true).Sum(static pile => pile.Kilograms);
         double room = HallStoreRule.RoomForInputs(Holds, inputs, store.Kilograms);
         return good.BaseMass <= 0f ? int.MaxValue : (int)Math.Min(int.MaxValue, Math.Floor(room / good.BaseMass + 1e-6));
@@ -435,10 +455,10 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         var back = new Dictionary<ThingDef, int>();
         List<ThingDefCountClass> wanting = Build.Wanting(nextStageOnly: false).ToList();
         int begunStages = Build.Done + (Build.Finished || Build.Wanting(nextStageOnly: true).Any() ? 0 : 1);
-        foreach (ThingDefCountClass cost in Hall.stages.Take(begunStages).SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef)
+        foreach (ThingDefCountClass cost in Stages.Take(begunStages).SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef)
                      .Select(static same => new ThingDefCountClass(same.Key, same.Sum(static cost => cost.count))))
             back[cost.thingDef] = (int)(cost.count * Hall.givesBack);
-        foreach (IGrouping<ThingDef, ThingDefCountClass> open in Hall.stages.Skip(begunStages).SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef))
+        foreach (IGrouping<ThingDef, ThingDefCountClass> open in Stages.Skip(begunStages).SelectMany(static stage => stage.cost).GroupBy(static cost => cost.thingDef))
             back[open.Key] = back.GetValueOrDefault(open.Key) + open.Sum(static cost => cost.count) - (wanting.FirstOrDefault(want => want.thingDef == open.Key)?.count ?? 0);
         return back.Where(static one => one.Value > 0).Select(static one => new ThingDefCountClass(one.Key, one.Value)).ToList();
     }
@@ -485,16 +505,22 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     {
         if (Work is not { } work || HallStoreRule.Cheapest(work.Ingredients) is not { } batch) return;
         foreach (HallNeed take in batch.Takes) store.Put(DefDatabase<ThingDef>.GetNamed(take.Good), null, take.Each * batches);
+        if (Design is { Components: > 0 } works) store.Put(ThingDefOf.ComponentIndustrial, null, works.Components);
         Learn();
     }
 
     /// <summary>How much of its kind's full smoke it gives: by how many of the most who could work there did, of late.</summary>
     public double WorksSmoke => shut || off ? 0.0 : busy;
 
+    /// <summary>What it smokes in a quadrum, as the part of a tile's pollution, and how much of that is metals: as a town's large hall of its kind, or as a works by what it burns (0.31.0).</summary>
+    public (double Smoke, double Metals) Smokes => Design is { } works ? (works.Smoke * WorksSmoke, 0.0)
+        : HallKind is { } own && PhobosHallKindDef.Of(own.defName) is { } figures ? (figures.SmokeAt(Framework.Rules.HallSize.Large) * WorksSmoke, figures.MetalsShare) : (0.0, 0.0);
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref kind, "PhobosHall_Kind", "");
+        ExposeWorks();
         Build.ExposeData();
         Scribe_Defs.Look(ref recipe, "PhobosHall_Recipe");
         Scribe_Values.Look(ref off, "PhobosHall_Off");

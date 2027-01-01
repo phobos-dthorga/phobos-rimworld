@@ -24,6 +24,8 @@ sealed class OwnHallsReplay
         public int halls = 0;
         /// <summary>The colony's own in each and their skill, and the hired hands.</summary>
         public int people = 4, skill = 8, hired = 4;
+        /// <summary>How many times a hall of those people's makes: 1 for a hall, more for works copied from a pilot plant (docs/development/world/scale-up.md, HM455), whose people are then those it wants.</summary>
+        public double times = 1.0;
         /// <summary>The setting "How well your own halls pay", 1 as designed.</summary>
         public double pays = 1.0;
         /// <summary>1: what goods are made from is bought from towns with some to spare, and only the rest brought from home; 0: all of it is brought from home. What is brought counts at its worth.</summary>
@@ -81,7 +83,7 @@ sealed class OwnHallsReplay
         measured++;
         near.Add(all);
         if (Play.halls <= 0 || period < Play.from) return;
-        double day = OwnHallRule.DayWorth(Enumerable.Repeat((double)Play.skill, Play.people), Array.Empty<double>(), Play.hired, Figures, Play.pays);
+        double day = OwnHallRule.DayWorth(Enumerable.Repeat((double)Play.skill, Play.people), Array.Empty<double>(), Play.hired, Figures, Play.pays) * Play.times;
         if (halls.Count == 0) Choose(kinds, Takes, day);
         double madeNow = 0, soldNow = 0, paidNow = 0, wagesNow = 0, busyNow = 0;
         foreach (Hall hall in halls)

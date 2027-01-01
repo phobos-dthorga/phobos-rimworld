@@ -28,6 +28,7 @@ OWNERS = {
     'radar': (SRC / 'PhobosRadio' / 'Services' / 'OverHorizon' / 'RadarSite.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'pit': (SRC / 'PhobosIndustry' / 'Pits' / 'WorldObject_PhobosPit.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'hall': (SRC / 'PhobosIndustry' / 'OwnHalls' / 'WorldObject_PhobosHall.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
+    'great-works': (SRC / 'PhobosIndustry' / 'OwnHalls' / 'WorldObject_PhobosHall.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'town-hall': (SRC / 'PhobosIndustry' / 'OwnHalls' / 'WorldObject_PhobosHall.cs', r'new SiteBuild\([^,]+, "(\w+)"\)', SITE),
     'pit-press': (PIT_WORKS, r'(?s)class PitPress :.*?Key => "(\w+)"', SITE, 'PhobosPit'),
     'pit-power': (PIT_WORKS, r'(?s)class PitPower :.*?Key => "(\w+)"', SITE, 'PhobosPit'),

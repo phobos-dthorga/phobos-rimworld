@@ -95,4 +95,48 @@ public class ScaleUpRuleTests
         Assert.Equal(30, ScaleUpRule.Nearest(31));
         Assert.Equal(2, ScaleUpRule.Nearest(0));
     }
+
+    [Fact]
+    public void A_full_crew_does_a_full_day_and_no_crew_does_more()
+    {
+        Assert.Equal(1.0, ScaleUpRule.Crew(6.0, 6), 9);
+        Assert.Equal(0.5, ScaleUpRule.Crew(3.0, 6), 9);
+        Assert.Equal(1.0, ScaleUpRule.Crew(40.0, 6));
+        Assert.Equal(0.0, ScaleUpRule.Crew(double.NaN, 6));
+        Assert.Equal(9, ScaleUpRule.Places(6, F));
+        Assert.Equal(2, ScaleUpRule.Places(1, F));
+    }
+
+    [Theory]
+    [InlineData(10.0, 2.0, 1)]
+    [InlineData(4000.0, 3000.0, 15)]
+    [InlineData(500.0, 900.0, 7)]
+    [InlineData(0.0, 800.0, 3)]
+    public void There_is_room_for_two_runs_of_feed_beside_what_is_made(double feed, double goods, int run)
+    {
+        double holds = ScaleUpRule.Holds(feed, goods, run, F);
+        Assert.True(holds >= F.leastRoom);
+        Assert.True(HallStoreRule.RoomForInputs(holds, 0.0, 0.0) >= 2.0 * run * feed - 1e-6);
+        // By-products that wait to be tipped never fill it, with all the feed it may hold.
+        Assert.True(holds * (1.0 - HallStoreRule.InputShare) >= Math.Min(F.tipDays, F.daysOfGoods / 3.0) * goods - 1e-6);
+    }
+
+    [Fact]
+    public void Wear_adds_up_to_its_plans_and_stops_a_works_nobody_mends()
+    {
+        double due = 0.0;
+        for (int day = 0; day < 14; day++)
+        {
+            Assert.True(ScaleUpRule.Mended(due, 6));
+            due = ScaleUpRule.Worn(due, 6, 15, 1.0);
+        }
+        Assert.True(ScaleUpRule.Mended(due, 6));
+        due = ScaleUpRule.Worn(due, 6, 15, 1.0);
+        Assert.Equal(6.0, due, 9);
+        Assert.Equal(6, ScaleUpRule.Wants(due));
+        Assert.False(ScaleUpRule.Mended(due, 6));
+        Assert.Equal(0.2, ScaleUpRule.Worn(0.0, 6, 15, 0.5), 9);
+        Assert.True(ScaleUpRule.Mended(50.0, 0));
+        Assert.Equal(0, ScaleUpRule.Wants(double.NaN));
+    }
 }

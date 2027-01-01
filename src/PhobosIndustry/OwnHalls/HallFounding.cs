@@ -44,24 +44,37 @@ public static class HallFounding
         {
             if (looked) return site;
             looked = true;
-            return site = DefDatabase<WorldObjectDef>.AllDefsListForReading.Find(static def => def.GetModExtension<PhobosHallExtension>() is { inTown: false });
+            return site = DefDatabase<WorldObjectDef>.AllDefsListForReading.Find(static def => def.GetModExtension<PhobosHallExtension>() is { inTown: false, works: false });
         }
     }
 
     internal static IEnumerable<PhobosHallKindDef> Kinds => DefDatabase<PhobosHallKindDef>.AllDefsListForReading.Where(static kind => kind.family != null).OrderBy(static kind => kind.label);
 
-    /// <summary>Why a caravan cannot found any hall where it stands; null when it can.</summary>
-    static string? Refusal(Caravan caravan, PhobosHallExtension hall)
+    /// <summary>Why nothing of the colony's own can be built where a caravan stands, whatever it costs; null when it can.</summary>
+    internal static string? GroundRefusal(Caravan caravan)
     {
         PlanetTile here = caravan.Tile;
         if (!CaravanTravel.Halted(caravan)) return "PhobosIndustry_PlaceMoving".Translate().Resolve();
         if (!GameComponent_PhobosGroundSurveys.Surveyable(here)) return "PhobosHall_NoGround".Translate().Resolve();
         if (Find.WorldObjects.ObjectsAt(here).Any(static there => there is not Caravan)) return "PhobosPit_Taken".Translate().Resolve();
-        if (HallLand.Refusal(here) is { } land) return land;
+        return HallLand.Refusal(here);
+    }
+
+    /// <summary>What is said of leave to build here, or nothing on nobody's land.</summary>
+    internal static string LeaveText(PlanetTile tile, int leave) => HallLand.Holder(tile) is not { } holder ? ""
+        : "\n\n" + (leave > 0 ? "PhobosHall_FoundLeave".Translate(holder.Name.Named("FACTION"), leave.Named("SILVER")) : "PhobosHall_FoundAlly".Translate(holder.Name.Named("FACTION"))).Resolve();
+
+    internal static string LeaveShort(PlanetTile tile, int leave) => "PhobosHall_LeaveShort".Translate(HallLand.Holder(tile)!.Name.Named("FACTION"), leave.Named("SILVER")).Resolve();
+
+    /// <summary>Why a caravan cannot found any hall where it stands; null when it can.</summary>
+    static string? Refusal(Caravan caravan, PhobosHallExtension hall)
+    {
+        PlanetTile here = caravan.Tile;
+        if (GroundRefusal(caravan) is { } ground) return ground;
         SiteStage first = hall.stages[0];
         int leave = HallLand.Price(here, hall), silver = first.cost.Where(static cost => cost.thingDef == ThingDefOf.Silver).Sum(static cost => cost.count) + leave;
         if (!SiteBuild.CanPay(caravan, first)) return "PhobosPit_Short".Translate(first.CostText.Named("COST")).Resolve();
-        return silver <= 0 || Stacks.Count(SiteBuild.Carried(caravan, ThingDefOf.Silver)) >= silver ? null : "PhobosHall_LeaveShort".Translate(HallLand.Holder(here)!.Name.Named("FACTION"), leave.Named("SILVER")).Resolve();
+        return silver <= 0 || Stacks.Count(SiteBuild.Carried(caravan, ThingDefOf.Silver)) >= silver ? null : LeaveShort(here, leave);
     }
 
     /// <summary>Why this kind cannot stand here or be of use to the colony, in words that follow its name and a colon; null when it can.</summary>
@@ -100,7 +113,7 @@ public static class HallFounding
         string goods = Makes(kind);
         string text = "PhobosHall_FoundConfirm".Translate(caravan.LabelCap.Named("CARAVAN"), kind.label.Named("HALL"), kind.description.Named("ABOUT"), goods.Named("GOODS")).Resolve()
             + "\n\n" + "PhobosPit_FoundStages".Translate().Resolve() + SiteBuild.StagesText(hall.stages)
-            + (HallLand.Holder(caravan.Tile) is not { } holder ? "" : "\n\n" + (leave > 0 ? "PhobosHall_FoundLeave".Translate(holder.Name.Named("FACTION"), leave.Named("SILVER")) : "PhobosHall_FoundAlly".Translate(holder.Name.Named("FACTION"))).Resolve())
+            + LeaveText(caravan.Tile, leave)
             + "\n\n" + "PhobosHall_FoundHands".Translate(hall.MostPlaces.Named("PLACES"), SettledPeople.Hireable(caravan.Tile, hall.Terms).Named("HANDS"), hall.figures.payPerDay.ToString("0").Named("PAY")).Resolve();
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => Found(caravan, def, kind)));
     }

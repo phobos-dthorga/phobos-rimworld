@@ -39,7 +39,7 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 | **D'thorga Farming** | 0.24.5 | [README](../mods/PhobosFarming/README.md) |
 | **D'thorga Chemistry** | 0.53.1 | [README](../mods/PhobosChemistry/README.md) |
 | **D'thorga Weather** | 0.5.2 | [README](../mods/PhobosWeather/README.md) |
-| **D'thorga Industry** | 0.30.0 | [README](../mods/PhobosIndustry/README.md) |
+| **D'thorga Industry** | 0.31.0 | [README](../mods/PhobosIndustry/README.md) |
 | **D'thorga Submarines** | 0.51.0 | [README](../mods/PhobosSubmarines/README.md) |
 | **D'thorga Water Tap** | 0.6.2 | [README](../mods/PhobosWaterTap/README.md) |
 | **D'thorga Signals and Society** | 0.639.0 | [README](../mods/PhobosRadioFramework/README.md) |

@@ -28,6 +28,15 @@ public class ScaleUpFigures
     public double cementEachSteel = 0.5;
     /// <summary>How long a stage takes one person, in days, in a works of the pilot's size.</summary>
     public double stageDays = 4.0;
+    // ---- A works at work (0.31.0) ----
+    /// <summary>How many places there are for each person it wants, so that more of the less skilled can do the same.</summary>
+    public double placesEach = 1.5;
+    /// <summary>It has room for so many days of what it takes and of what it makes, and for no less than this, in kilograms.</summary>
+    public double daysOfFeed = 15.0, daysOfGoods = 20.0, leastRoom = 3000.0;
+    /// <summary>By-products over so many days' make are tipped.</summary>
+    public int tipDays = 10;
+    /// <summary>How long it stands still while it is changed to newer plans, in days (HM443).</summary>
+    public int refitDays = 5;
 }
 
 /// <summary>A works' run: so many days, and so many whole pieces of each good in them.</summary>
@@ -70,6 +79,29 @@ public static class ScaleUpRule
     /// <summary>How many people it wants: the pilot's hours by size, and never nobody.</summary>
     /// <param name="hoursADay">The hours a day people spent on the pilot, mending counted in.</param>
     public static int Hands(double hoursADay, double size, ScaleUpFigures f) => Math.Max(1, (int)Math.Ceiling(Math.Max(Clean(hoursADay), 1.0) / f.shiftHours * Math.Pow(Math.Max(1.0, Clean(size)), f.handsPower) - 1e-9));
+
+    /// <summary>How many people can work in one that wants so many.</summary>
+    public static int Places(int wanted, ScaleUpFigures f) => Math.Max(1, (int)Math.Ceiling(Math.Max(1, wanted) * f.placesEach - 1e-9));
+
+    /// <summary>How much of its full day's work is done by those who are there: all of it with as many of middling skill as it wants, and never more.</summary>
+    /// <param name="middling">What those there do, in people of middling skill.</param>
+    public static double Crew(double middling, int wanted) => Math.Clamp(Clean(middling) / Math.Max(1, wanted), 0.0, 1.0);
+
+    /// <summary>What it has room for, in kilograms: days of feed and goods, and always three runs of feed, since a third of the room is kept for goods.</summary>
+    public static double Holds(double feedADay, double goodsADay, int runDays, ScaleUpFigures f) =>
+        Math.Max(f.leastRoom, Math.Max(Clean(feedADay) * f.daysOfFeed + Clean(goodsADay) * f.daysOfGoods, 3.0 * Math.Max(1, runDays) * Math.Max(Clean(feedADay), Clean(goodsADay))));
+
+    /// <summary>What is worn after a day at work, in components.</summary>
+    /// <param name="due">What was worn before, in components.</param>
+    /// <param name="aQuadrum">What a quadrum of full work wears.</param>
+    /// <param name="share">How much of a full day's work was done.</param>
+    public static double Worn(double due, int aQuadrum, int daysInQuadrum, double share) => Clean(due) + Math.Max(0, aQuadrum) * Math.Clamp(Clean(share), 0.0, 1.0) / Math.Max(1, daysInQuadrum);
+
+    /// <summary>How many whole components would mend what is worn.</summary>
+    public static int Wants(double due) => (int)Math.Min(int.MaxValue / 4, Math.Floor(Clean(due) + 1e-9));
+
+    /// <summary>Whether it can go on: what is worn and not mended is still less than a quadrum's.</summary>
+    public static bool Mended(double due, int aQuadrum) => aQuadrum <= 0 || Clean(due) < Math.Max(1, aQuadrum) - 1e-9;
 
     /// <summary>The components it wants each quadrum for what its work wears out: larger parts, not more of them.</summary>
     /// <param name="wornADay">Parts of the pilot worn through in a day.</param>

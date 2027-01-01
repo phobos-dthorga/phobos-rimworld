@@ -59,4 +59,42 @@
   <PhobosGreatWorks_Title>{SIZE} times your {PILOT}</PhobosGreatWorks_Title>
   <PhobosGreatWorks_TitleCooled>{SIZE} times your {PILOT}, with extra cooling</PhobosGreatWorks_TitleCooled>
   <PhobosGreatWorks_Sum>{TITLE}: {MADE} a day. Power: {POWER}. People: {PEOPLE}. It costs {COST}, in {STAGES} stages.</PhobosGreatWorks_Sum>
+
+  <!-- Beginning one (0.31.0). -->
+  <PhobosGreatWorks_ADay>{MADE} a day, from {GOODS}</PhobosGreatWorks_ADay>
+  <PhobosGreatWorks_Build>Build it here</PhobosGreatWorks_Build>
+  <PhobosGreatWorks_BuildTip>Begin a works of this size on the land where the caravan stands. You see all it takes first.</PhobosGreatWorks_BuildTip>
+  <PhobosGreatWorks_FoundConfirm>{CARAVAN} begins a {WORKS} here: {TITLE}.\n\nAt full work it makes {DOES}.</PhobosGreatWorks_FoundConfirm>
+  <PhobosGreatWorks_FoundStages>It is built in stages. Caravans bring what each takes, the first too, and people you leave there do the building.</PhobosGreatWorks_FoundStages>
+  <PhobosGreatWorks_FoundHands>People wanted for its full work: {COUNT}. Towns near enough could send {HANDS} hired hands, at {PAY} silver a day each. You keep the plans.</PhobosGreatWorks_FoundHands>
+  <PhobosGreatWorks_Founded>{CARAVAN} has begun a {WORKS}. Bring what its first stage takes, and leave people there to build it.</PhobosGreatWorks_Founded>
+
+  <!-- At work. -->
+  <PhobosGreatWorks_Tab>Works</PhobosGreatWorks_Tab>
+  <PhobosGreatWorks_RunDay>A full day's work takes {GOODS}, and makes {MADE}.</PhobosGreatWorks_RunDay>
+  <PhobosGreatWorks_RunDays>A run of {DAYS} full days' work takes {GOODS}, and makes {MADE}.</PhobosGreatWorks_RunDays>
+  <PhobosGreatWorks_FullPower>At full work it draws {WATTS} from the power line.</PhobosGreatWorks_FullPower>
+  <PhobosGreatWorks_WearLine>Components it wears out in a quadrum of full work: {COUNT}. Here to mend it with: {HERE}.</PhobosGreatWorks_WearLine>
+  <PhobosGreatWorks_TipLine>By-products are kept for {DAYS} days, for you or for towns. Older ones are tipped.</PhobosGreatWorks_TipLine>
+  <PhobosGreatWorks_Wants>People of middling skill it wants: {COUNT}. Those there now do {SHARE} of its work. Up to {PLACES} can work here, your own first.</PhobosGreatWorks_Wants>
+  <PhobosGreatWorks_StayOne>{PERSON} ({SKILL} {LEVEL}): does the work of {HANDS}, of the {WANTED} it wants</PhobosGreatWorks_StayOne>
+  <PhobosGreatWorks_HiredDo>the work of {HANDS}, of the {WANTED} it wants</PhobosGreatWorks_HiredDo>
+  <PhobosGreatWorks_WhyBuilding>Nobody can work here until all of it stands.</PhobosGreatWorks_WhyBuilding>
+  <PhobosGreatWorks_WhyInputs>It has run out of goods to work with. Bring {GOODS} for each {DAYS} days of full work.</PhobosGreatWorks_WhyInputs>
+  <PhobosGreatWorks_WhyInputsDay>It has run out of goods to work with. Bring {GOODS} for each day of full work.</PhobosGreatWorks_WhyInputsDay>
+  <PhobosGreatWorks_WhyParts>It stands still: too much of it is worn out. Bring components, or let it buy what it lacks.</PhobosGreatWorks_WhyParts>
+  <PhobosGreatWorks_CannotWorkYet>Nobody can work in it until all of it stands.</PhobosGreatWorks_CannotWorkYet>
+  <PhobosGreatWorks_DoneLabel>Works finished</PhobosGreatWorks_DoneLabel>
+  <PhobosGreatWorks_LastLabel>Only the works is left</PhobosGreatWorks_LastLabel>
+  <PhobosGreatWorks_Close>Close the works</PhobosGreatWorks_Close>
+  <PhobosGreatWorks_Open>Open the works</PhobosGreatWorks_Open>
+
+  <!-- A refit to newer plans. -->
+  <PhobosGreatWorks_Refit>Refit to newer plans</PhobosGreatWorks_Refit>
+  <PhobosGreatWorks_RefitDesc>The caravan carries later plans of the same plant. Change the works to them at no cost but time: it stands still for {DAYS} days, and then takes and makes what they say.</PhobosGreatWorks_RefitDesc>
+  <PhobosGreatWorks_RefitConfirm>Refit the {WORKS} to the plans of {DATE}?\n\nNow, at full work: {NOW}.\nThen: {THEN}.\n\nIt stands still for {DAYS} days, and the run it is in is lost.</PhobosGreatWorks_RefitConfirm>
+  <PhobosGreatWorks_RefitUnfinished>Finish building it first.</PhobosGreatWorks_RefitUnfinished>
+  <PhobosGreatWorks_RefitNow>It is being refitted to newer plans. Days still to go: {DAYS}.</PhobosGreatWorks_RefitNow>
+  <PhobosGreatWorks_RefitBegun>The refit of the {WORKS} has begun. It takes {DAYS} days.</PhobosGreatWorks_RefitBegun>
+  <PhobosGreatWorks_RefitDone>The {WORKS} is refitted, and works by its new plans.</PhobosGreatWorks_RefitDone>
 </LanguageData>

@@ -4,6 +4,31 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.31.0] - 2027-01-02 - Draft
+
+A works built from plans, and run by them (slice hm-s9.2 and slice hm-s9.3, docs/development/world/scale-up.md, HM443, HM445 to HM457 and HM464 to HM469). They ship together, since a works that could be built and not run would stand idle. That any size may be built at once, and that size costs a hot process some of its yield, is the owner's; the places, the room, the wear, the refit's five days and the words are the agent's, for the owner to revise. It borrows a hall's mark on the world map. No setting is added, removed or given a new default.
+
+### Added
+
+- **Build a works from your plans.** Halt a caravan that carries a roll of plans on empty land, read the plans, choose a size and press Build it here. It goes up in five stages, from goods your caravans bring, and then makes what your plant at home made, as many times over as you chose.
+- **It wants people, power and goods, like a hall of your own.** With half the people it does half its work. They need no special skill, and its page says how much of its work they do.
+- **It wears out parts.** A works wants components each quadrum for what its work wears out, more in a larger one. Without them it stands still in the end, and says so.
+- **It can sell what it makes and buy what it lacks by itself**, its by-products too. Towns near take only so much, so look at the market in the plans' window before you build large.
+- **Refit it to newer plans.** Run your plant at home better for another year, draw new plans and take them to the works. It stands still for five days and then works by them.
+
+### Changed
+
+- The buttons and lines a hall shares with a works now say it or here in place of the hall.
+
+### Save compatibility
+
+- Safe to add mid-game. Halls you have go on as they were.
+- Going back to an older version loses every works, with the people, goods and silver in it. Take them down with a caravan there first.
+
+### For modders
+
+- PhobosHallExtension has a new field, works: a world object whose stages give names, pictures and skill alone, and whose costs, places and room come from the plans it is built by.
+
 ## [0.30.0] - 2027-01-02 - Draft
 
 Plans drawn from a plant that has run for a year (slice hm-s9.1, docs/development/world/scale-up.md, HM440 to HM449, HM452 and HM458 to HM463). That any plant may be copied at any size, by its own last year, less what size does to its heat, is the owner's; the figures, the roll, its price and the words are the agent's, for the owner to revise. Needs D'thorga Chemistry for a plant to draw. No setting is added, removed or given a new default.

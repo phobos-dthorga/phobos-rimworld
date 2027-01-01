@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Industry.OwnHalls;
 using Phobos.Industry.Rules;
 using RimWorld;
@@ -41,7 +42,12 @@ public sealed class PlanGood : IExposable
     {
         Scribe_Collections.Look(ref picks, "PhobosPlans_Picks", LookMode.Deep);
         Scribe_Values.Look(ref fuel, "PhobosPlans_Fuel");
-        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) Clean();
+    }
+
+    /// <summary>Leaves out what a mod that is gone took with it.</summary>
+    internal void Clean()
+    {
         picks ??= new List<PlanPick>();
         picks.RemoveAll(static pick => pick?.thing == null || !(pick.perDay > 0f));
     }
@@ -94,10 +100,20 @@ public sealed class WorksPlans : IExposable
         Scribe_Values.Look(ref heat, "PhobosPlans_Heat");
         Scribe_Values.Look(ref wantsHeat, "PhobosPlans_WantsHeat");
         Scribe_Collections.Look(ref cost, "PhobosPlans_Cost", LookMode.Deep);
-        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) Clean();
+    }
+
+    /// <summary>The same for all of it. A works asks for it as soon as its plans are read, since it is built by them.</summary>
+    internal void Clean()
+    {
         pilot ??= "";
         takes ??= new List<PlanGood>();
         makes ??= new List<PlanGood>();
+        foreach (List<PlanGood> goods in new[] { takes, makes })
+        {
+            goods.RemoveAll(static good => good == null);
+            goods.ForEach(static good => good.Clean());
+        }
         cost ??= new List<ThingDefCountClass>();
         cost.RemoveAll(static one => one?.thingDef == null);
     }
@@ -131,6 +147,41 @@ public sealed class WorksDesign
     public int Components => ScaleUpRule.Components(Plans.worn, Size, GenDate.DaysPerQuadrum, F);
     public double Smoke => ScaleUpRule.Smoke(Plans.takes.Where(static good => good.fuel).Sum(good => good.Usual is { } pick ? Taken(good, pick) * pick.thing.BaseMass : 0.0), F);
     public float StageDays => (float)(F.stageDays * ScaleUpRule.Cost(Size, cooled: false, F));
+
+    /// <summary>How many can work in it, which is more than it wants, for those of little skill.</summary>
+    public int Places => ScaleUpRule.Places(Hands, F);
+
+    double Kilograms(IEnumerable<PlanGood> goods, Func<PlanGood, PlanPick, double> each) => goods.Sum(good => good.picks.Select(pick => each(good, pick) * pick.thing.BaseMass).DefaultIfEmpty(0.0).Max());
+
+    /// <summary>What it has room for, in kilograms.</summary>
+    public double Holds => ScaleUpRule.Holds(Kilograms(Plans.takes, Taken), Plans.makes.SelectMany(static good => good.picks).Sum(pick => Made(pick) * pick.thing.BaseMass), ScaleUpRule.LongestRun, F);
+
+    /// <summary>It in stages (HM447): the goods of walls and frames mostly in the first two, and those of what stands inside in the rest. Only the last has places to work.</summary>
+    /// <param name="named">Whose stages give the names, the pictures and the skill.</param>
+    internal List<SiteStage> Stages(PhobosHallExtension named, List<ThingDefCountClass> cost)
+    {
+        var stages = new List<SiteStage>();
+        for (int i = 0; i < named.stages.Count; i++)
+        {
+            SiteStage like = named.stages[i];
+            bool last = i == named.stages.Count - 1;
+            stages.Add(new HallStage { label = like.label, picture = like.picture, skill = like.skill, personDays = StageDays, places = last ? Places : 0, holds = last ? (float)Holds : 0f });
+        }
+        foreach (ThingDefCountClass good in cost)
+        {
+            int[] shares = ScaleUpRule.Share(good.count, good.thingDef.IsStuff || good.thingDef == Cement);
+            for (int i = 0; i < stages.Count && i < shares.Length; i++)
+                if (shares[i] > 0) stages[i].cost.Add(new ThingDefCountClass(good.thingDef, shares[i]));
+        }
+        // A stage that took nothing would have nothing to begin it: it takes one of whatever there is most of.
+        foreach (SiteStage bare in stages.Where(static stage => stage.cost.Count == 0))
+            if (stages.SelectMany(static stage => stage.cost).OrderByDescending(static good => good.count).FirstOrDefault() is { count: > 1 } most)
+            {
+                most.count--;
+                bare.cost.Add(new ThingDefCountClass(most.thingDef, 1));
+            }
+        return stages;
+    }
 
     /// <summary>All it costs: the pilot's goods by the six-tenths rule, and its foundations in cement where the pilot had none.</summary>
     public List<ThingDefCountClass> Cost
@@ -177,14 +228,14 @@ public class CompPhobosPlans : ThingComp
     }
 
     /// <summary>The button that opens plans; the towns near <paramref name="at"/> are those asked.</summary>
-    internal static Command_Action ReadButton(WorksPlans? plans, RimWorld.Planet.PlanetTile at)
+    internal static Command_Action ReadButton(WorksPlans? plans, RimWorld.Planet.PlanetTile at, RimWorld.Planet.Caravan? caravan = null)
     {
         var read = new Command_Action
         {
             defaultLabel = "PhobosGreatWorks_Read".Translate(),
             defaultDesc = "PhobosGreatWorks_ReadDesc".Translate().Resolve(),
             icon = Framework.Kit.KitIcons.Get("Things/Item/Book/Schematic/Schematic"),
-            action = () => Framework.Kit.KitWindow.Open(new Dialog_PhobosPlans(plans!, at)),
+            action = () => Framework.Kit.KitWindow.Open(new Dialog_PhobosPlans(plans!, at, caravan)),
         };
         if (plans is not { Whole: true }) read.Disable("PhobosGreatWorks_PlansBlank".Translate().Resolve());
         return read;

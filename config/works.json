@@ -76,6 +76,16 @@
       }
     },
     {
+      "id": "great-works",
+      "defs": "WorldObjectDef",
+      "billed": false,
+      "stages": "modExtensions/li[@Class='Phobos.Industry.OwnHalls.PhobosHallExtension']/stages/li",
+      "save": {
+        "world": {"def": "PhobosIndustry_Works"},
+        "done": "PhobosHallDone", "share": "PhobosHallWorked", "brought": "PhobosHallBrought", "paid": "PhobosHallPaid"
+      }
+    },
+    {
       "id": "town-hall",
       "defs": "WorldObjectDef",
       "stages": "modExtensions/li[@Class='Phobos.Industry.OwnHalls.PhobosHallExtension']/stages/li",

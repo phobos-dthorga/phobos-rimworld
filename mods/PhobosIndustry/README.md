@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits and halls are given up.
 
-Version 0.30.0, built 2 January 2027 for House D'thorga.
+Version 0.31.0, built 2 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -40,8 +40,8 @@ hands turn them into dearer ones. The Ledger's page **Your halls** shows them al
 
 ### A works copied from your own plant
 
-**With D'thorga Chemistry, run a plant at home for a year and press Draw up the plans.** The roll says what a works of up to a thousand times its size would take, make and cost:
-[the guide](../../docs/player-guide/great-works.md).
+**With D'thorga Chemistry, run a plant at home for a year and press Draw up the plans.** Take the roll to empty land, choose a size up to a thousand times the plant's, and press
+**Build it here**: [the guide](../../docs/player-guide/great-works.md).
 
 ### Towns' own works
 

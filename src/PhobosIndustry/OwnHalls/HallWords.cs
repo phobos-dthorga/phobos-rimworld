@@ -47,7 +47,9 @@ static class HallWords
         HallStop.War => "PhobosHall_WhyWar".Translate((hall.Landlord?.Name ?? "PhobosHall_Somebody".Translate().Resolve()).Named("FACTION")).Resolve(),
         HallStop.Unknown => "PhobosHall_WhyUnknown".Translate().Resolve(),
         HallStop.Off => "PhobosHall_WhyOff".Translate().Resolve(),
-        HallStop.Building => "PhobosHall_WhyBuilding".Translate().Resolve(),
+        HallStop.Building => (hall.IsWorks ? "PhobosGreatWorks_WhyBuilding" : "PhobosHall_WhyBuilding").Translate().Resolve(),
+        HallStop.Refit => "PhobosGreatWorks_RefitNow".Translate(hall.RefitLeft.Named("DAYS")).Resolve(),
+        HallStop.Parts => "PhobosGreatWorks_WhyParts".Translate().Resolve(),
         HallStop.NoGood => "PhobosHall_WhyNoGood".Translate().Resolve(),
         HallStop.Food => "PhobosHall_WhyFood".Translate().Resolve(),
         HallStop.Pay when hall.Arrears => hall.ShareLine() ?? "",
@@ -55,6 +57,7 @@ static class HallWords
         HallStop.Nobody => "PhobosHall_WhyNobody".Translate().Resolve(),
         HallStop.Skill => "PhobosHall_WhySkill".Translate((hall.Work?.SkillText ?? "").Named("SKILL")).Resolve(),
         HallStop.Power => "PhobosHall_WhyPower".Translate(LineText.Watts(hall.WantsFromLines).Named("WATTS")).Resolve(),
+        HallStop.Inputs when hall.Work is { Design: not null } run => (run.Days == 1 ? "PhobosGreatWorks_WhyInputsDay".Translate(Lacks(hall, run).Named("GOODS")) : "PhobosGreatWorks_WhyInputs".Translate(Lacks(hall, run).Named("GOODS"), run.Days.Named("DAYS"))).Resolve(),
         HallStop.Inputs => "PhobosHall_WhyInputs".Translate((hall.Work is { } work ? Lacks(hall, work) : "").Named("GOODS")).Resolve(),
         HallStop.Room => "PhobosHall_WhyRoom".Translate().Resolve(),
         HallStop.Enough when hall.Sells => "PhobosHall_WhyNoBuyer".Translate(hall.Store.CountAll(hall.Work?.Makes ?? ThingDefOf.Silver).Named("COUNT")).Resolve(),
@@ -100,11 +103,12 @@ static class HallWords
         string? keeps = work == null || hall.Sells ? null : hall.Keep > 0 ? "PhobosHall_KeepsUpTo".Translate(hall.Keep.Named("COUNT")).Resolve() : "PhobosHall_KeepsAll".Translate().Resolve();
         string? watts = work is not { WattsEach: > 0f } ? null : hall.PoweredByTown ? "PhobosHall_TownPower".Translate(hall.TownName.Named("TOWN")).Resolve()
             : "PhobosHall_Power".Translate(LineText.Watts(work.WattsEach).Named("WATTS")).Resolve();
-        Part("PhobosHall_PartMaking".Translate().Resolve(), silent, Doing(hall), work == null ? null : "PhobosHall_MadeFrom".Translate(Takes(work).Named("GOODS")).Resolve(),
+        if (hall.IsWorks) Part("PhobosHall_PartMaking".Translate().Resolve(), hall.WorksLines().Prepend(Doing(hall)).Prepend(silent).Append(keeps).Append(stage).ToArray());
+        else Part("PhobosHall_PartMaking".Translate().Resolve(), silent, Doing(hall), work == null ? null : "PhobosHall_MadeFrom".Translate(Takes(work).Named("GOODS")).Resolve(),
             work?.SkillText is { } asks ? "PhobosHall_Skill".Translate(asks.Named("SKILL")).Resolve() : null, watts, keeps, stage);
 
         List<string> people = hall.People.Lines();
-        if (hall.Places > 0) people.Insert(0, "PhobosHall_Places".Translate(hall.Places.Named("PLACES")).Resolve());
+        if (hall.Places > 0) people.Insert(0, hall.WorksPeople() ?? "PhobosHall_Places".Translate(hall.Places.Named("PLACES")).Resolve());
         Part("PhobosHall_PartPeople".Translate().Resolve(), people.ToArray());
 
         List<HallPile> goodsIn = known.Store.Piles.Where(pile => pile.stuff == null && work?.Uses(pile.good) == true).ToList();

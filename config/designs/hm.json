@@ -480,14 +480,18 @@
         {
           "id": "hm-s9.2",
           "name": "The works: size, cost, heat, cooling and hands, chosen in one window (after hm-s9.1)",
-          "rows": ["HM445-HM452"],
-          "touches": ["src/PhobosIndustry/", "config/works.json"]
+          "rows": ["HM445-HM452", "HM464-HM465"],
+          "touches": ["src/PhobosIndustry/", "config/works.json"],
+          "tests": ["4524-4525"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.31.0"}]
         },
         {
           "id": "hm-s9.3",
           "name": "Running it: one sum a day, sold through the colony's own trade book (after hm-s9.2)",
-          "rows": ["HM453-HM457"],
-          "touches": ["src/PhobosIndustry/"]
+          "rows": ["HM453-HM457", "HM466-HM469"],
+          "touches": ["src/PhobosIndustry/"],
+          "tests": ["4526-4529"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.31.0"}]
         }
       ]
     },

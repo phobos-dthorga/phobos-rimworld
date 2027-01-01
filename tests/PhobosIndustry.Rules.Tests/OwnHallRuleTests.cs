@@ -183,6 +183,11 @@ public class OwnHallRuleTests
         Assert.Equal(HallStop.None, OwnHallRule.Stop(works with { Unpaid = true }));
         Assert.Equal(HallStop.Nobody, OwnHallRule.Stop(works with { Anybody = false, Powered = false }));
         Assert.Equal(HallStop.Power, OwnHallRule.Stop(works with { Powered = false, Fed = 0 }));
+        // A works' own two: a refit before anything it could be short of, and parts before the power to run it.
+        Assert.Equal(HallStop.Building, OwnHallRule.Stop(works with { Built = false, Refitting = true }));
+        Assert.Equal(HallStop.Refit, OwnHallRule.Stop(works with { Refitting = true, Anybody = false, Mended = false }));
+        Assert.Equal(HallStop.Nobody, OwnHallRule.Stop(works with { Mended = false, Anybody = false }));
+        Assert.Equal(HallStop.Parts, OwnHallRule.Stop(works with { Mended = false, Powered = false, Fed = 0 }));
         Assert.Equal(HallStop.Inputs, OwnHallRule.Stop(works with { Fed = 0, Room = 0 }));
         Assert.Equal(HallStop.Room, OwnHallRule.Stop(works with { Room = 0 }));
         Assert.Equal(HallStop.Building, OwnHallRule.Stop(works with { Built = false, Chosen = false }));
