@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
+using Phobos.Industry.People;
 using Phobos.Industry.Rules;
 using RimWorld.Planet;
 using Verse;
@@ -44,6 +45,7 @@ public class PhobosPitExtension : DefModExtension
     public float hireTiles = 15f;
     public int handsEachTown = 4;
     public int mostHired = 12;
+    internal PeopleTerms Terms => new(payPerDay, hireTiles, handsEachTown, mostHired, hungryDays);
 
     // ---- What may stand beside it (0.13.0) ----
     /// <summary>A works that presses what is dug, a power station that burns it, and a gas works that takes what the press makes (0.17.0). Any of them, or none.</summary>

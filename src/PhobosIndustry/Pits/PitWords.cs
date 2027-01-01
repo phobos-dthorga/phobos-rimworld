@@ -116,19 +116,7 @@ static class PitWords
             parts.Add(new PitPagePart("PhobosPit_PartBare".Translate().Resolve(), bare));
         }
 
-        var hands = new List<string>
-        {
-            pit.Hired == 0 && pit.Wanted == 0 ? "PhobosPit_PageHiredNone".Translate(pit.Hireable.Named("MOST")).Resolve()
-                : "PhobosPit_PageHired".Translate(pit.Hired.Named("COUNT"), pit.Wanted.Named("WANTED"), pit.Hireable.Named("MOST")).Resolve(),
-        };
-        if (pit.Wanted > 0 || pit.Purse > 0) hands.Add("PhobosPit_PagePurse".Translate(pit.Purse.Named("SILVER"), PurseLasts(pit).Named("TIME")).Resolve());
-        if (pit.Lodgers.Count == 0) hands.Add("PhobosPit_PageNobodyLives".Translate().Resolve());
-        else
-        {
-            hands.Add("PhobosPit_PageLives".Translate(pit.Lodgers.Count.Named("COUNT"), pit.Lodgers.Select(static pawn => pawn.LabelShortCap).ToCommaList(useAnd: true).Named("PEOPLE")).Resolve());
-            hands.Add("PhobosPit_PageLarder".Translate(FoodDays(pit).ToString("0.#").Named("DAYS")).Resolve());
-        }
-        parts.Add(new PitPagePart("PhobosPit_PartHands".Translate().Resolve(), hands));
+        parts.Add(new PitPagePart("PhobosPit_PartHands".Translate().Resolve(), pit.People.Lines()));
 
         parts.Add(new PitPagePart("PhobosPit_PartLeft".Translate().Resolve(), new List<string>
         {
@@ -146,11 +134,6 @@ static class PitWords
 
     /// <summary>What the people do about bare faces, as a choice.</summary>
     public static string Order(PitCover order) => ("PhobosPit_Cover" + order).Translate().Resolve();
-
-    public static float FoodDays(WorldObject_PhobosPit pit) => pit.EatsPerDay is > 0f and float eat ? pit.Larder / eat : 0f;
-
-    static string PurseLasts(WorldObject_PhobosPit pit) => pit.Wanted <= 0 || pit.Kind.payPerDay <= 0f ? "PhobosPit_LastsUnknown".Translate().Resolve()
-        : ((int)System.Math.Min(int.MaxValue, pit.Purse / (pit.Kind.payPerDay * (double)pit.Wanted) * GenDate.TicksPerDay)).ToStringTicksToPeriod(allowSeconds: false);
 }
 
 /// <summary>One part of a pit's page: its heading and its lines.</summary>

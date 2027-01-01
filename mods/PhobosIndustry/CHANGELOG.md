@@ -4,6 +4,19 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.26.0] - 2027-01-02 - Draft
+
+The people of a pit become code that halls of your own will share, and a town's hands are counted once for all your places (slice wi-s5.2, docs/development/world/world-industry.md, IN60 and IN61). That the nearer place is served first is the agent's choice, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A town sends four hired hands in all, not four to each of your pits.** The nearer pit is served first. With two pits close to the same towns, some hands may be called home from the further one: a message says so, and the other pit has them.
+- **Hire hands says when every town near enough is already working for you elsewhere.**
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Everybody at a pit, their food and their silver stay as they are. The mod saves nothing new.
+
 ## [0.25.2] - 2027-01-02 - Draft
 
 Groundwork for halls of your own: the sums they will go by, and what the towns near a home can take, measured (slice wi-s5.1, docs/development/world/world-industry.md, IN62 and IN64). Nothing in the game uses it yet. The figures are the agent's, on the owner's card of 1 Jan 2027, for the owner to revise. No setting is added, removed or given a new default.

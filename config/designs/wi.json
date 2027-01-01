@@ -653,6 +653,7 @@
           "id": "wi-s5.2",
           "name": "The people of a pit, shared, and hands counted once for each town",
           "rows": ["IN34", "IN60", "IN61"],
+          "built": [{"mod": "D'thorga Industry", "version": "0.26.0"}],
           "touches": ["src/PhobosIndustry/Pits/"]
         },
         {

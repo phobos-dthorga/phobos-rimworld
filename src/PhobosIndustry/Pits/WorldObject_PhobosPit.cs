@@ -6,6 +6,7 @@ using Phobos.Framework.Items;
 using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
+using Phobos.Industry.People;
 using Phobos.Industry.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -20,7 +21,7 @@ public readonly record struct PitKnown(double Store, double Lately, double Made,
 /// <summary>
 /// A pit on the world map (D'thorga Industry 0.12.0; docs/development/world/open-cut.md, HM370 to HM375): founded by a caravan, built in stages from what caravans bring, and dug by whoever is there.
 /// It has no map. <b>Three kinds of hands</b> (the owner, 30 Dec 2026: "All three as possible options?"): a caravan that has halted there with its machines, people of the colony's who live in the pit
-/// (<see cref="Lodgers"/>), and hired hands from towns near by.
+/// (<see cref="SettledPeople"/>), and hired hands from towns near by.
 /// <para>It is the colony's own, so it does not count among the 40 places of the towns and is never closed for one.</para>
 /// <para><b>Cost</b>: once a game hour a look at who is on its tile; once a day one sum. Nothing between, and nothing at all without a pit.</para>
 /// <para><b>Every key here is in saves: never rename one.</b></para>
@@ -89,7 +90,7 @@ public partial class WorldObject_PhobosPit : WorldObject
         base.Tick();
         if (Destroyed) return;
         int turn = Find.TickManager.TicksGame + ID;
-        if (turn % GenTicks.TickRareInterval == 0 && lodgers.Count > 0 && Find.GameEnder.gameEnding) LastOnesOut();
+        if (turn % GenTicks.TickRareInterval == 0) People.LastOnesOut();
         if (turn % GenDate.TicksPerHour != 0) return;
         Hour();
         if (turn % GenDate.TicksPerDay == 0) Day();
@@ -101,11 +102,11 @@ public partial class WorldObject_PhobosPit : WorldObject
     void Hour()
     {
         const float Days = 1f / GenDate.HoursPerDay;
-        List<Caravan> camped = Camped();
+        List<Caravan> camped = People.Camped();
         bool building = BuildingNow;
         if (building)
         {
-            if (Site!.Work(Builders(camped), Days, Tile)) FinishStage(built: true);
+            if (Site!.Work(People.Builders(), Days, Tile)) FinishStage(built: true);
         }
         DoWork(camped, building, Days, work: true);
         WorksHour();
@@ -132,12 +133,12 @@ public partial class WorldObject_PhobosPit : WorldObject
         DredgerDay(brought, hands);
         FireDay(brought);
         WorksDay();
-        PayDay();
-        Eat();
+        People.PayDay();
+        People.Eat();
         if (brought > 0.0 && Seen.WantsResult("industry.pit-day", held))
             Seen.Result("industry.pit-day", held, null, Label + ": " + brought.ToString("0") + " kg", null, new[]
             {
-                new KeyValuePair<string, double>("kilograms", brought), new KeyValuePair<string, double>("people", lodgers.Count + hired), new KeyValuePair<string, double>("left", Left),
+                new KeyValuePair<string, double>("kilograms", brought), new KeyValuePair<string, double>("people", People.Lodgers.Count + People.Hired), new KeyValuePair<string, double>("left", Left),
             });
         Tell();
         if (Speaks) Learn();
@@ -204,7 +205,7 @@ public partial class WorldObject_PhobosPit : WorldObject
 
     public bool HasRadio => radio;
     /// <summary>Whether what lies there can be read from home now.</summary>
-    public bool Speaks => radio || OnLine || Camped().Count > 0;
+    public bool Speaks => radio || OnLine || People.Camped().Count > 0;
 
     void Learn() => (knownAt, knownStore, knownLately, knownMade, knownCharred, knownOpen) = (Find.TickManager.TicksGame, store, lately, made, charred, open);
 
@@ -280,7 +281,7 @@ public partial class WorldObject_PhobosPit : WorldObject
     /// <summary>However it goes, those who live there stand on the tile as a caravan, and what was dug stays dug.</summary>
     public override void Destroy()
     {
-        SendOut(lodgers.ToList(), tell: false);
+        People.SendAllOut();
         GameComponent_PhobosPits.Current?.GivenUp(def, Tile, dug);
         base.Destroy();
     }
@@ -319,7 +320,7 @@ public partial class WorldObject_PhobosPit : WorldObject
         Scribe_Values.Look(ref knownAt, "PhobosPit_KnownAt", -1);
         Scribe_Values.Look(ref knownStore, "PhobosPit_KnownStore");
         Scribe_Values.Look(ref knownLately, "PhobosPit_KnownLately");
-        ExposePeople();
+        People.ExposeData("PhobosPit");
         ExposeWorks();
         ExposeDredger();
         ExposeFire();

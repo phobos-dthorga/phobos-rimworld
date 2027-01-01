@@ -55,7 +55,7 @@ public partial class WorldObject_PhobosPit : IPhobosPowerMaker
     internal string SiteLabel => Site is not { } site ? Label : WorkOf(site) is { } work ? work.label : site == Refit ? "PhobosPit_TeethWork".Translate().Resolve() : Label;
 
     /// <summary>Whether anybody is there to run what stands beside it.</summary>
-    public bool Manned => hired > 0 || lodgers.Count > 0 || Camped().Any(static caravan => CaravanHands.All(caravan).Any());
+    public bool Manned => People.Manned;
 
     // ---- Building ----
 

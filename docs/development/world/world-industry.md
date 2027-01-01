@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
 that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
-in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 the first piece is built: the sums, and [what towns can take, measured](#what-the-towns-can-take-measured). **Waits on:** the owner's picks of the places' pictures; the rest of wi-s5 has its go.
+in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 two pieces are built: the sums with [what towns can take, measured](#what-the-towns-can-take-measured), and the people a pit and a hall share. **Waits on:** the owner's picks of the places' pictures; the rest of wi-s5 has its go.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that
@@ -355,7 +355,7 @@ the first 22 were run again (`economy-replay.py longer 50`). A shop's silver is 
 | Row | What | Lets, stops, changes, who notices | Risk |
 | --- | --- | --- | --- |
 | IN60 | **The pit's way for both** [code]: your own settle there with a caravan, eat from the store, and are called out again; hired hands are a number, come from towns near by, and are paid each evening from the purse. Nobody of yours is ever lost by a sum | **Lets** one thing be learnt once | Low |
-| IN61 | **A town sends four hands in all, not four to each of your places.** A pit and a hall share them, the nearer first [A]. Today each pit counts for itself [code], and two pits may hire the same four | **Stops** a village sending a hundred. **Changes** the pit a little, told in its changelog | Low |
+| IN61 | **A town sends four hands in all, not four to each of your places.** A pit and a hall share them, the nearer first [A]. Until 0.26.0 each pit counted for itself, and two pits could hire the same four. **Built**: `HandsRule`; as far off as each other, the older place comes first [A] | **Stops** a village sending a hundred. **Changes** the pit a little, told in its changelog | Low |
 | IN62 | **A person adds worth, by skill**: 24 silver a day at skill 8, up to 34 at 20, 12 at none [A]. A hired hand adds 20 and is paid 15, for the days there was work. Worth out is worth in and that added, less carriage. Goods worth less than what they are made from take their recipe's own work, and lose by it | **Stops** the money loop: a hired hand leaves you about 5 a day | Low: [measured](#what-the-towns-can-take-measured) |
 
 ### Goods in, goods out
@@ -409,7 +409,7 @@ that opens it.
 | Piece | What | Waits on |
 | --- | --- | --- |
 | wi-s5.1 | **Built** (D'thorga Industry 0.25.2). **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | nothing |
-| wi-s5.2 | **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
+| wi-s5.2 | **Built** (D'thorga Industry 0.26.0). **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
 | wi-s5.3 | **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74) | 1 and 2; a mark for the map, cut from art we have |
 | wi-s5.4 | **Buying and selling**, and the silver's way home (IN63 to IN66) | 3 |
 | wi-s5.5 | **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71) | 4 |

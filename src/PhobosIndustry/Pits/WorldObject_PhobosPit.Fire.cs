@@ -64,7 +64,7 @@ public partial class WorldObject_PhobosPit
     public bool VeryDry => CanBurn && PitFireRule.Warns(dry, Bare, FireFigures!);
 
     /// <summary>How many days it has yet to burn at the pace of the last day's work; no more than it would with nobody there.</summary>
-    public double FireLeft => FireFigures is { } f && Burning ? Math.Max(0.0, fireTakes - fireDone) / PitFireRule.Fought(Hands(Camped(), BuildingNow, work: false, fighting: true).All, Water, f) : 0.0;
+    public double FireLeft => FireFigures is { } f && Burning ? Math.Max(0.0, fireTakes - fireDone) / PitFireRule.Fought(Hands(People.Camped(), BuildingNow, work: false, fighting: true).All, Water, f) : 0.0;
 
     /// <summary>Whether there is water to fight it with: a river through the tile, or standing water line from here to a pump of the colony's that sends.</summary>
     public bool Water => river || WorldComponent_PhobosWorldLines.Current is { } lines && lines.Nets.Any(net => net.Kind.HasModExtension<PhobosPitWater>()

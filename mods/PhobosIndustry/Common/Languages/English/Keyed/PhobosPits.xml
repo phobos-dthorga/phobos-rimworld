@@ -70,11 +70,12 @@
 
   <!-- Hired hands. -->
   <PhobosPit_Hire>Hire hands</PhobosPit_Hire>
-  <PhobosPit_HireDesc>How many people from towns nearby should dig here, at {PAY} silver a day each, food included. Each friendly or neutral town within {TILES} tiles sends up to {EACH}. They come once there is silver at the pit to pay them, dig every day, and go home the day it runs out. They only dig: building is for your own people.</PhobosPit_HireDesc>
+  <PhobosPit_HireDesc>How many people from towns nearby should dig here, at {PAY} silver a day each, food included. Each friendly or neutral town within {TILES} tiles sends up to {EACH}, to all your places together, and the nearer place is served first. They come once there is silver at the pit to pay them, dig every day, and go home the day it runs out. They only dig: building is for your own people.</PhobosPit_HireDesc>
   <PhobosPit_HireNone>Nobody</PhobosPit_HireNone>
   <PhobosPit_HireCount>{COUNT} people, {PAY} silver a day</PhobosPit_HireCount>
   <PhobosPit_HireNow>(now)</PhobosPit_HireNow>
   <PhobosPit_HireNobody>no friendly or neutral town within {TILES} tiles</PhobosPit_HireNobody>
+  <PhobosPit_HireBusy>every town near enough has its hands at work for you elsewhere</PhobosPit_HireBusy>
   <PhobosPit_HireFewer>the towns nearby can send {MOST}</PhobosPit_HireFewer>
   <PhobosPit_Unpaid>{COUNT} of the hired hands at the {PIT} went home: there was no silver left to pay them.</PhobosPit_Unpaid>
   <PhobosPit_CalledHome>{COUNT} of the hired hands at the {PIT} were called home by their towns.</PhobosPit_CalledHome>

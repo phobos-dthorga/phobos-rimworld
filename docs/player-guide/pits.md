@@ -18,7 +18,7 @@ leave after two days without food. Without a radio you only know what your last 
 
 - **Raw coal is heavy.** A piece burns as a piece of wood does and weighs two and a half times as much. Dig near home, or bring a truck.
 - **Not every field's coal can be pressed into briquettes.** The survey tells you, before you spend anything.
-- **Only a halted caravan digs.** One on the move past the pit does nothing.
+- **Only a halted caravan digs.** One moving past does nothing.
 - **Machines need somebody with them.** An excavator with no miner in its caravan digs nothing, and at work it burns its fuel.
 - **While a stage can be built, your people build it** and only the hired hands dig.
 - **Coal left bare can catch fire** after weeks of heat, and burn for weeks. Keep people at the pit to cover it.
@@ -54,7 +54,7 @@ count.
 | --- | --- | --- |
 | **A camped caravan** | Halt it at the pit | Food, as any caravan. **Its machines help**: an excavator or a drill rig most, a truck a little. Mechanoids that can mine dig too |
 | **People who live there** | **Settle people here** on the caravan | Food left with **Leave food**. It keeps, and they eat from it once a day |
-| **Hired hands** | **Hire hands** on the pit | 15 silver a day each, left with **Silver for pay**. Each friendly or neutral town within 15 tiles sends up to four; twelve at most |
+| **Hired hands** | **Hire hands** on the pit | 15 silver a day each, left with **Silver for pay**. Each friendly or neutral town within 15 tiles sends up to four, to all your pits together; twelve at most |
 | **An outpost next door** | Nothing to press | People of an outpost of yours on this tile or the next dig there for half their time |
 
 - **Those who live there are away from home.** They do no other work and nobody visits them. **Call people out** brings them back as a caravan.

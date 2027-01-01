@@ -116,14 +116,6 @@ public class PitRuleTests
     }
 
     [Fact]
-    public void TownsSendSoManyEachAndNeverMoreThanThereIsWorkFor()
-    {
-        Assert.Equal(0, PitRule.Hireable(0, 4, 12));
-        Assert.Equal(8, PitRule.Hireable(2, 4, 12));
-        Assert.Equal(12, PitRule.Hireable(9, 4, 12));
-    }
-
-    [Fact]
     public void TheMeanFollowsWhatIsDugWithinAQuadrum()
     {
         double mean = 0;

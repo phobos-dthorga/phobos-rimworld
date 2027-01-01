@@ -138,9 +138,6 @@ public static class PitRule
         return new PitShares(served, Math.Max(0.0, store - served * each));
     }
 
-    /// <summary>How many hands the towns near enough can send: so many each, and never more than a pit has work for.</summary>
-    public static int Hireable(int towns, int eachTown, int most) => Math.Clamp(towns * eachTown, 0, Math.Max(0, most));
-
     // ---- What is made beside it (HM380, HM381) ----
 
     /// <summary>What a day's pressing uses and makes, in kilograms: raw coal over what is kept back for the station, no more than the works can take in a day, nor than there is room for.</summary>

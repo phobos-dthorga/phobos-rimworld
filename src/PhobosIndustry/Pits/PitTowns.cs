@@ -118,9 +118,9 @@ public static class PitTowns
         NamedArgument name = town.LabelCap.Named("TOWN");
         var menu = new List<FloatMenuOption>();
         string pay = "PhobosPit_AmendsPay".Translate(silver.Named("SILVER")).Resolve();
-        menu.Add(WorldObject_PhobosPit.SilverOf(caravan) < silver ? new FloatMenuOption(pay + ": " + "PhobosPit_AmendsShort".Translate().Resolve(), null) : new FloatMenuOption(pay, () =>
+        menu.Add(People.SettledPeople.SilverOf(caravan) < silver ? new FloatMenuOption(pay + ": " + "PhobosPit_AmendsShort".Translate().Resolve(), null) : new FloatMenuOption(pay, () =>
         {
-            if (Owed(town) == 0 || WorldObject_PhobosPit.SilverOf(caravan) < silver) return;
+            if (Owed(town) == 0 || People.SettledPeople.SilverOf(caravan) < silver) return;
             Stacks.Spend(SiteBuild.Carried(caravan, ThingDefOf.Silver), silver);
             Settle(caravan, town, "paid", "PhobosPit_AmendsPaid".Translate(name, silver.Named("SILVER")).Resolve());
         }));

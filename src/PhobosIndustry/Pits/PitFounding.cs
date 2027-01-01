@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
+using Phobos.Industry.People;
 using Phobos.Industry.Places;
 using Phobos.Industry.Rules;
 using RimWorld;
@@ -51,10 +52,9 @@ public static class PitFounding
         var kind = def.GetModExtension<PhobosPitExtension>();
         PitSeam seam = PitGround.Seam(def, caravan.Tile);
         bool river = PhobosPitExtension.River(caravan.Tile);
-        int towns = WorldObject_PhobosPit.Towns(kind, caravan.Tile).Count;
         string text = "PhobosPit_FoundConfirm".Translate(caravan.LabelCap.Named("CARAVAN"), def.label.Named("PIT"), PitWords.Tonnes(seam.Kilograms).Named("TONNES"), kind.good.label.Named("WHAT")).Resolve() + PitWords.Pressing(seam.Presses)
             + "\n\n" + "PhobosPit_FoundStages".Translate().Resolve() + SiteBuild.StagesText(kind.Stages(river)) + (river ? "\n" + "PhobosPit_FoundRiver".Translate().Resolve() : "")
-            + "\n\n" + "PhobosPit_FoundHands".Translate(PitRule.Hireable(towns, kind.handsEachTown, kind.mostHired).Named("HANDS"), kind.payPerDay.ToString("0").Named("PAY"), (4f * kind.figures.eachPerDay).ToString("0").Named("KILOGRAMS")).Resolve();
+            + "\n\n" + "PhobosPit_FoundHands".Translate(SettledPeople.Hireable(caravan.Tile, kind.Terms).Named("HANDS"), kind.payPerDay.ToString("0").Named("PAY"), (4f * kind.figures.eachPerDay).ToString("0").Named("KILOGRAMS")).Resolve();
         Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(text, () => Found(caravan, def)));
     }
 
