@@ -35,8 +35,12 @@ public partial class WorldObject_PhobosHall
     /// <summary>What one piece of its good is made from, in silver, by the cheapest it could be: it is never sold for less.</summary>
     static double MadeFrom(HallWork work) => (HallStoreRule.Cheapest(work.Ingredients)?.Worth ?? 0.0) / Math.Max(1, work.Count);
 
-    List<HallDeal> Buyers(HallWork work, List<TradingTown> near, ThingDef? stuff, int pieces) => OwnHallRule.Sell(pieces, HallGoods.Worth(work.Makes, stuff), HallGoods.Mass(work.Makes, stuff), MadeFrom(work),
-        near.Select(town => (town, Wants: TownTrade.Wants(town, work.Makes))).Where(static one => one.Wants > 0.0).Select(one => AsTown(one.town, work.Makes, one.Wants, TownTrade.SilverOf(one.town))), F);
+    List<HallDeal> Buyers(HallWork work, List<TradingTown> near, ThingDef? stuff, int pieces) => Buyers(work.Makes, stuff, pieces, MadeFrom(work), near, F);
+
+    /// <summary>Who would buy so many of a good now, the best paid first.</summary>
+    /// <param name="madeFrom">What one is made from, in silver: it is never sold for less.</param>
+    internal static List<HallDeal> Buyers(ThingDef good, ThingDef? stuff, int pieces, double madeFrom, List<TradingTown> near, OwnHallFigures f) => OwnHallRule.Sell(pieces, HallGoods.Worth(good, stuff), HallGoods.Mass(good, stuff), madeFrom,
+        near.Select(town => (town, Wants: TownTrade.Wants(town, good))).Where(static one => one.Wants > 0.0).Select(one => AsTown(one.town, good, one.Wants, TownTrade.SilverOf(one.town))), f);
 
     /// <summary>How many of a good towns within reach would take now, all told, at a price worth having.</summary>
     internal int WouldSell(HallWork work, List<TradingTown>? near = null)

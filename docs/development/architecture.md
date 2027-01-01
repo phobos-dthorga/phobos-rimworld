@@ -40,7 +40,7 @@ owner's docs rewrite, step 4. It says how the code works now; the design records
 
 ## The mods and their projects
 
-**Nine mods, 29 C# projects.** Six projects are a mod's main assembly; the other 23 are tie-in assemblies that load only when
+**Ten mods, 46 C# projects.** Eight projects are a mod's main assembly; the other 38 are tie-in assemblies and parts that load only when
 another mod is active. D'thorga Patches is all tie-ins: it has no main assembly. The full list (output folder, references,
 Harmony, test projects) is the generated table in [building.md, The projects](building.md#the-projects); this diagram only
 shows which project references which.

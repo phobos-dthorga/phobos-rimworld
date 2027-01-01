@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
-  <!-- RimWorld 1.7 only (owner, 8 November 2026; docs/development/building.md). Both dependencies are required (About.xml), so there are no
-       tie-in folders yet (docs/development/world-industry-slice-3.md, "Its setup (piece 0)"). -->
+  <!-- RimWorld 1.7 only (owner, 8 November 2026; docs/development/building.md). Both dependencies are required (About.xml). -->
   <v1.7>
     <li>/</li>
     <li>Common</li>
     <li>1.7</li>
+    <!-- 0.30.0: plans drawn from a process plant, on D'thorga Framework's plants part, which loads with D'thorga Chemistry. -->
+    <li IfModActive="PhobosDthorga.Chemistry">Mods/Plants/Common</li>
+    <li IfModActive="PhobosDthorga.Chemistry">Mods/Plants/1.7</li>
   </v1.7>
 </loadFolders>

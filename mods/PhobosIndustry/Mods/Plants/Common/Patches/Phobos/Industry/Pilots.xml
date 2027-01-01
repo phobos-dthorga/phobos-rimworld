@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Every process plant may be a pilot (D'thorga Industry 0.30.0; docs/development/world/scale-up.md, HM440), another author's on the same engine too. A store, a tank or a boiler gets the comp and shows no button. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef/comps[li[@Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"]]</xpath>
+    <value>
+      <li Class="Phobos.Industry.Pilots.CompProperties_PhobosPilot" />
+    </value>
+  </Operation>
+</Patch>

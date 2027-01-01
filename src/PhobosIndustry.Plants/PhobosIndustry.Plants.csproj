@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- D'thorga Industry's tie-in with process plants (0.30.0; docs/development/world/scale-up.md, slice hm-s9.1): any plant that has worked a year can have its plans drawn. It is in its own folder
+       (Mods/Plants/<version>), which LoadFolders.xml loads only where D'thorga Framework's plants part is there, with D'thorga Chemistry. RimWorld 1.7 only (net10.0); Directory.Build.targets turns the
+       target into the game version, the output folder and the references. Nothing is patched, so there is no Harmony reference. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Phobos.Industry.Pilots</RootNamespace>
+    <AssemblyName>PhobosIndustry.Plants</AssemblyName>
+    <ModFolder>PhobosIndustry</ModFolder>
+    <TieInFolder>Mods/Plants/</TieInFolder>
+    <Version>0.30.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PhobosFramework/PhobosFramework.csproj" Private="false" />
+    <ProjectReference Include="../PhobosFramework.Plants/PhobosFramework.Plants.csproj" Private="false" />
+    <ProjectReference Include="../PhobosIndustry/PhobosIndustry.csproj" Private="false" />
+  </ItemGroup>
+</Project>

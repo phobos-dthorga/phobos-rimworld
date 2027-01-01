@@ -5,8 +5,8 @@
 Start here. House D'thorga's mods for RimWorld 1.7 (also spelt **dthorga**, without the apostrophe) add vehicles that need looking
 after, working trucks and trailers, burns and smoke that matter, doctors who act on their own, factory automation,
 machines that work your fields, a fertiliser works, a weather station, a water tap, fixes for others' mods, and radio. This guide says what each mod does, what to
-build first, what to press and what goes wrong if you forget something, a chapter per mod. Each mod's README holds its
-requirements and every setting and figure; its changelog says what changed and when.
+build first and what goes wrong, mod by mod. Each mod's README holds its
+requirements and every setting and figure; its changelog, what changed.
 
 ![A small colony at dusk: a tanker truck by a radio mast, a lit tent, a tractor and a helicopter over the valley](banners/front-door.png)
 
@@ -217,6 +217,7 @@ the same way; each mod's README lists its own.
 | [Finding ore and coal](prospecting.md) | D'thorga Industry | Surveys |
 | [Pits of your own](pits.md) | D'thorga Industry | Digging brown coal on the world map |
 | [Halls of your own](halls.md) | D'thorga Industry | Making goods out in the world |
+| [A works copied from your own plant](great-works.md) | D'thorga Industry | A plant, copied |
 | [Radio on the road](radio-convoys.md) | D'thorga Signals and Society | Caravans, convoys, aircraft and boats; repeaters, microwave links, road cameras |
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
 | [Long wave: VLF and ELF](radio-long-wave.md) | D'thorga Signals and Society | Stations heard across the world and under the sea: sending one way to homes, caravans and submarines |

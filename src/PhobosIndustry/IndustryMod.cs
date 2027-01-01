@@ -74,7 +74,7 @@ public class IndustryMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Industry";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.29.0";
+    public const string ModVersion = "0.30.0";
     public const string LogPrefix = "[D'thorga Industry]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Industry");
@@ -118,7 +118,7 @@ public class IndustryMod : SettingsBookMod
             () => Settings.hallsPayPercent, x => Settings.hallsPayPercent = x, Defaults.hallsPayPercent, PayAnswers, x => x + "%");
         SetupSettings.Tick("industry.warShutsHalls", this, () => "PhobosIndustry_SettingWarShutsHalls".Translate(), () => "PhobosIndustry_SettingWarShutsHallsDesc".Translate(),
             () => Settings.warShutsHalls, x => Settings.warShutsHalls = x, true);
-        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").On("halls of your own").Log());
+        LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("halls in towns").On("places on the world map").On("ground surveys").On("smoke").On("pits").On("halls of your own").On("plans and works").Log());
     }
 
     /// <summary>Where the world's industry is switched on: another mod's settings, so its name goes with the page's.</summary>

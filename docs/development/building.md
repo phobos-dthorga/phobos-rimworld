@@ -46,6 +46,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosFramework.Vehicles.Rimefeller` | `mods/PhobosFramework/Mods/VehiclesRimefeller/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `Rimefeller` | yes | none |
 | `PhobosFramework.World` | `mods/PhobosFramework/Mods/World/` | `PhobosFramework` | none | yes | `PhobosFramework.Rules.Tests`, `PhobosFramework.Vehicles.Rules.Tests`, `PhobosRadio.Physics.Tests` |
 | `PhobosIndustry` | `mods/PhobosIndustry/` | `PhobosFramework`, `PhobosFramework.World`, `PhobosRadio` | none | no | `PhobosIndustry.Rules.Tests` |
+| `PhobosIndustry.Plants` | `mods/PhobosIndustry/Mods/Plants/` | `PhobosFramework`, `PhobosFramework.Plants`, `PhobosIndustry` | none | no | none |
 | `PhobosMedical` | `mods/PhobosMedical/` | `PhobosFramework` | `PipeSystem` | yes | `PhobosMedical.Rules.Tests` |
 | `PhobosMedical.Hygiene` | `mods/PhobosMedical/Mods/DubsBadHygiene/` | `PhobosMedical`, `PhobosFramework.Hygiene` | `BadHygiene` | yes | none |
 | `PhobosMedical.UsefulMarks` | `mods/PhobosMedical/Mods/UsefulMarks/` | `PhobosMedical` | `UsefulColonistBar` | no | none |
@@ -75,7 +76,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosSubmarines` | `mods/PhobosSubmarines/` | `PhobosFramework`, `PhobosFramework.Vehicles`, `PhobosRadio` | `Vehicles`, `SmashTools`, `CoreLib` | no | `PhobosFramework.Vehicles.Rules.Tests` |
 | `PhobosWaterTap` | `mods/PhobosWaterTap/` | `PhobosFramework.Hygiene` | `BadHygiene` | no | `PhobosWaterTap.Rules.Tests` |
 
-45 projects (35 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
+46 projects (35 using Harmony) and 9 test projects. Read from each project file as written: MSBuild is not run, so a value set only in `Directory.Build.props` or `Directory.Build.targets` is not shown. Harmony: its own C# files have `using HarmonyLib` or a `[HarmonyPatch]`. Test projects: those that reference the project or compile its files.
 <!-- end generated -->
 
 What the table cannot read from the files, kept by hand:

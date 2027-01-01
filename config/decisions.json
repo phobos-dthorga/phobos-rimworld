@@ -62,6 +62,32 @@
    "why": "The chains, the alert and the launch window all warn before a fight, and each slide comes from a burn that really happened. But I have not seen how often they come, and you will.",
    "from": "docs/development/space/secured-aboard.md",
    "asked": "2026-12-30"
+  },
+  {
+   "id": "hm9-piped-feeds",
+   "question": "Should plants joined by pipes be able to give plans together, such as an ammonia converter with the plant that makes its hydrogen?",
+   "context": "D'thorga Industry 0.30.0 draws plans from one plant that has run for a year, so that a works many times its size can be built on the world map. A plant that is fed a gas by pipe gives none today, because no caravan could carry that gas to a works far away. So ammonia, the fertilisers' first step, cannot be scaled up.",
+   "options": [
+    {
+     "id": "group",
+     "label": "Yes, draw the whole group as one",
+     "detail": "One roll for every plant joined by gas and liquid pipes. What passes between them cancels out, and only what people carried in and out is left. It copies a whole ammonia works."
+    },
+    {
+     "id": "bottled",
+     "label": "Let it take the gas in bottles",
+     "detail": "The works would be fed cylinders of hydrogen by caravan. It is quick to build, but heavy to supply and dear."
+    },
+    {
+     "id": "no",
+     "label": "No, single plants only",
+     "detail": "Kilns, furnaces, converters and batch plants can be copied. Ammonia stays at home."
+    }
+   ],
+   "lean": "group",
+   "why": "An ammonia works is the best known case of a small plant made huge. The book of every plant in the group already holds the figures, so it is a sum over them.",
+   "from": "docs/development/world/scale-up.md",
+   "asked": "2027-01-02"
   }
  ]
 }

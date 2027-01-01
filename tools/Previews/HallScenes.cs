@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Industry.OwnHalls;
 using Phobos.Industry.Pits;
+using Phobos.Industry.ScaleUp;
 using Phobos.ModKit.Preview;
 using Phobos.ModKit.Preview.RimWorld;
 using UnityEngine;
@@ -23,7 +24,31 @@ public sealed class HallScenes : IScenes
         scenes.Part("hall-ledger-town", "The Ledger's page with a hall in a friendly town", new Vector2(980f, 660f), static rect => HallLedger.Draw(rect.ContractedBy(10f), TownRows(), 4, new HallLedgerDetail(InTown(), TownOrders()), ""));
         scenes.Part("hall-ledger-empty", "The Ledger's page before there is a hall or a pit", new Vector2(980f, 300f), static rect => HallLedger.Draw(rect.ContractedBy(10f), new List<HallLedgerRow>(), -1, null,
             Say("LedgerNone", "150 wood and 50 steel".Named("COST"), 12.Named("PLACES"))));
+        scenes.Window("works-plans", "Plans drawn from a steel converter, read for a works thirty times its size", static () => new Dialog_PhobosPlans("Steel works", Pilot(), Planned, 30));
         scenes.Window("hall-goods", "The choice of what a hall makes", static () => new Dialog_PhobosHallGoods(Say("ChooseTitle", "tailors' hall".Named("HALL")), Goods(), Say("ChooseMore", 6.Named("COUNT"))));
+    }
+
+    static string W(string key, params NamedArgument[] with) => ("PhobosGreatWorks_" + key).Translate(with).Resolve();
+
+    static List<PlansLine> Pilot() => new()
+    {
+        new(W("LineDrawn"), "12th of Jugust, 5506"), new(W("LineWorked"), W("WorkedShare", "83%".Named("SHARE"))), new(W("LineTook"), "48 pig iron and 1.9 liquid oxygen"), new(W("LineMade"), "46 steel"),
+        new(W("LinePower"), "140 W"), new(W("LineHands"), W("HoursADay", "2.1".Named("HOURS"))),
+    };
+
+    static PlansShown Planned(int size, bool cooled)
+    {
+        string made = (46.0 * size * (cooled ? 1.0 : 0.941)).ToString("#,0") + " steel", power = (0.14 * size).ToString("0.#") + " kW", people = W("People", 2.Named("COUNT")), cost = "2,310 steel, 1,155 cement, 1,540 limestone blocks and 31 components";
+        string title = W(cooled ? "TitleCooled" : "Title", size.Named("SIZE"), "steel converter".Named("PILOT"));
+        return new PlansShown(W("Size", size.Named("SIZE")), new List<PlansLine>
+        {
+            new(W("LineTakes"), "1,440 pig iron and 57 liquid oxygen"), new(W("LineMakes"), made), new(W("LinePower"), power), new(W("LineHands"), people),
+            cooled ? new(W("LineHeat"), W("HeatCooled")) : new(W("LineHeat"), W("HeatLost", "5.9%".Named("SHARE")), true), new(W("LineWear"), W("WearEach", 6.Named("COUNT"))),
+            new(W("LineCost"), W("CostStages", cost.Named("COST"), 5.Named("STAGES"), 31.Named("DAYS"))),
+        }, new List<PlansLine>
+        {
+            new(W("LineWorth"), W("WorthEach", "37,000".Named("MADE"), "29,800".Named("TAKEN"))), new(W("LineTowns"), W("TownsTake", 9.Named("TOWNS"), "310".Named("COUNT"), "steel".Named("WHAT"), "19,480".Named("MADE"))), new("", W("TooMuch"), true),
+        }, W("Sum", title.Named("TITLE"), made.Named("MADE"), power.Named("POWER"), people.Named("PEOPLE"), cost.Named("COST"), 5.Named("STAGES")), true);
     }
 
     static string Say(string key, params NamedArgument[] with) => ("PhobosHall_" + key).Translate(with).Resolve();

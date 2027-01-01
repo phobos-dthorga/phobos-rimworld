@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **142 tie-in folders across eleven mods** (recounted 1 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 18,
-  Medical 8, Farming 2, Chemistry 7, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1; 186 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **143 tie-in folders across twelve mods** (recounted 2 Jan 2027: Vehicles 37, Patches 38, Factory Additions 16, Framework 18,
+  Medical 8, Farming 2, Chemistry 7, Signals and Society 13, Water Tap 1, Weather 1, Submarines 1, Industry 1; 188 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -231,6 +231,12 @@ The mod needs D'thorga Framework alone. Its code is there.
 | Other mod (packageId) | What the tie-in does | Where |
 | --- | --- | --- |
 | Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | Our sauna counts as one of its saunas: its research, its hydrotherapy recreation, and its rest and healing (0.25.0). Without it, the sauna is recreation alone | `Mods/DubsBadHygiene`; `SaunaTherapy.cs` in `src/PhobosFramework.Hygiene` |
+
+## D'thorga Industry
+
+| Other mod (packageId) | What the tie-in does | Where |
+| --- | --- | --- |
+| D'thorga Chemistry (`PhobosDthorga.Chemistry`) | Plans drawn from a process plant's own book after a working year (0.30.0): a comp on every plant D'thorga Framework's plants part runs, and the sums from its book. Without it there is nothing to draw plans from | `Mods/Plants`, its `1.7` assembly `src/PhobosIndustry.Plants` |
 
 ## D'thorga Patches
 

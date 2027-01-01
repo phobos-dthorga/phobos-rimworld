@@ -58,6 +58,7 @@
     "src/PhobosFactory.Hygiene",
     "src/PhobosFarming",
     "src/PhobosIndustry",
+    "src/PhobosIndustry.Plants",
     "src/PhobosRadio",
     "src/PhobosRadio.Vehicles",
     "src/PhobosSubmarines",

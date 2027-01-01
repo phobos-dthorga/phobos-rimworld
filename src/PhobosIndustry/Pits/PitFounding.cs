@@ -89,6 +89,7 @@ public class WorldObjectComp_PhobosPitFounder : WorldObjectComp
         if (PitGround.Kinds.Count > 0) yield return PitFounding.Button(caravan);
         // A hall of the colony's own (0.27.0).
         if (OwnHalls.HallFounding.Button(caravan) is { } hall) yield return hall;
+        foreach (Gizmo plans in ScaleUp.PlansOnTheRoad.Buttons(caravan)) yield return plans;
         if (PitTowns.Button(caravan) is { } amends) yield return amends;
     }
 }

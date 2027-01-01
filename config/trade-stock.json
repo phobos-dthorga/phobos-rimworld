@@ -481,6 +481,9 @@
       ],
       "note": "by its trade tag VehicleParts, as every heavy part is (Industry 0.18.0, hm-s10.2; agent, 31 Dec 2026): whoever cannot make one can buy it"
     },
+    "PhobosIndustry_WorksPlans": {
+      "nobody": "a roll is drawn from a plant of the colony's own and says what that plant did, so one from a trader would have nothing on it; whoever buys our computing goods buys it, by its trade tag (docs/development/world/scale-up.md, HM442; agent, 2 Jan 2027)"
+    },
     "PhobosFramework_FuelLinePump": {
       "sellers": [
         "Base_Outlander_Standard",

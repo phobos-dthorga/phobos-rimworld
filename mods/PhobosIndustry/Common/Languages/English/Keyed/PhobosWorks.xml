@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D'thorga Industry 0.30.0: plans drawn from a pilot plant, and the works built from them (docs/development/world/scale-up.md, slice hm-s9). -->
+<LanguageData>
+  <PhobosGreatWorks_Name>{GOOD} works</PhobosGreatWorks_Name>
+
+  <!-- The roll of plans. -->
+  <PhobosGreatWorks_PlansLabel>plans for a {WORKS}</PhobosGreatWorks_PlansLabel>
+  <PhobosGreatWorks_PlansOf>Drawn from a {PILOT}, {DATE}.</PhobosGreatWorks_PlansOf>
+  <PhobosGreatWorks_PlansBlank>Nothing on it can be read.</PhobosGreatWorks_PlansBlank>
+  <PhobosGreatWorks_Read>Read the plans</PhobosGreatWorks_Read>
+  <PhobosGreatWorks_ReadDesc>See what the plant took and made in its year, and what a works many times its size would take, make and cost.</PhobosGreatWorks_ReadDesc>
+
+  <!-- Drawing them, at the plant. -->
+  <PhobosGreatWorks_Draw>Draw up the plans</PhobosGreatWorks_Draw>
+  <PhobosGreatWorks_DrawDesc>Set down on a roll of plans what this plant took and made in a day of its last working year. A works many times its size can be planned from them. Run it well before you do: a works copies it as it ran, standstills and all. One roll a quadrum.</PhobosGreatWorks_DrawDesc>
+  <PhobosGreatWorks_DrawQuadrums>{COUNT} of {ALL} working quadrums. A quadrum counts once the plant has worked half of it.</PhobosGreatWorks_DrawQuadrums>
+  <PhobosGreatWorks_DrawAgain>Its plans were drawn this quadrum. Draw them again in the next.</PhobosGreatWorks_DrawAgain>
+  <PhobosGreatWorks_DrawNoGood>It has made nothing in that year that a caravan could carry.</PhobosGreatWorks_DrawNoGood>
+  <PhobosGreatWorks_DrawNoCarry>It takes {GOOD}, and no caravan could bring that to a works far away.</PhobosGreatWorks_DrawNoCarry>
+  <PhobosGreatWorks_Drawn>Drawn up: {WHAT}.</PhobosGreatWorks_Drawn>
+
+  <!-- The window. -->
+  <PhobosGreatWorks_PartPilot>The pilot</PhobosGreatWorks_PartPilot>
+  <PhobosGreatWorks_PartWorks>The works</PhobosGreatWorks_PartWorks>
+  <PhobosGreatWorks_PartMarket>The market</PhobosGreatWorks_PartMarket>
+  <PhobosGreatWorks_LineDrawn>Drawn</PhobosGreatWorks_LineDrawn>
+  <PhobosGreatWorks_LineWorked>At work</PhobosGreatWorks_LineWorked>
+  <PhobosGreatWorks_WorkedShare>{SHARE} of its year. The figures below are for a day, standstills counted in.</PhobosGreatWorks_WorkedShare>
+  <PhobosGreatWorks_LineTook>Took a day</PhobosGreatWorks_LineTook>
+  <PhobosGreatWorks_LineMade>Made a day</PhobosGreatWorks_LineMade>
+  <PhobosGreatWorks_LineTakes>Takes a day</PhobosGreatWorks_LineTakes>
+  <PhobosGreatWorks_LineMakes>Makes a day</PhobosGreatWorks_LineMakes>
+  <PhobosGreatWorks_LinePower>Power</PhobosGreatWorks_LinePower>
+  <PhobosGreatWorks_NoPower>none</PhobosGreatWorks_NoPower>
+  <PhobosGreatWorks_LineHands>People</PhobosGreatWorks_LineHands>
+  <PhobosGreatWorks_HoursADay>{HOURS} hours of work a day, fetching and mending counted in</PhobosGreatWorks_HoursADay>
+  <PhobosGreatWorks_OnePerson>1 person</PhobosGreatWorks_OnePerson>
+  <PhobosGreatWorks_People>{COUNT} people</PhobosGreatWorks_People>
+  <PhobosGreatWorks_LineHeat>Heat</PhobosGreatWorks_LineHeat>
+  <PhobosGreatWorks_HeatLost>so large a vessel runs hotter than the pilot, and makes {SHARE} less</PhobosGreatWorks_HeatLost>
+  <PhobosGreatWorks_HeatCooled>extra cooling keeps it as the pilot was: nothing is lost</PhobosGreatWorks_HeatCooled>
+  <PhobosGreatWorks_HeatSaved>so large a vessel keeps its heat better, and burns {SHARE} less fuel</PhobosGreatWorks_HeatSaved>
+  <PhobosGreatWorks_LineWear>Wear</PhobosGreatWorks_LineWear>
+  <PhobosGreatWorks_WearEach>components: {COUNT} a quadrum, for what wears out</PhobosGreatWorks_WearEach>
+  <PhobosGreatWorks_LineCost>Costs</PhobosGreatWorks_LineCost>
+  <PhobosGreatWorks_CostStages>{COST}, in {STAGES} stages of about {DAYS} days' work each for one person</PhobosGreatWorks_CostStages>
+  <PhobosGreatWorks_LineWorth>In a quadrum</PhobosGreatWorks_LineWorth>
+  <PhobosGreatWorks_WorthEach>goods worth {MADE} silver, made from goods worth {TAKEN}</PhobosGreatWorks_WorthEach>
+  <PhobosGreatWorks_LineTowns>Towns near</PhobosGreatWorks_LineTowns>
+  <PhobosGreatWorks_TownsTake>{TOWNS} near enough, which would take {COUNT} {WHAT} now. The works would make {MADE} a quadrum.</PhobosGreatWorks_TownsTake>
+  <PhobosGreatWorks_TooMuch>They cannot use more: price at its lowest. What is over waits at the works, or is for you to fetch.</PhobosGreatWorks_TooMuch>
+  <PhobosGreatWorks_NoTile>carry the plans to where the works would stand to see who would buy there</PhobosGreatWorks_NoTile>
+  <PhobosGreatWorks_Nothing>nothing</PhobosGreatWorks_Nothing>
+  <PhobosGreatWorks_Size>{SIZE} times as large</PhobosGreatWorks_Size>
+  <PhobosGreatWorks_SizeTip>How many times the pilot's size the works would be. Ten times the size costs about four times as much.</PhobosGreatWorks_SizeTip>
+  <PhobosGreatWorks_SizeKeys>Drag, or press the left and right keys.</PhobosGreatWorks_SizeKeys>
+  <PhobosGreatWorks_Cooling>Extra cooling, for {SHARE} more</PhobosGreatWorks_Cooling>
+  <PhobosGreatWorks_CoolingTip>A large vessel has less skin for each litre inside it, so its own heat builds up. Coils, a tower and more water carry that away.</PhobosGreatWorks_CoolingTip>
+  <PhobosGreatWorks_Title>{SIZE} times your {PILOT}</PhobosGreatWorks_Title>
+  <PhobosGreatWorks_TitleCooled>{SIZE} times your {PILOT}, with extra cooling</PhobosGreatWorks_TitleCooled>
+  <PhobosGreatWorks_Sum>{TITLE}: {MADE} a day. Power: {POWER}. People: {PEOPLE}. It costs {COST}, in {STAGES} stages.</PhobosGreatWorks_Sum>
+</LanguageData>

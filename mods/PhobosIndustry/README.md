@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony, and safe to remove once your own pits and halls are given up.
 
-Version 0.29.0, built 2 January 2027 for House D'thorga.
+Version 0.30.0, built 2 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -37,6 +37,11 @@ char and town gas, and **a dredger** that digs ten times as fast. **A conveyor**
 
 **Build a foundry, a tailors' hall or any other kind on the world map**, in three stages, on nobody's land or with leave. Choose what it makes, bring it goods, and people of yours and hired
 hands turn them into dearer ones. The Ledger's page **Your halls** shows them all. How to run one is in [Halls of your own](../../docs/player-guide/halls.md).
+
+### A works copied from your own plant
+
+**With D'thorga Chemistry, run a plant at home for a year and press Draw up the plans.** The roll says what a works of up to a thousand times its size would take, make and cost:
+[the guide](../../docs/player-guide/great-works.md).
 
 ### Towns' own works
 

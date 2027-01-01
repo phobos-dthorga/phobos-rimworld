@@ -1,8 +1,8 @@
 # From a pilot plant to a world works: the design of slice hm-s9 (30 Dec 2026)
 
-**Status (1 Jan 2027):** rows HM440 to HM457, slice hm-s9. **Built:** a plant's book holds hands, dirt and wear (hm-s9.4). **Not built:** the three pieces below. **Designed:** a pilot's figures
-taken from its own book, a works of any size on a world tile that runs as the pilot ran, less what size does to its heat, and what the
-towns' prices make of it. **Waits on:** your own halls, all five pieces first (wi-s5, go 1 Jan 2027: "All five pieces, then scale-up").
+**Status (2 Jan 2027):** rows HM440 to HM463, slice hm-s9. **Built:** a plant's book holds hands, dirt and wear (hm-s9.4), and a roll of plans drawn from it, with the window that
+reads it for a works of any size (hm-s9.1, D'thorga Industry 0.30.0). **Not built:** the works itself (hm-s9.2) and its days (hm-s9.3), which ship together: a works
+that could be built but not run would stand idle.
 
 **What this is:** the full design of "Scale-up as play" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM37 to HM40 there).
@@ -30,6 +30,17 @@ unsourced; **[mine]** the agent's arithmetic.
 | HM442 | **The plans are figures, set down once**: for each kilogram made, the feed, power, fuel, heat, water and hands; its stoppages as a share of the year; its dirt and wear. **The book holds all of these since Framework 0.1063.0** (hm-s9.4): hands by the hour, with the fetching counted in, dirt in runs between turnarounds, and wear in parts worn through. So a pilot's year is being written before the plans can be drawn. The plans are a thing, a roll of drawings, that can be kept, copied, given, sold or stolen | **Lets** a design be a good. **Noticed by** a town that would like it (HM445's price) | None |
 | HM443 | **Later plans from the same pilot are later figures.** A works already built keeps the plans it was built from, and may be refitted to better ones in a turnaround | **Lets** tuning at home still pay, years after | None |
 | HM444 | **The pilot may be taken down once its plans are drawn** | **Stops** a plant kept for a piece of paper | None |
+
+**As built** (D'thorga Industry 0.30.0, 2 Jan 2027; every row here [A], for the owner to revise):
+
+| Row | What | Why |
+| --- | --- | --- |
+| HM458 | **The working year is the latest four quadrums that count**, each with 180 hours or more at work, and its figures are averages over **every** hour of those four, standstills counted in. A quadrum under half stands aside and is not counted, good or bad | It is the owner's "average over its last working year", and a plant that stands for a week in each quadrum is copied so |
+| HM459 | **A good is found through the plant's own hatches**: what its book calls a substance is the thing that hatch takes or gives, by its real amount in each. Water, and any gas of the air over a ten-thousandth part, cost nothing. Steam by pipe and heat from a main are counted as power, at 0.75 kWh a kilogram of steam, and power it makes is taken off | A works far away has no pipes to yours |
+| HM460 | **A feed that no caravan could carry refuses the plans, with its reason**, and a product with no thing form is let off. So an ammonia converter, fed hydrogen by pipe, gives no plans, and has no button. Whether a group joined by pipes should be one pilot is a card, `hm9-piped-feeds` | Counting hydrogen as free would be a works that makes fertiliser from nothing |
+| HM461 | **One roll a quadrum from each plant**, and it lies beside the plant at once. It is worth 130 silver, sold to whoever buys computing goods, and no trader has one | Plans are a good, and no living |
+| HM462 | **Its first cost is the plant's stages or goods and every fitted upgrade**, by the six-tenths rule, with half as much cement as steel where the pilot had none | Its shell is a great works' |
+| HM463 | **The window is one page of three parts, not three steps**: the year, the size with its cooling, and the market. From a caravan the market is asked where the caravan stands; at home it says to carry the plans there. Sizes go from 2 to 1,000 by round steps | Every figure moves with the slider, so all of them want to be in view at once |
 
 ## The works (hm-s9.2; HM445 to HM452)
 
@@ -63,7 +74,7 @@ unsourced; **[mine]** the agent's arithmetic.
 
 ## Screens
 
-**Draw up the plans** is one window of three steps: the book's year; the size and the cooling; the place and the first stage's goods. Seven
+**Draw up the plans** was designed as one window of three steps (HM463 says how it was built): the book's year; the size and the cooling; the place and the first stage's goods. Seven
 lines: named parts, **The pilot**, **The works**, **The market** (1); words beside colours (2); every figure with its unit and "a day" or "a
 year" (3); each step keeps its answer in view and the last says it all, "Thirty times your ammonia works, with extra cooling: 2.4 t a day,
 from 11 kW and 9 people, for 6,200 steel and 4,100 cement in five stages" (4); "pilot", "plans" and "works" are one name each (5); the

@@ -472,8 +472,10 @@
         {
           "id": "hm-s9.1",
           "name": "The pilot: plans drawn from a plant's own book after a working year",
-          "rows": ["HM440-HM444"],
-          "touches": ["src/PhobosFramework.Plants/", "mods/PhobosChemistry/"]
+          "rows": ["HM440-HM444", "HM458-HM463"],
+          "touches": ["src/PhobosIndustry/", "src/PhobosIndustry.Plants/"],
+          "tests": ["4520-4523"],
+          "built": [{"mod": "PhobosIndustry", "version": "0.30.0"}]
         },
         {
           "id": "hm-s9.2",

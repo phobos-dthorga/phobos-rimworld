@@ -17,6 +17,7 @@
         {"src": "../../src/PhobosMedical.Hygiene", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosFactory.Hygiene", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosIndustry", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
+        {"src": "../../src/PhobosIndustry.Plants", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosRadio", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosRadio.Vehicles", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},
         {"src": "../../src/PhobosSubmarines", "files": ["**/*.cs"], "exclude": ["obj/**", "bin/**"]},

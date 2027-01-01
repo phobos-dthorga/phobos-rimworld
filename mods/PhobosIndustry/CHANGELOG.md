@@ -4,6 +4,27 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.30.0] - 2027-01-02 - Draft
+
+Plans drawn from a plant that has run for a year (slice hm-s9.1, docs/development/world/scale-up.md, HM440 to HM449, HM452 and HM458 to HM463). That any plant may be copied at any size, by its own last year, less what size does to its heat, is the owner's; the figures, the roll, its price and the words are the agent's, for the owner to revise. Needs D'thorga Chemistry for a plant to draw. No setting is added, removed or given a new default.
+
+### Added
+
+- **Draw up the plans of a plant you have run well.** After four quadrums of work, any machine of D'thorga Chemistry that gives goods people can carry has a button, Draw up the plans. It sets down what the plant took and made in a day, standstills and all, on a roll of plans.
+- **See what a works many times its size would be.** Read the plans and move the slider from twice to a thousand times as large: what it would take and make, its power, its people, its cost, and what a quadrum's goods are worth. Ten times the size costs about four times as much.
+- **Size changes the heat.** A plant that makes its own heat yields a little less when it is huge, unless you choose extra cooling. One that must be heated burns less fuel.
+- **Carry the plans to where a works would stand**, and they say what the towns near there would buy.
+- **A roll of plans is a good**: keep it, give it away, or sell it to traders who buy computing goods.
+
+### Save compatibility
+
+- Safe to add mid-game. A plant's book has held what the plans need since D'thorga Framework 0.1063.0, so a year's work from then on counts.
+- Going back to an older version loses every roll of plans, with a line in the log for each.
+
+### For modders
+
+- Every plant on D'thorga Framework's plants engine gains the button by itself. A Def with CompProperties_PhobosPlant needs nothing more.
+
 ## [0.29.0] - 2027-01-02 - Draft
 
 Halls of your own inside other people's towns (slice wi-s5.5, docs/development/world/world-industry.md, IN35, IN68, IN69, IN71 and IN88 to IN95). That a client or a friend may house one, and take a share of its profit that you can raise, is the owner's; the stages, the numbers, the sale and the words are the agent's, for the owner to revise. Needs D'thorga Signals and Society 0.639.0. No setting is added, removed or given a new default.

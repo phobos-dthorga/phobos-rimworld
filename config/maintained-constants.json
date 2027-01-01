@@ -382,7 +382,7 @@
     "PhobosIndustry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.29.0",
+      "value": "0.30.0",
       "description": "D'thorga Industry's version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {
@@ -391,6 +391,10 @@
         },
         {
           "path": "src/PhobosIndustry/PhobosIndustry.csproj",
+          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
+        },
+        {
+          "path": "src/PhobosIndustry.Plants/PhobosIndustry.Plants.csproj",
           "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
         },
         {

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A roll of plans drawn from a pilot plant's book (D'thorga Industry 0.30.0; docs/development/world/scale-up.md, HM442). What is on it is its comp's. The picture is the game's own rolled schematic
+       until one of ours is picked. Its price is authored [A]: a good of its own, and no living, since a pilot gives one roll a quadrum. In the save under this defName: never rename it. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosIndustry_WorksPlans</defName>
+    <thingClass>ThingWithComps</thingClass>
+    <label>roll of plans</label>
+    <description>Drawings of a plant that has been run for a working year, with everything it took and made written down. A works many times its size can be planned from them. Towns that would like to build such a plant pay for them.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_Computing</li></tradeTags>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>130</MarketValue>
+      <Mass>0.5</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <intricate>true</intricate>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <comps>
+      <li Class="Phobos.Industry.ScaleUp.CompProperties_PhobosPlans" />
+    </comps>
+  </ThingDef>
+</Defs>
