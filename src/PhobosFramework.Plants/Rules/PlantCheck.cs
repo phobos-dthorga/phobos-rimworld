@@ -303,7 +303,8 @@ public static class PlantCheck
     {
         string who = "the reading " + reading.key;
         bool vessel = reading.kind is PlantReadingKind.Celsius or PlantReadingKind.Bar or PlantReadingKind.Kilograms or PlantReadingKind.Full or PlantReadingKind.GasShare
-            or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
+            or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned
+            or PlantReadingKind.Activity;
         bool device = reading.kind is PlantReadingKind.FlowPerDay or PlantReadingKind.KilowattHoursPerKilogram or PlantReadingKind.Neutrons;
         bool reaction = reading.kind is PlantReadingKind.MostGasShare or PlantReadingKind.MadePerDay or PlantReadingKind.HoldsBar or PlantReadingKind.Turned;
         bool substance = reading.kind is PlantReadingKind.GasShare or PlantReadingKind.MostGasShare or PlantReadingKind.MassShare or PlantReadingKind.Converted
@@ -318,6 +319,10 @@ public static class PlantCheck
         if (substance || reading.substance != "") CheckSubstance(spec, reading.substance, who, problems);
         if (reading.kind == PlantReadingKind.Converted) CheckSubstance(spec, reading.second, who, problems);
         if (reading.kind == PlantReadingKind.Fouled && spec.fouling == null) problems.Add(who + " reads how fouled a plant is that never fouls");
+        if (reading.kind == PlantReadingKind.Activity && spec.Vessel(reading.vessel) is var lives && (lives < 0 || spec.vessels[lives].catalystKg <= 0))
+            problems.Add(who + " reads how active " + reading.vessel + " is, and nothing lies in it (catalystKg)");
+        if (reading.kind == PlantReadingKind.Washing && spec.batches.Count == 0)
+            problems.Add(who + " reads whether the works must be washed between kinds of batch, and it makes one kind alone");
         // A step reading takes its range and its stages from the batch (PlantSpec.NameSteps).
         if (reading.kind == PlantReadingKind.Step) return;
         if (reading.most <= reading.least) problems.Add(who + " has no range for its history");

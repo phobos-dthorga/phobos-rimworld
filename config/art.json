@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": [],
+  "waiting": ["assets/phobos-chemistry/requests/fine-medicines-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",

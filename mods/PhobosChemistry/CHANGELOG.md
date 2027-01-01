@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.54.0] - 2027-01-02 - Draft
+
+Needs D'thorga Framework 0.1072.0. Neutroamine grown and drawn off, and the three drugs from it: slice fc-s6.1, slice fc-s3.1 and slice fc-s6.2 (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC20, FC21, FC81 to FC86), on the owner's go of 1 Jan 2027, "Both, medicines first". Costs, times, yields, prices and every text are the agent's, for the owner to revise. Both machines borrow a picture of another of ours until their own are painted. No setting is added, removed or given a new default; D'thorga Framework's setting for the human dead has a wider name, and now covers the fermenter.
+
+### Added
+
+- **The Amortis FM-10 fermenter grows amine broth from food.** Feed it raw food, meals or meat and it draws off about ten amine broth a day, which haulers carry away by themselves. It takes 60 W and a little work: its bill says what may go in.
+- **Its culture is alive.** Strong, fed and warm, it works at full. Left hungry, cold or without power, it warns you, fails and dies, and then grows back over three days once fed again. Nothing is bought to restart it.
+- **The fermenter takes bodies too**, by the bone works' own rules: an animal's body is a day's feeding, and the human dead need the tick on its bill, with the setting on.
+- **The Amortis XT-60 extractor draws the amine out with solvent.** Sixty amine broth and a few chemfuel give 60 neutroamine in about eight hours, or more in better hands. Asphodel leaves do the same, so a grower and a fermenter each reach neutroamine by their own road.
+- **The extractor also makes penoxycyline, wake-up and go-juice**, 30 doses a batch from 20 neutroamine and 10 broth, about a day each. Go-juice wants ten yayo as well, and the works asks for it only while go-juice is chosen. The doses are the game's own.
+- **It must be washed out between two products**, about three hours of cleaning, so swapping what a works makes costs something and a colony with two extractors is worth the steel.
+- **What becomes of the spent solvent is yours to choose**: pour it out, which costs five chemfuel a batch, or burn it off, which costs seven and leaves nothing behind. A broken extractor leaks its solvent, which burns as chemfuel does.
+- **Amine broth** and **asphodel leaves**, both sold by traders, both worth a little less than the neutroamine they become, so buying and extracting is never the cheap road.
+- **A research project, solvent extraction**, after works refinement and drug production.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Before going back, empty and take down fermenters and extractors, and use up or sell amine broth and asphodel leaves.
+
 ## [0.53.1] - 2027-01-01 - Draft
 
 This mod's part in the second round of older pictures cut out again from the same paintings: 54 pictures in five mods, on the owner's yes of 1 Jan 2027 after seeing each before and after (scripts/art/recut.py). Nothing was painted again, and every picture keeps its size and place. No setting is added, removed or given a new default.

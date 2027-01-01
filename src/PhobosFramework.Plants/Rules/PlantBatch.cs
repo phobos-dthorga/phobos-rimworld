@@ -14,6 +14,8 @@ public sealed class PlantBatch
     readonly int[] before;
     /// <summary>The kind under way; between batches, the kind that was last.</summary>
     int kind;
+    /// <summary>The kind whose make is still in the vessels and pipes, or -1 for a works that has been washed or never used (Framework 0.1072.0).</summary>
+    int madeLast = -1;
 
     public PlantBatch(PlantRun run, List<PlantBatchSpec> kinds)
     {
@@ -52,7 +54,28 @@ public sealed class PlantBatch
     /// <summary>Whether somebody must begin each batch.</summary>
     public bool ByHand => spec.byHand;
 
-    /// <summary>Whether a batch that somebody must begin could be begun now.</summary>
+    /// <summary>
+    /// The last kind whose make is still in the works, or "" for one washed or never used (Framework 0.1072.0; FC85). A save keeps it by key, so a kind the
+    /// blueprint no longer has reads back as washed.
+    /// </summary>
+    public string MadeLast => madeLast >= 0 && madeLast < kinds.Count ? kinds[madeLast].key : "";
+
+    /// <summary>
+    /// Whether the works must be washed out before the kind now asked for (Framework 0.1072.0; FC85): what it made last is another kind. Staying with one kind never
+    /// asks for a wash.
+    /// </summary>
+    public bool NeedsWash => madeLast >= 0 && madeLast != Kind;
+
+    /// <summary>Somebody has washed it out: the next kind may begin, whichever it is.</summary>
+    public void Wash() => madeLast = -1;
+
+    /// <summary>Puts back the kind whose make a save says is still in the works; a key it does not know leaves it washed.</summary>
+    public void RestoreMadeLast(string key) => madeLast = kinds.FindIndex(each => each.key == key);
+
+    /// <summary>
+    /// Whether a batch that somebody must begin could be begun now. A works that must be washed first says so through that kind's own needs, in its XML, so the words
+    /// are its own: the rule is written once, there.
+    /// </summary>
     public bool CanBegin => spec.byHand && Now == null && !run.ShutOff && !run.NoMoreBatches && Unmet(spec.needs) == null;
 
     /// <summary>Somebody begins a batch. False, and nothing begun, where none could be.</summary>
@@ -106,7 +129,7 @@ public sealed class PlantBatch
         if (run.Skips(step.key))
         {
             At = StepRule.After(At, step.hours + 1, 0, true, true, spec.steps.Count);
-            if (At == 0) Finished++;
+            if (At == 0) Done();
             Stands = false;
             return;
         }
@@ -114,8 +137,15 @@ public sealed class PlantBatch
         bool ends = true;
         foreach (ReadingTest test in step.until) ends &= Holds(test);
         At = StepRule.After(At, hours, step.hours, Waiting == null, ends, spec.steps.Count);
-        if (At == 0) Finished++;
+        if (At == 0) Done();
         Stands = Waiting != null;
+    }
+
+    /// <summary>A batch has come to its end: it is counted, and what it made is what is now in the works (Framework 0.1072.0).</summary>
+    void Done()
+    {
+        Finished++;
+        madeLast = kind;
     }
 
     PlantStepNeed? Unmet(List<PlantStepNeed> needs)

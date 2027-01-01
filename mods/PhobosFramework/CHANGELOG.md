@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1072.0] - 2027-01-02 - Draft
+
+A works that keeps something alive, and a works that makes several things in turn: this mod's part of slice fc-s6.1 and slice fc-s3.1 (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81 to FC85), on the owner's go of 1 Jan 2027, "Both, medicines first", for D'thorga Chemistry 0.54.0. How long a culture lives, what food is worth to it and how long a wash takes are the agent's, for the owner to revise. No setting is added, removed or given a new default; the setting "The bone works may take the human dead" is now called "Works may take the human dead", because the fermenter goes by it as well, and its question in the setup wizard is asked again.
+
+### Added
+
+- **A works can keep something alive.** Its window shows how strong the culture is, and its line says what the culture wants. Fed, warm and powered, it comes up to full over three days. Starved, cold or cut off, it holds for six hours, says so, then fails over a day and dies. Fed again, it grows back by itself, with nothing to buy.
+- **A works that eats has a bill for its feeding**, like any other bill: you choose what may go in, and haulers bring it. Raw food, meals and meat all count, and flesh is worth twice what plants are.
+- **A works that takes bodies may take the human dead**, by the same rules as the bone works: each bill has its own tick, off on every new bill, and your own dead go in only by an order on that one body.
+- **A works can make several things in turn.** Its window has a row for what it makes, and a level to keep for each thing separately, so a colony can hold neutroamine at 60 and a drug at 20 without touching the other.
+- **Changing what a works makes means washing it out first.** It says so and refuses to begin, and somebody comes and washes it, about three hours of one person's work, which is cleaning work. Staying with one thing never asks for a wash, and a works washed before a save is not washed again after it.
+
+### Changed
+
+- **The setting for the human dead is now called "Works may take the human dead"**, and it is shown wherever any works of ours takes bodies, not only where there is a bone works. Its question in the setup wizard is asked again, so an answer given for the bone works alone is given afresh for both.
+
+### Save compatibility
+
+- Safe to update mid-game.
+- Safe to go back: a culture's strength and what a works made last are both left behind harmlessly.
+
+### For modders
+
+- **Two comps for a works that keeps something alive**: CompProperties_PhobosCulture, which grows or starves with the vessel it names, and CompProperties_PhobosFoodFeeder, which gives the works a feeding bill. The rules behind them, CultureRule and FoodFeedRule, are plain and can be read on their own.
+- **Two more reading kinds for a plant**: Activity, which shows how active what lies in a vessel is, and Washing, which says whether the works must be washed out before it can begin.
+- **A works takes bodies by implementing IPhobosTakesTheDead**, which the bone works' renderer and the fermenter's feeder both do; the bill's tick, the order on one body and the setting then follow for free.
+
 ## [0.1071.0] - 2027-01-02 - Draft
 
 Sounds already made, put where they belong: this mod's part of slice sfx-s2.1 (docs/development/art-and-sound/sound-catalogue.md, "Sounds everywhere they fit"), on the owner's go of 2 Jan 2027. The sounds were made on 23 and 24 Dec 2026 and picked by the owner; where each plays, and how loud, is the agent's choice, for the owner to revise. No setting is added, removed or given a new default.

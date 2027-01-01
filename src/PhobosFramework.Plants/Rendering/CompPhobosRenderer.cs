@@ -43,7 +43,7 @@ public class CompProperties_PhobosRenderer : CompProperties
 /// The loading of a bone works (Framework 0.1046.0; docs/development/machines-and-chemistry/works-grim-side.md, HM470 to HM473): a bill says which bodies, a hauler brings one,
 /// and it goes in as its fat, bone, water and dry rest; from there the plant's own steps run it. It saves nothing: what is loaded is in the plant's store.
 /// </summary>
-public class CompPhobosRenderer : ThingComp, IPhobosBillGate
+public class CompPhobosRenderer : ThingComp, IPhobosBillGate, IPhobosTakesTheDead
 {
     [Unsaved]
     CompPhobosPlant? plant;
@@ -62,6 +62,8 @@ public class CompPhobosRenderer : ThingComp, IPhobosBillGate
             return all;
         }
     }
+
+    public ThingWithComps Parent => parent;
 
     public bool AllowsBills => Plant?.Run is { Stopped: false } && Waiting < Props.enough;
 
@@ -88,7 +90,7 @@ public class CompPhobosRenderer : ThingComp, IPhobosBillGate
     }
 
     /// <summary>A body brought by an order goes in whole and is gone (Framework 0.1047.0).</summary>
-    internal void LoadBody(Pawn loader, Corpse corpse)
+    public void LoadBody(Pawn loader, Corpse corpse)
     {
         Loaded body = Weigh(corpse, parent.Map);
         corpse.Destroy();
@@ -134,7 +136,7 @@ public class CompPhobosRenderer : ThingComp, IPhobosBillGate
 /// Loading a body into a bone works. The game hands a recipe its ingredients one at a time as it uses them up, and only then says who did it: so the body is weighed at the first,
 /// while there is still one, and goes in at the second. One recipe worker serves every works, and both happen in one call, so what is weighed is always the body just loaded.
 /// </summary>
-public class RecipeWorker_PhobosRender : RecipeWorker
+public class RecipeWorker_PhobosRender : RecipeWorker, IPhobosDeadRecipe
 {
     readonly List<CompPhobosRenderer.Loaded> weighed = new();
 

@@ -16,6 +16,14 @@
     ]
   },
   "entries": {
+    "PhobosAsphodelLeaf": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Orbital_BulkGoods"
+      ],
+      "note": "by its trade tag FarmGoods (fine-chemicals-medicines.md, FC87: the leaf of Amortis AS-9 asphodel, bought as a half-made good until a bed of your own grows it, slice fc-s3.2)"
+    },
     "PhobosAsphalt": {
       "sellers": [
         "Base_Outlander_Standard",
@@ -28,6 +36,19 @@
         "PhobosTrader_PartsTraderShip"
       ],
       "note": "by its trade tag LabChemicals (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosBroth": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "HB_Station_Hub",
+        "Orbital_BulkGoods",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag LabChemicals (fine-chemicals-medicines.md, fc-s3 and fc-s6: broth and leaves are bought as half-made goods, never a way to make money; both are priced just under neutroamine's 6)"
     },
     "PhobosBorateOre": {
       "sellers": [

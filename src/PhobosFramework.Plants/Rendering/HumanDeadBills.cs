@@ -86,13 +86,13 @@ public class Dialog_PhobosRenderBill : Dialog_BillConfig
     }
 }
 
-/// <summary>Makes a bone works' bill one of ours: the game chooses a bill's class by the recipe's own fields, and has no part of its own a recipe could name one by.</summary>
+/// <summary>Makes the bill of a works that takes the dead one of ours: the game chooses a bill's class by the recipe's own fields, and has no part of its own a recipe could name one by.</summary>
 [HarmonyPatch(typeof(BillUtility), nameof(BillUtility.MakeNewBill))]
 static class RenderBillPatch
 {
     static void Postfix(RecipeDef recipe, Precept_ThingStyle precept, ref Bill __result)
     {
-        if (recipe.Worker is RecipeWorker_PhobosRender && __result is not Bill_PhobosRender) __result = new Bill_PhobosRender(recipe, precept);
+        if (recipe.Worker is IPhobosDeadRecipe && __result is not Bill_PhobosRender) __result = new Bill_PhobosRender(recipe, precept);
     }
 }
 
@@ -104,7 +104,7 @@ public class FloatMenuOptionProvider_PhobosLoadTheDead : FloatMenuOptionProvider
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         if (clickedThing is not Corpse corpse || !HumanDead.Allowed || !HumanDead.IsPerson(corpse)) return null!;
-        List<CompPhobosRenderer> works = corpse.Map.listerBuildings.allBuildingsColonist.Select(static one => one.GetComp<CompPhobosRenderer>()).Where(static comp => comp != null).ToList();
+        List<IPhobosTakesTheDead> works = corpse.Map.listerBuildings.allBuildingsColonist.SelectMany(static one => one.AllComps).OfType<IPhobosTakesTheDead>().ToList();
         if (works.Count == 0) return null!;
         Pawn pawn = context.FirstSelectedPawn;
         NamedArgument dead = corpse.InnerPawn.LabelShort.Named("DEAD");
@@ -112,8 +112,8 @@ public class FloatMenuOptionProvider_PhobosLoadTheDead : FloatMenuOptionProvider
         if (PromisedBodies.For(corpse) is { } whom) return No("PhobosHumanDead_Promised".Translate(whom.Named("NAME")));
         if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)) return No("PhobosHumanDead_NoHands".Translate(pawn.LabelShort.Named("PAWN")));
         if (!pawn.CanReserveAndReach(corpse, PathEndMode.ClosestTouch, Danger.Deadly, 1, -1, null, true)) return No("PhobosHumanDead_NoWay".Translate());
-        CompPhobosRenderer? to = works.Where(one => one.AllowsBills && !one.parent.IsForbidden(pawn) && pawn.CanReserveAndReach(one.parent, PathEndMode.InteractionCell, Danger.Deadly, 1, -1, null, true))
-            .OrderBy(one => one.parent.Position.DistanceToSquared(corpse.Position)).FirstOrDefault();
+        IPhobosTakesTheDead? to = works.Where(one => one.AllowsBills && !one.Parent.IsForbidden(pawn) && pawn.CanReserveAndReach(one.Parent, PathEndMode.InteractionCell, Danger.Deadly, 1, -1, null, true))
+            .OrderBy(one => one.Parent.Position.DistanceToSquared(corpse.Position)).FirstOrDefault();
         if (to == null) return No("PhobosHumanDead_NoWorks".Translate());
         string means = (HumanDead.SideOf(corpse.InnerPawn) switch
         {
@@ -123,7 +123,7 @@ public class FloatMenuOptionProvider_PhobosLoadTheDead : FloatMenuOptionProvider
         }).Translate(dead, pawn.LabelShort.Named("PAWN"));
         return new FloatMenuOption("PhobosHumanDead_Order".Translate(dead), () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(means, () =>
         {
-            Job job = JobMaker.MakeJob(HumanDeadDefOf.PhobosFramework_LoadTheDead, corpse, to.parent);
+            Job job = JobMaker.MakeJob(HumanDeadDefOf.PhobosFramework_LoadTheDead, corpse, to.Parent);
             job.count = 1;
             job.playerForced = true;
             pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
@@ -131,13 +131,13 @@ public class FloatMenuOptionProvider_PhobosLoadTheDead : FloatMenuOptionProvider
     }
 }
 
-/// <summary>Lays aside what the dead wore and carried, takes the body to the bone works and loads it. One pair of hands: it is one body.</summary>
+/// <summary>Lays aside what the dead wore and carried, takes the body to a works that takes them and loads it. One pair of hands: it is one body.</summary>
 public class JobDriver_PhobosLoadTheDead : JobDriver
 {
     const int LoadTicks = 240;
 
     Corpse? Body => job.GetTarget(TargetIndex.A).Thing as Corpse;
-    CompPhobosRenderer? Works => job.GetTarget(TargetIndex.B).Thing?.TryGetComp<CompPhobosRenderer>();
+    IPhobosTakesTheDead? Works => (job.GetTarget(TargetIndex.B).Thing as ThingWithComps)?.AllComps.OfType<IPhobosTakesTheDead>().FirstOrDefault();
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) =>
         pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed) && pawn.Reserve(job.targetB, job, 1, -1, null, errorOnFailed);
@@ -161,7 +161,7 @@ public class JobDriver_PhobosLoadTheDead : JobDriver
             if (pawn.carryTracker.CarriedThing is not Corpse { InnerPawn: not null } corpse || Works is not { } works) return;
             if (!works.AllowsBills)
             {
-                Messages.Message("PhobosHumanDead_Full".Translate(corpse.InnerPawn.LabelShort.Named("DEAD")), works.parent, MessageTypeDefOf.RejectInput, historical: false);
+                Messages.Message("PhobosHumanDead_Full".Translate(corpse.InnerPawn.LabelShort.Named("DEAD")), works.Parent, MessageTypeDefOf.RejectInput, historical: false);
                 return;
             }
             works.LoadBody(pawn, corpse);

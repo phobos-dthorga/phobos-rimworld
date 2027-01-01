@@ -10,7 +10,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1071.0, built 2 January 2027 for House D'thorga.
+Version 0.1072.0, built 2 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -159,7 +159,7 @@ losing the way and flights over the world map need **Vehicle Framework, D'thorga
 | Machines and power | Hard hits trip machines aboard a ship | A high risk that is on from the start: on a gravship, a running works or generator hall of ours stops when one blow takes a tenth of its full hit points, or when another ship rams yours at 5 g or more where it stands (with Hard Burn). It stays off until a builder resets it, or for a day, so lights, air and guns can go out together in a fight. A ramming also damages a tank, the fuller the worse. Nothing changes on the ground. Off, machines run until they break. Shown with Odyssey | On |
 | Machines and power | How fast they wear (under the one above) | Slow (half), normal or fast (twice), for buildings and vehicles alike | Normal |
 | Machines and power | Computers start and stop machines | A desktop computer joined to a works by data cable can start and stop its machines, one by one or the whole works in order. Off, it only watches them: a colonist at it still sees trouble coming. Shown while a mod has such a machine | On |
-| Machines and power | The bone works may take the human dead | Each bill still has its own tick, off until you set it. Off, a bone works takes animals only. Shown while a mod has a bone works | On |
+| Machines and power | Works may take the human dead | Each bill still has its own tick, off until you set it. Off, a bone works and a fermenter take animals only. Shown while a mod has a works that takes bodies | On |
 | Machines and power | A hot kiln that stops turning bends | A rotary kiln that stands still while it is hot is bent after four hours, and builders need days and steel to straighten it. A standby drive with fuel prevents it. Off, it only cools. Shown while a mod has a rotary kiln | On |
 | Machines and power | A furnace gone cold loses its lining | A blast furnace that goes cold with iron in it needs a new lining before it is lit again. You are warned a day and six hours before, and banking prevents it. Off, it only loses the iron in it. Shown while a mod has a blast furnace | On |
 | Machines and power | Mercury cells may be built | A mercury hall makes chlorine and caustic soda cheaply, and slowly poisons whoever works beside it. Off, it is not on the build menu, and one that stands goes on. Shown while a mod has one | On |

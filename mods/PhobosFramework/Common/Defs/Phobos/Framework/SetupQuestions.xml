@@ -428,10 +428,12 @@
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_BoneWorksHumanDead</defName>
-    <label>May a bone works take the human dead?</label>
-    <description>A bone works cooks bodies down to tallow and bone meal. If you allow it, each bill has a tick for the bodies of enemies, off until you set it. Your people lose heart when they see it, and others may hear of it.</description>
+    <label>May your works take the human dead?</label>
+    <description>A bone works cooks bodies down to tallow and bone meal, and a fermenter eats their protein. If you allow it, each bill has a tick for the bodies of enemies, off until you set it. Your people lose heart when they see it, and others may hear of it.</description>
     <topic>PhobosSetupTopic_Land</topic>
     <order>85</order>
+    <!-- Raised with the fermenter (Framework 0.1072.0): the question now covers two works, so players who answered it for the bone works alone are asked again. -->
+    <version>2</version>
     <gentle>false</gentle>
     <whenMods><li>PhobosDthorga.Chemistry</li></whenMods>
     <setting>framework.boneWorksTakesHumanDead</setting>

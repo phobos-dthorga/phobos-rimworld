@@ -15,7 +15,7 @@ public static class BatchRows
 
     public static void Draw(Rect space, CompPhobosBatches batches)
     {
-        string good = batches.Props.product?.label ?? "";
+        string good = batches.Product?.label ?? "";
         Row(space, 0, "PhobosBatch_KeepAtLeast".Translate(), "PhobosBatch_KeepAtLeastTip".Translate(good.Named("GOOD")), CompPhobosBatches.KeepSteps, batches.KeepAtLeast, value => batches.KeepAtLeast = value, null);
         Row(space, 1, "PhobosBatch_LeastSkill".Translate(), "PhobosBatch_LeastSkillTip".Translate(), CompPhobosBatches.SkillSteps, batches.LeastSkill, value => batches.LeastSkill = value,
             value => "PhobosBatch_LeastSkillGives".Translate(value.Named("SKILL"), batches.GivesAt(value).Named("COUNT"), batches.Whole.Named("WHOLE"), good.Named("GOOD")));

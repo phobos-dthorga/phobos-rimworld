@@ -16,6 +16,7 @@ spoil.
 
 ## Read this first (gotchas)
 
+- **There is a second road**, through food and a fermenter rather than stone and neutrons: [medicines of your own](medicines.md).
 - **Nobody begins a batch until you ask.** Keep at least starts at 0.
 - **The better the chemist, the more a batch gives**: 52 at Intellectual 6, all 75 from Intellectual 10.
 - **Stone stops most of the neutrons, and steel stops little.** Wall a source in with stone or wood, never with steel.

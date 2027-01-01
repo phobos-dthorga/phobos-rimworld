@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.640.0] - 2027-01-02 - Draft
+
+**Solvent extraction counts as medicine in joint research** (slice fc-s3.1, docs/development/machines-and-chemistry/fine-chemicals-medicines.md): D'thorga Chemistry 0.54.0's new project is pinned to the medicine field, beside the game's own drug production, penoxycyline, wake-up and go-juice, since that is what it lets you make. Nothing here changes by itself. Chosen by the agent, for the owner to revise. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A town that researches medicine may now be working on solvent extraction.** Every project of ours is pinned to one field, so the pin had to be given with the project.
+
+### Save compatibility
+
+- Safe to update mid-game, and safe to go back: a field's list of projects is read afresh at every start.
+
 ## [0.639.0] - 2027-01-02 - Draft
 
 What a hall of the colony's own in a client's town needs (slice wi-s5.5, docs/development/world/world-industry.md, IN68): this mod's part, used by D'thorga Industry 0.29.0. Nothing here changes by itself. Written by the agent, for the owner to revise. No setting is added, removed or given a new default.

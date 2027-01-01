@@ -180,6 +180,26 @@
     </requiredCapacities>
   </WorkGiverDef>
 
+  <!-- Washing a works out between two kinds of batch (Framework 0.1072.0, FC85): about three hours of one person's work, after which the next kind may begin. -->
+  <JobDef>
+    <defName>PhobosFramework_WashPlant</defName>
+    <driverClass>Phobos.Framework.Plants.JobDriver_PhobosWashPlant</driverClass>
+    <reportString>washing out TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+  <WorkGiverDef>
+    <defName>PhobosFramework_WashPlant</defName>
+    <label>wash works out between products</label>
+    <giverClass>Phobos.Framework.Plants.WorkGiver_PhobosWashPlant</giverClass>
+    <workType>Cleaning</workType>
+    <verb>wash out</verb>
+    <gerund>washing out</gerund>
+    <priorityInType>120</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
   <WorkGiverDef>
     <defName>PhobosFramework_WatchWorks</defName>
     <label>watch over a works from a computer</label>

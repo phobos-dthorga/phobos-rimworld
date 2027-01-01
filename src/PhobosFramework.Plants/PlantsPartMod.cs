@@ -38,7 +38,9 @@ public class PlantsPartMod : Mod
 
         public bool IsWorks(ThingDef building) => building.GetCompProperties<CompProperties_PhobosPlant>()?.plant is { plant.devices.Count: > 0 };
 
-        public bool AnyBoneWorks => DefDatabase<ThingDef>.AllDefsListForReading.Any(static def => def.HasComp(typeof(CompPhobosRenderer)));
+        // Framework 0.1072.0: any works that takes the dead, not the bone works alone, since the fermenter takes them by the very same rules.
+        public bool AnyWorksTakeTheDead => DefDatabase<ThingDef>.AllDefsListForReading.Any(static def =>
+            def.comps != null && def.comps.Exists(static comp => comp.compClass != null && typeof(IPhobosTakesTheDead).IsAssignableFrom(comp.compClass)));
 
         public bool AnyRotaryKiln => DefDatabase<ThingDef>.AllDefsListForReading.Any(static def => def.HasComp(typeof(CompPhobosRotaryKiln)));
 

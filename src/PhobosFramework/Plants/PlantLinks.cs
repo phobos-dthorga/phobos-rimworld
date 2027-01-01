@@ -71,8 +71,11 @@ public interface IPhobosPlantsPart
     bool IsWorks(ThingDef building);
     /// <summary>Whether some plant has a store kept hot by a heater of its own, or some pipe a heating cable.</summary>
     bool AnyHeating { get; }
-    /// <summary>Whether some mod has a bone works, which cooks bodies down (Framework 0.1047.0): its setting is shown only then.</summary>
-    bool AnyBoneWorks { get; }
+    /// <summary>
+    /// Whether some mod has a works that takes bodies (Framework 0.1047.0, widened in 0.1072.0 from the bone works alone to any works that takes the dead, as the
+    /// fermenter does): the one setting that governs them all is shown only then.
+    /// </summary>
+    bool AnyWorksTakeTheDead { get; }
     /// <summary>Whether some mod has a rotary kiln (Framework 0.1050.0): its setting is shown only then.</summary>
     bool AnyRotaryKiln { get; }
     /// <summary>Whether some mod has a blast furnace (Framework 0.1053.0): its setting is shown only then.</summary>

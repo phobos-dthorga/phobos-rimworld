@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.53.1, built 1 January 2027 for House D'thorga.
+Version 0.54.0, built 2 January 2027 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -128,6 +128,8 @@ In the game each machine's name begins with its maker's, **Amortis**: the Amorti
 | **[Roasting furnace, hydride line, cage reactor](../../docs/player-guide/boron-line.md)** | Boric acid to boron glass, decaborane and carborane, a batch at a time | 3 by 2, 3 by 3, 3 by 2 | 140, 300 and 200 steel, components; cement, plastic film | Boron refining, boron cages |
 | **[Neutroamine kettle](../../docs/player-guide/neutroamine.md)** | Carborane, liquid oxygen, ammonia and neutrons to 75 neutroamine a batch | 3 by 3 | 260 steel, 30 plasteel, 8 components | Neutroamine synthesis |
 | **Fusor**, **heavy water plant** | Neutrons for the kettle, from heavy water and 8 kW; about 8 kg of heavy water a day | 3 by 3 each | 220 steel, 40 plasteel, 8 components, 1 advanced; 320 steel, 7 components | Neutron sources |
+| **[Fermenter](../../docs/player-guide/medicines.md)** | Food, meat or bodies to about 10 amine broth a day, by a culture that must be kept alive | 3 by 3 | 180 steel, 30 cement, 4 components | Solvent extraction |
+| **[Extractor](../../docs/player-guide/medicines.md)** | Broth or asphodel leaves and chemfuel to 60 neutroamine a batch, or 30 doses of penoxycyline, wake-up or go-juice | 3 by 3 | 220 steel, 20 cement, 6 components | Solvent extraction |
 | **Sealed neutron source** | Fewer neutrons, with no power, and never off | 1 | Bought only | None |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
 | **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia, bottled gas, town gas, furnace gas and chlorine | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |

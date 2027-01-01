@@ -70,6 +70,10 @@ public static class PlantReading
                 return 100 * FoulingRule.Dirt(run.Runs);
             case PlantReadingKind.Neutrons:
                 return 100 * run.Neutrons / run.Spec.devices[device].rating;
+            case PlantReadingKind.Activity:
+                return 100 * vessel!.CatalystActivity;
+            case PlantReadingKind.Washing:
+                return run.Batch?.NeedsWash == true ? 100 : 0;
             default:
                 return 0;
         }

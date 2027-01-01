@@ -64,6 +64,162 @@
    "asked": "2026-12-30"
   },
   {
+   "id": "fh-defs-moves",
+   "question": "The vehicle part's Defs are read: should any of the code they give to one mod move there?",
+   "context": "You asked for a report before any move. It found that 57 of the vehicle part's 865 code files (13,691 lines, 8%) serve one mod alone: 50 files are D'thorga Vehicles', 4 are Submarines' and 3 are Farming's. The other 92% serves several mods, or any vehicle. Shared code names most of the 57 as well, so it would have to be changed before they could go. The part loads only with Vehicle Framework, so players of our small mods never load it.",
+   "options": [
+    {
+     "id": "leave",
+     "label": "Leave it all where it is",
+     "detail": "The vehicle part counts as sorted. Nothing changes for players or saves."
+    },
+    {
+     "id": "farming",
+     "label": "Move Farming's three files only",
+     "detail": "Pouring and holding bulk goods (965 lines) go to D'thorga Farming with its four couplings. One shared file, the field run, needs changing first, as Signals and Society uses it too. The modders' farming page names the bulk hold, so that page changes."
+    },
+    {
+     "id": "both",
+     "label": "Move Farming's and Submarines'",
+     "detail": "Seven files, about 2,470 lines, and five Defs. 13 shared files name Submarines' part of it and must be changed first, so this is a larger piece of work."
+    },
+    {
+     "id": "all",
+     "label": "Move all of it",
+     "detail": "D'thorga Vehicles gets its first code file, about 11,200 lines: digging, gathering, the tipper, sonar, generator sets and more. 74 shared files name that code and must be changed first, so it would be planned in several slices."
+    }
+   ],
+   "lean": "leave",
+   "why": "The part is one thing that most vehicles share, and what a player would gain is small: a little less code loaded, only for somebody with vehicles and without D'thorga Vehicles. The work and the risk of new faults are larger than that.",
+   "from": "docs/development/tools-and-code/framework-homes.md",
+   "asked": "2027-01-02"
+  },
+  {
+   "id": "fh-part-check",
+   "question": "Should the gate refuse new code in the vehicle part that one mod alone uses, as it does for the Framework's core?",
+   "context": "Today the check covers the core alone. New code for one mod can still be put in the vehicle part with nothing said. The code there now would be taken as it is, and only new files would be checked.",
+   "options": [
+    {
+     "id": "refuse",
+     "label": "Yes, refuse it",
+     "detail": "A new file in the vehicle part that one mod alone uses stops the commit, with the mod named. A file can still be let in with a reason. D'thorga Vehicles has no code file, so its new code stays allowed in the part."
+    },
+    {
+     "id": "note",
+     "label": "Only say so",
+     "detail": "The gate prints a note and lets the commit through."
+    },
+    {
+     "id": "no",
+     "label": "No, the core is enough",
+     "detail": "The report can be run by hand when somebody wants to look."
+    }
+   ],
+   "lean": "refuse",
+   "why": "The core stopped growing once the gate held it. The vehicle part is larger than the core now, and the same thing could happen there.",
+   "from": "docs/development/tools-and-code/framework-homes.md",
+   "asked": "2027-01-02"
+  },
+  {
+   "id": "fc-medicine-pictures",
+   "question": "The fermenter and the extractor borrow other machines' pictures tonight. Which way do you want their own?",
+   "context": "Eleven pictures are planned for these two machines and their two goods (the request file is assets/phobos-chemistry/requests/fine-medicines-paid.json). The dry run says a paid round of all fourteen tries would cost at most about US$1.11. You were asleep, so nothing was bought: the fermenter shows the leaching tank's picture, the extractor the urea works', the broth the methanol bottle and the leaf the charcoal. Each borrow is marked in the XML with the path its own picture ships at, so swapping them in changes nothing else.",
+   "options": [
+    {
+     "id": "buy",
+     "label": "Buy the paid round, about US$1.11",
+     "detail": "Run scripts/art-run.py on that request file. Fourteen tries, eleven pictures shipped, and I bring you one card per picture to pick from."
+    },
+    {
+     "id": "queue",
+     "label": "Put them in the night GPU queue instead",
+     "detail": "No money, and no picks to make tonight. The queue is already long, so it may be a night or two before they are drawn."
+    },
+    {
+     "id": "borrow",
+     "label": "Leave the borrows for now",
+     "detail": "The machines work and read correctly; they just look like two other machines of ours on the map, which is confusing in a big works."
+    }
+   ],
+   "lean": "buy",
+   "why": "A dollar for two machines you will look at for the rest of the colony is the cheapest of the three in your time, and the borrowed pictures are the one thing about these machines that is plainly wrong.",
+   "from": "docs/development/machines-and-chemistry/fine-chemicals-medicines.md",
+   "asked": "2027-01-02"
+  },
+  {
+   "id": "fc-lysine-figure",
+   "question": "The lysine in the chain is an estimate, not the published figure. Keep it that way?",
+   "context": "Food's protein is reckoned as L-lysine, which the culture turns into cadaverine. CRC publishes a measured heat of forming for solid lysine; the substance table instead holds a Joback estimate for both lysine and cadaverine, which is why substance-estimate check reproduces them. Mixing the two would read the decarboxylation as +158.2 kJ/mol, because the measured value is for the solid and the estimate for the free molecule. Both estimated together, it reads about +30.0 kJ/mol, which is the right sort of number for this reaction.",
+   "options": [
+    {
+     "id": "both-estimated",
+     "label": "Keep both as Joback estimates",
+     "detail": "The reaction's heat stays honest against itself, and the tool reproduces every figure. The table says Estimated, not Measured."
+    },
+    {
+     "id": "measured-lysine",
+     "label": "Use CRC's measured lysine and correct for the solid",
+     "detail": "More nearly true, and more work: it needs a heat of sublimation for lysine, which is itself an estimate, so the gain is small."
+    }
+   ],
+   "lean": "both-estimated",
+   "why": "Nothing a player sees depends on either figure; what does depend on it is whether the reaction reads as sensible to you as a chemist, and two estimates of the same kind do that better than one of each.",
+   "from": "docs/development/machines-and-chemistry/fine-chemicals-medicines.md",
+   "asked": "2027-01-02"
+  },
+  {
+   "id": "fc-extractor-fumes",
+   "question": "The extractor's solvent fumes in a closed room (FC86) are not built. Do you want them?",
+   "context": "FC86 asks for fumes that gather in a closed room round the extractor. What exists today is the works-smoke rule, which works on the map's haze, not on one room, so fumes would need a new mechanism of their own. What did come free is the leaking and the burning: a broken extractor spills its solvent, and the spill burns as a chemfuel stockpile does, with no setting, as you asked of the tank farm.",
+   "options": [
+    {
+     "id": "leave-it",
+     "label": "Leave it: the leak and the fire are enough",
+     "detail": "FC86 stays as a design note. A player who seals an extractor in a cupboard gets away with it."
+    },
+    {
+     "id": "new-rule",
+     "label": "Build a room-fumes rule of its own",
+     "detail": "A slice of its own, reusable by any works with a solvent or a volatile. It would carry a high-risk setting, as the shared rule asks."
+    },
+    {
+     "id": "reuse-smoke",
+     "label": "Widen the works-smoke rule to rooms",
+     "detail": "Less new code, but it changes how the existing smoky works behave, which is a bigger change to your colony than it sounds."
+    }
+   ],
+   "lean": "leave-it",
+   "why": "The extractor already punishes carelessness through the fire, which is the part of FC86 that the game itself models well. A room-gas rule is worth building when something needs it badly, and nothing does yet.",
+   "from": "docs/development/machines-and-chemistry/fine-chemicals-medicines.md",
+   "asked": "2027-01-02"
+  },
+  {
+   "id": "fc-drug-batch-size",
+   "question": "Thirty doses a batch from 20 neutroamine and 10 broth: is that the balance you want?",
+   "context": "The game's own recipe makes penoxycyline, wake-up and go-juice one at a time at a drug lab. The extractor makes 30 at a time in about a day, from 20 neutroamine, 10 amine broth and, for go-juice, 10 yayo, plus about 5 chemfuel of solvent. That is cheaper per dose in neutroamine than the drug lab and far cheaper in colonist hours, which is the point of a works, but it is also the one figure here that could beat the vanilla economy if it is too generous. These numbers are mine, not measured.",
+   "options": [
+    {
+     "id": "as-built",
+     "label": "Keep 30 a batch",
+     "detail": "A works pays for its steel in a few batches, and a colony with one extractor has real drug production."
+    },
+    {
+     "id": "fewer",
+     "label": "Cut it to 20 a batch",
+     "detail": "The same neutroamine, fewer doses: closer to the drug lab per dose, and the works earns its keep only on the hours it saves."
+    },
+    {
+     "id": "dearer",
+     "label": "Keep 30 but ask more neutroamine",
+     "detail": "30 neutroamine a batch rather than 20. The works stays worth building and the neutroamine road stays the bottleneck."
+    }
+   ],
+   "lean": "as-built",
+   "why": "Neutroamine is already the dear part and you have to grow or synthesise every unit of it; the drugs are the reward at the end of that chain. I would rather you see it in play and cut it than start it too thin to notice.",
+   "from": "docs/development/machines-and-chemistry/fine-chemicals-medicines.md",
+   "asked": "2027-01-02"
+  },
+  {
    "id": "hm9-piped-feeds",
    "question": "Should plants joined by pipes be able to give plans together, such as an ammonia converter with the plant that makes its hydrogen?",
    "context": "D'thorga Industry 0.30.0 draws plans from one plant that has run for a year, so that a works many times its size can be built on the world map. A plant that is fed a gas by pipe gives none today, because no caravan could carry that gas to a works far away. So ammonia, the fertilisers' first step, cannot be scaled up.",

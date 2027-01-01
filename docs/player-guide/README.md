@@ -194,6 +194,7 @@ the same way; each mod's README lists its own.
 | [Chemistry](chemistry.md) | D'thorga Chemistry | Building a fertiliser works, what each machine needs, and reading its window |
 | [The boron line](boron-line.md) | D'thorga Chemistry | Borate ore to carborane |
 | [Neutroamine of your own](neutroamine.md) | D'thorga Chemistry | The kettle and its neutrons |
+| [Medicines of your own](medicines.md) | D'thorga Chemistry | The fermenter and the extractor: neutroamine from food, and the three drugs |
 | [Chemistry upgrades](chemistry-upgrades.md) | D'thorga Chemistry | Every upgrade of the chemical machines, with pictures |
 | [Weather](weather.md) | D'thorga Weather | Setting up a weather station, reading its card and page, and frost |
 | [Water tap](water-tap.md) | D'thorga Water Tap | Bottled water kept ready, so nobody queues at the basin |

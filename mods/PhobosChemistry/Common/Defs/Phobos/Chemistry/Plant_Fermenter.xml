@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The fermenter (Chemistry 0.54.0, slice fc-s6.1; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81 and FC82): a tank of living culture that is fed
+       raw food and the dead, and turns the protein of them into the amine. It works always, in no batches: what is asked of the player is to keep it fed, warm and powered.
+       The culture itself is the tank's catalyst (catalystKg), so the reaction goes exactly as fast as the culture is strong, and a dead one makes nothing. How strong it is,
+       and what starves, chills or kills it, are CompPhobosCulture's and CultureRule's; nothing here decides them.
+       What is authored: reckoning the protein of food as L-lysine outright (FoodFeedRule), the speed of one kilogram of culture at full strength (the reaction's own rate, set to
+       about 10 kg of broth a day), and every size, wear and power figure. What follows from the substances: the balance of the reaction, its heat, and the carbon dioxide's
+       pressure in the tank.
+       Not modelled: the culture's own growth in mass, the sugars a real culture also eats, the water it lives in, and what the drum's broth is diluted with. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_Fermenter</defName>
+    <label>fermenter</label>
+    <description>A tank of living culture that eats the protein of whatever is fed to it and leaves the amine behind.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Lysine</li>
+        <li>PhobosMatter_Cadaverine</li>
+        <li>PhobosMatter_CarbonDioxide</li>
+      </substances>
+      <reactions>
+        <li>PhobosReaction_LysineDecarboxylating</li>
+      </reactions>
+      <vessels>
+        <!-- The hopper holds about 3 kg of protein, which is four to six days' food; the drum about 100 drums of broth. The amine is counted, not the water it is in. -->
+        <li><key>hopper</key><label>feed hopper</label><litres>4</litres><store>true</store><room>20.5</room></li>
+        <li><key>tank</key><label>tank</label><litres>300</litres><wallKj>60</wallKj><catalystKg>1</catalystKg></li>
+        <li><key>drum</key><label>broth drum</label><litres>4</litres><store>true</store><room>24</room></li>
+      </vessels>
+      <devices>
+        <!-- Food goes in as fast as it is brought: the tank holds it, as a fed tank does, and the culture works through it. -->
+        <li><key>feed</key><kind>Mover</kind><from>hopper</from><to>tank</to><rating>5</rating><only><li>PhobosMatter_Lysine</li></only></li>
+        <li><key>draw</key><kind>Mover</kind><from>tank</from><to>drum</to><rating>2</rating><only><li>PhobosMatter_Cadaverine</li></only><kilowattHoursPerMole>0.004</kilowattHoursPerMole></li>
+        <li><key>warm</key><kind>Heater</kind><to>tank</to><rating>0.4</rating><setCelsius>30</setCelsius></li>
+        <!-- The culture breathes out carbon dioxide, which must have somewhere to go. -->
+        <li><key>vent</key><kind>Valve</kind><from>tank</from><rating>50</rating><opensAtBar>1.05</opensAtBar><only><li>PhobosMatter_CarbonDioxide</li></only></li>
+        <li><key>jacket</key><kind>Wall</kind><from>tank</from><rating>0.02</rating></li>
+      </devices>
+      <parts>
+        <li>
+          <key>paddle</key><label>paddle and seals</label><description>Turns the tank over slowly, so the culture meets its food and the heat reaches all of it. Worn, the tank warms unevenly and the amine is drawn off more slowly.</description>
+          <wear><perDay>0.02</perDay><device>draw</device></wear>
+          <does>
+            <li><at>warm</at><figure>Rating</figure><failed>0.3</failed></li>
+            <li><at>draw</at><figure>Working</figure><failed>0.2</failed></li>
+          </does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Off stops the paddle and the heater. The culture is safe for six hours, and then begins to weaken.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li>
+          <key>strength</key><label>culture</label><kind>Activity</kind><vessel>tank</vessel><least>0</least><most>100</most>
+          <stages>
+            <li><to>2</to><label>dead</label><level>Trouble</level></li>
+            <li><from>2</from><to>50</to><label>weak</label><level>Watch</level></li>
+          </stages>
+        </li>
+        <li>
+          <key>food</key><label>protein in the hopper</label><kind>Kilograms</kind><vessel>hopper</vessel><substance>PhobosMatter_Lysine</substance><decimals>2</decimals><least>0</least><most>3.1</most>
+          <stages><li><to>0.35</to><label>less than a day</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>tank</key><label>tank</label><kind>Celsius</kind><vessel>tank</vessel><least>-10</least><most>60</most></li>
+        <li><key>pressure</key><label>tank pressure</label><kind>Bar</kind><vessel>tank</vessel><decimals>2</decimals><least>0</least><most>2</most></li>
+        <li><key>broth</key><label>amine in the drum</label><kind>Kilograms</kind><vessel>drum</vessel><substance>PhobosMatter_Cadaverine</substance><decimals>2</decimals><least>0</least><most>2.5</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>512</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Steam</kind><device>vent</device><puffs>200</puffs><riseMetres>1</riseMetres><box><x>224</x><y>96</y><w>64</w><h>64</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the urea works' pumps while the paddle turns, and the gas let out when it breathes. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>draw</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Begins</kind><devices><li>vent</li></devices><restHours>4</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <!-- One drum of broth holds 24 grams of the amine, so sixty of them are the 1.44 kg a batch of neutroamine takes. -->
+    <hatches>
+      <li><vessel>drum</vessel><substance>PhobosMatter_Cadaverine</substance><gives>true</gives><load>10</load><sound>PhobosChemistry_KilnDraw</sound><goods><li><thing>PhobosBroth</thing><kilograms>0.024</kilograms></li></goods></li>
+    </hatches>
+    <services>
+      <li>
+        <part>paddle</part><costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1400</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

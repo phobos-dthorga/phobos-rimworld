@@ -416,6 +416,16 @@ public enum PlantReadingKind
     Fouled,
     /// <summary>The neutrons a source outside the plant sends it, per cent of its device's rating (Framework 0.1069.0).</summary>
     Neutrons,
+    /// <summary>
+    /// How active what lies in a vessel is, per cent (Framework 0.1072.0; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81): a catalyst's
+    /// activity, or the strength of a culture that lives in it.
+    /// </summary>
+    Activity,
+    /// <summary>
+    /// Whether the works must be washed out before the kind of batch a control now asks for, 100 or 0 (Framework 0.1072.0; FC85): the last kind it made is still in
+    /// its pipes. A works that makes one kind alone always reads 0.
+    /// </summary>
+    Washing,
 }
 
 public enum ReadingLevel

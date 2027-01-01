@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The extractor (Chemistry 0.54.0, slice fc-s3.1 and fc-s6.2; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC83 to FC86): a stirred tank with a
+       solvent over water, which takes the amine out of what is fed to it and leaves it fit to use. It makes one thing at a time, by a switch, and must be washed out before it
+       makes another (FC85). Somebody of Intellectual 6 begins each batch and somebody empties it, as at the neutroamine kettle.
+       What is authored: that the game's neutroamine, broth and asphodel leaves all hold the same amine at 24 grams each, every size, time, wear and power figure, and the five
+       yields, which are the owner's. What follows from the substances: the solvent's own three cuts, their weight and what the tank holds of them.
+       Not modelled, and said so in the building's own words: the molecules of penoxycyline, wake-up and go-juice, and the rhodium step a real antibiotic takes. The two liquid
+       layers are painted, not reckoned: one tank holds both.
+       The waste (FC86): what is left of the solvent is drawn off and either poured out or burned, by a switch. Burning is modelled as a larger charge, seven chemfuel instead
+       of five, rather than a pilot flame of its own: the player pays the same two, and nothing here pretends to burn a hydrocarbon it has no reaction for. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_Extractor</defName>
+    <label>extractor</label>
+    <description>Stirs what is fed to it with a solvent, draws the amine into the solvent and leaves it behind as something you can use.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Cadaverine</li>
+        <li>PhobosMatter_Stimulant</li>
+        <li>PhobosMatter_Naphtha</li>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_GasOil</li>
+      </substances>
+      <vessels>
+        <!-- 120 drums of broth or leaves; 60 neutroamine; 20 doses of the stimulant; 20 chemfuel, and the measure that holds one batch of it. -->
+        <li><key>feed</key><label>feed hopper</label><litres>4</litres><store>true</store><room>29</room></li>
+        <li><key>amine</key><label>neutroamine hopper</label><litres>2</litres><store>true</store><room>15</room></li>
+        <li><key>yayo</key><label>stimulant tin</label><litres>1</litres><store>true</store><room>1.4</room></li>
+        <li><key>solvent</key><label>solvent drum</label><litres>24</litres><store>true</store><room>108</room></li>
+        <li><key>solventBox</key><label>solvent measure</label><litres>9</litres><store>true</store><room>26.96</room></li>
+        <li><key>tank</key><label>tank</label><litres>400</litres><wallKj>60</wallKj></li>
+        <li><key>waste</key><label>waste pot</label><litres>40</litres><wallKj>20</wallKj></li>
+      </vessels>
+      <devices>
+        <li><key>solventOut</key><kind>Mover</kind><from>solvent</from><to>solventBox</to><rating>400</rating><only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></only></li>
+        <li><key>solventIn</key><kind>Mover</kind><from>solventBox</from><to>tank</to><rating>60</rating><working>0</working><only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></only></li>
+        <li><key>feedIn</key><kind>Mover</kind><from>feed</from><to>tank</to><rating>40</rating><working>0</working><only><li>PhobosMatter_Cadaverine</li></only><mostMoles>14.1</mostMoles></li>
+        <li><key>amineIn</key><kind>Mover</kind><from>amine</from><to>tank</to><rating>40</rating><working>0</working><only><li>PhobosMatter_Cadaverine</li></only><mostMoles>4.7</mostMoles></li>
+        <li><key>yayoIn</key><kind>Mover</kind><from>yayo</from><to>tank</to><rating>10</rating><working>0</working><only><li>PhobosMatter_Stimulant</li></only><mostMoles>0.66</mostMoles></li>
+        <!-- The mixer both turns the tank over and keeps it warm: an extraction wants neither cold nor a boil. -->
+        <li><key>mixer</key><kind>Heater</kind><to>tank</to><rating>0.6</rating><working>0</working><setCelsius>40</setCelsius><kilowattHoursPerMole>0</kilowattHoursPerMole></li>
+        <li><key>drain</key><kind>Mover</kind><from>tank</from><to>waste</to><rating>120</rating><working>0</working><only><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></only></li>
+        <!-- Poured out, or burned off: one switch, and the only difference the works knows is how much solvent a batch is measured. -->
+        <li><key>pourOut</key><kind>Valve</kind><from>waste</from><rating>120</rating></li>
+        <li><key>burnOff</key><kind>Valve</kind><from>waste</from><rating>120</rating><working>0</working></li>
+        <li><key>jacket</key><kind>Wall</kind><from>tank</from><rating>0.02</rating></li>
+      </devices>
+      <batch>
+        <key>neutroamine</key>
+        <label>neutroamine</label>
+        <byHand>true</byHand>
+        <needs>
+          <li><reading>wash</reading><atMost>0</atMost><waits>It waits to be washed out: the last product is still in its pipes.</waits></li>
+          <li><reading>feedLeft</reading><atLeast>1.43</atLeast><waits>It waits for broth or asphodel leaves: a batch takes 60.</waits></li>
+          <li><reading>solventLeft</reading><atLeast>1.8</atLeast><waits>It waits for chemfuel: a batch takes five.</waits></li>
+        </needs>
+        <steps>
+          <li>
+            <key>charging</key><label>charge</label><hours>0.5</hours><entered>Sixty drums go into the extractor with its solvent.</entered>
+            <changes>
+              <li><at>feedIn</at><figure>Working</figure><set>1</set></li><li><at>feedIn</at><figure>MostMoles</figure><set>14.1</set></li>
+              <li><at>solventIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+            </changes>
+            <until><li><reading>loaded</reading><atLeast>1.42</atLeast></li><li><reading>solventReady</reading><atMost>1</atMost></li></until>
+          </li>
+          <li>
+            <key>extracting</key><label>extract</label><hours>6</hours><entered>The tank turns over, and the amine goes into the solvent.</entered>
+            <changes><li><at>mixer</at><figure>Working</figure><set>1</set></li></changes>
+          </li>
+          <li>
+            <key>draining</key><label>draw the solvent off</label><hours>1</hours><entered>The spent solvent is drawn off the top.</entered>
+            <changes><li><at>drain</at><figure>Working</figure><set>1</set></li></changes>
+            <until><li><reading>spent</reading><atMost>0.05</atMost></li></until>
+          </li>
+          <li>
+            <key>ready</key><label>ready to empty</label><entered>Neutroamine is ready in the extractor.</entered>
+            <needs><li><reading>loaded</reading><atMost>0.01</atMost><waits>It waits for somebody to empty the tank.</waits></li></needs>
+            <until><li><reading>loaded</reading><atMost>0.01</atMost></li></until>
+          </li>
+        </steps>
+      </batch>
+      <batches>
+        <li>
+          <key>penoxycyline</key>
+          <label>penoxycyline</label>
+          <byHand>true</byHand>
+          <needs>
+            <li><reading>wash</reading><atMost>0</atMost><waits>It waits to be washed out: the last product is still in its pipes.</waits></li>
+            <li><reading>amineLeft</reading><atLeast>0.47</atLeast><waits>It waits for neutroamine: a batch takes 20.</waits></li>
+            <li><reading>feedLeft</reading><atLeast>0.23</atLeast><waits>It waits for broth: a batch takes 10.</waits></li>
+            <li><reading>solventLeft</reading><atLeast>1.8</atLeast><waits>It waits for chemfuel: a batch takes five.</waits></li>
+          </needs>
+          <steps>
+            <li>
+              <key>penoxyCharging</key><label>charge the neutroamine</label><hours>0.25</hours><entered>Twenty neutroamine go into the extractor.</entered>
+              <changes>
+                <li><at>amineIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+              </changes>
+              <until><li><reading>loaded</reading><atLeast>0.47</atLeast></li></until>
+            </li>
+            <li>
+              <key>penoxyBroth</key><label>charge the broth</label><hours>0.25</hours><entered>Ten drums of broth go in after the neutroamine, with the solvent.</entered>
+              <changes>
+                <li><at>feedIn</at><figure>Working</figure><set>1</set></li><li><at>feedIn</at><figure>MostMoles</figure><set>7.05</set></li>
+                <li><at>solventIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+              </changes>
+              <until><li><reading>loaded</reading><atLeast>0.71</atLeast></li><li><reading>solventReady</reading><atMost>1</atMost></li></until>
+            </li>
+            <li>
+              <key>penoxyWorking</key><label>make the antibiotic</label><hours>22</hours><entered>The tank turns over, a day long, while the antibiotic is built.</entered>
+              <changes><li><at>mixer</at><figure>Working</figure><set>1</set></li></changes>
+            </li>
+            <li>
+              <key>penoxyDraining</key><label>draw the solvent off</label><hours>1</hours><entered>The spent solvent is drawn off the top.</entered>
+              <changes><li><at>drain</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>spent</reading><atMost>0.05</atMost></li></until>
+            </li>
+            <li>
+              <key>penoxyReady</key><label>ready to empty</label><entered>Penoxycyline is ready in the extractor.</entered>
+              <needs><li><reading>loaded</reading><atMost>0.01</atMost><waits>It waits for somebody to empty the tank.</waits></li></needs>
+              <until><li><reading>loaded</reading><atMost>0.01</atMost></li></until>
+            </li>
+          </steps>
+        </li>
+        <li>
+          <key>wakeUp</key>
+          <label>wake-up</label>
+          <byHand>true</byHand>
+          <needs>
+            <li><reading>wash</reading><atMost>0</atMost><waits>It waits to be washed out: the last product is still in its pipes.</waits></li>
+            <li><reading>amineLeft</reading><atLeast>0.47</atLeast><waits>It waits for neutroamine: a batch takes 20.</waits></li>
+            <li><reading>feedLeft</reading><atLeast>0.23</atLeast><waits>It waits for broth: a batch takes 10.</waits></li>
+            <li><reading>solventLeft</reading><atLeast>1.8</atLeast><waits>It waits for chemfuel: a batch takes five.</waits></li>
+          </needs>
+          <steps>
+            <li>
+              <key>wakeCharging</key><label>charge the neutroamine</label><hours>0.25</hours><entered>Twenty neutroamine go into the extractor.</entered>
+              <changes>
+                <li><at>amineIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+              </changes>
+              <until><li><reading>loaded</reading><atLeast>0.47</atLeast></li></until>
+            </li>
+            <li>
+              <key>wakeBroth</key><label>charge the broth</label><hours>0.25</hours><entered>Ten drums of broth go in after the neutroamine, with the solvent.</entered>
+              <changes>
+                <li><at>feedIn</at><figure>Working</figure><set>1</set></li><li><at>feedIn</at><figure>MostMoles</figure><set>7.05</set></li>
+                <li><at>solventIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+              </changes>
+              <until><li><reading>loaded</reading><atLeast>0.71</atLeast></li><li><reading>solventReady</reading><atMost>1</atMost></li></until>
+            </li>
+            <li>
+              <key>wakeWorking</key><label>make the stimulant</label><hours>22</hours><entered>The tank turns over, a day long, while the stimulant is built.</entered>
+              <changes><li><at>mixer</at><figure>Working</figure><set>1</set></li></changes>
+            </li>
+            <li>
+              <key>wakeDraining</key><label>draw the solvent off</label><hours>1</hours><entered>The spent solvent is drawn off the top.</entered>
+              <changes><li><at>drain</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>spent</reading><atMost>0.05</atMost></li></until>
+            </li>
+            <li>
+              <key>wakeReady</key><label>ready to empty</label><entered>Wake-up is ready in the extractor.</entered>
+              <needs><li><reading>loaded</reading><atMost>0.01</atMost><waits>It waits for somebody to empty the tank.</waits></li></needs>
+              <until><li><reading>loaded</reading><atMost>0.01</atMost></li></until>
+            </li>
+          </steps>
+        </li>
+        <li>
+          <key>goJuice</key>
+          <label>go-juice</label>
+          <byHand>true</byHand>
+          <needs>
+            <li><reading>wash</reading><atMost>0</atMost><waits>It waits to be washed out: the last product is still in its pipes.</waits></li>
+            <li><reading>amineLeft</reading><atLeast>0.47</atLeast><waits>It waits for neutroamine: a batch takes 20.</waits></li>
+            <li><reading>feedLeft</reading><atLeast>0.23</atLeast><waits>It waits for broth: a batch takes 10.</waits></li>
+            <li><reading>yayoLeft</reading><atLeast>0.19</atLeast><waits>It waits for yayo: a batch takes 10.</waits></li>
+            <li><reading>solventLeft</reading><atLeast>1.8</atLeast><waits>It waits for chemfuel: a batch takes five.</waits></li>
+          </needs>
+          <steps>
+            <li>
+              <key>juiceCharging</key><label>charge the neutroamine</label><hours>0.25</hours><entered>Twenty neutroamine go into the extractor.</entered>
+              <changes>
+                <li><at>amineIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+              </changes>
+              <until><li><reading>loaded</reading><atLeast>0.47</atLeast></li></until>
+            </li>
+            <li>
+              <key>juiceBroth</key><label>charge the broth</label><hours>0.25</hours><entered>Broth and yayo go in after the neutroamine, with the solvent.</entered>
+              <changes>
+                <li><at>feedIn</at><figure>Working</figure><set>1</set></li><li><at>feedIn</at><figure>MostMoles</figure><set>7.05</set></li>
+                <li><at>yayoIn</at><figure>Working</figure><set>1</set></li>
+                <li><at>solventIn</at><figure>Working</figure><set>1</set></li><li><at>mixer</at><figure>Working</figure><set>1</set></li>
+              </changes>
+              <until><li><reading>loaded</reading><atLeast>0.71</atLeast></li><li><reading>solventReady</reading><atMost>1</atMost></li></until>
+            </li>
+            <li>
+              <key>juiceWorking</key><label>make the go-juice</label><hours>22</hours><entered>The tank turns over, a day long, while the go-juice is built.</entered>
+              <changes><li><at>mixer</at><figure>Working</figure><set>1</set></li></changes>
+            </li>
+            <li>
+              <key>juiceDraining</key><label>draw the solvent off</label><hours>1</hours><entered>The spent solvent is drawn off the top.</entered>
+              <changes><li><at>drain</at><figure>Working</figure><set>1</set></li></changes>
+              <until><li><reading>spent</reading><atMost>0.05</atMost></li></until>
+            </li>
+            <li>
+              <key>juiceReady</key><label>ready to empty</label><entered>Go-juice is ready in the extractor.</entered>
+              <needs><li><reading>loaded</reading><atMost>0.01</atMost><waits>It waits for somebody to empty the tank.</waits></li></needs>
+              <until><li><reading>loaded</reading><atMost>0.01</atMost></li></until>
+            </li>
+          </steps>
+        </li>
+      </batches>
+      <parts>
+        <li>
+          <key>stirrer</key><label>stirrer</label><description>Turns the tank over so the solvent meets everything in it. Worn, less of the amine finds its way across, and a batch takes longer.</description>
+          <wear><perDay>0.05</perDay><device>mixer</device></wear>
+          <does><li><at>mixer</at><figure>Rating</figure><failed>0.25</failed></li></does>
+        </li>
+        <li>
+          <key>seals</key><label>pump seals</label><description>Hold the solvent in its lines. Worn, the draw-off is slow, and a batch stands longer than it should.</description>
+          <wear><perDay>0.04</perDay><device>drain</device></wear>
+          <does>
+            <li><at>drain</at><figure>Working</figure><failed>0.15</failed></li>
+            <li><at>solventOut</at><figure>Working</figure><failed>0.2</failed></li>
+          </does>
+        </li>
+      </parts>
+      <controls>
+        <li>
+          <key>work</key><label>works</label><description>Last batch finishes what is under way and begins no more. Off holds a batch where it stands, and it begins to spoil.</description><start>on</start>
+          <options>
+            <li><key>off</key><label>off</label><off>true</off></li>
+            <li><key>last</key><label>last batch</label><lastBatch>true</lastBatch></li>
+            <li><key>on</key><label>on</label></li>
+          </options>
+        </li>
+        <li>
+          <key>makes</key><label>makes</label><description>What the next batch is. One under way is finished first, and the works must be washed out before it makes something else.</description><start>neutroamine</start>
+          <options>
+            <li><key>neutroamine</key><label>neutroamine</label><batch>neutroamine</batch></li>
+            <li><key>penoxycyline</key><label>penoxycyline</label><batch>penoxycyline</batch></li>
+            <li><key>wakeUp</key><label>wake-up</label><batch>wakeUp</batch></li>
+            <li><key>goJuice</key><label>go-juice</label><batch>goJuice</batch></li>
+          </options>
+        </li>
+        <li>
+          <key>waste</key><label>spent solvent</label><description>Poured out, the ground takes it. Burned, it is gone, and each batch is measured two chemfuel more.</description><start>pour</start>
+          <options>
+            <li><key>pour</key><label>pour it out</label><changes><li><at>pourOut</at><figure>Working</figure><set>1</set></li><li><at>solventBox</at><figure>Room</figure><set>26.96</set></li></changes></li>
+            <li><key>burn</key><label>burn it off</label><changes><li><at>burnOff</at><figure>Working</figure><set>1</set></li><li><at>solventBox</at><figure>Room</figure><set>37.74</set></li></changes></li>
+          </options>
+        </li>
+      </controls>
+      <readings>
+        <li><key>step</key><label>batch</label><kind>Step</kind></li>
+        <li>
+          <key>wash</key><label>washing out</label><kind>Washing</kind><least>0</least><most>100</most>
+          <stages><li><from>50</from><label>wanted before the next kind</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>loaded</key><label>amine in the tank</label><kind>Kilograms</kind><vessel>tank</vessel><substance>PhobosMatter_Cadaverine</substance><decimals>2</decimals><least>0</least><most>1.6</most></li>
+        <li><key>spent</key><label>solvent in the tank</label><kind>Kilograms</kind><vessel>tank</vessel><substance>PhobosMatter_Kerosene</substance><decimals>2</decimals><least>0</least><most>2.6</most></li>
+        <li><key>solventReady</key><label>solvent measured out</label><kind>Full</kind><vessel>solventBox</vessel><least>0</least><most>100</most></li>
+        <li>
+          <key>feedLeft</key><label>broth and leaves</label><kind>Kilograms</kind><vessel>feed</vessel><substance>PhobosMatter_Cadaverine</substance><decimals>2</decimals><least>0</least><most>3</most>
+          <stages><li><to>1.43</to><label>less than a batch of neutroamine</label><level>Watch</level></li></stages>
+        </li>
+        <li><key>amineLeft</key><label>neutroamine left</label><kind>Kilograms</kind><vessel>amine</vessel><substance>PhobosMatter_Cadaverine</substance><decimals>2</decimals><least>0</least><most>1.5</most></li>
+        <li><key>yayoLeft</key><label>stimulant left</label><kind>Kilograms</kind><vessel>yayo</vessel><substance>PhobosMatter_Stimulant</substance><decimals>2</decimals><least>0</least><most>0.45</most></li>
+        <li><key>solventLeft</key><label>solvent left</label><kind>Kilograms</kind><vessel>solvent</vessel><substance>PhobosMatter_Kerosene</substance><decimals>1</decimals><least>0</least><most>7.3</most></li>
+        <li><key>tank</key><label>tank</label><kind>Celsius</kind><vessel>tank</vessel><least>-10</least><most>80</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the picture of the building, from its top left. -->
+    <map>
+      <width>512</width>
+      <height>512</height>
+      <looks>
+        <li><kind>Steam</kind><device>drain</device><puffs>120</puffs><riseMetres>1</riseMetres><box><x>224</x><y>96</y><w>64</w><h>64</h></box></li>
+      </looks>
+    </map>
+    <!-- No sound of its own yet: it borrows the urea works' pumps while the mixer turns, and the kiln's draw when the solvent is drawn off. -->
+    <sounds>
+      <li><kind>Works</kind><devices><li>mixer</li></devices><sound>PhobosChemistry_UreaWorks</sound></li>
+      <li><kind>Begins</kind><devices><li>drain</li></devices><restHours>2</restHours><sound>PhobosChemistry_KilnDraw</sound></li>
+      <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
+    </sounds>
+    <!-- Yayo is brought only while go-juice is what it makes. -->
+    <hatches>
+      <li>
+        <vessel>feed</vessel><substance>PhobosMatter_Cadaverine</substance><sound>PhobosChemistry_KilnCharge</sound>
+        <goods>
+          <li><thing>PhobosBroth</thing><kilograms>0.024</kilograms></li>
+          <li><thing>PhobosAsphodelLeaf</thing><kilograms>0.024</kilograms></li>
+        </goods>
+      </li>
+      <li><vessel>amine</vessel><substance>PhobosMatter_Cadaverine</substance><goods><li><thing>Neutroamine</thing><kilograms>0.024</kilograms></li></goods></li>
+      <li><vessel>yayo</vessel><substance>PhobosMatter_Stimulant</substance><control>makes</control><option>goJuice</option><goods><li><thing>Yayo</thing><kilograms>0.02</kilograms></li></goods></li>
+      <li>
+        <vessel>solvent</vessel><substance>PhobosMatter_Kerosene</substance><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with>
+        <goods>
+          <li>
+            <thing>Chemfuel</thing><kilograms>0.8</kilograms>
+            <mixture>
+              <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+              <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+              <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+    <services>
+      <li>
+        <part>stirrer</part><costList><Steel>25</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>1500</work><constructionSkill>6</constructionSkill>
+      </li>
+      <li>
+        <part>seals</part><costList><Steel>10</Steel><ComponentIndustrial>1</ComponentIndustrial></costList><work>900</work><constructionSkill>5</constructionSkill>
+      </li>
+    </services>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

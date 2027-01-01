@@ -1,0 +1,218 @@
+[
+ {
+  "name": "fermenter-map",
+  "title": "The fermenter on the map (fc-s6.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the fermenter, a 3 by 3 building (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81): the machine that is kept alive; the food in its hopper is drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Fermenter.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's FERMENTATION TANK, a warm lagged steel pot where food is stirred into a broth by something living. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FIVE dominant shapes: (1) CENTRE LEFT, much the largest: the round lid of a tall upright tank seen from straight above as a PERFECT CIRCLE, polished bright stainless steel inside a wider ring of quilted silver lagging held by dull olive green painted steel bands, with a ring of bolts, a small round finned electric motor in its exact middle and one small round bolted manhole beside it. (2) TOP RIGHT: a square open steel HOPPER with sloping inner sides going down to a dark empty square hole. (3) MIDDLE RIGHT: a short fat upright drum of dull olive green painted steel seen from above as a circle with a brass valve to one side. (4) BOTTOM RIGHT: a small round pump in a grey steel casing with a bolted pipe to the tank's foot. (5) LEFT EDGE, in its middle: a narrow upright strip of pale cream plastic laid against the lagging, with a plain round dark port at each of its ends.\n\nMaterials: polished bright stainless steel, dull olive green painted steel, quilted silver lagging, pale cream plastic, brass, worn grey steel, pale concrete.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe hopper is empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "fermenter-cutaway",
+  "title": "The fermenter, cut open (fc-s6.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the fermenter's cutaway; the broth's level, the culture's froth, the feed in the hopper and the bubbles rising are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/Fermenter.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's FERMENTATION TANK, a warm lagged steel pot where food is stirred into a broth by something living, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: LEFT, high up on a dull olive green steel frame: a square HOPPER with sides that slope in to a sliding gate, cut open, with one empty hollow; a short covered chute slopes down from its gate into the tank's lid. CENTRE, much the largest: a very tall upright TANK of polished bright stainless steel with a second outer skin of quilted silver lagging a little way outside it under dull olive green banding, a domed bolted lid and a dished foot, cut open, with one very large empty hollow; a finned electric motor on the lid turns one straight thin shaft with THREE small flat paddles spaced down it, and one thin bare pipe rises from the hollow's floor in a straight line beside the shaft, both drawn in front of the hollow. RIGHT OF THE TANK, high up: a narrow upright strip of pale cream plastic against the lagging, drawn closed, with a short bolted pipe from its top into the lid. RIGHT, lower: a short fat upright DRUM of dull olive green painted steel under a closed spout and a small closed round pump from the tank's foot, cut open with its own empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the hopper, the whole inside of the tank behind its shaft, paddles and pipe, and the inside of the drum. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: polished bright stainless steel, dull olive green painted steel, quilted silver lagging, pale cream plastic, brass, worn grey steel with bolted flanges, pale concrete. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo food, grain, meat, powder, fire, glow, sparks, smoke, steam, bubbles, froth, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "extractor-map",
+  "title": "The extractor on the map (fc-s3.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the extractor, a 3 by 3 building (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC83): one product at a time, washed between; the solvent in its drum is drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/Extractor.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's WASHING AND SETTLING PLANT, where a batch is stirred with a thin oil and then left to stand until the oil floats clear of the water under it. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different machine.\n\nSquare canvas, the machine filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. A low base of pale concrete slabs. FIVE dominant shapes: (1) CENTRE, much the largest: the round lid of a tall upright vessel seen from straight above as a PERFECT CIRCLE, painted warm sand beige, with a ring of bolts, a round finned electric motor in its exact middle and one narrow muted orange band round its outer rim. (2) UPPER RIGHT: a second smaller round lid of the same warm sand beige steel, with a ring of bolts and a small round capped pipe in its middle, joined to the large lid by one short bolted pipe. (3) LEFT, at the middle of the left edge: an upright drum of dark red painted steel seen from above as a circle with a brass valve to one side and a bolted pipe leading away from it. (4) BOTTOM LEFT: a square open steel tray with a low rim, completely empty, its floor plain grey, with a closed drain boss in one corner. (5) BOTTOM RIGHT: a narrow steel shelf holding a row of THREE small empty round sockets.\n\nMaterials: warm sand beige painted steel, dark red painted steel, polished bright steel bolts, brass, worn grey steel, pale concrete, one narrow muted orange band.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe tray and the three sockets are empty. No liquid, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass, ground, shadow outside the object, perspective or tilt."
+ },
+ {
+  "name": "extractor-cutaway",
+  "title": "The extractor, cut open (fc-s3.1)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, cut open: match its view, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the extractor's cutaway: two vessels painted as one tank, oil over water, with a stirrer and a drip; the two layers, the solvent's level and the product are drawn live",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/Extractor.png",
+   "size": "drawn at about 900 px wide in the window; requested at 1536 x 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "note": "the hollow spaces are asked for in flat pure magenta, so a script can find them and clear them for the live layers",
+   "pixels": 1024,
+   "cut": "painted_cutaway",
+   "gaps": "outlined"
+  },
+  "prompt": "FLAT SIDE ELEVATION, CUT STRAIGHT THROUGH THE MIDDLE, like a page from a beautiful engineering picture book. The camera looks straight at the cut face, level with it. No perspective, no tilt; upright walls are exactly vertical and floors exactly horizontal.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL illustration of a colony's WASHING AND SETTLING PLANT, where a batch is stirred with a thin oil and then left to stand until the oil floats clear of the water under it, cut open so that its inside can be seen. Image 1 is our approved leaching tank of the same works: match its view, outline weight, shading and finish only; draw a completely different machine.\n\nLandscape canvas, the machine filling about 92 percent of the width and height, all of it standing on one thick pale concrete slab. From left to right: LEFT, on a short steel frame: an upright DRUM of dark red painted steel with a domed top and a brass valve at its foot, cut open, with one empty hollow; one thin closed pipe runs from its valve up and across to the big tank's lid. CENTRE, much the largest: a very tall upright TANK of warm sand beige painted steel with a domed bolted lid and a dished foot, ONE unbroken body from lid to foot, cut open, with one very large empty hollow; a finned electric motor on the lid turns one straight thin shaft with a single flat paddle at a third of the hollow's height, drawn in front of the hollow; halfway down, a level row of small bolt heads marks the outside of its wall, and at that same height one short closed draw-off spout leaves its right side; its foot has a second closed spout. ABOVE, at the left of the motor: a small steel charging hopper, cut open with its own small empty hollow, with a short chute into the lid. RIGHT: a narrow upright COLLECTING VESSEL of worn grey steel on short legs, half the tank's height, cut open with its own empty hollow, fed by the draw-off spout through one short straight pipe whose open lower end stops just inside the vessel's top. FAR RIGHT, low: a shallow open steel tray on the slab, cut open with its own shallow empty hollow.\n\nVERY IMPORTANT: the hollow spaces are EMPTY and filled with one FLAT PURE MAGENTA colour, red 255 green 0 blue 255, with no shading, gradient or outline inside them: the inside of the dark red drum, the inside of the small charging hopper, the whole inside of the tank behind its shaft and paddle, the inside of the collecting vessel, and the inside of the shallow tray. Each hollow space is a clean simple shape. Magenta appears nowhere else. Every pipe, pump and casing not named here is closed, painted steel.\n\nMaterials: warm sand beige painted steel, dark red painted steel, polished bright steel bolts, brass, worn grey steel with bolted flanges, pale concrete, one narrow muted orange band. Rich, careful detail in the bolts and flanges.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo oil, water, powder, crystals, drips, fire, glow, sparks, smoke, steam, bubbles, liquid, gas, people, text, letters, numbers, labels, arrows, logos, dials, gauges, screens or lamps. No sky, landscape or shadow outside the object."
+ },
+ {
+  "name": "asphodel-bed",
+  "title": "The asphodel bed on the map, empty (fc-s3.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LeachingTank.png",
+    "role": "our approved leaching tank of the same works, seen from above: match its camera, outline weight, shading, steel and concrete only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "the asphodel bed, a 3 by 3 planter building (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC87); its nine plants are drawn separately, so the bed is the empty planter",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/AsphodelBed.png",
+   "size": "a 3 by 3 building; ships at 512",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "pixels": 512,
+   "gaps": "outlined"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nBACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL game building sprite of a colony's RAISED PLANTING BED, a square frame of concrete kerbs holding bare worked soil, with a small steel box at one corner for the powder that is dug into it. Image 1 is our approved leaching tank of the same works: match its camera, outline weight, shading, steel and concrete only; draw a completely different object.\n\nSquare canvas, the bed filling about 92 percent of it, squarish, with the top edge as its back and the bottom edge as the side people work from. FOUR dominant shapes: (1) THE WHOLE CENTRE, much the largest: a square field of BARE dark grey-brown crumbly soil, raked into THREE straight shallow furrows that run from the left edge to the right edge, with a scatter of small pale stones and a few short pale dry stalk ends lying flat in it. (2) ALL FOUR EDGES: a low square kerb of pale grey concrete blocks with fine joints between them, a little higher than the soil, its corners square. (3) TOP RIGHT CORNER, standing on the kerb: a small square box of worn grey steel with a flat hinged lid, closed, with one brass catch on its outer side. (4) BOTTOM EDGE, at its middle: one short plain plank of pale weathered wood laid flat across the kerb as a step, with the soil behind it worn smooth.\n\nMaterials: dark grey-brown crumbly soil, pale grey concrete, worn grey steel, brass, pale weathered wood, small pale stones.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nThe bed is completely EMPTY: no plants, no seedlings, no shoots, no sprouts, no stems, no leaves, no flowers, no grass and no moss anywhere. No water, powder, fire, glow, sparks, smoke, steam, people, text, letters, numbers, logos, dials, gauges, screens, lamps or tools. No grass or ground outside the kerb, no shadow outside the object, no perspective or tilt."
+ },
+ {
+  "name": "asphodel-plant",
+  "title": "The asphodel plant, small, grown and harvested, on one sheet (fc-s3.2)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 512,
+  "seeds": [1, 2],
+  "references": [],
+  "art_plan": {
+   "item": "Amortis AS-9 asphodel in its three growth stages (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC87): nine to a bed, drawn over the empty planter",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Plants",
+   "size": "nine plants to a 3 by 3 bed, each about 1 by 1 cell",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "note": "3 on one sheet, to spend less: the same plant small, grown and harvested, exported as _a, _b and _c for its growth stages",
+   "sheet": [3, 1],
+   "pieces": [
+    {
+     "name": "Asphodel/Asphodel_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Plants/Asphodel/Asphodel_a.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "Asphodel/Asphodel_b",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Plants/Asphodel/Asphodel_b.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "Asphodel/Asphodel_c",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Plants/Asphodel/Asphodel_c.png",
+     "size": 256,
+     "square": true
+    }
+   ],
+   "gaps": "outlined"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL plant sprites for a colony's crop, seen from a high angle looking almost straight down on the plant from above, as crop plants standing in a field are drawn in the game RimWorld.\n\nA SHEET OF 3 SEPARATE PLANTS in 3 equal columns and 1 row. Each plant is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. It is the SAME plant three times, at three ages, growing from left to right.\nIt is a low rosette of narrow strap-shaped leaves that spring straight from one short pale stem at its centre: very pale bone-white stems, and smooth leaves of a cool dusty blue with a paler vein down the middle of each and a slightly curled tip.\nLEFT, YOUNG: FOUR short narrow leaves only, lying low and open around one very short stem.\nMIDDLE, FULL GROWN: about TWELVE long leaves in a wide even rosette, and one straight bare pale stalk rising from its middle, a little higher than the leaves, carrying one small six-petalled flower of near-white with a faint blue flush at the base of its petals.\nRIGHT, HARVESTED: the same rosette with every leaf cut off about a third of the way up, leaving a ring of short flat pale stumps with clean straight cut ends, the middle stalk cut off short too and no flower at all.\n\nThe three ages must be told apart at once when drawn only 64 pixels wide: few small leaves, a wide rosette with one pale flower, a ring of cut stumps.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo pot, planter, box, bed, kerb, soil, earth, stones, roots, grass, weeds, insects, water, dew, fire, glow, sparkle, smoke, people, text, letters, numbers, labels, logos, dials or lamps. No ground, floor, slab, frame, grid lines or shadow outside the plants."
+ },
+ {
+  "name": "fine-medicine-goods",
+  "title": "The broth drum, the bundle of asphodel leaves and the sack of seed, on one sheet (fc-s3, fc-s6)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 512,
+  "seeds": [1, 2],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/BoricAcid/BoricAcid_c.png",
+    "role": "our approved drums of boric acid from the same game: match their view, outline weight and shading only; do not copy the drums"
+   }
+  ],
+  "art_plan": {
+   "item": "three new goods of the medicines line (docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC82, FC87, FC88): the broth, the leaves and the licensed seed",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods",
+   "size": "items about 64 px in game",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service (assets/AGENTS.md); the owner's go of 1 Jan 2027 for the fermenter, the extractor and Amortis asphodel (fc-s3, fc-s6); the dry run was shown before buying",
+   "picked": "left for the owner in config/art.json (the owner was asleep; nothing bought)",
+   "note": "3 on one sheet; one stack size each, exported as _a",
+   "sheet": [3, 1],
+   "pieces": [
+    {
+     "name": "Broth/Broth_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/Broth/Broth_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "AsphodelLeaf/AsphodelLeaf_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/AsphodelLeaf/AsphodelLeaf_a.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "AsphodelSeed/AsphodelSeed_a",
+     "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Goods/AsphodelSeed/AsphodelSeed_a.png",
+     "size": 128,
+     "square": true
+    }
+   ],
+   "white_goods": true
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate ORIGINAL item sprites for a colony's stores, seen from a high three-quarter view, as small things lying on the ground are drawn in the game RimWorld. Image 1 is our approved drums from the same game: match their view, outline weight and shading only; draw completely different objects.\n\nA SHEET OF 3 SEPARATE OBJECTS in 3 equal columns and 1 row. Each object is centred in its own square of the sheet, fills about 75 percent of it, and touches no other: wide clear white lies between them all. Nothing joins them. One object of each kind, no more.\nLEFT, A SEALED DRUM: one short wide round drum of dull olive green painted steel with two raised rolling bands round its body, a flat lid clamped on by a plain steel ring, and a small round brass bung to one side of the lid.\nMIDDLE, A TIED BUNDLE OF LEAVES: one bundle of about nine long narrow strap-shaped leaves of a cool dusty blue, each with a paler vein down its middle, laid side by side with their very pale bone-white stem ends together and bound twice round with coarse brown twine, the leafy ends spreading open in a loose fan.\nRIGHT, A TIED CLOTH SACK: one small plump sack of coarse pale oatmeal cloth with a visible woven weave, gathered and tied at its neck with dark brown cord, the cloth falling in a few soft folds, with one plain round seal of dull dark red wax pressed on its front and no mark on it.\n\nThe three goods must be told apart at once when drawn only 64 pixels wide: a green steel drum, a fan of blue leaves, a pale cloth sack.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo fire, glow, sparkle, smoke, steam, people, text, letters, numbers, labels, logos, dials, gauges, screens or lamps. No ground, floor, slab, frame, grid lines or shadow outside the objects."
+ }
+]

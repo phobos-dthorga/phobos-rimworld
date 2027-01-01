@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the culture does (Chemistry 0.54.0, slice fc-s6; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81). Bacteria take the acid group off lysine
+       and leave the amine behind: this is how cadaverine is made in industry, from lysine, by bacteria. Here the food's protein is reckoned as lysine outright, which is the
+       authored part: a real culture builds its own lysine from sugar as well. The balance is the molecules' own, atom for atom. Its speed is set by how much living culture
+       is in the tank and how strong it is, so a starved tank makes nothing and a full one makes about 10 kg of broth a day. -->
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_LysineDecarboxylating</defName>
+    <label>making the amine</label>
+    <description>The culture takes the acid group off lysine and breathes it out, which leaves the amine.</description>
+    <source>Its balance is the substances' own. That bacteria do this to lysine is real (lysine decarboxylase); reckoning food's protein as lysine is ours, and its speed is authored to about 10 kg of broth a day from a kilogram of culture at full strength.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Lysine</substance></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_Cadaverine</substance></li>
+        <li><substance>PhobosMatter_CarbonDioxide</substance></li>
+      </makes>
+      <basis>Catalyst</basis>
+      <rate>0.1</rate>
+      <rateCelsius>30</rateCelsius>
+      <activationKj>50</activationKj>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+</Defs>

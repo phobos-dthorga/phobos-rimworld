@@ -1,9 +1,9 @@
 # Fine chemicals: runaway batches, medicines and living cultures (1 Jan 2027)
 
-**Status (1 Jan 2027):** design only; nothing here is built. Three plans: [runaway batches](#plan-one-runaway-batches-fc-s11) (fc-s11),
-[the fermenter, the extractor and asphodel](#plan-two-the-fermenter-the-extractor-and-asphodel-fc-s3-and-fc-s6) (fc-s3, fc-s6), and
-[the mechanite vat, the template assembler and the cold vault](#plan-three-potent-medicines-fc-s8-to-fc-s10) (fc-s8 to fc-s10). Every card about their play is answered.
-**The first two have the owner's go, the medicines first**, and wait for their pictures; the third is a plan to come back to.
+**Status (2 Jan 2027):** the fermenter, the extractor and the three drugs are built (slices fc-s3.1, fc-s6.1 and fc-s6.2; D'thorga Framework 0.1072.0,
+D'thorga Chemistry 0.54.0), borrowing two machines' pictures until their own are drawn. Left: [asphodel](#plan-two-the-fermenter-the-extractor-and-asphodel-fc-s3-and-fc-s6)
+(fc-s3.2), and fc-s3.3 behind Amortis in play; [runaway batches](#plan-one-runaway-batches-fc-s11) (fc-s11) has its go; [potent medicines](#plan-three-potent-medicines-fc-s8-to-fc-s10)
+(fc-s8 to fc-s10) is a plan to come back to. Four cards wait on the pictures, the lysine figure, FC86's fumes and the drugs' batch size.
 
 A part of [the fine chemicals works](chemistry-fine-chemicals.md), which is the hub: it holds what is built, the chemistry of neutroamine, the dealings and
 the list of slices. This part holds rows **FC75 to FC99**.

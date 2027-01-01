@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A works that keeps something alive: what its culture is doing, and what it wants (Framework 0.1072.0, FC81 and FC82). -->
+  <PhobosCulture_Strength>Culture {PERCENT}% strong.</PhobosCulture_Strength>
+  <PhobosCulture_Starting>The culture is coming up. It takes three days to reach full strength.</PhobosCulture_Starting>
+  <PhobosCulture_Grace>{WHY} It holds for {HOURS} more hours.</PhobosCulture_Grace>
+  <PhobosCulture_Weakening>{WHY} The culture is failing, and has about {HOURS} hours left.</PhobosCulture_Weakening>
+  <PhobosCulture_Dead>{WHY} The culture is dead. Fresh food starts another, and it takes three days to come up.</PhobosCulture_Dead>
+  <PhobosCulture_NoPower>No power, so nothing is stirring it.</PhobosCulture_NoPower>
+  <PhobosCulture_Hungry>There is nothing left to eat in the hopper.</PhobosCulture_Hungry>
+  <PhobosCulture_Cold>It is too cold: the culture wants more than {COLDEST} degrees and less than {HOTTEST}.</PhobosCulture_Cold>
+  <PhobosCulture_Hot>It is too hot: the culture wants more than {COLDEST} degrees and less than {HOTTEST}.</PhobosCulture_Hot>
+  <PhobosFoodFeeder_Enough>{KILOGRAMS} kg of protein wait in the hopper, so no more is brought for now.</PhobosFoodFeeder_Enough>
+</LanguageData>

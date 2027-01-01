@@ -483,7 +483,7 @@ public interface IPhobosWorldPart
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.1071.0";
+    public const string ModVersion = "0.1072.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -918,8 +918,8 @@ public class FrameworkMod : SettingsBookMod
                 list.Check("PhobosFramework_SettingNeutronDose".Translate(), ref s.neutronDose, Defaults.neutronDose, "PhobosFramework_SettingNeutronDoseDesc".Translate());
                 list.Check("PhobosFramework_SettingBatchesSpoil".Translate(), ref s.batchesSpoil, Defaults.batchesSpoil, "PhobosFramework_SettingBatchesSpoilDesc".Translate());
             }
-            // Framework 0.1047.0 (HM481): only where there is a bone works.
-            if (Plants.PlantNetworks.Part is { AnyBoneWorks: true })
+            // Framework 0.1047.0 (HM481), widened in 0.1072.0 (FC82): only where there is a works that takes the dead, the bone works or the fermenter.
+            if (Plants.PlantNetworks.Part is { AnyWorksTakeTheDead: true })
                 list.Check("PhobosFramework_SettingBoneWorksHumanDead".Translate(), ref s.boneWorksTakesHumanDead, Defaults.boneWorksTakesHumanDead, "PhobosFramework_SettingBoneWorksHumanDeadDesc".Translate());
             // Framework 0.1048.0 (HM500): only where a works smokes at home.
             if (Plants.PlantNetworks.Part is { AnySmoky: true })

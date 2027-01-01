@@ -11,6 +11,7 @@ public static class BatchJobDefOf
 {
     public static JobDef PhobosFramework_BeginBatch = null!;
     public static JobDef PhobosFramework_EmptyBatch = null!;
+    public static JobDef PhobosFramework_WashPlant = null!;
 
     static BatchJobDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(BatchJobDefOf));
 }
@@ -49,6 +50,16 @@ public class WorkGiver_PhobosEmptyBatch : WorkGiver_PhobosBatches
         batches.Ready ? Hold(pawn, comp, BatchJobDefOf.PhobosFramework_EmptyBatch, forced) : null;
 }
 
+/// <summary>
+/// Hauling work: washes the works out so that another kind of batch may begin (Framework 0.1072.0; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC85). It
+/// asks no skill: it is a hose and a drum.
+/// </summary>
+public class WorkGiver_PhobosWashPlant : WorkGiver_PhobosBatches
+{
+    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, CompPhobosBatches batches, bool forced) =>
+        batches.NeedsWash ? Hold(pawn, comp, BatchJobDefOf.PhobosFramework_WashPlant, forced) : null;
+}
+
 public class JobDriver_PhobosBeginBatch : JobDriver_PhobosAtPlant
 {
     /// <summary>Experience a tick, as the game's research gives.</summary>
@@ -71,4 +82,12 @@ public class JobDriver_PhobosEmptyBatch : JobDriver_PhobosAtPlant
     protected override int Ticks => Batches?.Props.emptyTicks ?? 0;
     protected override bool Wanted(CompPhobosPlant comp) => Batches is { Ready: true };
     protected override void Do(CompPhobosPlant comp) => Batches?.Empty(pawn);
+}
+
+public class JobDriver_PhobosWashPlant : JobDriver_PhobosAtPlant
+{
+    CompPhobosBatches? Batches => TargetA.Thing?.TryGetComp<CompPhobosBatches>();
+    protected override int Ticks => Batches?.Props.washTicks ?? 0;
+    protected override bool Wanted(CompPhobosPlant comp) => Batches is { NeedsWash: true };
+    protected override void Do(CompPhobosPlant comp) => Batches?.Wash(pawn);
 }

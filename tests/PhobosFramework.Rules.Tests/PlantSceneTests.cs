@@ -154,7 +154,12 @@ public class PlantSceneTests
     public void Every_plant_with_anything_at_work_has_its_picture_and_it_stays_a_few_hundred_pieces()
     {
         // The mill has none: a turning drum shows nothing of what is in it, and its window says the rest. The cell hall's three side works and the mercury hall have none yet: no painting was made for them.
-        string[] none = { "PhobosPlant_CementMill", "PhobosPlant_BrineSaturator", "PhobosPlant_ChlorineAbsorber", "PhobosPlant_AcidBurner", "PhobosPlant_MercuryHall" };
+        // The fermenter and the extractor have none yet either (Framework 0.1072.0): their eleven pictures are asked for and not yet drawn, so they borrow another works' on the map meanwhile.
+        string[] none =
+        {
+            "PhobosPlant_CementMill", "PhobosPlant_BrineSaturator", "PhobosPlant_ChlorineAbsorber", "PhobosPlant_AcidBurner", "PhobosPlant_MercuryHall",
+            "PhobosPlant_Fermenter", "PhobosPlant_Extractor",
+        };
         Assert.Equal(ShippedPlants.Plants.Where(plant => plant.Value.devices.Count > 0 && !none.Contains(plant.Key)).Select(plant => plant.Key).Order(), ShippedPlants.Views.Keys.Order());
         foreach (string plant in ShippedPlants.Views.Keys)
         {

@@ -12,7 +12,8 @@ namespace Phobos.Framework.Rules;
 /// </summary>
 public static class PlantRecord
 {
-    const string VesselLine = "vessel", PartLine = "part", ControlLine = "control", FireLine = "fire", BatchLine = "batch", FoulingLine = "fouling", Kelvin = "kelvin", Activity = "activity";
+    const string VesselLine = "vessel", PartLine = "part", ControlLine = "control", FireLine = "fire", BatchLine = "batch", MadeLine = "made", FoulingLine = "fouling",
+        Kelvin = "kelvin", Activity = "activity";
 
     public static List<string> Write(PlantRun run)
     {
@@ -38,6 +39,8 @@ public static class PlantRecord
             if (device.Lit) lines.Add(FireLine + " " + device.Key);
         }
         if (run.Batch is { Now: { } step } batch) lines.Add(BatchLine + " " + step.key + " " + Text(StepRule.Share(batch.At)));
+        // What is still in the works from the kind it made last, so a works washed before the save is not washed again after it (Framework 0.1072.0).
+        if (run.Batch?.MadeLast is var made and not ("" or null)) lines.Add(MadeLine + " " + made);
         if (run.Runs > 0 || run.Failures > 0) lines.Add(FoulingLine + " " + Text(run.Runs) + " " + run.Failures.ToString(CultureInfo.InvariantCulture) + " " + Text(run.RunsPerDay));
         return lines;
     }
@@ -70,6 +73,9 @@ public static class PlantRecord
                     break;
                 case BatchLine:
                     if (words.Length > 2 && Number(words[2], out double share)) run.Batch?.Restore(words[1], share);
+                    break;
+                case MadeLine:
+                    run.Batch?.RestoreMadeLast(words[1]);
                     break;
             }
         }

@@ -809,4 +809,80 @@
     </figures>
   </Phobos.Framework.Plants.PhobosSubstanceDef>
 
+  <!-- The fermenter's protein and its amine (Chemistry 0.54.0, slices fc-s6 and fc-s3; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81 and FC84). The culture
+       strips the acid group off lysine and leaves cadaverine, which balances atom for atom: C6H14N2O2 -> C5H14N2 + CO2. Both are real compounds whose condensed figures no free table
+       here prints, so each carries Joback's estimate, by the one method throughout, and its density and heat capacity are ours: no method gives either for a solid or a liquid. A
+       published figure for lysine alone would make the reaction read as far more uphill than real enzymes find it, since it would sit beside an estimate. -->
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Lysine</defName>
+    <label>lysine</label>
+    <description>The amino acid a culture picks out of raw food's protein, and the one it can strip down to an amine. A white crystal, faintly sweet, that chars rather than melts.</description>
+    <structure>NCCCCC(N)C(=O)O</structure>
+    <sources>
+      <formation><kind>Estimated</kind><source>Joback and Reid, Chemical Engineering Communications 57 (1987) 233, as the thermo library implements it</source><method>Joback</method><library>thermo 0.6.1</library></formation>
+      <entropy><kind>Estimated</kind><source>Joback and Reid, Chemical Engineering Communications 57 (1987) 233, as the thermo library implements it</source><method>Joback</method><library>thermo 0.6.1</library></entropy>
+      <density><kind>Authored</kind><source>1.25: near the published ones for the crystal; no method here gives a density</source></density>
+      <heat><kind>Authored</kind><source>205 J/(mol K): near those published for crystals of amino acids its size, held level; no method here gives a solid's heat capacity</source></heat>
+    </sources>
+    <colour>(238, 234, 222)</colour>
+    <figures>
+      <formula>C6H14N2O2</formula>
+      <phase>Solid</phase>
+      <formationKj>-550.46</formationKj>
+      <entropy>369.37</entropy>
+      <density>1.25</density>
+      <heat>
+        <li><from>250</from><to>470</to><a>205</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Cadaverine</defName>
+    <label>cadaverine</label>
+    <description>The amine the culture leaves behind, running clear and smelling of what its name says. It is this the extractor washes out of the broth.</description>
+    <structure>NCCCCCN</structure>
+    <sources>
+      <formation><kind>Estimated</kind><source>Joback and Reid, Chemical Engineering Communications 57 (1987) 233, as the thermo library implements it</source><method>Joback</method><library>thermo 0.6.1</library></formation>
+      <entropy><kind>Estimated</kind><source>Joback and Reid, Chemical Engineering Communications 57 (1987) 233, as the thermo library implements it</source><method>Joback</method><library>thermo 0.6.1</library></entropy>
+      <density><kind>Authored</kind><source>0.87: near the published ones for the liquid; no method here gives a density</source></density>
+      <heat><kind>Authored</kind><source>240 J/(mol K): the gas's by Joback with the usual rise on condensing for an amine, held level; no method here gives a liquid's heat capacity</source></heat>
+    </sources>
+    <colour>(226, 232, 230)</colour>
+    <figures>
+      <formula>C5H14N2</formula>
+      <phase>Liquid</phase>
+      <formationKj>-126.96</formationKj>
+      <entropy>349.39</entropy>
+      <density>0.87</density>
+      <heat>
+        <li><from>285</from><to>450</to><a>240</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
+  <Phobos.Framework.Plants.PhobosSubstanceDef>
+    <defName>PhobosMatter_Stimulant</defName>
+    <label>stimulant</label>
+    <description>The alkaloid a leaf keeps in its veins, one lumped substance standing for the whole family of them. A dull white powder, bitter enough to numb a tongue.</description>
+    <invented>true</invented>
+    <sources>
+      <formation><kind>Authored</kind><source>Ours outright: one lump stands for a family of alkaloids, so no published figure is its own. Of the order Joback's method gives for a tropane ester of this formula as a solid, rounded</source></formation>
+      <entropy><kind>Authored</kind><source>Ours outright, of the order Joback's method gives for a tropane ester of this formula as a solid, rounded</source></entropy>
+      <density><kind>Authored</kind><source>1.2: a round figure, near the published ones for alkaloid crystals; no method here gives a density</source></density>
+      <heat><kind>Authored</kind><source>400 J/(mol K): a round figure for an organic crystal of its size, held level; no method here gives a solid's heat capacity</source></heat>
+    </sources>
+    <colour>(214, 212, 206)</colour>
+    <figures>
+      <formula>C17H21NO4</formula>
+      <phase>Solid</phase>
+      <formationKj>-740</formationKj>
+      <entropy>400</entropy>
+      <density>1.2</density>
+      <heat>
+        <li><from>250</from><to>450</to><a>400</a></li>
+      </heat>
+    </figures>
+  </Phobos.Framework.Plants.PhobosSubstanceDef>
+
 </Defs>

@@ -19,6 +19,27 @@ public static class HumanDeadDefOf
     static HumanDeadDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HumanDeadDefOf));
 }
 
+/// <summary>
+/// A works that takes the human dead (Framework 0.1072.0). The bone works was the first; the fermenter is the second, and follows the same rules to the letter. The bill's tick,
+/// the order on one body and the job that carries it all go by this, so the rules are written once and no works of ours keeps a copy of them.
+/// </summary>
+public interface IPhobosTakesTheDead
+{
+    /// <summary>The building itself.</summary>
+    ThingWithComps Parent { get; }
+
+    /// <summary>Whether it has room for another now.</summary>
+    bool AllowsBills { get; }
+
+    /// <summary>The body goes in, and is gone.</summary>
+    void LoadBody(Pawn loader, Corpse corpse);
+}
+
+/// <summary>A recipe that loads the human dead into such a works: the bill's extra tick is given to every recipe whose worker is one of these.</summary>
+public interface IPhobosDeadRecipe
+{
+}
+
 /// <summary>A dead person about to go into a bone works: read while the body is still there, since the game may let go of them once it is gone.</summary>
 public sealed class DeadPerson
 {

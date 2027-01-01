@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The fermenter and the extractor (Chemistry 0.54.0, slices fc-s3.1, fc-s6.1 and fc-s6.2; docs/development/machines-and-chemistry/fine-chemicals-medicines.md, FC81 to FC86):
+       the two buildings, the bill that feeds the fermenter, the research that unlocks both, and the two half-made goods. What they do is in Plant_Fermenter.xml and
+       Plant_Extractor.xml. Costs, work, weights, values and hit points are authored.
+       Pictures: both buildings and both goods borrow a picture of ours until their own are painted. Each borrow is marked below with the path its own picture ships at, so the
+       swap is one line. The paintings are asked for in assets/phobos-chemistry/requests/fine-medicines-paid.json and wait for the owner. -->
+
+  <ResearchProjectDef>
+    <defName>PhobosResearch_SolventExtraction</defName>
+    <label>solvent extraction</label>
+    <description>Drawing one substance out of a mixture with a solvent that likes it better, and keeping something alive to make that substance in the first place. A fermenter that eats raw food, and a stirred extractor that makes neutroamine, penoxycyline, wake-up or go-juice, one at a time.</description>
+    <tab>PhobosDthorga</tab>
+    <techLevel>Industrial</techLevel>
+    <baseCost>2400</baseCost>
+    <researchViewX>13</researchViewX>
+    <researchViewY>2.3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_WorksRefinement</li>
+      <li>DrugProduction</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_Fermenter</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis FM-10 fermenter</label>
+    <description>Turns the protein of anything raw into about ten drums of amine broth a day, and the broth is what your extractor wants. Your people fill its hopper by a bill: meat goes twice as far as grain or greens, rotten does as well as fresh, and animals go in whole. The culture inside is alive, so keep it fed, warm and on the power; left cold or hungry it is safe for six hours and then begins to fail. Should it die, it starts again by itself from fresh food, and you lose three days. No part of this machine has ever been unionised.</description>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosWorkTable</thingClass>
+    <graphicData>
+      <!-- Borrowed: its own picture ships at Phobos/Chemistry/Things/Fermenter. -->
+      <texPath>Phobos/Chemistry/Things/LeachingTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.456,3.456)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>1100</Mass>
+      <Beauty>-6</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <costList><Steel>180</Steel><PhobosCement>30</PhobosCement><ComponentIndustrial>4</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_SolventExtraction</li></researchPrerequisites>
+    <uiOrder>59.3</uiOrder>
+    <inspectorTabs><li>ITab_Bills</li></inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <!-- Food can be loaded with the electricity out: only the culture minds. -->
+      <unpoweredWorkTableWorkSpeedFactor>1</unpoweredWorkTableWorkSpeedFactor>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>60</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_Fermenter</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosCulture"><vessel>tank</vessel><eats>PhobosMatter_Lysine</eats></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosFoodFeeder"><vessel>hopper</vessel><protein>PhobosMatter_Lysine</protein><enough>2</enough></li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>5</metres></li>
+    </comps>
+  </ThingDef>
+
+  <!-- Rotten and dried only, until the player says otherwise: a bill that took fresh food from the first would empty the larder. -->
+  <RecipeDef>
+    <defName>PhobosChemistry_FeedFermenter</defName>
+    <label>feed the fermenter</label>
+    <description>Carry raw food or the body of an animal to the fermenter, for the culture to eat. Fresh food is left for the cooks unless you allow it.</description>
+    <jobString>Feeding the fermenter.</jobString>
+    <workerClass>Phobos.Framework.Plants.RecipeWorker_PhobosFeed</workerClass>
+    <workAmount>200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>ButcherFlesh</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseFlesh</soundWorking>
+    <autoStripCorpses>false</autoStripCorpses>
+    <uiIconThing>PhobosBroth</uiIconThing>
+    <ingredients>
+      <!-- People are in this list and not in the one below, which is the one a player sees: a bill takes them only by its own tick (Bill_PhobosRender). -->
+      <li>
+        <filter>
+          <categories><li>Foods</li><li>PlantFoodRaw</li><li>CorpsesAnimal</li><li>CorpsesInsect</li><li>CorpsesHumanlike</li></categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>PlantFoodRaw</li><li>MeatRaw</li><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories><li>PlantFoodRaw</li><li>MeatRaw</li><li>CorpsesAnimal</li><li>CorpsesInsect</li></categories>
+      <specialFiltersToDisallow><li>AllowFresh</li></specialFiltersToDisallow>
+    </defaultIngredientFilter>
+    <recipeUsers><li>PhobosChemistry_Fermenter</li></recipeUsers>
+  </RecipeDef>
+
+  <WorkGiverDef>
+    <defName>PhobosChemistry_DoBillsFermenter</defName>
+    <label>feed a fermenter</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>96</priorityInType>
+    <fixedBillGiverDefs><li>PhobosChemistry_Fermenter</li></fixedBillGiverDefs>
+    <verb>feed</verb>
+    <gerund>feeding</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_Extractor</defName>
+    <techLevel>Industrial</techLevel>
+    <label>Amortis XT-60 extractor</label>
+    <description>Stirs broth, asphodel leaves or neutroamine with five chemfuel of solvent and gives you one of four things back: 60 neutroamine in eight hours, or 30 doses of penoxycyline, wake-up or go-juice in about a day. A chemist begins each batch and somebody empties it; the better the chemist, the more a batch gives. It makes one thing at a time, and changing what it makes means three hours of washing out first, which is time well spent. The spent solvent is poured out or burned off, as you prefer; burning costs two chemfuel more. Our chemists are told the hydrogen line on the drawing is decorative, and they are told it kindly.</description>
+    <graphicData>
+      <!-- Borrowed: its own picture ships at Phobos/Chemistry/Things/Extractor. -->
+      <texPath>Phobos/Chemistry/Things/UreaWorks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.453,3.453)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>20000</WorkToBuild>
+      <Mass>1000</Mass>
+      <Beauty>-4</Beauty>
+    </statBases>
+    <costList><Steel>220</Steel><PhobosCement>20</PhobosCement><ComponentIndustrial>6</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_SolventExtraction</li></researchPrerequisites>
+    <uiOrder>59.4</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>80</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_Extractor</plant></li>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosBatches">
+        <product>Neutroamine</product>
+        <gives>60</gives>
+        <vessel>tank</vessel>
+        <readyStep>ready</readyStep>
+        <products>
+          <li><batch>penoxycyline</batch><product>Penoxycyline</product><gives>30</gives><readyStep>penoxyReady</readyStep></li>
+          <li><batch>wakeUp</batch><product>WakeUp</product><gives>30</gives><readyStep>wakeReady</readyStep></li>
+          <li><batch>goJuice</batch><product>GoJuice</product><gives>30</gives><readyStep>juiceReady</readyStep></li>
+        </products>
+      </li>
+      <li Class="Phobos.Framework.Buildings.CompProperties_PhobosHeight"><metres>5</metres></li>
+    </comps>
+  </ThingDef>
+
+  <!-- A drum of broth is one kilogram and holds 24 grams of the amine, so 60 of them hold the 1.44 kg a batch of neutroamine takes. Its value is set just under
+       neutroamine's 6, so buying broth from a trader and running it through an extractor is no way to make money. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosBroth</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_LabChemicals</li></tradeTags>
+    <label>amine broth</label>
+    <description>A sealed drum of thin grey broth from a fermenter, which smells exactly as bad as you would expect and keeps for ever regardless. The amine in it is two and a half parts in a hundred; an extractor takes sixty drums and gives sixty neutroamine. It is not food, and the label says so in four languages.</description>
+    <graphicData>
+      <!-- Borrowed: its own picture ships at Phobos/Chemistry/Goods/Broth. -->
+      <texPath>Phobos/Chemistry/Goods/Methanol</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>5</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>0.4</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+  </ThingDef>
+
+  <!-- The leaf of Amortis AS-9 asphodel. The bed that grows it comes with fc-s3.2; until then a trader may bring them, and the extractor takes them as it always will. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosAsphodelLeaf</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags><li>DThorga_FarmGoods</li></tradeTags>
+    <label>asphodel leaf</label>
+    <description>A handful of pale blue leaf from Amortis AS-9 asphodel, dried and pressed. It holds the same amine a fermenter makes, at the same 24 grams to the piece, and sixty of them give sixty neutroamine in an extractor. Amortis Agricultural Licensing reminds you that the leaf is yours and the plant is not.</description>
+    <graphicData>
+      <!-- Borrowed: its own picture ships at Phobos/Chemistry/Goods/AsphodelLeaf. -->
+      <texPath>Phobos/Chemistry/Goods/Charcoal</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>5</MarketValue>
+      <Mass>0.2</Mass>
+      <Flammability>1</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>ResourcesRaw</li></thingCategories>
+  </ThingDef>
+</Defs>

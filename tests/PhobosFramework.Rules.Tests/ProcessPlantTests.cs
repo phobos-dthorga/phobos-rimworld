@@ -103,6 +103,10 @@ static class Chem
         // A heavy water plant's (Chemistry 0.53.0): authored, near the published ones, with heats held level.
         new("HeavyWater", "[2H]2O", MatterPhase.Liquid, -294.6, 75.94, 1.107, new HeatRange(298, 500, 84)),
         new("HydrogenSulphide", "H2S", MatterPhase.Gas, -20.6, 205.8, 0, new HeatRange(298, 700, 36)),
+        // The fermenter's and the extractor's (Chemistry 0.54.0): the heats of forming and the entropies are Joback estimates, since neither molecule's
+        // figures are published in the tables the rest come from; the densities and the heats are authored, held level.
+        new("Lysine", "C6H14N2O2", MatterPhase.Solid, -550.46, 369.37, 1.25, new HeatRange(250, 470, 205)),
+        new("Cadaverine", "C5H14N2", MatterPhase.Liquid, -126.96, 349.39, 0.87, new HeatRange(285, 450, 240)),
     };
 
     public static Reaction Joining() => new("Joining", All, new(NH3, -2), new(CO2, -1), new(Carbamate, 1)) { RateAt = 5, ReferenceKelvin = 453.15, Activation = 40000, Orders = new[] { (NH3, 1.0), (CO2, 0.5) } };

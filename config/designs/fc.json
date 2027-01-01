@@ -124,10 +124,29 @@
      "name": "The extractor: batches by product, washing between them, solvent, fumes and waste; neutroamine from broth and from leaves",
      "state": "firm",
      "waits": [
-      "its map picture and painted window"
+      "its own map picture: it borrows the urea works' until one is painted"
      ],
      "rows": [
       "FC83-FC86"
+     ],
+     "tests": [
+      "4457",
+      "4458",
+      "4460"
+     ],
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1072.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.54.0"
+      },
+      {
+       "mod": "PhobosRadioFramework",
+       "version": "0.640.0"
+      }
      ],
      "touches": [
       "src/PhobosFramework.Plants/",
@@ -233,11 +252,26 @@
       "fc-s3.1"
      ],
      "waits": [
-      "its map picture and painted window"
+      "its own map picture: it borrows the leaching tank's until one is painted"
      ],
      "rows": [
       "FC81",
       "FC82"
+     ],
+     "tests": [
+      "4454",
+      "4455",
+      "4456"
+     ],
+     "built": [
+      {
+       "mod": "PhobosFramework",
+       "version": "0.1072.0"
+      },
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.54.0"
+      }
      ],
      "touches": [
       "src/PhobosFramework.Plants/",
@@ -255,6 +289,15 @@
       "FC20",
       "FC21",
       "FC84"
+     ],
+     "tests": [
+      "4459"
+     ],
+     "built": [
+      {
+       "mod": "PhobosChemistry",
+       "version": "0.54.0"
+      }
      ],
      "touches": [
       "mods/PhobosChemistry/Common/Defs/"

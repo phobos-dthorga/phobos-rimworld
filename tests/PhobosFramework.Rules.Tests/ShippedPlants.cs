@@ -258,6 +258,21 @@ public static class ShippedPlants
                 run.Neutrons = run.WantsNeutrons ? 0.000026 : 0;
                 if (run.Batch.Now?.key == "ready") Array.Clear(run.VesselOf("pot").Moles);
                 break;
+            case "PhobosPlant_Fermenter":
+                // Its hopper kept full of protein, a culture at full strength, and the drum emptied as a hauler would.
+                Fill("hopper", "Lysine", 20);
+                run.VesselOf("tank").CatalystActivity = 1;
+                Fill("drum", "Cadaverine", 0);
+                break;
+            case "PhobosPlant_Extractor":
+                // All three goods and its solvent to hand, a batch of neutroamine begun, and the tank emptied when it is ready.
+                Fill("feed", "Cadaverine", 30);
+                Fill("amine", "Cadaverine", 15);
+                Fill("yayo", "Stimulant", 2);
+                Fill("solvent", "Kerosene", 110);
+                run.Batch!.Begin();
+                if (run.Batch.Now?.key == "ready") Array.Clear(run.VesselOf("tank").Moles);
+                break;
             case "PhobosPlant_RotaryKiln":
                 // Its hoppers and its chemfuel tank kept full, the tank split as its hatch splits it; what it makes taken away, and its steam used.
                 Fill("stone", "Limestone", 7000);

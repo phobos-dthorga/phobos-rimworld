@@ -27,6 +27,7 @@
   <PhobosBatch_By>Begun by {PAWN}: it will give {COUNT} {GOOD}.</PhobosBatch_By>
   <PhobosBatch_Ready>Ready to empty: {COUNT} {GOOD}.</PhobosBatch_Ready>
   <PhobosBatch_Stands>Its batch has stopped part-way.</PhobosBatch_Stands>
+  <PhobosBatch_WantsWash>It must be washed out before it can make {GOOD}: about {HOURS} hours of one person's work.</PhobosBatch_WantsWash>
   <PhobosBatch_StandsGrace>Its batch has stopped part-way: it begins to spoil in {HOURS} h.</PhobosBatch_StandsGrace>
   <PhobosBatch_Spoils>Its batch is standing and spoiling: it will now give {COUNT} {GOOD}.</PhobosBatch_Spoils>
   <PhobosBatch_Spoilt>Its batch has stood too long: it will give {COUNT} {GOOD}, and no less.</PhobosBatch_Spoilt>
