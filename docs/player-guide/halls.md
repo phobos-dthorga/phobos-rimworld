@@ -10,7 +10,7 @@ you bring into dearer ones. It comes from **D'thorga Industry**. You run it from
 2. **Leave a builder with the caravan** and bring what each stage takes. After the second stage people can work there.
 3. Press **What it makes** and choose one good.
 4. **Bring goods** to work with, and settle people there or hire hands.
-5. **Fetch what it made** with a caravan, and sell it where it is wanted.
+5. **Fetch what it made** with a caravan, or let the hall **sell it to towns** by itself.
 
 **What bites**: a hall with no goods, no food or no silver for pay stands still, and says which. **Hired hands go home the day the silver runs
 out.** Without a radio you only know what your last visit saw.
@@ -18,7 +18,7 @@ out.** Without a radio you only know what your last visit saw.
 ## Read this first (gotchas)
 
 - **It pays modestly.** Somebody of middling skill adds **24 silver a day** to the goods. A setting raises that.
-- **What towns can buy is the limit**, not how many halls you have. Ask the market first what they want.
+- **What towns can buy is the limit**, not how many halls you have. The choice of goods says how many towns near would take.
 - **Only people who live there, hired hands and an outpost next door work in it.** A camped caravan builds and carries, but makes nothing.
 - **A hired hand adds 20 silver a day and costs 15**, so hands who make cheap goods nobody buys lose you silver.
 - **On somebody's land, war shuts it.** Nobody works there until the peace. Build on nobody's land, or on an ally's, to be safer.
@@ -63,6 +63,22 @@ skill somebody there needs, and how many the people there now would make in a da
 - **A good that a powered bench would make needs power**: that bench's own draw for each person at work, by a [power line](power-lines.md) to the tile.
 - **Most to keep** stops the hall at a number you choose, and it goes on once some are fetched.
 - **A third of its room is kept free** for what it makes. Nothing spoils there.
+
+## Buying and selling by itself
+
+Press **Buy and sell**. Each is off at first, and both need **World industry** in D'thorga Signals and Society's settings, which is on unless you turned it off.
+
+| | What the hall does | What holds it back |
+| --- | --- | --- |
+| **Sell what it makes** | Once a day it sells to towns within 60 tiles, the best paid first | **A town buys no more than it lacks**, and pays from the silver in its shop |
+| **Buy what it lacks** | Once a day it buys goods for three days of work | Only from towns with some to spare, with the silver that lies here; the hired hands' pay is kept back |
+| **Silver** | Once a quadrum it pays what is over a mark into your nearest [credit union](radio-towns.md#keeping-silver-at-a-town-credit-unions) account | You need an account, and it must not be frozen. Five days' pay always stays |
+
+- **Carters do the carrying.** Their pay comes off what a town gives, by weight and distance: least by water, then by road.
+- **Nobody needs to visit**, and no hostile town trades.
+- **With selling on, Most to keep is what stays for you to fetch.** The rest is sold.
+- **It makes no more than it can sell.** When no town near wants more, it stops and says so.
+- **Every sale and purchase moves prices** there next quadrum, as a caravan's does.
 
 ## Who works there
 

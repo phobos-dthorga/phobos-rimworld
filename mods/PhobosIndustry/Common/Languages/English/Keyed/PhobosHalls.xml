@@ -49,7 +49,9 @@
   <PhobosHall_LackOne>{COUNT} {WHAT}</PhobosHall_LackOne>
   <PhobosHall_LackLike>{COUNT} {WHAT} (or something like it)</PhobosHall_LackLike>
   <PhobosHall_WhyRoom>It has no more room. Send a caravan to fetch some of what lies here.</PhobosHall_WhyRoom>
-  <PhobosHall_WhyEnough>It has the {COUNT} {WHAT} it should keep, and waits until some are fetched.</PhobosHall_WhyEnough>
+  <PhobosHall_WhyEnough>It has the {COUNT} it should keep, and waits until some are fetched.</PhobosHall_WhyEnough>
+
+  <PhobosHall_WhyNoBuyer>No town near enough wants more of what it makes for now. It has {COUNT} here.</PhobosHall_WhyNoBuyer>
 
   <!-- Its pane and its page. -->
   <PhobosHall_Tab>Hall</PhobosHall_Tab>
@@ -100,6 +102,35 @@
   <PhobosHall_OutDesc>People who live in the hall set out from it as a caravan, with food from its larder for the road.</PhobosHall_OutDesc>
   <PhobosHall_StarvedLabel>Hall left for want of food</PhobosHall_StarvedLabel>
   <PhobosHall_LastLabel>Only the hall is left</PhobosHall_LastLabel>
+
+  <!-- Buying and selling (0.28.0). -->
+  <PhobosHall_Trade>Buy and sell</PhobosHall_Trade>
+  <PhobosHall_TradeDesc>Let the hall sell what it makes to towns, and buy what it lacks from them, by itself. Carters do the carrying, and their pay comes off the price. Choose where the silver goes too.</PhobosHall_TradeDesc>
+  <PhobosHall_IsOn>{WHAT}: on</PhobosHall_IsOn>
+  <PhobosHall_IsOff>{WHAT}: off</PhobosHall_IsOff>
+  <PhobosHall_Sell>Sell what it makes</PhobosHall_Sell>
+  <PhobosHall_SellDesc>Each day it sells what it has to towns within {TILES} tiles, the best paid first. A town buys no more than it lacks, and pays from the silver in its shop. The hall keeps as many as Most to keep says.</PhobosHall_SellDesc>
+  <PhobosHall_Buy>Buy what it lacks</PhobosHall_Buy>
+  <PhobosHall_BuyDesc>Each day it buys goods for {DAYS} days of work from towns with some to spare, with the silver that lies here. Pay for the hired hands is kept back.</PhobosHall_BuyDesc>
+  <PhobosHall_KeepSilver>Silver: {NOW}</PhobosHall_KeepSilver>
+  <PhobosHall_KeepSilverAll>all of it stays here</PhobosHall_KeepSilverAll>
+  <PhobosHall_KeepSilverOver>Keep {SILVER} here, and pay the rest into your account</PhobosHall_KeepSilverOver>
+  <PhobosHall_KeepSilverDesc>Once a quadrum the hall can pay its silver into your nearest credit union account. Five days' pay for the hired hands always stays.</PhobosHall_KeepSilverDesc>
+  <PhobosHall_KeepNone>None: sell them all</PhobosHall_KeepNone>
+  <PhobosHall_KeepDescSells>The hall keeps this many of what it makes for you to fetch, and sells the rest.</PhobosHall_KeepDescSells>
+  <PhobosHall_BuysLine>It buys what it lacks, for {DAYS} days of work at a time.</PhobosHall_BuysLine>
+  <PhobosHall_SellsAll>It sells them all.</PhobosHall_SellsAll>
+  <PhobosHall_SellsOver>It keeps {COUNT} here and sells the rest.</PhobosHall_SellsOver>
+  <PhobosHall_TownsWant>Towns near enough would take {COUNT} more now.</PhobosHall_TownsWant>
+  <PhobosHall_TownsWantNone>No town near enough wants more of them for now.</PhobosHall_TownsWantNone>
+  <PhobosHall_TownsTake>towns near would take {COUNT}</PhobosHall_TownsTake>
+  <PhobosHall_TownsTakeNone>no town near wants any</PhobosHall_TownsTakeNone>
+  <PhobosHall_SilverGoes>Once a quadrum, what is over {SILVER} silver goes into your account at {TOWN}.</PhobosHall_SilverGoes>
+  <PhobosHall_SilverNoAccount>you have no open credit union account</PhobosHall_SilverNoAccount>
+  <PhobosHall_PaidIn>The {HALL} paid {SILVER} silver into your account at {TOWN}.</PhobosHall_PaidIn>
+  <PhobosHall_FiguresSold>Towns bought {PIECES} for {SILVER}.</PhobosHall_FiguresSold>
+  <PhobosHall_FiguresBought>Goods were bought for {SILVER}.</PhobosHall_FiguresBought>
+  <PhobosHall_FiguresHome>{SILVER} went to your account.</PhobosHall_FiguresHome>
 
   <!-- A caravan at the hall. -->
   <PhobosHall_Bring>Bring goods</PhobosHall_Bring>

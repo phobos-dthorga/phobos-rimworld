@@ -148,11 +148,11 @@ public static class TownSavings
 
     // ---- Trade and gifts ----
 
-    /// <summary>A trade with a town ended, with this much changing hands either way; <paramref name="bySea"/> with the skipper of one of its ships.</summary>
-    internal static void Traded(Settlement town, double value, bool away, bool bySea = false)
+    /// <summary>A trade with a town ended, with this much changing hands either way; <paramref name="bySea"/> with the skipper of one of its ships; not <paramref name="seen"/>, with nobody of the colony's there.</summary>
+    internal static void Traded(Settlement town, double value, bool away, bool bySea = false, bool seen = true)
     {
         // Radio 0.367.0 (EC1): the trade counts for the town's economy, whatever its radios; by sea, it is marked so (ST2).
-        LivingEconomy.Traded(town, value, bySea);
+        LivingEconomy.Traded(town, value, bySea, seen);
         double silver = value * (away ? Rules.tradeShare : Rules.visitorShare);
         if (silver < 0.5 || !TownRadios.MayChange(town)) return;
         Put(town, TownRadios.Held(town), silver, ours: true);

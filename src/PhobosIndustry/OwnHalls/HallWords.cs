@@ -5,6 +5,7 @@ using Phobos.Framework.WorldMap;
 using Phobos.Framework.PowerLines;
 using Phobos.Industry.Pits;
 using Phobos.Industry.Rules;
+using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -55,7 +56,8 @@ static class HallWords
         HallStop.Power => "PhobosHall_WhyPower".Translate(LineText.Watts(hall.WantsFromLines).Named("WATTS")).Resolve(),
         HallStop.Inputs => "PhobosHall_WhyInputs".Translate((hall.Work is { } work ? Lacks(hall, work) : "").Named("GOODS")).Resolve(),
         HallStop.Room => "PhobosHall_WhyRoom".Translate().Resolve(),
-        HallStop.Enough => "PhobosHall_WhyEnough".Translate(hall.Keep.Named("COUNT"), (hall.Work?.Makes.label ?? "").Named("WHAT")).Resolve(),
+        HallStop.Enough when hall.Sells => "PhobosHall_WhyNoBuyer".Translate(hall.Store.CountAll(hall.Work?.Makes ?? ThingDefOf.Silver).Named("COUNT")).Resolve(),
+        HallStop.Enough => "PhobosHall_WhyEnough".Translate(hall.Keep.Named("COUNT")).Resolve(),
         _ => "",
     };
 
@@ -94,7 +96,7 @@ static class HallWords
 
         string? silent = known.Since == null ? null : "PhobosHall_Silent".Translate(Goods(hall.Hall.radioCost).Named("COST")).Resolve();
         string? stage = hall.Build.Finished ? null : hall.Build.StageText(hall.People.Builders(), hall.Tile);
-        string? keeps = work == null ? null : hall.Keep > 0 ? "PhobosHall_KeepsUpTo".Translate(hall.Keep.Named("COUNT")).Resolve() : "PhobosHall_KeepsAll".Translate().Resolve();
+        string? keeps = work == null || hall.Sells ? null : hall.Keep > 0 ? "PhobosHall_KeepsUpTo".Translate(hall.Keep.Named("COUNT")).Resolve() : "PhobosHall_KeepsAll".Translate().Resolve();
         string? watts = work is { WattsEach: > 0f } ? "PhobosHall_Power".Translate(LineText.Watts(work.WattsEach).Named("WATTS")).Resolve() : null;
         Part("PhobosHall_PartMaking".Translate().Resolve(), silent, Doing(hall), work == null ? null : "PhobosHall_MadeFrom".Translate(Takes(work).Named("GOODS")).Resolve(),
             work?.SkillText is { } asks ? "PhobosHall_Skill".Translate(asks.Named("SKILL")).Resolve() : null, watts, keeps, stage);
@@ -106,20 +108,31 @@ static class HallWords
         List<HallPile> goodsIn = known.Store.Piles.Where(pile => pile.stuff == null && work?.Uses(pile.good) == true).ToList();
         if (hall.Holds > 0.0)
         {
-            Part("PhobosHall_PartIn".Translate().Resolve(), goodsIn.Count == 0 ? "PhobosHall_InNone".Translate().Resolve() : Piles(goodsIn) + "." + since);
+            Part("PhobosHall_PartIn".Translate().Resolve(), goodsIn.Count == 0 ? "PhobosHall_InNone".Translate().Resolve() : Piles(goodsIn) + "." + since, hall.Buys ? "PhobosHall_BuysLine".Translate(hall.Hall.buyDays.Named("DAYS")).Resolve() : null);
             List<HallPile> goodsOut = known.Store.Piles.Except(goodsIn).ToList();
             Part("PhobosHall_PartOut".Translate().Resolve(), goodsOut.Count == 0 ? "PhobosHall_OutNone".Translate().Resolve() : Piles(goodsOut) + "." + since,
-                "PhobosHall_LineStore".Translate(Weight(known.Store.Kilograms).Named("KEPT"), Weight(hall.Holds).Named("MOST")).Resolve());
+                "PhobosHall_LineStore".Translate(Weight(known.Store.Kilograms).Named("KEPT"), Weight(hall.Holds).Named("MOST")).Resolve(), work != null && hall.Sells ? SellsLine(hall) : null);
         }
-        if (hall.Quadrums.Count > 0 && known.Since == null) Part("PhobosHall_PartSilver".Translate().Resolve(), hall.Quadrums.Reverse().Select(quadrum => Quadrum(quadrum)).ToArray());
+        if (hall.Quadrums.Count > 0 && known.Since == null) Part("PhobosHall_PartSilver".Translate().Resolve(), hall.Quadrums.Reverse().Select(static quadrum => Quadrum(quadrum)).Prepend(SilverLine(hall)).ToArray());
         return new PitPage(hall.LabelCap, parts);
     }
+
+    /// <summary>What it sells, and how many more towns would take: "Towns near would take 14 more this quadrum".</summary>
+    static string SellsLine(WorldObject_PhobosHall hall) => (hall.Keep > 0 ? "PhobosHall_SellsOver" : "PhobosHall_SellsAll").Translate(hall.Keep.Named("COUNT")).Resolve() + " " + (TownTrade.Refusal
+        ?? (hall.TownsWant > 0 ? "PhobosHall_TownsWant".Translate(hall.TownsWant.Named("COUNT")) : "PhobosHall_TownsWantNone".Translate()).Resolve());
+
+    /// <summary>Where its silver goes, where any of it is to go anywhere.</summary>
+    static string? SilverLine(WorldObject_PhobosHall hall) => hall.KeepSilver < 0 ? null : TownTrade.AccountNear(hall.Tile) is { } account
+        ? "PhobosHall_SilverGoes".Translate(hall.KeepSilver.Named("SILVER"), account.townName.Named("TOWN")).Resolve() : "PhobosHall_SilverNoAccount".Translate().Resolve().CapitalizeFirst() + ".";
 
     /// <summary>A quadrum's figures: "This quadrum: 14 made, worth 980 silver, from goods worth 540; 120 paid. 320 left."</summary>
     static string Quadrum(HallQuadrum quadrum)
     {
         int ago = Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum - quadrum.quadrum;
         string when = ago <= 0 ? "PhobosHall_QuadrumNow".Translate().Resolve() : ago == 1 ? "PhobosHall_QuadrumLast".Translate().Resolve() : "PhobosHall_QuadrumsAgo".Translate(ago.Named("COUNT")).Resolve();
-        return "PhobosHall_Figures".Translate(when.Named("WHEN"), quadrum.pieces.Named("PIECES"), Silver(quadrum.made).Named("MADE"), Silver(quadrum.used).Named("USED"), Silver(quadrum.paid).Named("PAID"), Silver(quadrum.Left).Named("LEFT")).Resolve();
+        return "PhobosHall_Figures".Translate(when.Named("WHEN"), quadrum.pieces.Named("PIECES"), Silver(quadrum.made).Named("MADE"), Silver(quadrum.used).Named("USED"), Silver(quadrum.paid).Named("PAID"), Silver(quadrum.Left).Named("LEFT")).Resolve()
+            + (quadrum.sold > 0 ? " " + "PhobosHall_FiguresSold".Translate(quadrum.sold.Named("PIECES"), Silver(quadrum.soldFor).Named("SILVER")).Resolve() : "")
+            + (quadrum.bought > 0 ? " " + "PhobosHall_FiguresBought".Translate(Silver(quadrum.bought).Named("SILVER")).Resolve() : "")
+            + (quadrum.sentHome > 0 ? " " + "PhobosHall_FiguresHome".Translate(Silver(quadrum.sentHome).Named("SILVER")).Resolve() : "");
     }
 }

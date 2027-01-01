@@ -6,6 +6,7 @@ using Phobos.Framework.PowerLines;
 using Phobos.Framework.WorldMap;
 using Phobos.Industry.People;
 using Phobos.Industry.Pits;
+using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -61,10 +62,32 @@ public partial class WorldObject_PhobosHall
         foreach (int count in new[] { 0, 5, 10, 25, 50, 100, 250, 500, 1000, 2500 })
         {
             if (count > 0 && count < each) continue;
-            string label = count == 0 ? "PhobosHall_KeepAll".Translate().Resolve() : "PhobosHall_KeepCount".Translate(count.Named("COUNT")).Resolve();
+            string label = count == 0 ? (sells ? "PhobosHall_KeepNone" : "PhobosHall_KeepAll").Translate().Resolve() : "PhobosHall_KeepCount".Translate(count.Named("COUNT")).Resolve();
             if (count == keep) label += " " + "PhobosPit_HireNow".Translate().Resolve();
             menu.Add(new FloatMenuOption(label, () => { KeepUpTo(count); Said(); }));
         }
+        Find.WindowStack.Add(new FloatMenu(menu));
+    }
+
+    /// <summary>Whether it buys and sells, and where its silver goes: one button, one menu (0.28.0).</summary>
+    internal void AskTrade()
+    {
+        static string Box(bool on, string key) => (on ? "PhobosHall_IsOn" : "PhobosHall_IsOff").Translate(key.Translate().Resolve().Named("WHAT")).Resolve();
+        Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+        {
+            new(Box(sells, "PhobosHall_Sell"), () => { Sell(!sells); Said(); }) { tooltip = "PhobosHall_SellDesc".Translate(TownTrade.Reach.ToString("0").Named("TILES")).Resolve() },
+            new(Box(buys, "PhobosHall_Buy"), () => { Buy(!buys); Said(); }) { tooltip = "PhobosHall_BuyDesc".Translate(Hall.buyDays.Named("DAYS")).Resolve() },
+            new("PhobosHall_KeepSilver".Translate((keepSilver < 0 ? "PhobosHall_KeepSilverAll".Translate() : "PhobosHall_Silver".Translate(keepSilver.Named("COUNT"))).Resolve().Named("NOW")).Resolve(), AskSilver)
+                { tooltip = "PhobosHall_KeepSilverDesc".Translate().Resolve() },
+        }));
+    }
+
+    void AskSilver()
+    {
+        var menu = new List<FloatMenuOption> { new("PhobosHall_KeepSilverAll".Translate().Resolve().CapitalizeFirst(), () => { KeepSilverUpTo(-1); Said(); }) };
+        string? none = TownTrade.AccountNear(Tile) == null ? "PhobosHall_SilverNoAccount".Translate().Resolve() : null;
+        foreach (int silver in new[] { 0, 100, 250, 500, 1000, 2500 })
+            menu.Add(new FloatMenuOption("PhobosHall_KeepSilverOver".Translate(silver.Named("SILVER")).Resolve() + (none == null ? "" : ": " + none), none != null ? null : () => { KeepSilverUpTo(silver); Said(); }));
         Find.WindowStack.Add(new FloatMenu(menu));
     }
 
@@ -83,7 +106,8 @@ public partial class WorldObject_PhobosHall
     internal IEnumerable<(string Label, string Desc, string Icon, string? Refused, Action Act)> Orders()
     {
         yield return ("PhobosHall_Good".Translate().Resolve(), "PhobosHall_GoodDesc".Translate().Resolve(), "UI/Designators/Claim", HallKind == null ? HallWords.Why(this, Rules.HallStop.Unknown) : null, AskGood);
-        yield return ("PhobosHall_Keep".Translate().Resolve(), "PhobosHall_KeepDesc".Translate().Resolve(), "UI/Commands/Halt", recipe == null ? HallWords.Why(this, Rules.HallStop.NoGood) : null, AskKeep);
+        yield return ("PhobosHall_Keep".Translate().Resolve(), (sells ? "PhobosHall_KeepDescSells" : "PhobosHall_KeepDesc").Translate().Resolve(), "UI/Commands/Halt", recipe == null ? HallWords.Why(this, Rules.HallStop.NoGood) : null, AskKeep);
+        yield return ("PhobosHall_Trade".Translate().Resolve(), "PhobosHall_TradeDesc".Translate().Resolve(), "UI/Commands/Trade", TownTrade.Refusal, AskTrade);
         yield return ((off ? "PhobosHall_Open" : "PhobosHall_Close").Translate().Resolve(), (off ? "PhobosHall_OpenDesc" : "PhobosHall_CloseDesc").Translate().Resolve(), off ? "UI/Commands/ForceCaravanToDepart" : "UI/Commands/PauseCaravan", null, AskClose);
     }
 

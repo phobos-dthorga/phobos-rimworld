@@ -4,6 +4,26 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.28.0] - 2027-01-02 - Draft
+
+Halls of your own buy and sell by themselves (slice wi-s5.4, docs/development/world/world-industry.md, IN63 to IN66 and IN83 to IN87). That a hall may sell to towns and buy from them is the owner's; how, how much and when are the agent's choices, for the owner to revise. Needs D'thorga Signals and Society 0.638.0. No mod setting is added, removed or given a new default: each hall has switches of its own, off at first.
+
+### Added
+
+- **A hall can sell what it makes to towns by itself.** Press Buy and sell on the hall, or on its page in the Ledger. Each day it sells to towns within 60 tiles, the best paid first. A town buys no more than it lacks, pays from the silver in its shop, and carters take their pay off the price.
+- **A hall can buy what it lacks**, for three days of work at a time, from towns with some to spare. It pays with the silver that lies there, and keeps back what the hired hands will need.
+- **Its silver can go to your credit union account.** Once a quadrum, what is over a mark you set is paid into your nearest account. Five days' pay always stays.
+- **The choice of what a hall makes says how many towns near would take.**
+- **Its page shows what towns bought, what goods cost and what went home**, quadrum by quadrum.
+
+### Changed
+
+- **Most to keep means what stays for you to fetch**, on a hall that sells. The rest is sold, and the hall makes no more than towns would take.
+
+### Save compatibility
+
+- Safe to update mid-game. Halls that stand go on as they were, with buying and selling off.
+
 ## [0.27.0] - 2027-01-02 - Draft
 
 Halls of your own on empty land (slice wi-s5.3, docs/development/world/world-industry.md, IN55 to IN82). That you choose each hall's good and run it from the Ledger, the modest pay and the setting that raises it are the owner's; every other figure, the stages, the words and the map mark are the agent's, for the owner to revise. Two settings are added, both on the settings page's new part Halls of your own: How well your own halls pay, 100% at first, and War shuts your halls, on at first. The setup wizard asks about both.

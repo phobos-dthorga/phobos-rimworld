@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.638.0] - 2027-01-02 - Draft
+
+What a hall of the colony's own needs to trade with towns (slice wi-s5.4, docs/development/world/world-industry.md, IN63 to IN66): this mod's part, used by D'thorga Industry 0.28.0. Nothing here changes by itself. Written by the agent, for the owner to revise. No setting is added, removed or given a new default.
+
+### For modders
+
+- **TownTrade is a public door for works that trade without a visit.** It says which towns within reach of a tile would buy or sell a good this quadrum, at what price and carriage, and how much silver their shops hold. A sale or purchase made through it goes into the colony's own trade book, so prices move as they do after a caravan's trade.
+- **CreditUnion.PayInFromWorks pays silver into an account** from such a work. It joins the town's own silver, as every deposit does.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back. Nothing new is saved.
+
 ## [0.637.0] - 2027-01-02 - Draft
 
 Sounds already made, put where they belong: this mod's part of slice sfx-s2.1 (docs/development/art-and-sound/sound-catalogue.md, "Sounds everywhere they fit"), on the owner's go of 2 Jan 2027. The sounds were made on 23 and 24 Dec 2026 and picked by the owner; where each plays, and how loud, is the agent's choice, for the owner to revise. Needs D'thorga Framework 0.1071.0. No setting is added, removed or given a new default.

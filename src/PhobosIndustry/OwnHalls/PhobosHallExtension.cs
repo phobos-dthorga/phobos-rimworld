@@ -39,6 +39,11 @@ public class PhobosHallExtension : DefModExtension
     /// <summary>How many days with too little food those who live there bear before they pack up.</summary>
     public int hungryDays = 2;
 
+    /// <summary>For how many days of work it buys goods, and keeps the pay of its hired hands back as it does (0.28.0).</summary>
+    public int buyDays = 3;
+    /// <summary>For how many days the hired hands' pay stays there when silver goes home, and the least that is worth sending.</summary>
+    public int payDaysKept = 5, leastHome = 50;
+
     internal PeopleTerms Terms => new(figures.payPerDay, hireTiles, handsEachTown, mostHired, hungryDays);
 
     /// <summary>The most people who can ever work there.</summary>
@@ -52,6 +57,6 @@ public class PhobosHallExtension : DefModExtension
         if (stages.Exists(static stage => stage is not HallStage)) yield return "a hall's stages need Class=\"Phobos.Industry.OwnHalls.HallStage\"";
         else if (stages.Count > 0 && stages[^1] is HallStage { places: <= 0 } or HallStage { holds: <= 0f }) yield return "a hall's last stage must have places and hold something";
         if (leaveSilver < 0 || givesBack is < 0f or > 1f) yield return "leaveSilver must not be below 0, and givesBack from 0 to 1";
-        if (hireTiles < 0f || handsEachTown < 0 || mostHired < 0 || hungryDays < 1) yield return "the hired hands' figures must not be below 0, and hungryDays not below 1";
+        if (hireTiles < 0f || handsEachTown < 0 || mostHired < 0 || hungryDays < 1 || buyDays < 1 || payDaysKept < 0) yield return "the hired hands' figures must not be below 0, and hungryDays and buyDays not below 1";
     }
 }

@@ -341,6 +341,18 @@ public static partial class CreditUnion
         return text;
     }
 
+    /// <summary>
+    /// Silver that a work of the colony's out in the world pays into an account (Radio 0.638.0; world industry IN65): it joins the town's own silver, as every deposit does. Answers what went in: all of it, or nothing
+    /// while the account is frozen.
+    /// </summary>
+    public static int PayInFromWorks(CreditUnionAccount account, int amount)
+    {
+        if (amount <= 0 || account.town is not { Destroyed: false } || Frozen(account) != null || !Accounts.Contains(account)) return 0;
+        account.vault += amount;
+        Change(account, amount, CreditUnionEntry.PaidIn);
+        return amount;
+    }
+
     /// <summary>Leaves: everything, the share too, goes out to the caravan, and the account closes.</summary>
     public static string Leave(Settlement town, Caravan? caravan)
     {

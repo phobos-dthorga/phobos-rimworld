@@ -104,6 +104,8 @@ public sealed class HallQuadrum : IExposable
     /// <summary>What was made, what it was made from, and what the hired hands were paid.</summary>
     public double made, used;
     public int paid;
+    /// <summary>How many were sold to towns and what that brought, carriage paid; what was paid for goods it lacked, carriage and all; and what went to an account (0.28.0).</summary>
+    public int sold, soldFor, bought, sentHome;
 
     /// <summary>What its work added, once the hired hands are paid.</summary>
     public double Left => made - used - paid;
@@ -116,5 +118,9 @@ public sealed class HallQuadrum : IExposable
         Scribe_Values.Look(ref made, "PhobosHall_QuadrumMade");
         Scribe_Values.Look(ref used, "PhobosHall_QuadrumUsed");
         Scribe_Values.Look(ref paid, "PhobosHall_QuadrumPaid");
+        Scribe_Values.Look(ref sold, "PhobosHall_QuadrumSold");
+        Scribe_Values.Look(ref soldFor, "PhobosHall_QuadrumSoldFor");
+        Scribe_Values.Look(ref bought, "PhobosHall_QuadrumBought");
+        Scribe_Values.Look(ref sentHome, "PhobosHall_QuadrumSentHome");
     }
 }

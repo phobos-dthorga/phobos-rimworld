@@ -60,4 +60,8 @@
   <PhobosIndustry_BreakOutOfReach>one of the towns is beyond how far unseen trade reaches</PhobosIndustry_BreakOutOfReach>
   <PhobosIndustry_ReachNearEnded>Unseen trade now reaches only towns near you: {COUNT} deals between towns further away ended this quadrum.</PhobosIndustry_ReachNearEnded>
   <PhobosIndustry_ReachOffEnded>Unseen trade is switched off: {COUNT} deals between towns ended this quadrum, and towns' prices now follow their own goods alone.</PhobosIndustry_ReachOffEnded>
+
+  <!-- Works of the colony's own that trade with towns by themselves (0.638.0). -->
+  <PhobosTownTrade_Off>Towns trade without a visit only with World industry on, in D'thorga Signals and Society's settings.</PhobosTownTrade_Off>
+  <PhobosTownTrade_NotYet>What towns lack and have to spare is not known yet. It is worked out at the turn of a quadrum.</PhobosTownTrade_NotYet>
 </LanguageData>

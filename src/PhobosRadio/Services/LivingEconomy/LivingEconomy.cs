@@ -527,12 +527,14 @@ public static partial class LivingEconomy
     }
 
     /// <summary>The colony traded with a town, there or with its visiting trader (LR29's figure): trade for the town, and the colony hears how it fares.
-    /// <paramref name="bySea"/>: with the skipper of one of its ships, so the same silver is also marked as trade by sea (ST2), never counted twice.</summary>
-    internal static void Traded(Settlement town, double value, bool bySea = false)
+    /// <paramref name="bySea"/>: with the skipper of one of its ships, so the same silver is also marked as trade by sea (ST2), never counted twice.
+    /// Not <paramref name="seen"/>: a work of the colony's out in the world traded (Radio 0.638.0), so nobody heard how the town fares and the paper has nothing to tell.</summary>
+    internal static void Traded(Settlement town, double value, bool bySea = false, bool seen = true)
     {
         if (Measured(town) is not { } place || value <= 0) return;
         place.now.trade += value;
         if (bySea) place.now.bySea += value;
+        if (!seen) return;
         Heard(town);
         Gazette.Town(town, GazetteKind.Trade, silver: value);
         if (bySea && Seen.Wants("radio.economy-measured", null, "by sea"))

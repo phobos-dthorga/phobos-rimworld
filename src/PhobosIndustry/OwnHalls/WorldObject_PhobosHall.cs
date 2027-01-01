@@ -157,7 +157,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
     bool AtWar => IndustryMod.Settings.warShutsHalls && HallLand.Holder(Tile) is { } holder && holder.HostileTo(Faction.OfPlayer);
 
     /// <summary>How many more batches it should make, by what it should keep.</summary>
-    int Wanted(HallWork work) => HallStoreRule.Until(keep, store.CountAll(work.Makes), work.Count);
+    int Wanted(HallWork work) => sells ? HallTradeRule.Until(keep, work == Work ? TownsWant : 0, store.CountAll(work.Makes), work.Count) : HallStoreRule.Until(keep, store.CountAll(work.Makes), work.Count);
 
     int Room(HallWork work, HallBatch batch) => HallStoreRule.Room(Holds - store.Kilograms, batch.Kilograms, work.KilogramsOut(batch));
 
@@ -216,6 +216,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         HallGoods.Forget();
         People.Eat();
         Quarrel();
+        bool turned = quadrums.Count > 0 && quadrums[^1].quadrum != Find.TickManager.TicksAbs / GenDate.TicksPerQuadrum;
+        BuyGoods();
         HallStop stop = Stop;
         bool worked = stop is HallStop.None && MakeGoods();
         if (daysRun > 0 || worked) busy = PitRule.Lately(busy, worked ? Hands(Work!, Places).All / (double)Math.Max(1, Hall.MostPlaces) : 0.0, daysRun);
@@ -229,6 +231,8 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
             People.PayDay(worked);
             if (before > People.Purse) ThisQuadrum.paid += before - People.Purse;
         }
+        SellGoods();
+        SilverHome(turned);
         Tell();
         if (Speaks) Learn();
     }
@@ -489,6 +493,7 @@ public partial class WorldObject_PhobosHall : WorldObject, IPeopledPlace
         knownStore.ExposeData("PhobosHall_KnownStore");
         Scribe_Values.Look(ref knownLately, "PhobosHall_KnownLately");
         Scribe_Values.Look(ref knownStop, "PhobosHall_KnownStop");
+        ExposeTrade();
         People.ExposeData("PhobosHall");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         kind ??= "";

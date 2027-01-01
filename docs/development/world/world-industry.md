@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
 that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
-in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 three pieces are built: the sums with [what towns can take, measured](#what-the-towns-can-take-measured), the people a pit and a hall share, and [a hall on empty land](#a-hall-on-empty-land-as-built-in75-to-in82). **Waits on:** the owner's picks of the places' pictures.
+in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. Of wi-s5 four pieces are built: the sums with [what towns can take, measured](#what-the-towns-can-take-measured), the people a pit and a hall share, [a hall on empty land](#a-hall-on-empty-land-as-built-in75-to-in82), and its [buying and selling](#buying-and-selling-as-built-in83-to-in87). **Waits on:** the owner's picks of the places' pictures.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that
@@ -411,7 +411,7 @@ that opens it.
 | wi-s5.1 | **Built** (D'thorga Industry 0.25.2). **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | nothing |
 | wi-s5.2 | **Built** (D'thorga Industry 0.26.0). **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
 | wi-s5.3 | **Built** (D'thorga Industry 0.27.0). **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74). What was settled as it was built: [below](#a-hall-on-empty-land-as-built-in75-to-in82) | nothing |
-| wi-s5.4 | **Buying and selling**, and the silver's way home (IN63 to IN66) | 3 |
+| wi-s5.4 | **Built** (D'thorga Industry 0.28.0, Signals and Society 0.638.0). **Buying and selling**, and the silver's way home (IN63 to IN66). What was settled as it was built: [below](#buying-and-selling-as-built-in83-to-in87) | nothing |
 | wi-s5.5 | **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71) | 4 |
 
 After wi-s5.3 the [scale-up](scale-up.md) slices can begin. **Pictures:** none paid for. **Settings:** the one IN39 already had, and how well halls pay (card `wi5-pay`).
@@ -433,6 +433,18 @@ The choices the design left open, settled by the agent on 2 Jan 2027 for the own
 
 **Left for later:** a belt from a pit into a hall, and supply rounds to one (both in IN63). **Not as designed:** no uninstall step closes halls, since the Framework has
 none for this mod; the README and the guide say to take them down first. The pit has no window of its own to open from the Ledger, so its page is shown there.
+
+### Buying and selling, as built (IN83 to IN87)
+
+Settled by the agent on 2 Jan 2027, for the owner to revise [A]. `TownTrade` in Signals and Society is the public door; the sums are `OwnHallRule`'s and `HallTradeRule`'s.
+
+| Row | What | Why |
+| --- | --- | --- |
+| IN83 | **Selling and buying are two switches under one button, both off at first.** With selling on, "Most to keep" is what stays for a caravan | A hall is for home until you say otherwise. IN64's "fill what home lacks first" is that number, since a hall cannot know what home lacks |
+| IN84 | **A town trades only goods its own traders take**, and sells none above its people's tech level. A hall sells only what it makes | A family's lack is a sum; a village short of "metals" has no plasteel to sell. And a caravan cannot bring home's goods to sell dear |
+| IN85 | **It buys for three days of work, whole batches only, and never half of what a batch needs.** The hired hands' pay for those days is kept back | Silver is not tied up in cloth that waits for a button |
+| IN86 | **Silver goes home once a quadrum, to the nearest open account**, over a mark you set, and five days' pay stays | The credit union writes a statement for every deposit; daily ones would fill the mail |
+| IN87 | **Nobody was there, so nothing is heard.** A hall's trade moves prices and a town's savings as a caravan's does, but tells you nothing of how the town fares and is not news | Else a hall would be a spy in nine towns |
 
 ## Part F: waste, smoke and wasters (IN42 to IN45)
 

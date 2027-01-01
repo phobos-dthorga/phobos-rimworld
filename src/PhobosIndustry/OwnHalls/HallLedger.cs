@@ -113,17 +113,19 @@ public static class HallLedger
         if (shown == null) return chosen;
 
         var right = new Rect(area.x + ListWidth + Gap, area.y, area.width - ListWidth - Gap, area.height);
-        float wide = (right.width - Gap * (shown.Orders.Count - 1) / 2f) / Mathf.Max(1, shown.Orders.Count), x = right.x;
-        foreach (HallLedgerOrder order in shown.Orders)
+        // At most four abreast, so that every name has room.
+        int across = Mathf.Clamp(shown.Orders.Count, 1, 4), down = (shown.Orders.Count + across - 1) / across;
+        float wide = (right.width - Gap * (across - 1) / 2f) / across, high = down * (ButtonHigh + Gap / 2f);
+        for (int i = 0; i < shown.Orders.Count; i++)
         {
-            if (KitButtons.Act(new Rect(x, right.y, wide, ButtonHigh), order.Label, order.Refused, order.Tip))
+            HallLedgerOrder order = shown.Orders[i];
+            if (KitButtons.Act(new Rect(right.x + i % across * (wide + Gap / 2f), right.y + i / across * (ButtonHigh + Gap / 2f), wide, ButtonHigh), order.Label, order.Refused, order.Tip))
             {
                 order.Act();
                 readAt = -1f;
             }
-            x += wide + Gap / 2f;
         }
-        Rect inner = detail.Begin(new Rect(right.x, right.y + ButtonHigh + Gap, right.width, right.height - ButtonHigh - Gap));
+        Rect inner = detail.Begin(new Rect(right.x, right.y + high + Gap / 2f, right.width, right.height - high - Gap / 2f));
         WITab_PhobosPit.Draw(new Rect(0f, 0f, inner.width, 9999f), shown.Page);
         detail.End(WITab_PhobosPit.HeightOf(shown.Page, inner.width));
         return chosen;

@@ -640,7 +640,7 @@
       "name": "Your halls as ledgers, the four ways to found, each hall's workers and share set in the Ledger",
       "state": "firm",
       "go": {"date": "2027-01-01", "words": "By card wi5-halls-go, 1 Jan 2027: All five pieces, then scale-up"},
-      "rows": ["IN33-IN36", "IN38", "IN39", "IN55-IN82"],
+      "rows": ["IN33-IN36", "IN38", "IN39", "IN55-IN87"],
       "pieces": [
         {
           "id": "wi-s5.1",
@@ -666,7 +666,8 @@
         {
           "id": "wi-s5.4",
           "name": "Buying and selling, and the silver's way home (after wi-s5.3)",
-          "rows": ["IN63-IN66"],
+          "rows": ["IN63-IN66", "IN83-IN87"],
+          "built": [{"mod": "D'thorga Industry", "version": "0.28.0"}, {"mod": "D'thorga Signals and Society", "version": "0.638.0"}],
           "touches": ["src/PhobosIndustry/", "src/PhobosRadio/Services/"]
         },
         {

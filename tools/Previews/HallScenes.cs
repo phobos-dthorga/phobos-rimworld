@@ -40,12 +40,12 @@ public sealed class HallScenes : IScenes
 
     static PitPage Working() => new("Tailors' hall", new List<PitPagePart>
     {
-        Part("Making", Say("Makes", "duster".Named("WHAT"), Say("OneIn", "2".Named("DAYS")).Named("PACE")), Say("MadeFrom", "80 cloth".Named("GOODS")), Say("Skill", "Crafting 4".Named("SKILL")), Say("KeepsUpTo", 25.Named("COUNT"))),
+        Part("Making", Say("Makes", "duster".Named("WHAT"), Say("OneIn", "2".Named("DAYS")).Named("PACE")), Say("MadeFrom", "80 cloth".Named("GOODS")), Say("Skill", "Crafting 4".Named("SKILL"))),
         Part("People", Say("Places", 12.Named("PLACES")), Pit("PageHired", 4.Named("COUNT"), 4.Named("WANTED"), 12.Named("MOST")), Pit("PagePurse", 820.Named("SILVER"), "13 days".Named("TIME")),
             Pit("PageLives", 2.Named("COUNT"), "Twik and Agnesh".Named("PEOPLE")), Pit("PageLarder", "31".Named("DAYS"))),
-        Part("In", "640 cloth and 90 devilstrand."),
-        Part("Out", "11 dusters.", Say("LineStore", T("0.3").Named("KEPT"), T("8").Named("MOST"))),
-        Part("Silver", Quadrum("QuadrumNow", 7, "1,420", "610", "360", "450"), Quadrum("QuadrumLast", 9, "1,830", "790", "430", "610")),
+        Part("In", "640 cloth and 90 devilstrand.", Say("BuysLine", 3.Named("DAYS"))),
+        Part("Out", "5 dusters.", Say("LineStore", T("0.3").Named("KEPT"), T("8").Named("MOST")), Say("SellsOver", 5.Named("COUNT")) + " " + Say("TownsWant", 14.Named("COUNT"))),
+        Part("Silver", Say("SilverGoes", 500.Named("SILVER"), "Port Kell".Named("TOWN")), Quadrum("QuadrumNow", 7, "1,420", "610", "360", "450"), Quadrum("QuadrumLast", 9, "1,830", "790", "430", "610") + " " + Say("FiguresSold", 9.Named("PIECES"), Silver("1,690").Named("SILVER")) + " " + Say("FiguresBought", Silver("540").Named("SILVER")) + " " + Say("FiguresHome", Silver("700").Named("SILVER"))),
     });
 
     static PitPage Silent() => new("Foundry", new List<PitPagePart>
@@ -68,17 +68,17 @@ public sealed class HallScenes : IScenes
 
     static List<HallLedgerOrder> Orders() => new()
     {
-        new(Say("Good"), "", null, Nothing), new(Say("Keep"), "", null, Nothing), new(Say("Close"), "", null, Nothing), new(Pit("Hire"), "", null, Nothing), new(Say("Show"), "", null, Nothing),
+        new(Say("Good"), "", null, Nothing), new(Say("Keep"), "", null, Nothing), new(Say("Trade"), "", null, Nothing), new(Say("Close"), "", null, Nothing), new(Pit("Hire"), "", null, Nothing), new(Say("Show"), "", null, Nothing),
     };
 
     static void Nothing() { }
 
     static List<HallGoodRow> Goods() => new()
     {
-        new(null, "Duster", "80 cloth", Say("OneIn", "2".Named("DAYS")), "Crafting 4", true, null),
-        new(null, "Parka", "80 cloth", Say("OneIn", "2".Named("DAYS")), "Crafting 4", false, null),
-        new(null, "Button-down shirt", "45 cloth", Say("PerDay", "1.1".Named("COUNT")), null, false, null),
-        new(null, "Flak vest", "60 steel, 30 cloth and 1 component", Say("OneIn", "3".Named("DAYS")), "Crafting 6, " + Say("NeedsPower"), false, null),
-        new(null, "Tribalwear", "60 cloth", Say("PerDay", "1.4".Named("COUNT")), null, false, null),
+        new(null, "Duster", "80 cloth", Say("OneIn", "2".Named("DAYS")), "Crafting 4", true, null, Say("TownsTake", 12.Named("COUNT"))),
+        new(null, "Parka", "80 cloth", Say("OneIn", "2".Named("DAYS")), "Crafting 4", false, null, Say("TownsTakeNone")),
+        new(null, "Button-down shirt", "45 cloth", Say("PerDay", "1.1".Named("COUNT")), null, false, null, Say("TownsTake", 31.Named("COUNT"))),
+        new(null, "Flak vest", "60 steel, 30 cloth and 1 component", Say("OneIn", "3".Named("DAYS")), "Crafting 6, " + Say("NeedsPower"), false, null, Say("TownsTakeNone")),
+        new(null, "Tribalwear", "60 cloth", Say("PerDay", "1.4".Named("COUNT")), null, false, null, Say("TownsTake", 8.Named("COUNT"))),
     };
 }
