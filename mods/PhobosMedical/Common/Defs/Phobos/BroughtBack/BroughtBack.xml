@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Bringing the dead back by standing order (Medical 0.66.0; docs/development/medical/the-dead-brought-back.md). Nothing here is seen without
+    Altered Carbon 2. Every figure is authored: the class says what each one is for. The beliefs are filled in from Mods/AlteredCarbon.
+  -->
+  <Phobos.Medical.BroughtBack.PhobosReturnRulesDef>
+    <defName>PhobosMedical_ReturnRules</defName>
+    <label>bringing the dead back</label>
+    <carefulMedicine>8</carefulMedicine>
+    <carefulTicks>2500</carefulTicks>
+    <doctorWaitHours>6</doctorWaitHours>
+    <atOnce>2</atOnce>
+    <coldCelsius>0</coldCelsius>
+    <keepTicks>3600000</keepTicks>
+    <gatherTicks>2500</gatherTicks>
+    <afterStoppedTicks>15000</afterStoppedTicks>
+    <mendCostGuess>25</mendCostGuess>
+    <grownAgeLeast>18</grownAgeLeast>
+    <neverBack />
+    <sameSexOnly />
+    <sameXenotypeOnly />
+    <sameRaceOnly />
+  </Phobos.Medical.BroughtBack.PhobosReturnRulesDef>
+
+  <JobDef>
+    <defName>PhobosMedical_TakeStackWithCare</defName>
+    <driverClass>Phobos.Medical.BroughtBack.JobDriver_PhobosTakeStackWithCare</driverClass>
+    <reportString>taking the stack out of TargetA with care.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- Under operations on the living (75 and 70) and above everything a doctor does for the well: the living first. -->
+  <WorkGiverDef>
+    <defName>PhobosMedical_StackWithCare</defName>
+    <label>take stacks out of the dead with care</label>
+    <giverClass>Phobos.Medical.BroughtBack.WorkGiver_PhobosStackWithCare</giverClass>
+    <workType>Doctor</workType>
+    <priorityInType>65</priorityInType>
+    <verb>take the stack out of</verb>
+    <gerund>taking the stack out of</gerund>
+    <!-- The right-click has its own line, with the reason where it can't be done. -->
+    <directOrderable>false</directOrderable>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <!-- A promised body to the cold, and an empty one to a bed. -->
+  <WorkGiverDef>
+    <defName>PhobosMedical_MovePromisedBody</defName>
+    <label>carry bodies that are promised to somebody</label>
+    <giverClass>Phobos.Medical.BroughtBack.WorkGiver_PhobosMovePromisedBody</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>120</priorityInType>
+    <verb>carry</verb>
+    <gerund>carrying</gerund>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <LetterDef>
+    <defName>PhobosMedical_AskToBringBack</defName>
+    <letterClass>Phobos.Medical.BroughtBack.ChoiceLetter_PhobosBringBack</letterClass>
+    <color>(204, 196, 135)</color>
+    <flashColor>(204, 196, 135)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
+</Defs>

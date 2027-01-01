@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Phobos.Framework.Debug;
 using Phobos.Framework.Kit;
@@ -23,6 +24,9 @@ public sealed class CareLine
     public CareState State;
     public string Why = "";
     public readonly List<Pawn> People = new();
+    /// <summary>For somebody no person on the map stands for, such as one of the dead (Medical 0.66.0): what a click on the line does.</summary>
+    public Action? Pressed;
+    public int Count => People.Count + (Pressed != null ? 1 : 0);
 }
 
 /// <summary>What one reading of a map found. Derived, never saved.</summary>
@@ -58,11 +62,22 @@ public sealed class CareReading
         AddTo(all, order, look, pawn);
     }
 
+    /// <summary>Somebody who is not among the people of the map: a line of their own, and what a click on it does.</summary>
+    public void AddOther(int row, PhobosCareOrderDef order, in CareLook look, Action pressed)
+    {
+        if (look.State == CareState.None) return;
+        if (!byCell.TryGetValue((row, order), out List<CareLine>? cell)) byCell[(row, order)] = cell = new List<CareLine>();
+        if (!byOrder.TryGetValue(order, out List<CareLine>? all)) byOrder[order] = all = new List<CareLine>();
+        var line = new CareLine { Order = order, State = look.State, Why = look.Why, Pressed = pressed };
+        cell.Add(line);
+        all.Add(line);
+    }
+
     static void AddTo(List<CareLine> lines, PhobosCareOrderDef order, in CareLook look, Pawn pawn)
     {
         for (int i = 0; i < lines.Count; i++)
         {
-            if (lines[i].State != look.State || lines[i].Why != look.Why) continue;
+            if (lines[i].State != look.State || lines[i].Why != look.Why || lines[i].Pressed != null) continue;
             lines[i].People.Add(pawn);
             return;
         }
@@ -79,7 +94,7 @@ public sealed class CareReading
         int count = 0;
         for (int i = 0; i < lines.Count; i++)
         {
-            if (lines[i].State == state) count += lines[i].People.Count;
+            if (lines[i].State == state) count += lines[i].Count;
         }
         return count;
     }
@@ -147,6 +162,7 @@ public sealed class CareSurvey
         for (int i = 0; i < orders.Count; i++)
         {
             if (orders[i].Worker.OneItem != null) next.Free[orders[i]] = orders[i].Worker.Free(map);
+            orders[i].Worker.Others(next);
         }
         people.Clear();
         people.AddRange(map.mapPawns.AllPawnsSpawned);
@@ -191,7 +207,7 @@ public sealed class CareSurvey
             (int answer, CareSource from) = CareSheet.AnswerFor(pawn, order);
             return order.Worker.Look(pawn, answer, from);
         }
-        catch (System.Exception e)
+        catch (Exception e)
         {
             Log.ErrorOnce(MedicalMod.LogPrefix + " The Healthcare page could not read " + order.defName + ": " + e, order.shortHash ^ 0x43415245);
             return default;

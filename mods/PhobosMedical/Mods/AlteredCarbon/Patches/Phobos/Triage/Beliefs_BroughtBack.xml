@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Altered Carbon 2's beliefs about stacks and new bodies, read by the standing order that brings the dead back (Medical 0.66.0; SV167 and SV171 in
+       docs/development/medical/the-dead-brought-back.md). Only while "Beliefs are respected" stands. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Ideology</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Phobos.Medical.BroughtBack.PhobosReturnRulesDef/neverBack</xpath>
+          <value>
+            <li>AC_Stacking_Despised</li>
+            <li>AC_Sleeving_Despised</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Phobos.Medical.BroughtBack.PhobosReturnRulesDef/sameSexOnly</xpath>
+          <value>
+            <li>AC_CrossSleeving_Despised</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Phobos.Medical.BroughtBack.PhobosReturnRulesDef/sameXenotypeOnly</xpath>
+          <value>
+            <li>AC_XenoSleeving_Despised</li>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/Phobos.Medical.BroughtBack.PhobosReturnRulesDef/sameRaceOnly</xpath>
+          <value>
+            <li>AC_RaceSleeving_Despised</li>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

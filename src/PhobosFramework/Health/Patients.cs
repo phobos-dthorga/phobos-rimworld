@@ -41,11 +41,12 @@ public enum PatientRefusal
 /// </summary>
 public static class Patients
 {
-    /// <summary>Spawned, alive, humanlike, past babyhood, and the player's own or the player's guest or prisoner.</summary>
+    /// <summary>Spawned, alive, humanlike, past babyhood, and the player's own or the player's guest or prisoner. Never a body with nobody in it, which the game counts as a guest
+    /// once it lies in a bed (Framework 0.1066.0, SV99).</summary>
     public static bool IsPlayersPerson(Pawn pawn) =>
         pawn.Spawned && !pawn.Dead && pawn.RaceProps.Humanlike && pawn.health?.hediffSet != null
         && !DevelopmentalStageExtensions.Baby(pawn.DevelopmentalStage)
-        && (pawn.Faction == Faction.OfPlayer || pawn.HostFaction == Faction.OfPlayer);
+        && (pawn.Faction == Faction.OfPlayer || pawn.HostFaction == Faction.OfPlayer) && !EmptyBodies.IsEmpty(pawn);
 
     /// <summary>
     /// One of the colony's people with a flesh body: what every Phobos treatment needs before anything else. A vehicle is a pawn to

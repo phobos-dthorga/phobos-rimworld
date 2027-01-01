@@ -113,6 +113,7 @@ All XML; the code is in the Framework.
 | Dubs Bad Hygiene | The safety shower and electrolyser draw plumbed water; its showers and baths count as safety showers; its washing decontaminates | C# + XML | `Mods/DubsBadHygiene` |
 | Combat Extended | Its incendiary burn joins our burn care; its smoke inhalation counts as bronchospasm and needs oxygen | XML | `Mods/CombatExtended` |
 | Altered Carbon 2 (`hlx.UltratechAlteredCarbon`) | Triage fits its empty neural stack in the living people of the groups the player ticks; never a stack that holds a mind (0.59.0, SV139 to SV144) | XML mark read by C# | `Mods/AlteredCarbon`, `Triage/Services/TriagePlanner.Stacks.cs` |
+| Altered Carbon 2 (`hlx.UltratechAlteredCarbon`) | The dead brought back by standing order: its stack taken out with the head left on, its sleeve gestator ordered to mend or grow a body, and its own operation ordered (0.66.0, SV167 to SV183). With one name gone it all stays off, with one line in the log | C#, by name | `BroughtBack/Gestators.cs` |
 | Useful Marks (`Andromeda.UsefulMarks`) | Triage tags show as its marks; our overlay stands down | C# | `Mods/UsefulMarks/1.7` |
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The radiation control line and its designators; potassium iodide taken before going in (0.16.0, SD21) | XML (+ Framework C#) | `Mods/Rimatomics` |
 | VFE Medical (`vanillaexpanded.vfemedical`) | Its intravenous drip stand keeps a burn-shock patient on fluids (0.16.0, SD23) | XML list read by C# | `BurnsAndSmoke/Rules.xml` |

@@ -68,6 +68,18 @@ public sealed class CareScenes : IScenes
         {
             News = "PhobosCare_Off".Translate("PhobosTriage_SettingEnabled".Translate().Named("SETTING")).Resolve(), Lines = Everybody(true),
         }));
+        scenes.Part("care-back", "Brought back, with who is coming back", Size, rect => Draw(rect, WithBack(Sheet()) with
+        {
+            Row = 1, Column = 4, ListTitle = "PhobosBack_List".Translate(), Lines = Dead(),
+            Chosen = new CareChosenFace(Cell("Your colonists", "brought back"), null, new[] { Answer("PhobosBack_AnswerNever", false), Answer("PhobosBack_AnswerAsk", false), Answer("PhobosBack_AnswerYes", true) },
+                "PhobosBack_HintYes".Translate() + " " + "PhobosBack_Have".Translate(13.Named("COUNT"), 41.Named("ALL"))),
+        }));
+        scenes.Part("care-back-nobody", "Brought back, with nobody dead, on a small screen", Small, rect => Draw(rect, WithBack(Sheet()) with
+        {
+            Row = 1, Column = 4, ListTitle = "PhobosBack_List".Translate(), Nobody = "PhobosBack_Nobody".Translate(),
+            Chosen = new CareChosenFace(Cell("Your colonists", "brought back"), null, new[] { Answer("PhobosBack_AnswerNever", true), Answer("PhobosBack_AnswerAsk", false), Answer("PhobosBack_AnswerYes", false) },
+                "PhobosBack_HintNever".Translate()),
+        }));
         scenes.Part("care-first-reading", "The moment it opens, before the first reading", Size, rect => Draw(rect, Sheet(0, read: false) with { Nobody = "PhobosCare_Counting".Translate() }));
     }
 
@@ -126,6 +138,27 @@ public sealed class CareScenes : IScenes
             Undo = read ? Cell("Your slaves", "new parts") : null,
             News = read ? "PhobosCare_ShortOf".Translate(24.Named("COUNT"), "neural stacks".Named("ITEM")).Resolve() + " " + "PhobosCare_NeedsMany".Translate(2.Named("COUNT")).Resolve() : "",
             NewsNeedsYou = read,
+        };
+    }
+
+    /// <summary>The sheet with the fifth column beside it.</summary>
+    static CareFace WithBack(CareFace face) => face with
+    {
+        Columns = face.Columns.Append(new CareColumnFace("Brought back", Wait(4))).ToList(),
+        Rows = face.Rows.Select((row, i) => row with { Cells = row.Cells.Append(i == 1 ? new CareCellFace("PhobosBack_AnswerYes".Translate(), Waits: Wait(4), NeedsYou: true)
+            : i == 0 ? new CareCellFace(As("PhobosBack_AnswerYes"), Dim: true) : new CareCellFace("PhobosBack_AnswerNever".Translate())).ToList() }).ToList(),
+    };
+
+    static List<CareLineFace> Dead()
+    {
+        CareLineFace One(CareState state, string name, string why) => new(state, 1, "PhobosBack_Line".Translate(name.Named("NAME"), why.Named("WHY")).Resolve(), One: true);
+        return new List<CareLineFace>
+        {
+            One(CareState.NeedsYou, "Aster", "PhobosBack_WhyNoCarefulDoctor".Translate(8.Named("LEVEL"))),
+            One(CareState.NeedsYou, "Halvard", "PhobosBack_WhyShort".Translate(40.Named("COUNT"), "neutroamine".Named("ITEM"))),
+            One(CareState.Waits, "Bramble", "PhobosBack_WhyGestatorsBusy".Translate()),
+            One(CareState.InHand, "Delphine", "PhobosBack_WhyMending".Translate("19 hours".Named("TIME"))),
+            One(CareState.LeftOut, "Emeric", "PhobosBack_WhyRests".Translate()),
         };
     }
 

@@ -11,7 +11,62 @@
         {"label": "Answers", "read": "PhobosCare_Answers"}
       ]
     },
-    "shares": {
+    "coming-back": {
+   "question": "Who died with a neural stack, is anybody to bring them back, and how far has it come? (Answer: Never, AskMe or Yes. Body: Own, Ready or Grown.)",
+   "select": {
+    "component": "Phobos.Medical.BroughtBack.GameComponent_PhobosReturns",
+    "list": "PhobosBackNotes"
+   },
+   "defaults": {
+    "PhobosBackName": "",
+    "PhobosBackDiedAt": 0,
+    "PhobosBackStanding": "Colonist",
+    "PhobosBackAnswer": "Never",
+    "PhobosBackAsking": false,
+    "PhobosBackChoice": "None",
+    "PhobosBackBodyNumber": -1,
+    "PhobosBackBill": -1
+   },
+   "columns": [
+    {
+     "label": "Who",
+     "read": "PhobosBackName"
+    },
+    {
+     "label": "Number",
+     "read": "PhobosBackPerson"
+    },
+    {
+     "label": "Died at tick",
+     "read": "PhobosBackDiedAt"
+    },
+    {
+     "label": "Row",
+     "read": "PhobosBackStanding"
+    },
+    {
+     "label": "Answer",
+     "read": "PhobosBackAnswer"
+    },
+    {
+     "label": "Asked about",
+     "read": "PhobosBackAsking"
+    },
+    {
+     "label": "Body",
+     "read": "PhobosBackChoice"
+    },
+    {
+     "label": "Body in the gestator",
+     "read": "PhobosBackBodyNumber"
+    },
+    {
+     "label": "Operation",
+     "read": "PhobosBackBill"
+    }
+   ]
+  },
+  "shares": {
       "question": "Which shares in towns and papers of factions does the colony hold, what did it pay, and are they frozen?",
       "select": {"component": "Phobos.Radio.Services.GameComponent_PhobosMarket", "list": "PhobosMarket_Holdings"},
       "defaults": {"PhobosPaid": 0, "PhobosPayouts": 0, "PhobosOwed": 0, "PhobosSetAside": 0, "PhobosFreeze": "None", "PhobosFate": "Held", "PhobosLastPrice": 0},

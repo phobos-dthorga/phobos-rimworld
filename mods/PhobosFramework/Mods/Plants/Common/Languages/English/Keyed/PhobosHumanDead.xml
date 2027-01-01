@@ -7,6 +7,7 @@
   <PhobosHumanDead_Cannot>Cannot take {DEAD} to the bone works: {REASON}</PhobosHumanDead_Cannot>
   <PhobosHumanDead_NoHands>{PAWN} cannot carry.</PhobosHumanDead_NoHands>
   <PhobosHumanDead_NoWay>no way there, or somebody else is at it.</PhobosHumanDead_NoWay>
+  <PhobosHumanDead_Promised>the body is kept to bring {NAME} back.</PhobosHumanDead_Promised>
   <PhobosHumanDead_NoWorks>no bone works has room and can be reached.</PhobosHumanDead_NoWorks>
   <PhobosHumanDead_AskOurs>{DEAD} was one of yours. {PAWN} will lay aside what they wore and put them in the bone works. There will be no grave.\n\nWhoever sees it will know, and those who knew {DEAD} will take it worst. A visitor or a prisoner who leaves will tell their own side.</PhobosHumanDead_AskOurs>
   <PhobosHumanDead_AskPeace>{DEAD} was a guest, or of a side you are at peace with. {PAWN} will lay aside what they wore and put them in the bone works.\n\nWhoever sees it will know. If anybody of their own side is among them, or hears of it from a visitor or a freed prisoner of that side, they will think far less of you.</PhobosHumanDead_AskPeace>

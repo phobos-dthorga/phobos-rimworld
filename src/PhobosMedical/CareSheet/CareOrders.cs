@@ -91,6 +91,13 @@ public abstract class CareOrderWorker
     public virtual int Free(Map map) => 0;
     /// <summary>An answer has changed: ends any rest between looks, so it acts at the next one.</summary>
     public virtual void Changed(Map map) { }
+    /// <summary>Who else this order is at work for, whom no look at the living finds (Medical 0.66.0): each with <see cref="CareReading.AddOther"/>.</summary>
+    public virtual void Others(CareReading reading) { }
+    /// <summary>A sentence more under an answer, about the people of the row it is given to, or null.</summary>
+    public virtual string? HintFor(int answer, IReadOnlyList<Pawn> people) => null;
+    /// <summary>What the list beside its cells is called, and what it says when nobody is on it: translation keys, or null for the page's own.</summary>
+    public virtual string? ListKey => null;
+    public virtual string? NobodyKey => null;
 }
 
 [DefOf]
@@ -100,6 +107,7 @@ public static class CareDefOf
     public static PhobosCareOrderDef PhobosCare_NewParts = null!;
     public static PhobosCareOrderDef PhobosCare_BestPart = null!;
     public static PhobosCareOrderDef PhobosCare_Stack = null!;
+    public static PhobosCareOrderDef PhobosCare_BroughtBack = null!;
     public static KeyBindingDef PhobosCare_Open = null!;
 
     static CareDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(CareDefOf));

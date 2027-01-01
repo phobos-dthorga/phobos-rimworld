@@ -351,7 +351,12 @@
         "src/PhobosMedical/**/*.cs",
         "src/PhobosMedical.*/**/*.cs"
       ],
-      "except": []
+      "except": [
+        {
+          "path": "src/PhobosMedical/BroughtBack/CarefulJobs.cs",
+          "why": "work at a dead body, never at a patient: it lies on no patient list, and its list of those who are to come back is skipped when empty"
+        }
+      ]
     },
     {
       "id": "radio-world-km",
@@ -1239,6 +1244,14 @@
         "src/**/*.cs"
       ],
       "except": [
+        {
+          "path": "src/PhobosMedical/BroughtBack/Gestators.cs",
+          "why": "the body a gestator mends, which has no mind in it while it is there"
+        },
+        {
+          "path": "src/PhobosMedical/BroughtBack/GameComponent_PhobosReturns.Steps.cs",
+          "why": "the same body's number, kept to know it again when the gestator is done"
+        },
         {
           "path": "src/PhobosFramework/Identity/*.cs",
           "why": "the shared place itself, and the marks a body keeps"

@@ -83,9 +83,10 @@ public static class CareSheet
     /// <summary>What a group's own cell says, or <see cref="CareAnswerRule.Unset"/> where its people go by their standing.</summary>
     public static int CellOf(CareGroup group, PhobosCareOrderDef order) => CareTable.CellOf(group, order.defName, order.answerKeys.Count);
 
-    static (int Answer, CareSource From) Decide(Pawn pawn, PhobosCareOrderDef order, bool withOwn)
+    static (int Answer, CareSource From) Decide(Pawn pawn, PhobosCareOrderDef order, bool withOwn) => Decide(pawn, order, withOwn, StandingOf(pawn));
+
+    static (int Answer, CareSource From) Decide(Pawn pawn, PhobosCareOrderDef order, bool withOwn, CareStanding? standing)
     {
-        CareStanding? standing = StandingOf(pawn);
         int own = withOwn && order.Worker.Person is { } preference && pawn.TryGetComp<CompPhobosPatient>()?.SavedChoice(preference.Key) is { } saved
             ? CareAnswerRule.Known(saved, order.answerKeys.Count) : CareAnswerRule.Unset;
         int group = GroupOf(pawn, standing) is { } mine ? CellOf(mine, order) : CareAnswerRule.Unset;
@@ -94,6 +95,9 @@ public static class CareSheet
 
     /// <summary>What is to be done for this person, and who said so.</summary>
     public static (int Answer, CareSource From) AnswerFor(Pawn pawn, PhobosCareOrderDef order) => Decide(pawn, order, withOwn: true);
+
+    /// <summary>The same for somebody whose standing the caller knows, as on the road, where nobody is a patient (Medical 0.66.0).</summary>
+    public static (int Answer, CareSource From) AnswerFor(Pawn pawn, PhobosCareOrderDef order, CareStanding standing) => Decide(pawn, order, withOwn: true, standing);
 
     /// <summary>The same with no answer of their own: what their button calls "as their group".</summary>
     public static int AnswerWithoutOwn(Pawn pawn, PhobosCareOrderDef order) => Decide(pawn, order, withOwn: false).Answer;
@@ -106,6 +110,13 @@ public static class CareSheet
     }
 
     static int PlaceOf(CareStanding standing) => (Table?.Groups.Count ?? 0) + (int)standing;
+
+    /// <summary>The row of somebody who is dead, from what was kept of them (Medical 0.66.0).</summary>
+    public static CareRow RowOf(CareStanding standing, int group) =>
+        new(MayHaveGroup(standing) && group >= 0 ? Table?.Group(group) : null, standing);
+
+    /// <summary>Their turn among the dead: that row's.</summary>
+    public static int PlaceOf(CareStanding standing, int group) => RowOf(standing, group).Group is { } theirs ? Table!.PlaceOf(theirs) : PlaceOf(standing);
 
     /// <summary>The turn of whoever is served as one of these.</summary>
     public static int PlaceOf(PatientGroup group) => PlaceOf(StandingOf(group));

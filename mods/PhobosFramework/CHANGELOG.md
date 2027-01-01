@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.1066.0] - 2027-01-01 - Draft
+
+A body that is promised to somebody is kept for them: this mod's part of slice sv-s24.1 and slice sv-s24.2 (docs/development/medical/the-dead-brought-back.md), on the owner's card of 1 Jan 2027, for D'thorga Medical 0.66.0. No setting is added, removed or given a new default.
+
+### Changed
+
+- **An empty sleeve lying in a bed is not counted as a guest** any more, with Altered Carbon 2. The doctors and the Healthcare page pass it over.
+- **The bone works takes no body that is kept to bring somebody back.** A right-click says for whom it is kept.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back.
+
+### For modders
+
+- **PromisedBodies** is the one question for anything that uses a body up: For says whom it is kept for, and Register lets a mod that promises bodies answer.
+- **Persons.StackOf and Persons.CopyOf** say what holds the mind of somebody with no living body, and whether a copy of them is kept.
+
 ## [0.1065.0] - 2027-01-01 - Draft
 
 With Altered Carbon 2, who somebody is goes with their mind: this mod's part of slice sv-s2.3 (docs/development/other-mods/altered-carbon-plans.md, step 11), on the owner's cards of 28 and 31 Dec 2026. One setting is added: Keepsakes come when, on this mod's first settings page, set to They are really gone, and shown only beside Altered Carbon 2. Without that mod nothing changes. The words players read here are the agent's, for the owner to revise.

@@ -76,12 +76,23 @@ public static class TriagePreferences
     /// the framework's default.</summary>
     public const string PartsIconPath = "Things/Item/Health/HealthItem";
 
+    /// <summary>
+    /// Whether they are to live again after a death (Medical 0.66.0): never, ask me or yes, the default from the person's group. Shown only on somebody with a stack, and registered only
+    /// where minds can be kept. Saved by index, never reorder.
+    /// </summary>
+    public static readonly PatientPreference BroughtBack = new(
+        "PhobosCare_BroughtBack", "PhobosBack_ButtonLabel", "PhobosBack_ButtonDesc",
+        new[] { "PhobosBack_AnswerNever", "PhobosBack_AnswerAsk", "PhobosBack_AnswerYes" },
+        static pawn => CareSheet.StandingOf(pawn) == null ? 0 : CareSheet.AnswerWithoutOwn(pawn, CareDefOf.PhobosCare_BroughtBack),
+        static pawn => NeuralStacks.In(pawn) != null && !EmptyBodies.IsEmpty(pawn), null);
+
     static TriagePreferences()
     {
         PatientPreferences.Register(Authority);
         PatientPreferences.Register(Parts);
         PatientPreferences.Register(Layer);
         if (StackOperations.Exist) PatientPreferences.Register(Stack);
+        if (Phobos.Medical.BroughtBack.Gestators.Work) PatientPreferences.Register(BroughtBack);
         PatientPreferences.RegisterInspectLine(TriageText.InspectLine);
     }
 

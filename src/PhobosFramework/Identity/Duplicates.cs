@@ -34,6 +34,9 @@ public static class Duplicates
     /// </summary>
     public static int SetOf(Pawn pawn) => Persons.Empty && Kept is not { copySets.Count: > 0 } ? OnBody(pawn) : SetOf(Persons.Of(pawn), pawn);
 
+    /// <summary>The set of copies a person is of, by their number alone (Framework 0.1066.0), or null where none was kept. For somebody with no body to read it off.</summary>
+    public static int? SetKept(int person) => Kept?.copySets.TryGetValue(person, out int set) == true ? set : null;
+
     static int OnBody(Pawn pawn) => pawn.duplicate?.duplicateOf ?? int.MinValue;
 
     static int SetOf(int person, Pawn body) => Kept?.copySets.TryGetValue(person, out int set) == true ? set

@@ -21,6 +21,6 @@ Part is built; each status says what is left.
 
 Each waits for the owner's go unless its status says otherwise.
 
-- [The dead brought back](the-dead-brought-back.md) (1 Jan 2027): with Altered Carbon 2: a body found, their life handed back. Six pieces; two have a go.
+- [The dead brought back](the-dead-brought-back.md) (1 Jan 2027): with Altered Carbon 2: a body found, their life handed back. Two of six pieces built.
 - [The Healthcare page](care-sheet.md) (31 Dec 2026): what the doctors do unasked, by group, and who waits. Sheet and groups built; four slices left.
 - [D'thorga Genomes](genomes.md) (29 Dec 2026): a new mod: genomes read, kept, sent and written, and a House's line. Design only; checks done, cards answered.

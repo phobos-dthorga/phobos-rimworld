@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Phobos.Framework.Health;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -108,6 +109,7 @@ public class FloatMenuOptionProvider_PhobosLoadTheDead : FloatMenuOptionProvider
         Pawn pawn = context.FirstSelectedPawn;
         NamedArgument dead = corpse.InnerPawn.LabelShort.Named("DEAD");
         FloatMenuOption No(string why) => new("PhobosHumanDead_Cannot".Translate(dead, why.Named("REASON")), null);
+        if (PromisedBodies.For(corpse) is { } whom) return No("PhobosHumanDead_Promised".Translate(whom.Named("NAME")));
         if (!pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)) return No("PhobosHumanDead_NoHands".Translate(pawn.LabelShort.Named("PAWN")));
         if (!pawn.CanReserveAndReach(corpse, PathEndMode.ClosestTouch, Danger.Deadly, 1, -1, null, true)) return No("PhobosHumanDead_NoWay".Translate());
         CompPhobosRenderer? to = works.Where(one => one.AllowsBills && !one.parent.IsForbidden(pawn) && pawn.CanReserveAndReach(one.parent, PathEndMode.InteractionCell, Danger.Deadly, 1, -1, null, true))

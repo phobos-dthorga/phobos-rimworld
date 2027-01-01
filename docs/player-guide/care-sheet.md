@@ -1,7 +1,7 @@
 # Healthcare
 
 **One page for what your doctors do without orders, for everybody at once**: who is operated on, who is given new parts, who is fitted
-with a neural stack, who waits for one, and how many you are short of. Part of D'thorga Medical. It was called Care, or the care sheet, before 0.65.0. [Back to Medical](medical.md).
+with a neural stack, who is brought back from the dead, who waits, and how many stacks you are short of. Part of D'thorga Medical. It was called Care, or the care sheet, before 0.65.0. [Back to Medical](medical.md).
 
 ## Read this first (gotchas)
 
@@ -26,7 +26,7 @@ with a neural stack, who waits for one, and how many you are short of. Part of D
 | --- | --- |
 | **The line at the top** | What needs you: how many of an item you are short of, and how many people wait for something only you can do |
 | **The rows** | Who: groups of your own first, then colonists, people staying a while, slaves, prisoners and guests. **The higher row is served first** |
-| **The columns** | What the doctors may do unasked: operations, new parts, the grade of part, and a neural stack where a mod has them |
+| **The columns** | What the doctors may do unasked: operations, new parts, the grade of part, and, with Altered Carbon 2, a neural stack and **brought back** |
 | **Under a column's name** | How many wait, and how many of its item the doctors may still take from this map |
 | **A dim cell** | It follows another row ("as colonists: to save life"), or does nothing now and says why |
 | **The lower half** | Everybody who waits, and what for. **Click a line to select those people on the map** |
@@ -54,6 +54,27 @@ The list is in four parts:
 - **A person is in one group at a time.** Joining another moves them.
 - **Nobody joins by themselves**: a new colonist who puts on the same clothes is not added.
 - **Somebody imprisoned or lent out goes by the other rows** until they are back, and is still in the group then. The row counts them as away.
+
+## Bringing the dead back
+
+**Needs Altered Carbon 2.** Somebody who dies with a neural stack in them can live again, and your people do all of it by themselves.
+
+1. Click a cell in the column **Brought back** and choose **yes** or **ask me**. Every row starts at **never**.
+2. Have ready: **a doctor with Medicine 8 or better**, a **sleeve gestator** with power and neutroamine, and a **sleeve casket or a medical bed**.
+   **Freezing storage that takes dead bodies** keeps a body fit to be mended.
+3. That is all. Once somebody dies, the list beside the column is called **Coming back**, with a line for each of the dead and what they wait for.
+   **Click a line** to go to them or to change your mind.
+
+- **Their own body comes first.** The doctor takes the stack out with care, in about an hour, and a gestator mends the body in about a day.
+  They wake as themselves, with their bionics.
+- **Altered Carbon's own Extract stack cuts the head off.** That body can't be mended after it. To do the careful way by hand, select a doctor and right-click the body.
+- **No good doctor within six hours, or a body past mending?** The stack is taken the quick way, and they wake in an empty sleeve you have, or a new body is grown in
+  about 22 days.
+- **A body that is kept says so**, and for whom. Nobody buries it, butchers it, burns it or puts it in a bone works.
+- **They get their life back**: work priorities, their bed if it is still free, and the memories that have not faded.
+- **Beliefs count** while **Respect beliefs against artificial parts** is ticked in the Triage settings: somebody whose beliefs despise stacks or sleeves stays dead.
+- **If their stack is lost and only a copy is left, a letter asks you.** A copy is never woken by itself.
+- **Your people only**, prisoners and slaves among them if you say so. Somebody lost in fire, at sea or far away comes back only if their stack does.
 
 ## With the keyboard
 

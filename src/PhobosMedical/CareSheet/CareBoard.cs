@@ -18,8 +18,9 @@ public sealed record CareRowFace(string Name, string Count, bool Own, IReadOnlyL
 /// <summary>One answer that can be given.</summary>
 public sealed record CareAnswerFace(string Label, bool Chosen);
 
-/// <summary>One line of the list of who waits: how many people, and why. <paramref name="Order"/> where several orders share the list.</summary>
-public sealed record CareLineFace(CareState State, int Count, string Why, string? Order = null);
+/// <summary>One line of the list of who waits: how many people, and why. <paramref name="Order"/> where several orders share the list. <paramref name="One"/> is one of the dead
+/// (Medical 0.66.0), for whom a click opens a choice.</summary>
+public sealed record CareLineFace(CareState State, int Count, string Why, string? Order = null, bool One = false);
 
 /// <summary>One line or button in the lower half that is pressed to do something, or greyed with why not.</summary>
 public sealed record CareButtonFace(string Label, CareAct Act, int Index = 0, string? Refused = null, string? Tip = null);
@@ -45,6 +46,8 @@ public sealed record CareFace(IReadOnlyList<CareColumnFace> Columns, IReadOnlyLi
     public int Focus { get; init; } = -1;
     public CareChosenFace? Chosen { get; init; }
     public IReadOnlyList<CareLineFace> Lines { get; init; } = Array.Empty<CareLineFace>();
+    /// <summary>What the list beside a chosen cell is called, where it is not the page's own name for it.</summary>
+    public string? ListTitle { get; init; }
     /// <summary>What the list says when nobody is on it.</summary>
     public string Nobody { get; init; } = "";
     /// <summary>The sets of people a new group may be made of; with <see cref="Ticks"/> null, these fill the lower half.</summary>
@@ -137,7 +140,7 @@ public sealed class CareBoard
         {
             float wide = Mathf.Floor((lower.width - Gap) * 0.44f);
             Chosen(new Rect(lower.x, lower.y, wide, lower.height), face, did);
-            Lines(new Rect(lower.x + wide + Gap, lower.y, lower.width - wide - Gap, lower.height), face, "PhobosCare_ListHere".Translate(), did);
+            Lines(new Rect(lower.x + wide + Gap, lower.y, lower.width - wide - Gap, lower.height), face, face.ListTitle ?? "PhobosCare_ListHere".Translate(), did);
         }
         KitText.Cut(new Rect(rect.x, rect.yMax - KeysHeight, rect.width, KeysHeight), (face.Picks != null || face.Ticks != null ? "PhobosCare_KeysBack" : "PhobosCare_Keys").Translate(), GameFont.Tiny, KitColours.Quiet);
     }
@@ -307,7 +310,7 @@ public sealed class CareBoard
             KitText.Cut(new Rect(10f, at, 46f, ButtonHeight), line.Count.ToString(), anchor: TextAnchor.MiddleRight, bold: true);
             string words = line.Order == null ? line.Why : "PhobosCare_LineOrder".Translate(line.Order.Named("ORDER"), line.Why.Named("WHY")).Resolve();
             KitText.Cut(new Rect(68f, at, view.width - 76f, ButtonHeight), words);
-            if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, "PhobosCare_LineTip".Translate());
+            if (Mouse.IsOver(row)) TooltipHandler.TipRegion(row, words + "\n\n" + (line.One ? "PhobosBack_LineTip" : "PhobosCare_LineTip").Translate());
             if (Widgets.ButtonInvisible(row)) did(CareAct.Line, i, 0);
             at += ButtonHeight + 2f;
         }

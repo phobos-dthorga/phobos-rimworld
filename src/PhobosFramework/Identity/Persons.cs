@@ -19,6 +19,12 @@ public interface IPersonAnswerer
     /// <param name="leaving">A dead body that is being destroyed at this moment: a mind still inside it goes with it, and does not count (Framework 0.1065.0).</param>
     bool Holds(int person, Pawn? leaving = null);
 
+    /// <summary>The thing that holds their mind (Framework 0.1066.0): the stack itself, or the dead body it is still in. Null for somebody who lives, and where it is nowhere.</summary>
+    Thing? StackOf(int person);
+
+    /// <summary>The number of a kept copy of them (Framework 0.1066.0), a person of its own, or null where there is none.</summary>
+    int? CopyOf(int person);
+
     /// <summary>A game has just begun or been loaded (Framework 0.1065.0): say again who is awake in a far body, for which body they live in is not saved.</summary>
     void Loaded();
 }
@@ -127,6 +133,12 @@ public static partial class Persons
     /// <summary>Whether this person has no body, and their mind is kept somewhere all the same.</summary>
     /// <param name="leaving">As for <see cref="IPersonAnswerer.Holds"/>.</param>
     public static bool Kept(int person, Pawn? leaving = null) => Answerer?.Holds(person, leaving) == true;
+
+    /// <summary>What holds the mind of somebody with no living body: a stack, or the dead body it is still in; null where it is nowhere, or nothing keeps minds.</summary>
+    public static Thing? StackOf(int person) => Answerer?.StackOf(person);
+
+    /// <summary>A kept copy of somebody with no living body: the number of the person who would wake from it. Null where there is none.</summary>
+    public static int? CopyOf(int person) => Answerer?.CopyOf(person);
 
     /// <summary>
     /// Asked of the body a record holds (Framework 0.1033.0): whether the person who lived in it is not in it and not dead either, for they live elsewhere or

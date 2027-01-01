@@ -6,6 +6,31 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.66.0] - 2027-01-01 - Draft
+
+The dead brought back by standing order, with Altered Carbon 2: slice sv-s24.1 and slice sv-s24.2 (docs/development/medical/the-dead-brought-back.md), on the owner's card of 1 Jan 2027, "Pieces 1 and 2, then look". Every row starts at never, so nothing happens until you choose it. The words, the hour at the body, the six hours' wait and two operations at once are the agent's, for the owner to revise. No setting is added, removed or given a new default. Needs D'thorga Framework 0.1066.0.
+
+### Added
+
+- **With Altered Carbon 2, your people can come back from the dead without your orders.** On the Healthcare page, give a row yes or ask me under Brought back. Whoever of it dies with a neural stack has it taken out, a body found, and the operation done.
+- **They can wake in their own body.** A doctor with Medicine 8 or better takes the stack out with care, in about an hour, and leaves the head on, so that a sleeve gestator can mend the body. Until now the head was always cut off, and the gestator refuses a body without one.
+- **If their body can't be mended, they get another**: an empty sleeve you have ready, the nearest to what they were, or a new one grown.
+- **They get their life back**: their work priorities, their bed if it is still free, and the memories that have not faded.
+- **A list of who is coming back**, and what each of them waits for: a doctor, a gestator, power, neutroamine or a bed. Click a line to go to them or to change your mind.
+- **A letter asks you, where you chose ask me**, and where only a copy of somebody's mind is left. It waits for your answer.
+- **The careful operation by hand**: select a doctor and right-click any dead body with a stack in it.
+
+### Changed
+
+- **A body that is kept to bring somebody back stays safe.** Nobody buries it, butchers it or burns it, and it is carried to freezing storage where you have some that takes dead bodies. Click the body to see for whom it is kept.
+- **Altered Carbon's Extract stack now says what it costs**: the head comes off, and the body can't be mended after it.
+- **An empty sleeve in a bed is no longer counted as a guest** on the Healthcare page, and the doctors order nothing for it.
+
+### Save compatibility
+
+- Safe to add mid-game: it starts with the next death. Somebody who died before this version is not on the list; bring them back by hand as before.
+- Going back is safe. What was kept of the dead is then lost, and whoever was on their way has to be finished by hand.
+
 ## [0.65.0] - 2027-01-01 - Draft
 
 Care is called Healthcare: slice sv-s26.7 (docs/development/medical/care-sheet.md), on the owner's card of 1 Jan 2027, "Healthcare everywhere". One setting has a new name and keeps your choice: Show the Healthcare button on the bottom bar. No setting is added, removed or given a new default.

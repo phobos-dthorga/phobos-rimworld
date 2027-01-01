@@ -75,10 +75,11 @@ public static class StacksKeptFromTheRipper
         return false;
     }
 
-    /// <summary>A body with a stack and nothing else is still worth bringing, as it was before.</summary>
+    /// <summary>A body with a stack and nothing else is still worth bringing, as it was before. One that is kept to bring somebody back never is (Patches 0.76.0).</summary>
     static void StackIsWorthIt(Corpse __0, ref bool __result)
     {
-        if (!__result && NeuralStacks.In(__0?.InnerPawn) != null) __result = true;
+        if (PromisedBodies.For(__0) != null) __result = false;
+        else if (!__result && NeuralStacks.In(__0?.InnerPawn) != null) __result = true;
     }
 
     static IntVec3 Beside(Building ripper) => ripper.InteractionCell.IsValid ? ripper.InteractionCell : ripper.Position;

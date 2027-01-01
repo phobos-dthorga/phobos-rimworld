@@ -62,7 +62,7 @@ public static partial class TriagePlanner
 
     /// <summary>Someone with a wound to tend or still healing: the doctors wait until they are well. So nobody is operated on again at once
     /// after an operation that failed, with nothing to remember about it.</summary>
-    static bool Hurt(Pawn pawn)
+    internal static bool Hurt(Pawn pawn)
     {
         if (pawn.health.HasHediffsNeedingTend()) return true;
         List<Hediff> hediffs = pawn.health.hediffSet.hediffs;

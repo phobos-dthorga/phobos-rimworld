@@ -1,8 +1,8 @@
 # The dead brought back by standing order
 
-**Status (1 Jan 2027):** a design, nothing built. Slice `sv-s24` in six pieces, with Altered Carbon 2. **Has its go:** pieces 1 and 2, "then
-look"; piece 2 needs the tie-in that knows whose mind a stack holds (`sv-s2.3`) first. **Waits on:** the owner seeing one death through in
-play, for pieces 3 to 6. Rows SV167 to SV183 take the place of the sketch SV149 to SV154, SV158 and SV28.
+**Status (1 Jan 2027):** the first two of its six pieces are built (`sv-s24.1`, `sv-s24.2`; D'thorga Medical 0.66.0), with Altered Carbon 2. Every row starts at
+never, so nothing happens until the owner chooses it. What was built, and what it leaves out: [as built](#as-built-sv-s241-and-sv-s242-1-jan-2027). **Waits on:** the owner seeing one death
+through in play, for pieces 3 to 6. Rows SV167 to SV183 take the place of the sketch SV149 to SV154, SV158 and SV28.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise, which is every row not marked
 otherwise; **[C]** read in the game's code, ours or Altered Carbon 2's, 30 Dec 2026 to 1 Jan 2027.
@@ -169,9 +169,30 @@ death costs only a day.
 | [Gizmo crowding](../screens-and-first-steps/gizmo-crowding.md) | Fewer buttons | One switch on a gestator, no button on people: a person's answer joins the one Healthcare button (`sv-s26.5`) |
 | Implants Ripper ([row 37](../temporary-patches.md)) | The necro-ripper takes a stack out whole | A promised body answers no to its "is this worth ripping" |
 
+## As built (sv-s24.1 and sv-s24.2, 1 Jan 2027)
+
+D'thorga Medical 0.66.0, in `src/PhobosMedical/BroughtBack/`. Choices not in the rows above are the agent's [A].
+
+| Part | How it works |
+| --- | --- |
+| **One question for every body** (SV170, SV181) | `PromisedBodies.For`, in D'thorga Framework, says for whom a body is kept. It is asked by graves and every other casket, by every bill, by the bone works' own order, by the necro-ripper, by haulers and by the alert for the unburied. A machine of another mod that uses bodies without a bill would not ask |
+| **A body is kept cold** | It goes to the nearest storage that takes dead bodies and is at freezing or below. With none, it lies where it fell |
+| **The careful operation** (SV169) | 2,500 ticks at the body, an hour, at the doctor's own speed. By the standing order, or by a right-click with a good doctor |
+| **No good doctor** | After six hours the stack is taken out the quick way, so that they aren't lost; then only another body will do |
+| **The choice of a body** (SV171) | Their own body, mended; then an empty sleeve that is ready, by race, sex, age and xenotype; then a new one grown. Two operations at once at most |
+| **Never two** (SV174) | Asked again at the moment of the operation: if somebody is in the sleeve by then, or they already live, it isn't done and the stack stays |
+| **Given back** (SV175) | Work priorities, bed, and the memories that would not have faded by now |
+| **An empty sleeve is no guest** (SV99) | `Patients.IsPlayersPerson` passes it over, so neither the Healthcare page nor triage counts it |
+
+**Left out, on purpose:**
+
+- **A death before this version has no note**, and neither does a stranger: both are brought back by hand, as before.
+- **The note of somebody you don't bring back lasts a year** in game, then it is dropped. Whoever is on their way keeps theirs for as long as it takes.
+- **Nothing is said of how it felt** to die: that is `sv-s24.3`.
+- **Another mod's cloning or resurrection** is not used. Somebody who comes back by it leaves the list by themselves.
+
 ## Not known yet
 
-- Whether graves, pyres and other mods' body machines all ask one question we can answer for a promised body, or each needs its own: read at `.1`.
 - How long a mended person lies ill, as nobody in the owner's game has been mended yet.
 - What the mod's own update, which is coming, changes in the gestator: read it again before building.
 

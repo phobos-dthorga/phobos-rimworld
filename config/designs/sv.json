@@ -532,6 +532,18 @@
      "rows": [
       "SV167-SV170"
      ],
+     "tests": [
+      "4347",
+      "4348",
+      "4349",
+      "4350",
+      "4351"
+     ],
+     "built": [
+      {"mod": "PhobosMedical", "version": "0.66.0"},
+      {"mod": "PhobosFramework", "version": "0.1066.0"},
+      {"mod": "PhobosPatches", "version": "0.76.0"}
+     ],
      "touches": [
       "src/PhobosMedical/",
       "src/PhobosFramework/Health/NeuralStacks.cs",
@@ -552,6 +564,16 @@
       "SV173-SV175",
       "SV181",
       "SV183"
+     ],
+     "tests": [
+      "4347",
+      "4351",
+      "4352",
+      "4353"
+     ],
+     "built": [
+      {"mod": "PhobosMedical", "version": "0.66.0"},
+      {"mod": "PhobosFramework", "version": "0.1066.0"}
      ],
      "touches": [
       "src/PhobosMedical/",

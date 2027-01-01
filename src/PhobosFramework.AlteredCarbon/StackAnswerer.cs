@@ -17,7 +17,7 @@ sealed class StackAnswerer : IPersonAnswerer
 {
     const int KeptFor = 250;
 
-    static readonly HashSet<int> inStacks = new();
+    static readonly Dictionary<int, Thing> inStacks = new();
     static readonly List<(int Person, Pawn Body, bool Archotech)> inTheDead = new();
     static readonly PerGame perGame = new(Stale);
     static int madeAt = -1;
@@ -28,11 +28,29 @@ sealed class StackAnswerer : IPersonAnswerer
     public bool Holds(int person, Pawn? leaving = null)
     {
         Make();
-        if (inStacks.Contains(person)) return true;
+        if (inStacks.ContainsKey(person)) return true;
         foreach ((int dead, Pawn body, bool archotech) in inTheDead)
             // An archotech stack comes out by itself as the body goes; any other is lost with it.
             if (dead == person && (archotech || body != leaving) && body.Corpse is { Destroyed: false }) return true;
         return false;
+    }
+
+    public Thing? StackOf(int person)
+    {
+        Make();
+        if (inStacks.TryGetValue(person, out Thing? stack)) return stack.Destroyed ? null : stack;
+        foreach ((int dead, Pawn body, bool _) in inTheDead)
+            if (dead == person && body.Corpse is { Destroyed: false } corpse) return corpse;
+        return null;
+    }
+
+    public int? CopyOf(int person)
+    {
+        Make();
+        if (Duplicates.SetKept(person) is not { } set) return null;
+        foreach ((int other, Thing stack) in inStacks)
+            if (other != person && !stack.Destroyed && Duplicates.SetKept(other) == set) return other;
+        return null;
     }
 
     static void Make()
@@ -44,14 +62,14 @@ sealed class StackAnswerer : IPersonAnswerer
         inStacks.Clear();
         inTheDead.Clear();
         foreach (Thing stack in Minds.Stacks())
-            if (Theirs.MindIn(stack) is { } mind && Theirs.Says(mind)) inStacks.Add(Minds.Of(mind).Person);
+            if (Theirs.MindIn(stack) is { } mind && Theirs.Says(mind)) inStacks[Minds.Of(mind).Person] = stack;
         foreach (Pawn body in Theirs.BodiesWithStacks)
             if (body is { Dead: true, Corpse.Destroyed: false } && !Persons.LeftBehind(body) && NeuralStacks.In(body) is { } stack && NeuralStacks.Sound(stack))
                 inTheDead.Add((Persons.SettledOf(body), body, stack.def.defName == "AC_ArchotechStack"));
         if (inStacks.Count == 0 && inTheDead.Count == 0) return;
-        var kept = new HashSet<int>(inStacks.Concat(inTheDead.Select(static each => each.Person)));
+        var kept = new HashSet<int>(inStacks.Keys.Concat(inTheDead.Select(static each => each.Person)));
         Persons.WithoutTheLiving(kept);
-        inStacks.IntersectWith(kept);
+        foreach (int living in inStacks.Keys.Where(person => !kept.Contains(person)).ToList()) inStacks.Remove(living);
         inTheDead.RemoveAll(each => !kept.Contains(each.Person));
         // Making it may have marked a mind, which says the list is stale.
         madeAt = now;

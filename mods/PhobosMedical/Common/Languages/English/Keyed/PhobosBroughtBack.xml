@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Bringing the dead back (Medical 0.66.0), a column of the Healthcare page. Seen only beside a mod that keeps minds in neural stacks. -->
+  <PhobosBack_AnswerNever>never</PhobosBack_AnswerNever>
+  <PhobosBack_AnswerAsk>ask me</PhobosBack_AnswerAsk>
+  <PhobosBack_AnswerYes>yes</PhobosBack_AnswerYes>
+  <PhobosBack_HintNever>Somebody who dies stays dead, unless you bring them back yourself. Their stack and their body are yours to deal with.</PhobosBack_HintNever>
+  <PhobosBack_HintAsk>When somebody with a stack dies, a letter asks you. Their body is kept safe until you answer.</PhobosBack_HintAsk>
+  <PhobosBack_HintYes>Whoever dies with a stack is brought back: a good doctor takes the stack out, a gestator mends the body or grows a new one, and the doctors put the two together.</PhobosBack_HintYes>
+  <PhobosBack_Have>{COUNT} of the {ALL} here have a stack.</PhobosBack_Have>
+  <PhobosBack_HaveNone>None of the {ALL} here has a stack yet: see the column beside this one.</PhobosBack_HaveNone>
+  <!-- The button on a person who has a stack. -->
+  <PhobosBack_ButtonLabel>Brought back: {CHOICE}</PhobosBack_ButtonLabel>
+  <PhobosBack_ButtonDesc>Whether they are brought back if they die with their neural stack in them. Their own answer wins over their row on the Healthcare page.</PhobosBack_ButtonDesc>
+
+  <!-- The list of the dead beside the column. {WHY} is one of the reasons below. -->
+  <PhobosBack_List>Coming back</PhobosBack_List>
+  <PhobosBack_Nobody>Nobody is coming back. People need a neural stack before they die: see the column beside this one.</PhobosBack_Nobody>
+  <PhobosBack_Line>{NAME}: {WHY}</PhobosBack_Line>
+  <PhobosBack_LineTip>Click to go to them, or to change your mind about them.</PhobosBack_LineTip>
+  <PhobosBack_GoTo>Go to them</PhobosBack_GoTo>
+
+  <!-- Why, one for each step. -->
+  <PhobosBack_WhyAsk>bring them back, or let them rest?</PhobosBack_WhyAsk>
+  <PhobosBack_WhyAskCopy>their stack is lost, and only a copy of their mind is left</PhobosBack_WhyAskCopy>
+  <PhobosBack_WhyRests>is not to be brought back</PhobosBack_WhyRests>
+  <PhobosBack_WhyAway>awake in a far body; it goes on once that ends</PhobosBack_WhyAway>
+  <PhobosBack_WhyNotHome>their stack is not at one of your homes</PhobosBack_WhyNotHome>
+  <PhobosBack_WhyLooking>their stack can't be found just now</PhobosBack_WhyLooking>
+  <PhobosBack_WhyOff>the doctors do nothing without orders: that is off in the mod settings</PhobosBack_WhyOff>
+  <PhobosBack_WhyStopped>stopped, and tried again in a few hours</PhobosBack_WhyStopped>
+  <PhobosBack_WhyCarried>being carried</PhobosBack_WhyCarried>
+  <PhobosBack_WhyBuried>their body is inside something; take it out</PhobosBack_WhyBuried>
+  <PhobosBack_WhyDanger>their body is fetched once no enemy is about</PhobosBack_WhyDanger>
+  <PhobosBack_WhyForbidden>their body is forbidden; allow it</PhobosBack_WhyForbidden>
+  <PhobosBack_WhyTakeOut>a doctor takes their stack out with care</PhobosBack_WhyTakeOut>
+  <PhobosBack_WhyNoCarefulDoctor>no doctor here has Medicine {LEVEL}, to take the stack out with care</PhobosBack_WhyNoCarefulDoctor>
+  <PhobosBack_WhyQuick>their stack is taken out the quick way</PhobosBack_WhyQuick>
+  <PhobosBack_WhyNoBody>no body for them: there is no sleeve gestator here and no empty sleeve</PhobosBack_WhyNoBody>
+  <PhobosBack_WhyBeliefsBody>no body their beliefs allow</PhobosBack_WhyBeliefsBody>
+  <PhobosBack_WhyGestatorsBusy>every gestator is in use</PhobosBack_WhyGestatorsBusy>
+  <PhobosBack_WhyNoPower>the gestator has no power</PhobosBack_WhyNoPower>
+  <PhobosBack_WhyShort>the gestator is short of {COUNT} {ITEM}</PhobosBack_WhyShort>
+  <PhobosBack_WhyToGestator>their body goes into the gestator</PhobosBack_WhyToGestator>
+  <PhobosBack_WhyToStart>a new body is started for them</PhobosBack_WhyToStart>
+  <PhobosBack_WhyMending>their body is mended in {TIME}</PhobosBack_WhyMending>
+  <PhobosBack_WhyGrowing>a new body is ready in {TIME}</PhobosBack_WhyGrowing>
+  <PhobosBack_WhyOpen>their body is ready; somebody opens the gestator</PhobosBack_WhyOpen>
+  <PhobosBack_WhyToBed>their body is carried to a bed</PhobosBack_WhyToBed>
+  <PhobosBack_WhyNoBed>no free bed for the operation: a sleeve casket or a medical bed</PhobosBack_WhyNoBed>
+  <PhobosBack_WhyResearch>the operation is not researched yet</PhobosBack_WhyResearch>
+  <PhobosBack_WhyNoSurgeon>no doctor here is skilled enough for the operation</PhobosBack_WhyNoSurgeon>
+  <PhobosBack_WhyRefused>the operation can't be ordered on that body</PhobosBack_WhyRefused>
+
+  <!-- The letter. -->
+  <PhobosBack_AskLabelOne>{NAME} could come back</PhobosBack_AskLabelOne>
+  <PhobosBack_AskLabelMany>{COUNT} dead could come back</PhobosBack_AskLabelMany>
+  <PhobosBack_AskOne>{NAME} is dead, and their mind is safe in their neural stack.\n\nBring them back, or let them rest? Their body is kept until you answer.</PhobosBack_AskOne>
+  <PhobosBack_AskMany>These people are dead, and their minds are safe in their neural stacks:\n\n{NAMES}\n\nBring them back, or let them rest? Their bodies are kept until you answer. To answer for one of them alone, open the Healthcare page and click their line.</PhobosBack_AskMany>
+  <PhobosBack_AskNameCause>{NAME} ({CAUSE})</PhobosBack_AskNameCause>
+  <PhobosBack_AskCopyOne>{NAME}'s neural stack is lost. Only a copy of their mind is left.\n\nWhoever wakes from it would remember being {NAME}, up to the day the copy was made. Wake the copy, or let them rest?</PhobosBack_AskCopyOne>
+  <PhobosBack_AskCopyMany>The neural stacks of these people are lost. Only copies of their minds are left:\n\n{NAMES}\n\nWhoever wakes from a copy would remember being them, up to the day it was made. Wake the copies, or let them rest?</PhobosBack_AskCopyMany>
+  <PhobosBack_AnswerBack>Bring them back</PhobosBack_AnswerBack>
+  <PhobosBack_AnswerBackAll>Bring them all back</PhobosBack_AnswerBackAll>
+  <PhobosBack_AnswerCopy>Wake the copy</PhobosBack_AnswerCopy>
+  <PhobosBack_AnswerRest>Let them rest</PhobosBack_AnswerRest>
+  <PhobosBack_AnswerRestAll>Let them all rest</PhobosBack_AnswerRestAll>
+
+  <!-- What you hear. -->
+  <PhobosBack_SafeOwn>{NAME}'s stack is safe. Their own body will be mended.</PhobosBack_SafeOwn>
+  <PhobosBack_SafeReady>{NAME}'s stack is safe. They will wake in a sleeve you have ready.</PhobosBack_SafeReady>
+  <PhobosBack_SafeGrown>{NAME}'s stack is safe. A new body will be grown for them.</PhobosBack_SafeGrown>
+  <PhobosBack_SafeWaits>{NAME}'s stack is safe, but they wait: {WHY}.</PhobosBack_SafeWaits>
+  <PhobosBack_WokeOne>{NAME} is back</PhobosBack_WokeOne>
+  <PhobosBack_WokeMany>{COUNT} people are back</PhobosBack_WokeMany>
+  <PhobosBack_WokeOneText>{NAME} died, and is awake again. Their work, their bed where it was still free, and the memories that had not faded are theirs as before.</PhobosBack_WokeOneText>
+  <PhobosBack_WokeManyText>These people died, and are awake again:\n\n{NAMES}\n\nTheir work, their beds where they were still free, and the memories that had not faded are theirs as before.</PhobosBack_WokeManyText>
+  <PhobosBack_StopSomebody>The operation to bring {NAME} back was stopped: somebody is in {BODY}'s body now, and it would have killed them.</PhobosBack_StopSomebody>
+  <PhobosBack_StopStack>The operation to bring {NAME} back was stopped: the stack brought for it is not theirs.</PhobosBack_StopStack>
+
+  <!-- On a dead body. -->
+  <PhobosBack_Kept>Kept to bring {NAME} back.</PhobosBack_Kept>
+  <PhobosBack_KeptWarm>Kept to bring {NAME} back. It is not freezing here, and no freezing storage takes dead bodies.</PhobosBack_KeptWarm>
+  <PhobosBack_Careful>Take {DEAD}'s stack out with care</PhobosBack_Careful>
+  <PhobosBack_CannotCareful>Can't take {DEAD}'s stack out with care: {REASON}</PhobosBack_CannotCareful>
+  <PhobosBack_NoNeck>the neck is ruined</PhobosBack_NoNeck>
+  <PhobosBack_NoDoctoring>{PAWN} can't do doctor work</PhobosBack_NoDoctoring>
+  <PhobosBack_NoSkill>needs Medicine {LEVEL}, has {HAS}</PhobosBack_NoSkill>
+  <PhobosBack_NoWay>no way to get there</PhobosBack_NoWay>
+  <PhobosBack_CarefulFailed>{DEAD}'s stack could not be taken out.</PhobosBack_CarefulFailed>
+  <!-- Added to the description of the other mod's own order. -->
+  <PhobosBack_QuickMeans>This cuts the head off, so the body can't be mended after it. To keep the body, have a doctor with Medicine 8 or more take the stack out with care: select them and right-click the body.</PhobosBack_QuickMeans>
+</LanguageData>

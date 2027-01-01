@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.76.0] - 2027-01-01 - Draft
+
+The necro-ripper leaves a promised body alone: this mod's part of slice sv-s24.1 (docs/development/medical/the-dead-brought-back.md). No setting is added, removed or given a new default. Needs D'thorga Framework 0.1066.0.
+
+### Changed
+
+- **With Implants Ripper, the necro-ripper leaves alone a body that is kept to bring somebody back.** D'thorga Medical 0.66.0 keeps such bodies.
+
+### Save compatibility
+
+- Safe to add or remove at any time.
+
 ## [0.75.0] - 2027-01-01 - Draft
 
 A temporary fix for a fault in Implants Ripper by MaoSaur (docs/development/temporary-patches.md, row 37), on the owner's word of 1 Jan 2027: "it needs to be examined and patched". Its author is active, so the fix comes out when theirs does. How it is mended is the agent's choice, for the owner to revise. Needs D'thorga Framework 0.1060.0. No setting is added, removed or given a new default.

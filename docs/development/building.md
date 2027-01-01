@@ -147,7 +147,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
 | `PhobosFramework.World` | 28 | 12 | 0 | 0 |
-| `PhobosMedical` | 12 | 0 | 6 | 0 |
+| `PhobosMedical` | 16 | 2 | 7 | 0 |
 | `PhobosMedical.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosPatches.AircraftRearm` | 0 | 0 | 10 | 0 |
 | `PhobosPatches.AlteredCarbon` | 0 | 0 | 4 | 0 |
@@ -171,7 +171,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-386 patched methods named in attributes, 68 patch classes that find their target by name (`TargetMethod`), and 47 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+390 patched methods named in attributes, 70 patch classes that find their target by name (`TargetMethod`), and 48 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -560,22 +560,27 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosMedical</code>: 12 patched methods</summary>
+<details><summary><code>PhobosMedical</code>: 16 patched methods, 2 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosMedical/`) |
 | --- | --- | --- |
+| `Alert_ColonistLeftUnburied.IsCorpseOfColonist` | postfix | `BroughtBack/BroughtBackPatches.cs` |
 | `CompResourceStorage.AmountCanAccept (getter)` | postfix | `Equipment/Patches/MedicalPatches.cs` |
+| `Corpse.GetInspectString` | postfix | `BroughtBack/BroughtBackPatches.cs` |
 | `ForbidUtility.InAllowedArea` | postfix | `Protection/ProtectionPart.cs` |
 | `Game.FinalizeInit` | postfix | `Equipment/Patches/MedicalPatches.cs` |
 | `GenTemperature.TryGetTemperatureForCell` | postfix | `BurnsAndSmoke/Heat/FireHeatPatch.cs` |
+| `HaulAIUtility.PawnCanAutomaticallyHaulFast_NewTemp` | postfix | `BroughtBack/BroughtBackPatches.cs` |
 | `HealthCardUtility.DrawOverviewTab` | prefix, finalizer | `HealthTabChoices.cs` |
 | `MedicalCareUtility.MedicalCareSelectButton` | postfix | `HealthTabChoices.cs` |
+| `Pawn.Kill` | prefix, postfix | `BroughtBack/BroughtBackPatches.cs` |
 | `Pawn_PathFollower.TryEnterNextPathCell` | prefix, postfix | `Protection/ProtectionPart.cs` |
 | `PawnUIOverlay.DrawPawnGUIOverlay` | postfix | `Triage/UI/TriageTagOverlay.cs` |
 | `PregnancyUtility.ApplyBirthOutcome` | postfix | `Radiation/Patches/BirthPatch.cs` |
 | `TendUtility.CalculateBaseTendQuality` | postfix | `Dosing/Patches/FussingPatch.cs` |
 | `WorkGiver_RescueDowned.HasJobOnThing` | postfix | `Triage/Patches/NearestHelpsPatches.cs` |
 | `WorkGiver_Tend.HasJobOnThing` | postfix | `Triage/Patches/NearestHelpsPatches.cs` |
+| by name in TargetMethods (2 classes) | postfix | `BroughtBack/BroughtBackPatches.cs` |
 
 </details>
 

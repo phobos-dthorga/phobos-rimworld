@@ -238,6 +238,7 @@ public sealed class Window_PhobosCare : KitPanel
                 To(Mode.Row);
                 break;
             case CareAct.Answer: Set(a); break;
+            case CareAct.Line when shown[a].Pressed is { } pressed: pressed(); break;
             case CareAct.Line: Select(shown[a].People, "line"); break;
             case CareAct.SelectPeople: Select(survey.Last?.PeopleOf(rows[row].Key) ?? new List<Pawn>(), "row"); break;
             case CareAct.NewGroup:
@@ -435,7 +436,7 @@ public sealed class Window_PhobosCare : KitPanel
             case Mode.Cell:
                 PhobosCareOrderDef order = orders[column];
                 shown.AddRange(reading?.Lines(rows[row].Key, order) ?? Array.Empty<CareLine>());
-                made = made with { Chosen = CellHead(rows[row], order), Lines = LineFaces(false), Nobody = Nobody(order, reading) };
+                made = made with { Chosen = CellHead(rows[row], order, reading), Lines = LineFaces(false), Nobody = Nobody(order, reading), ListTitle = order.Worker.ListKey?.Translate().Resolve() };
                 break;
             case Mode.Row:
                 for (int i = 0; reading != null && i < orders.Count; i++) shown.AddRange(reading.Lines(rows[row].Key, orders[i]));
@@ -453,17 +454,17 @@ public sealed class Window_PhobosCare : KitPanel
 
     List<CareLineFace> LineFaces(bool withOrder)
     {
-        List<CareLine> sorted = shown.OrderBy(line => Array.IndexOf(ListOrder, line.State)).ThenByDescending(line => line.People.Count).ToList();
+        List<CareLine> sorted = shown.OrderBy(line => Array.IndexOf(ListOrder, line.State)).ThenByDescending(line => line.Count).ToList();
         shown.Clear();
         shown.AddRange(sorted);
-        return sorted.Select(line => new CareLineFace(line.State, line.People.Count, line.Why, withOrder ? line.Order.LabelCap.Resolve() : null)).ToList();
+        return sorted.Select(line => new CareLineFace(line.State, line.Count, line.Why, withOrder ? line.Order.LabelCap.Resolve() : null, line.Pressed != null)).ToList();
     }
 
     static string Nobody(PhobosCareOrderDef? order, CareReading? reading) =>
         reading == null ? "PhobosCare_Counting".Translate()
         // Waiting for a part is not counted yet, and an empty list must not say that nobody does.
         : order != null && !order.countsWaiting ? "PhobosCare_NotCounted".Translate()
-        : "PhobosCare_Nobody".Translate();
+        : (order?.Worker.NobodyKey ?? "PhobosCare_Nobody").Translate();
 
     /// <summary>What stands in a column's head; what is short of its item goes to the news.</summary>
     static string? Stands(PhobosCareOrderDef order, CareReading? reading, List<string> news)
@@ -494,13 +495,14 @@ public sealed class Window_PhobosCare : KitPanel
         }).ToList());
     }
 
-    CareChosenFace CellHead(CareRow at, PhobosCareOrderDef order)
+    CareChosenFace CellHead(CareRow at, PhobosCareOrderDef order, CareReading? reading)
     {
         answers = Enumerable.Range(0, order.answerKeys.Count).ToList();
         if (at.Group != null) answers.Insert(0, CareAnswerRule.Unset);
         int own = Own(at, order);
         int hinted = focus >= 0 && focus < answers.Count ? answers[focus] : own;
         string? hint = hinted == CareAnswerRule.Unset ? "PhobosCare_UnsetHint".Translate().Resolve() : hinted < order.hintKeys.Count ? order.hintKeys[hinted].Translate().Resolve() : null;
+        if (hint != null && reading != null && hinted != CareAnswerRule.Unset && order.Worker.HintFor(hinted, reading.PeopleOf(at.Key)) is { } more) hint += " " + more;
         return new CareChosenFace("PhobosCare_CellTitle".Translate(NameOf(at).Named("WHO"), order.label.Named("ORDER")).Resolve(), null,
             answers.Select(answer => new CareAnswerFace(AnswerWords(at, order, answer), answer == own)).ToList(), hint,
             Barred(at, order) is { } barred ? "PhobosCare_BarredNow".Translate(barred.Named("WHY")).Resolve() : null);

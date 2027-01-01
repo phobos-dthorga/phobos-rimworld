@@ -85,6 +85,25 @@
     </hintKeys>
   </Phobos.Medical.Care.PhobosCareOrderDef>
 
+  <!-- Beside the same mod (Medical 0.66.0): its list names the dead. Every row starts at never. -->
+  <Phobos.Medical.Care.PhobosCareOrderDef>
+    <defName>PhobosCare_BroughtBack</defName>
+    <label>brought back</label>
+    <description>Whether somebody who dies with a neural stack is given a body again, without your orders.</description>
+    <workerClass>Phobos.Medical.BroughtBack.CareOrder_BroughtBack</workerClass>
+    <order>50</order>
+    <answerKeys>
+      <li>PhobosBack_AnswerNever</li>
+      <li>PhobosBack_AnswerAsk</li>
+      <li>PhobosBack_AnswerYes</li>
+    </answerKeys>
+    <hintKeys>
+      <li>PhobosBack_HintNever</li>
+      <li>PhobosBack_HintAsk</li>
+      <li>PhobosBack_HintYes</li>
+    </hintKeys>
+  </Phobos.Medical.Care.PhobosCareOrderDef>
+
   <!-- On the bottom bar unless the setting hides it. No icon: the bar would show that in place of its name. It opens a window and has no tab of its own. -->
   <MainButtonDef>
     <defName>PhobosCare_Button</defName>
