@@ -437,7 +437,7 @@
       "id": "cc-s26",
       "name": "Who came from whom: a handoff keeps the session that wrote it and the one that took it, and Sessions draws the family tree",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: All three"},
       "rows": ["CC81-CC83"],
       "pieces": [
         {
@@ -451,8 +451,11 @@
           "id": "cc-s26.2",
           "name": "The family tree on the Sessions page",
           "after": ["cc-s26.1"],
-          "go": "waits",
-          "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}]
+          "go": {"date": "2027-01-01", "words": "By card: All three"},
+          "rows": ["CC119", "CC120"],
+          "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/session_family.py"}],
+          "tests": [{"repository": "phobos-companion", "row": "125"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.392.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.251.0"}]
         }
       ]
     },
@@ -460,7 +463,7 @@
       "id": "cc-s27",
       "name": "Notices, each said once by plain code: a session grown long, one that waits, a landing stopped twice, a file changed and not named, a low drive, a handoff never started",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: All three"},
       "rows": ["CC84-CC90", "CC107"],
       "pieces": [
         {
@@ -474,8 +477,11 @@
           "id": "cc-s27.2",
           "name": "The notices on Sessions and Home, each with its setting and Not now",
           "after": ["cc-s27.1"],
-          "go": "waits",
-          "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-companion", "path": "src/lib/home/"}]
+          "go": {"date": "2027-01-01", "words": "By card: All three"},
+          "rows": ["CC123-CC126"],
+          "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}, {"repository": "phobos-companion", "path": "src/lib/home/"}],
+          "tests": [{"repository": "phobos-companion", "row": "123"}, {"repository": "phobos-companion", "row": "124"}],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.392.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.251.0"}]
         }
       ]
     },
@@ -483,41 +489,49 @@
       "id": "cc-s28",
       "name": "Prepare several slices as one handoff with the person's own words first, and on a press an AI sorts them, its answer checked by code",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: All of it"},
       "after": ["cc-s25"],
-      "rows": ["CC73-CC76", "CC103", "CC105", "CC109", "CC110"],
+      "rows": ["CC73-CC76", "CC103", "CC105", "CC109", "CC110", "CC127-CC132"],
       "touches": [
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/handoff_page.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"},
         {"repository": "phobos-companion", "path": "src/lib/sessions/"}
-      ]
+      ],
+      "tests": [{"repository": "phobos-companion", "row": "126"}, {"repository": "phobos-companion", "row": "127"}, {"repository": "phobos-companion", "row": "128"}],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.393.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.252.0"}]
     },
     {
       "id": "cc-s29",
       "name": "Unlisted ideas: one a session may leave as it ends, or on a press; never started by itself",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: Both ways"},
       "after": ["cc-s25"],
-      "rows": ["CC77-CC80"],
+      "rows": ["CC77-CC80", "CC133", "CC134"],
       "touches": [
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/next_work.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/ideas.py"},
         {"repository": "phobos-companion", "path": "src/lib/sessions/"}
-      ]
+      ],
+      "tests": [{"repository": "phobos-companion", "row": "129"}],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.393.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.252.0"}]
     },
     {
       "id": "cc-s30",
       "name": "A question left in a session's last words stands under Needs you, with that one sentence and Not now; its reckoning is in the tool kit already",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card: All three"},
       "after": ["cc-s25"],
-      "rows": ["CC91-CC95"],
-      "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}]
+      "rows": ["CC91-CC95", "CC121", "CC122"],
+      "touches": [{"repository": "phobos-companion", "path": "src/lib/sessions/"}],
+      "tests": [{"repository": "phobos-companion", "row": "122"}],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.392.0"}, {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.251.0"}]
     },
     {
       "id": "cc-s31",
       "name": "Asked before: a session whose first message was asked earlier is told so, with the record that answers it; tried on past sessions before it is built",
-      "state": "firm",
-      "go": "waits",
+      "state": "dropped",
+      "why": "tried on 740 past sessions on 1 Jan 2027: 1 match in 14 was right, and the owner's card asked for 19 in 20",
+      "go": {"date": "2027-01-01", "words": "By card: Try it, build if it passes"},
       "rows": ["CC96-CC99", "CC108"],
       "touches": [{"repository": "phobos-modkit", "path": "python/phobos_modkit/asked_before.py"}, {"repository": "phobos-modkit", "path": "python/phobos_modkit/agent_setup.py"}]
     }
