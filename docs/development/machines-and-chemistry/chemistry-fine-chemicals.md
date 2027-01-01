@@ -3,7 +3,8 @@
 **Status (1 Jan 2027):** part built, and **designed game first, in the whole record** [O]: play decides a chain's shape, chemistry
 names it. **Built:** invented substances and the estimator (fc-s1); nuclear steps (fc-s18); borate ore, batch work and the leaching tank
 ([fc-s20](#fc-s20-as-built-30-dec-2026)); the other three boron machines and carbide ([fc-s21](#fc-s21-as-built-1-jan-2027)); neutrons and the
-neutroamine kettle ([fc-s19, fc-s2](#fc-s19-and-fc-s2-as-built-1-jan-2027)). The medicines, dealings and mech serums have no go yet. No card waits.
+neutroamine kettle ([fc-s19, fc-s2](#fc-s19-and-fc-s2-as-built-1-jan-2027)). **Planned, with a go:** the fermenter, the extractor and asphodel, then runaway batches ([their part](fine-chemicals-medicines.md)).
+Dealings and mech serums have none. No card waits.
 
 **The owner's words**, 24 Dec 2026: "it's for process chemistry buildings and machines for things that don't exist in the real world yet do
 inside the game of Rimworld, with neutroamine being one particular thing I wish to target. So let's open the floodgates!" The same day, by card
@@ -24,7 +25,8 @@ check**, and to be read at a source before any figure of it reaches a Def.
 - **The whole record is designed game first** [O, 30 Dec 2026, card `fc-game-first`]: play decides a chain's shape, chemistry names it, and no
   design waits on a figure being read at a source. Read [the note](#game-first-from-30-dec-2026) before planning any slice of it; the three newest
   plans (fc-s19, fc-s20, fc-s2) are written that way, and **every sketch below is judged by what it asks of a colony when its own plan is written**.
-- **`fc-s1`, `fc-s18` to `fc-s21` and `fc-s2` are built (1 Jan 2027): the whole road from borate ore to neutroamine. Nothing else is promised.** Every other row below is a proposal. The first sixteen choices are answered
+- **`fc-s1`, `fc-s18` to `fc-s21` and `fc-s2` are built (1 Jan 2027): the whole road from borate ore to neutroamine. [The next part](fine-chemicals-medicines.md)
+  (FC75 to FC99) plans runaway batches, medicines and living cultures; where it and a row below differ, it is the newer.** Every other row below is a proposal. The first sixteen choices are answered
   ([the owner's answers](#the-owners-answers-24-dec-2026)), and sixteen more since; no card waits.
 - **Neutroamine is already made six ways in the owner's game** [Defs]. A seventh is worth having as chemistry to play.
   **Ours asks more (neutrons, from fission or fusion power) and so makes more** [O, 24 Dec 2026]. It is **a works of general vessels**,
@@ -965,8 +967,8 @@ Four cards, asked in the session and answered at once. The chosen option is firs
 | Acetylene for the cage | **"Carbide from the arc furnace"**: one solid good, calcium carbide, made by a new arc furnace job or bought; the cage reactor adds the water itself | "Bought cylinders only"; "A carbide furnace of its own" |
 | After the kettle, what next? | **"What goes wrong" (fc-s11)**, **"Fermenter and drugs" (fc-s3 and fc-s6, with purifying)** and **"Luciferium and glitterworld" (fc-s8 to fc-s10), a plan only for now** | "Stop and play first" |
 
-**All sixteen pictures are drawn and picked** (the same day, US$1.81): the boron line's are in the game; the kettle's, its bed's, the fusor's, the heavy water plant's and the sealed
-source's wait on `art-masters` for their machines.
+**All sixteen pictures are drawn and picked** (the same day, US$1.81): all are in the game, with a seventeenth for the
+heavy water cascade, and their originals are on `art-masters`.
 
 ## fc-s21 as built (1 Jan 2027)
 
@@ -1453,6 +1455,8 @@ carry one later".
 
 ### The vessels (FC6 to FC16)
 
+**Newer, 1 Jan 2027** ([plan two](fine-chemicals-medicines.md)): FC9, FC10 and FC12 are one machine, the extractor; FC11 is its fermenter; FC18 to FC21 and FC25 are planned there too.
+
 Every vessel is general: it serves any product whose steps fit it. That keeps the count of pictures down, since each wants a map picture and a
 painted cutaway, with no stand-ins [R: [building systems](../archive/building-systems.md)]. **Nine new pictures** for the whole of parts two and three
 [A], against one for every product otherwise.
@@ -1523,10 +1527,13 @@ it at 10. The sample is `fc-s4`'s (FC14), not the first kettle's.
 
 | # | Row | What it is | Four questions, short | Risk and setting |
 | --- | --- | --- | --- | --- |
-| FC24 | **A runaway batch** | A reaction that gives off heat, in a kettle whose cooling fails or was never enough: the heat speeds it, and it runs away. The US Chemical Safety Board's investigation of T2 Laboratories (2007) is the lesson [C: to be read before use] | **Lets** cooling, batch size and care matter. **Stops** scaling a recipe up for nothing. **Noticed by** the whole room, once | **High**: a building and people at once. Setting **Batches that can run away**, **off** [A] |
+| FC24 | **A runaway batch** | A reaction that gives off heat, in a kettle whose cooling fails or was never enough: the heat speeds it, and it runs away. The US Chemical Safety Board's investigation of T2 Laboratories (2007) is the lesson [C: to be read before use] | **Lets** cooling, batch size and care matter. **Stops** scaling a recipe up for nothing. **Noticed by** the whole room, once | **High**: a building and people at once. Setting **Batches can run away**, **on** [O, 1 Jan 2027: FC75] |
 | FC25 | **Solvent, fumes and waste** | Solvent that leaks burns, as the tank farm's does: no setting (the owner, 16 Dec 2026). Amines stink and solvent fumes harm, through the gases we have. Waste liquor and spent broth start a plume in the ground, as [chemistry's part two](chemistry.md) | **Changes** where the works stands, and what is done with a drum of waste | Leak and burn: always. Fumes: as **Chemical leaks**. Plumes: as chemistry's presets |
 
 ## Part three: medicines from high-technology worlds
+
+**Newer, 1 Jan 2027** ([plan three](fine-chemicals-medicines.md#plan-three-potent-medicines-fc-s8-to-fc-s10)): three buildings and a rule. FC26 is a demand on a step, FC27 the fermenter, FC28 each
+machine's last step, FC29 the vault; a culture starts only from a living one, never from a dose.
 
 **One spine, one heart each** [O: "few, unique, parts to each"; the shape is A].
 
@@ -1682,15 +1689,15 @@ lots; goods of the game's own kind stay, plain.
 | **fc-s1** | Invented substances: the mark, the estimator, the gate step, neutroamine's molecule ([planned](#the-plan-for-fc-s1-30-dec-2026), 30 Dec 2026) | FC2 to FC5, FC52, FC56 | **The owner's go, and its four cards.** Its two older waits are answered: no measured figure for the cage exists to read, and no Benson method has boron groups |
 | **fc-s2** | **The first kettle**: neutroamine from the works' own gases, the amination bed as its upgrade, and the chemist's batch ([planned](#the-plan-for-fc-s2-30-dec-2026), 30 Dec 2026) | FC6 to FC8, FC17, FC23, FC63 to FC65, FC68 to FC70 | **Built** (1 Jan 2027: [as built](#fc-s19-and-fc-s2-as-built-1-jan-2027)); measured now that it stands [O] |
 | | **Stop here and play it** | | The owner's verdict |
-| fc-s3 | Parting and purifying: mixer-settler, crystalliser and filter, campaigns; routes two and three | FC9, FC10, FC12, FC18, FC19 | Two liquid layers in the engine |
+| fc-s3 | The extractor and Amortis asphodel ([planned](fine-chemicals-medicines.md#plan-two-the-fermenter-the-extractor-and-asphodel-fc-s3-and-fc-s6)) | FC9, FC10, FC12, FC18, FC19, FC25, FC83 to FC91 | **Has its go** (1 Jan 2027); its pictures |
 | fc-s4 | Lots and the assay | FC13, FC14 | ms-s13; the analyser bench's AB1 |
 | fc-s5 | Handedness and the key: a poor one researched, a better one found, bought or earned | FC15, FC16 | fc-s3; `rw-s6` of [research, letters and payback](../mail-and-data/research-letters-and-payback.md), which builds "earned" (added 29 Dec 2026) |
-| fc-s6 | The fermenter; penoxycyline, go-juice, wake-up | FC11, FC20, FC21 | ms-s12 |
+| fc-s6 | The fermenter; penoxycyline, go-juice, wake-up (planned with fc-s3) | FC11, FC20, FC21, FC81, FC82, FC84 | **Has its go** (1 Jan 2027); its pictures |
 | fc-s7 | The real medicines, made in mass | FC22 | **On the back bench** [O, 24 Dec 2026] |
-| fc-s8 | The spine | FC26 to FC29 | fc-s4 |
-| fc-s9 | Luciferium | FC30, FC31, FC34, FC35 | fc-s8 |
-| fc-s10 | Glitterworld medicine, and the two lines together | FC32, FC33 | fc-s9 |
-| fc-s11 | Runaways, fumes and waste | FC24, FC25 | fc-s2 |
+| fc-s8 | What a step demands of its room; the cold vault ([a plan](fine-chemicals-medicines.md#plan-three-potent-medicines-fc-s8-to-fc-s10)) | FC26 to FC29, FC92, FC98 | fc-s6, and a go |
+| fc-s9 | Luciferium: the mechanite vat | FC30, FC31, FC34, FC35, FC93 to FC96 | fc-s8, ms-s12 |
+| fc-s10 | Glitterworld medicine, and the two lines together | FC32, FC33, FC97, FC99 | fc-s9 |
+| fc-s11 | Runaway batches ([planned](fine-chemicals-medicines.md#plan-one-runaway-batches-fc-s11)) | FC24, FC75 to FC80 | **Has its go**, after the medicines (1 Jan 2027); six small pictures |
 | fc-s12 | Dealings at home | FC36 to FC38, FC42 | fc-s4 |
 | fc-s13 | Dealings with the world | FC39 to FC41 | The sickness measure; a person to hold; fc-s4 |
 | fc-s14 | Both ways, the works as a prize, stealing a seed | FC43 to FC45 | `wi-s6`, `wi-s7` |
@@ -1761,6 +1768,8 @@ asked that the dangerous steps stay, then went back to the lithium amine altoget
 of shield, were proposals of that hour and are not part of this design.
 
 ### What waits now
+
+**1 Jan 2027: no card waits.** The medicines, then the runaway batches, have their go and wait for their pictures ([the next part](fine-chemicals-medicines.md)). What follows is from 30 Dec 2026.
 
 **No card waits** (30 Dec 2026). `fc-game-first` was answered the same day, **the whole record**, and is acted on in its
 [note](#game-first-from-30-dec-2026). **Built since, by 1 Jan 2027**: `fc-s18` to `fc-s21`, and `fc-s2`. The first

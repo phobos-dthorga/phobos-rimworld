@@ -66,6 +66,8 @@ kind towards the world.**
 - **The model** is two or three letters from the plain word, and one true figure where there is a good one: kilowatts, a width in cells, tonnes.
 - **Goods, pipes, parts and upgrades keep their plain names** (billet, quicklime, turbine rotor). Their descriptions may speak in the voice. Research keeps its plain name too.
 - **Towns' halls, mines and farms are not Amortis.** They belong to people. Nor is a pit or a rock in the ground; what is built beside it may be.
+- **One crop is theirs** [O, 1 Jan 2027]: **Amortis AS-9 asphodel** ([FC87 to FC91](fine-chemicals-medicines.md#asphodel-the-licensed-plant-fc87-to-fc91)), nine plants to a bed. Its texts are full of patents, licences and legalese, by the
+  owner's wish, and every claim in them about the plant is still true.
 - **Only labels and descriptions change.** Def names, classes, translation keys and saved keys stay, so no save is touched.
 
 ## Samples
@@ -232,6 +234,9 @@ Designed on 1 Jan 2027 from the two sketches above, which keep the owner's words
 | **Better figures** | A tune for that machine nobody else can fit: 8% more for the same feed | Its goods are not given away. Sold is fine | The day a client is starving |
 | **Trained hands** | Two colonists learn that machine's trade, as from months of work | Neither leaves the colony without notice | A marriage, a banishment, a hostage swap |
 | **Quiet years** | 2,000 silver, once | Nothing harmful about the machine is printed or told | When the gazette's own reporter falls ill |
+
+**A fifth paper, the seed licence**, comes with asphodel (fc-s3.2): a sack plants one bed for a year, and its clause is that no seed is saved. Its page is the sack's label, shown before the first is
+opened. Breaking it is a research project; the bill (HM524) is for the sacks not bought, and waits for hm-s20.3.
 
 **What is over the top is checked**: none of the four is the only way to its good thing, and the best play with none of them is never worse than today's.
 

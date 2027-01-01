@@ -93,8 +93,8 @@
   },
   {
    "id": "fc-s3",
-   "name": "Parting and purifying: the mixer-settler with two liquid layers, the crystalliser and filter, campaigns and cleaning, and the routes from living things and from neutroaleaf",
-   "state": "sketch",
+   "name": "The extractor, which makes one product at a time and is washed between; and Amortis asphodel, a licensed crop fed with boric acid",
+   "state": "firm",
    "after": [
     "fc-s2"
    ],
@@ -103,7 +103,72 @@
     "FC10",
     "FC12",
     "FC18",
-    "FC19"
+    "FC19",
+    "FC25",
+    "FC83-FC91"
+   ],
+   "go": {
+    "date": "2027-01-01",
+    "words": "Both, medicines first (by card, in the session that planned them)"
+   },
+   "touches": [
+    "src/PhobosFramework.Plants/",
+    "mods/PhobosChemistry/Common/Defs/",
+    "config/trade-stock.json",
+    "docs/player-guide/",
+    "record: docs/development/machines-and-chemistry/fine-chemicals-medicines.md"
+   ],
+   "pieces": [
+    {
+     "id": "fc-s3.1",
+     "name": "The extractor: batches by product, washing between them, solvent, fumes and waste; neutroamine from broth and from leaves",
+     "state": "firm",
+     "waits": [
+      "its map picture and painted window"
+     ],
+     "rows": [
+      "FC83-FC86"
+     ],
+     "touches": [
+      "src/PhobosFramework.Plants/",
+      "mods/PhobosChemistry/Common/Defs/"
+     ]
+    },
+    {
+     "id": "fc-s3.2",
+     "name": "Amortis asphodel: the bed, the yearly sack and its licence, double feed that poisons the ground round it, and breaking the seed",
+     "state": "firm",
+     "after": [
+      "fc-s3.1"
+     ],
+     "waits": [
+      "its seven pictures"
+     ],
+     "rows": [
+      "FC87-FC90"
+     ],
+     "touches": [
+      "src/PhobosFramework.Plants/",
+      "mods/PhobosChemistry/Common/Defs/",
+      "config/trade-stock.json"
+     ]
+    },
+    {
+     "id": "fc-s3.3",
+     "name": "Amortis finds out that the seed was broken, by a fact, and sends one bill",
+     "state": "firm",
+     "after": [
+      "fc-s3.2",
+      "hm-s20.2",
+      "hm-s20.3"
+     ],
+     "rows": [
+      "FC91"
+     ],
+     "touches": [
+      "src/PhobosFramework.Plants/"
+     ]
+    }
    ]
   },
   {
@@ -136,16 +201,65 @@
   },
   {
    "id": "fc-s6",
-   "name": "The fermenter, and penoxycyline, go-juice and wake-up",
-   "state": "sketch",
+   "name": "The fermenter, a living culture that eats raw food and the dead; and penoxycyline, wake-up and go-juice, three for the price of one",
+   "state": "firm",
    "after": [
-    "ms-s12",
-    "fc-s3"
+    "fc-s2"
    ],
    "rows": [
     "FC11",
     "FC20",
-    "FC21"
+    "FC21",
+    "FC81",
+    "FC82",
+    "FC84"
+   ],
+   "go": {
+    "date": "2027-01-01",
+    "words": "Both, medicines first (by card, in the session that planned them)"
+   },
+   "touches": [
+    "src/PhobosFramework.Plants/",
+    "mods/PhobosChemistry/Common/Defs/",
+    "docs/player-guide/",
+    "record: docs/development/machines-and-chemistry/fine-chemicals-medicines.md"
+   ],
+   "pieces": [
+    {
+     "id": "fc-s6.1",
+     "name": "The fermenter: a culture that grows, goes hungry and dies (the living half of MS22), what it eats, and the dead by the bone works' rules; lands with the extractor",
+     "state": "firm",
+     "after": [
+      "fc-s3.1"
+     ],
+     "waits": [
+      "its map picture and painted window"
+     ],
+     "rows": [
+      "FC81",
+      "FC82"
+     ],
+     "touches": [
+      "src/PhobosFramework.Plants/",
+      "mods/PhobosChemistry/Common/Defs/"
+     ]
+    },
+    {
+     "id": "fc-s6.2",
+     "name": "Penoxycyline, wake-up and go-juice in the extractor",
+     "state": "firm",
+     "after": [
+      "fc-s6.1"
+     ],
+     "rows": [
+      "FC20",
+      "FC21",
+      "FC84"
+     ],
+     "touches": [
+      "mods/PhobosChemistry/Common/Defs/"
+     ]
+    }
    ]
   },
   {
@@ -164,18 +278,20 @@
   },
   {
    "id": "fc-s8",
-   "name": "The spine for potent medicines: clean room, broth kitchen, sterile filling, cold store",
+   "name": "What a step demands of its room (clean, dark, warm or cold, no air, no weight), the clean hood, and the cold vault",
    "state": "sketch",
    "after": [
-    "fc-s4"
+    "fc-s6"
    ],
    "rows": [
-    "FC26-FC29"
+    "FC26-FC29",
+    "FC92",
+    "FC98"
    ]
   },
   {
    "id": "fc-s9",
-   "name": "Luciferium: a mechanite culture from a seed dose, its lineage and drift, stray mechanites and an escape, behind its setting, off",
+   "name": "Luciferium: a mechanite vat begun only from a living culture, strains that change by how they were kept and fed, and spare cultures to keep, sell, give or have stolen; its going wrong behind its setting, off",
    "state": "sketch",
    "after": [
     "fc-s8",
@@ -185,31 +301,48 @@
     "FC30",
     "FC31",
     "FC34",
-    "FC35"
+    "FC35",
+    "FC93-FC96"
    ]
   },
   {
    "id": "fc-s10",
-   "name": "Glitterworld medicine's template assembler, and the two lines feeding each other",
+   "name": "Glitterworld medicine's template assembler, twice as fast in orbit, and the two lines feeding each other",
    "state": "sketch",
    "after": [
     "fc-s9"
    ],
    "rows": [
     "FC32",
-    "FC33"
+    "FC33",
+    "FC97",
+    "FC99"
    ]
   },
   {
    "id": "fc-s11",
-   "name": "What goes wrong: a runaway batch behind its setting, off; solvent, fumes and waste",
-   "state": "sketch",
+   "name": "Runaway batches: lost cooling, hurrying, drowning a batch by hand, the emergency cooling tank and the relief stack, behind its setting, on",
+   "state": "firm",
    "after": [
-    "fc-s2"
+    "fc-s2",
+    "fc-s6"
    ],
    "rows": [
     "FC24",
-    "FC25"
+    "FC75-FC80"
+   ],
+   "go": {
+    "date": "2027-01-01",
+    "words": "Both, medicines first (by card, in the session that planned them)"
+   },
+   "waits": [
+    "six small pictures: a cooling tank and a relief stack for each of three machines"
+   ],
+   "touches": [
+    "src/PhobosFramework.Plants/",
+    "mods/PhobosChemistry/Common/Defs/",
+    "docs/player-guide/",
+    "record: docs/development/machines-and-chemistry/fine-chemicals-medicines.md"
    ]
   },
   {

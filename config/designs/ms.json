@@ -139,7 +139,7 @@
     },
     {
       "id": "ms-s12",
-      "name": "A quantity that lives: it grows, drifts by generation and can die (a culture)",
+      "name": "A living quantity's generations and drift (a culture); growing, hunger and death are built with fc-s6.1",
       "state": "sketch",
       "after": ["ms-s11"],
       "rows": ["MS22"]
