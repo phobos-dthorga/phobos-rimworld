@@ -245,7 +245,7 @@
       "name": "Machines on rails: a carriage on one line, as a gantry crane, a travelling hoist in a hall, and a stacker over a stockyard",
       "state": "firm",
       "go": {"date": "2026-12-30", "words": "Proceed as far as you can with what you have"},
-      "waits": ["the hoist and the stacker, hm-s5.3 and hm-s5.5, ask their own go", "the stacker's picture"],
+      "waits": ["the hoist's and the stacker's pictures: both have their go (card hm-hoist-stacker, 1 Jan 2027), out of what is left of the US$8; figures shown to the owner first if they need more"],
       "rows": ["HM29-HM32", "HM230-HM238", "HM250-HM256"],
       "pieces": [
         {
@@ -453,6 +453,7 @@
       "id": "hm-s9",
       "name": "Scale-up: a pilot plant at home, then a works of any size on a world tile that runs as the pilot ran, less what size does to its heat",
       "state": "firm",
+      "go": {"date": "2027-01-01", "words": "By card wi5-halls-go, 1 Jan 2027: All five pieces, then scale-up"},
       "after": ["wi-s5", "hm-s2"],
       "rows": ["HM37-HM40", "HM440-HM457"],
       "pieces": [
@@ -766,7 +767,7 @@
       "id": "hm-s19",
       "name": "Letters from Amortis: invoices, safety bulletins and condolences that follow what truly happened, with a setting",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card am-company-build, 1 Jan 2027: Those, and the ship that buys scrap and wrecks"},
       "after": ["hm-s20.1"],
       "rows": ["HM533-HM537"],
       "touches": ["src/PhobosRadio/Services/"]
@@ -775,18 +776,20 @@
       "id": "hm-s20",
       "name": "Amortis in play: a faction in orbit, registered machines and their clauses, silence for silver, shares in everybody, reclamation, and a long ending",
       "state": "firm",
-      "go": "waits",
+      "waits": ["the go covers hm-s20.1 and hm-s20.2; the terms (hm-s20.3) and what they knew (hm-s20.4) wait for a go of their own, once the company has been met"],
       "after": ["hm-s18", "sx-s2"],
       "rows": ["HM504-HM529"],
       "pieces": [
         {
           "id": "hm-s20.1",
           "name": "The company and how it is found: a faction with no town, its station, the box and the clues",
+          "go": {"date": "2027-01-01", "words": "By card am-company-build, 1 Jan 2027: Those, and the ship that buys scrap and wrecks"},
           "rows": ["HM504-HM516"]
         },
         {
           "id": "hm-s20.2",
           "name": "Reclamation: a ship that buys what is written off (after hm-s20.1)",
+          "go": {"date": "2027-01-01", "words": "By card am-company-build, 1 Jan 2027: Those, and the ship that buys scrap and wrecks"},
           "rows": ["HM517-HM519"]
         },
         {

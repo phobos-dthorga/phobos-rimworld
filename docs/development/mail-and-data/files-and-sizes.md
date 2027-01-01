@@ -1,6 +1,6 @@
 # Files and their sizes
 
-**Status (1 Jan 2027):** `df-s1` to `df-s5.1` built in D'thorga Framework 0.1064.0, D'thorga Signals and Society 0.635.0 and D'thorga Industry 0.25.0, from the owner's cards of 1 Jan 2027: sizes on every row, letters that weigh their words, small and full copies, the Files window, and copies on a second rack (`df-s5.1`). Left: `df-s5.2` (copies on tape and at another home) and `df-s6` (recordings, whose cards are in `config/decisions.json`). The slices are in `config/designs/df.json`.
+**Status (1 Jan 2027):** `df-s1` to `df-s5.1` built in D'thorga Framework 0.1064.0, D'thorga Signals and Society 0.635.0 and D'thorga Industry 0.25.0, from the owner's cards of 1 Jan 2027: sizes on every row, letters that weigh their words, small and full copies, the Files window, and copies on a second rack (`df-s5.1`). Left, with their go: `df-s5.2` (copies on a cartridge and at another home) and `df-s6` (all five recordings). The slices are in `config/designs/df.json`.
 
 **In one line:** everything that is data says how big it is, a letter weighs what it holds, you choose how good a copy to send, and a home's files are things you can see, keep, copy and lose.
 
@@ -23,6 +23,9 @@ The owner, 1 Jan 2027, with a picture of the mail window: "there's not many plac
 | --- | --- | --- |
 | What sizes and files should do in play | **All four**: a Files window for each home; choose the quality before you send; copies and backups; letters weigh what they hold | Each was a separate choice |
 | What should make storage matter | **Big things worth recording**: sizes stay true, and what fills disks is what you choose to keep, each useful while you keep it | Smaller disks; leave storage roomy |
+| Which recordings come first (`df-recordings-first`) | **All of them, with the data behind research too** | Raw satellite pictures (the agent's lean); radio; radar; scans of patients |
+| How copies go to another home (`df-copies-far`) | **By themselves, each night**: the other home is chosen once; what is new goes each night, of the kinds picked for copying, only when the link has nothing else to carry | Only what is starred; only on a button |
+| What a tape of copies is (`df-copies-tape`) | **A data cartridge of its own**: a new item with its own picture, made at a machining table, sold by traders | The tapes we have; no tape |
 
 **Earlier answers that still hold**: with no store, everything works as today (a station with a small memory that fills was offered and not chosen); a full store does what its setting says; a failed disk loses its files; never a second routing or bandwidth model.
 

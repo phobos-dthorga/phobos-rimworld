@@ -1,8 +1,8 @@
 # Amortis: the company that makes the huge machines (31 Dec 2026)
 
 **Status (1 Jan 2027):** the name, the scope and the voice are the owner's. **Built (slice hm-s18):** every huge and process machine of D'thorga Chemistry 0.47.0 and D'thorga Industry
-0.20.0 has its Amortis name and text. Each new machine gets its own from the session that builds it. **Designed, for
-the owner to look at before anything is built:** the company in play, a faction in orbit (hm-s20), and its letters (hm-s19), [in full below](#slices-hm-s19-and-hm-s20-in-full-the-company-in-play-hm504-to-hm537-1-jan-2027).
+0.20.0 has its Amortis name and text. Each new machine gets its own from the session that builds it. **Has its go, not built:** finding
+the company (hm-s20.1), its letters (hm-s19) and the ship that buys scrap and wrecks (hm-s20.2), [in full below](#slices-hm-s19-and-hm-s20-in-full-the-company-in-play-hm504-to-hm537-1-jan-2027).
 
 **The marks:** **[O]** the owner's words or choice; **[A]** the agent's, for the owner to revise.
 
@@ -297,11 +297,14 @@ machines (6); with nothing signed, "You owe Amortis nothing. They find this rest
 
 ### Pieces, in order
 
+**The owner's card `am-company-build`, 1 Jan 2027** [O]: "Those, and the ship that buys scrap and wrecks", of: finding it and its letters (the agent's lean); those and the ship;
+everything but the two sketches; change the design first.
+
 | Piece | What | Waits on |
 | --- | --- | --- |
-| hm-s20.1 | **The company and how it is found** (HM504 to HM516) | the owner's look at this, and their go |
-| hm-s19 | **Its letters** (HM533 to HM537) | hm-s20.1 |
-| hm-s20.2 | **Reclamation** (HM517 to HM519) | hm-s20.1 |
-| hm-s20.3 | **The terms** (HM520 to HM525) | hm-s20.1 |
+| hm-s20.1 | **The company and how it is found** (HM504 to HM516) | nothing: go 1 Jan 2027 |
+| hm-s19 | **Its letters** (HM533 to HM537) | hm-s20.1; go 1 Jan 2027 |
+| hm-s20.2 | **Reclamation** (HM517 to HM519) | hm-s20.1; go 1 Jan 2027 |
+| hm-s20.3 | **The terms** (HM520 to HM525) | hm-s20.1, and a go of its own |
 | hm-s20.4 | **They knew** (HM526 to HM529) | hm-s20.3, for the clauses it uses |
 | hm-s21 | Shares and both sides; the last clause (HM530 to HM532) | a sketch, until the company has been met |

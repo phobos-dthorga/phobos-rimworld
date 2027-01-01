@@ -639,7 +639,7 @@
       "id": "wi-s5",
       "name": "Your halls as ledgers, the four ways to found, each hall's workers and share set in the Ledger",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2027-01-01", "words": "By card wi5-halls-go, 1 Jan 2027: All five pieces, then scale-up"},
       "rows": ["IN33-IN36", "IN38", "IN39", "IN55-IN74"],
       "pieces": [
         {

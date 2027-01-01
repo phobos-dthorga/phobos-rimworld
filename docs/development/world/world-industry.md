@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** the first four slices are built. **Built:** goods families and deals, prices, stock and loads, towns
 that act and their halls, and places on the world map (wi-s1 to wi-s4). **Not built:** your own halls (wi-s5), [designed
-in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. **Waits on:** the owner's picks of the places' pictures, and a go for wi-s5.
+in full](#your-halls-in-full-wi-s5-in55-to-in74-1-jan-2027); dealings (wi-s6) and visits (wi-s7), sketches. **Waits on:** the owner's picks of the places' pictures, and for wi-s5 nothing: all five pieces have their go.
 
 **Out of date below** (found by reading, 30 Dec 2026; mend each when you next work here, then take its line out):
 
@@ -315,7 +315,7 @@ Designed on 1 Jan 2027, nothing made. It fills in IN33 to IN36, IN38 and IN39, a
   one family [sum]. Ten hands working for themselves would make more than ten such towns lack. **What the towns can take is measured on a real
   save first, before any pay is set** (piece 1).
 - **IN34 and IN38 cannot both hold as written.** People who "earn what they would at home" add about 80 silver a day each; the yardstick, two growers on an
-  outpost's farm, comes to about 17 a day each [sum: 1,800 rice at 1.1 silver, over 60 days and two people]. IN38 wins below, and the owner is asked (card `wi5-pay`).
+  outpost's farm, comes to about 17 a day each [sum: 1,800 rice at 1.1 silver, over 60 days and two people]. **The owner chose** (card `wi5-pay`, 1 Jan 2027) [O]: "Modest, with a setting to raise it", so the figures of IN62 stand and a slider raises them. Not chosen: modest alone (the agent's lean); about 40 a day; about 80 a day, as at home.
 
 ### The ledger
 
@@ -381,15 +381,17 @@ that opens it.
 
 ### Pieces, in order
 
+**The owner's card `wi5-halls-go`, 1 Jan 2027** [O]: "All five pieces, then scale-up". Not chosen: on empty land first; also buying and selling (the agent's lean); not yet.
+
 | Piece | What | Waits on |
 | --- | --- | --- |
-| wi-s5.1 | **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | the owner's go |
-| wi-s5.2 | **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | the owner's go |
+| wi-s5.1 | **What towns could take, measured** on a copy of a save's figures, and the rule with its tests: work, pay, buying, selling, shares. Then the replay runs fifty years of ten halls: what they bring stays under the yardstick | nothing |
+| wi-s5.2 | **The people of a pit, shared**, and hands counted once for each town (IN60, IN61). Useful without the rest | nothing |
 | wi-s5.3 | **A hall on empty land**: stages, the daily sum, the store, bring and fetch, the page (IN55 to IN59, IN62, IN63, IN67, IN70 to IN74) | 1 and 2; a mark for the map, cut from art we have |
 | wi-s5.4 | **Buying and selling**, and the silver's way home (IN63 to IN66) | 3 |
 | wi-s5.5 | **In a town**: client, friend, share, sale to the town (IN68, IN69, IN71) | 4 |
 
-After wi-s5.3 the [scale-up](scale-up.md) slices can begin. **Pictures:** none paid for. **Settings:** the one IN39 already had.
+After wi-s5.3 the [scale-up](scale-up.md) slices can begin. **Pictures:** none paid for. **Settings:** the one IN39 already had, and how well halls pay (card `wi5-pay`).
 
 ## Part F: waste, smoke and wasters (IN42 to IN45)
 

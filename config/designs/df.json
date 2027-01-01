@@ -205,9 +205,6 @@
    ],
    "after": [
     "df-s4"
-   ],
-   "waits": [
-    "the owner's cards on which recordings, asked by the session that builds it"
    ]
   }
  ]

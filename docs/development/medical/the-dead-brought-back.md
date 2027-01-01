@@ -1,9 +1,8 @@
 # The dead brought back by standing order
 
-**Status (1 Jan 2027):** a design, nothing built. Slice `sv-s24` in six pieces, with Altered Carbon 2. The owner asked for it on 1 Jan 2027
-and answered four cards the same day. **Waits on:** a go (card `sv-back-go`), and for piece 2 the tie-in that knows whose mind a stack
-holds (`sv-s2.3`, which has its go). One smaller question is open: card `sv-back-letgo`. Rows SV167 to SV183 take the place of the sketch
-SV149 to SV154, SV158 and SV28.
+**Status (1 Jan 2027):** a design, nothing built. Slice `sv-s24` in six pieces, with Altered Carbon 2. **Has its go:** pieces 1 and 2, "then
+look"; piece 2 needs the tie-in that knows whose mind a stack holds (`sv-s2.3`) first. **Waits on:** the owner seeing one death through in
+play, for pieces 3 to 6. Rows SV167 to SV183 take the place of the sketch SV149 to SV154, SV158 and SV28.
 
 **Marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise, which is every row not marked
 otherwise; **[C]** read in the game's code, ours or Altered Carbon 2's, 30 Dec 2026 to 1 Jan 2027.
@@ -25,6 +24,8 @@ for managing 60+ colonists."
 | May a doctor take the stack out carefully, leaving the head on | **Yes, by a good doctor**: a fresh body can then be mended, and they wake as themselves | Yes, but slower and dearer · No, new bodies only |
 | Which bodies may doctors use unasked | **Also mend fallen strangers**: any empty sleeve, best match first, a number kept ready, and a raider's fresh body by standing order. Its own setting, off at first | Any empty sleeve I have (the agent's lean) · Only ones I marked |
 | What do they feel about having died | **Mixed and strong**: their memories back, and one of dying; dread for some, wonder for others; those who love them overjoyed and shaken at once; dying again and again wears on them | Memories back, nothing more · As the mod has it |
+| How much is built first (`sv-back-go`) | **Pieces 1 and 2, then look** | Pieces 1 to 3 · All six · Piece 1 only · Not yet |
+| After about three returns in a few years, may they ask not to be brought back (`sv-back-letgo`) | **They ask, and you decide**: a letter in their own words. Yes, and their answer becomes never. No, and they carry on with a heavier heart for a season | They decide · No, only the feelings |
 
 ## What the player does today, and what is lost [C]
 
@@ -90,7 +91,7 @@ The stack is safe while it waits, whichever it is. The Healthcare page names who
 | SV175 | **Their life handed back**: group and answers, work priorities, bed if it is free, and their mood's memories, each shorter by the time they were dead | **Stops** the two chores. **Noticed** by the player as nothing to do | None |
 | SV176 | **What they feel about having died** [O]: two memories at once, one of dread and one of wonder. Traits, beliefs and the way they died say how strong each is. Dying in bed is not dying in a fire. Both fade; neither is always bad | **Changes** who you send to the front next | Mood both ways |
 | SV177 | **What the others feel** [O]: whoever loved them is overjoyed and shaken at once. Grief for them ends the day they are seen awake, and not before. Those who saw them die feel it most | **Noticed** by the whole colony, for a season | Mood both ways |
-| SV178 | **Dying again and again wears on them** [O]: each return within a few years makes the dread stronger and the wonder weaker. After about the third, they may ask not to be brought back: card `sv-back-letgo` | **Stops** one brave soldier being spent for ever | None that the player cannot see coming |
+| SV178 | **Dying again and again wears on them** [O]: each return within a few years makes the dread stronger and the wonder weaker. After about the third, **they ask not to be brought back, and you decide** [O]: yes, and their answer becomes never; no, and their heart is heavier for a season | **Stops** one brave soldier being spent for ever | None that the player cannot see coming |
 
 | What tips it | Towards wonder | Towards dread |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** rows HM440 to HM457, slice hm-s9. **Built:** a plant's book holds hands, dirt and wear (hm-s9.4). **Not built:** the three pieces below. **Designed:** a pilot's figures
 taken from its own book, a works of any size on a world tile that runs as the pilot ran, less what size does to its heat, and what the
-towns' prices make of it. **Waits on:** your own halls on empty land (wi-s5.3, designed 1 Jan 2027, no go yet), and the owner's go.
+towns' prices make of it. **Waits on:** your own halls, all five pieces first (wi-s5, go 1 Jan 2027: "All five pieces, then scale-up").
 
 **What this is:** the full design of "Scale-up as play" in
 [Huge machines and process machinery](../machines-and-chemistry/huge-machines-and-process-machinery.md) (rows HM37 to HM40 there).

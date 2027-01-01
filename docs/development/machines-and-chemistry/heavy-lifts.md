@@ -2,7 +2,7 @@
 
 **Status (1 Jan 2027):** built: the stockyard (hm-s5.4: Framework 0.1031.0, Chemistry 0.37.0, Industry 0.14.1), heavy parts with their gang and heavy stages (hm-s3.1 and
 hm-s3.3: Framework 0.1043.0), and the carriage on rails with the gantry crane (hm-s5.1 and hm-s5.2: Framework 0.1054.0, Chemistry 0.48.0). Rows HM230 to HM259. **Designed only:** a
-travelling hoist and a stacker over the stockyard (hm-s5.3, hm-s5.5), and the low loader's deck (hm-s3.2). **Waits on:** the low loader (ll-s1), and the owner's go for the rest.
+travelling hoist and a stacker over the stockyard (hm-s5.3, hm-s5.5: go 1 Jan 2027), and the low loader's deck (hm-s3.2). **Waits on:** their two pictures, and the low loader (ll-s1).
 
 **What this is:** the full design of "Machines on rails" and "Plants that go up in stages, with heavy lifts" in
 [Huge machines and process machinery](huge-machines-and-process-machinery.md) (rows HM23, HM24 and HM29 to HM32 there). They are

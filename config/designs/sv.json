@@ -503,7 +503,7 @@
     "sv-s26"
    ],
    "waits": [
-    "the owner's go: card sv-back-go"
+    "the go covers sv-s24.1 and sv-s24.2: the other four pieces wait until the owner has seen one death through in play"
    ],
    "rows": [
     "SV167-SV183"
@@ -512,6 +512,10 @@
     {
      "id": "sv-s24.1",
      "name": "Who comes back, the note kept at death, the stack taken out with care, and the promised body kept safe",
+     "go": {
+      "date": "2027-01-01",
+      "words": "By card sv-back-go, 1 Jan 2027: Pieces 1 and 2, then look"
+     },
      "rows": [
       "SV167-SV170"
      ],
@@ -526,6 +530,10 @@
     {
      "id": "sv-s24.2",
      "name": "A body found, the operation, one list of promises, never two of one person, their life handed back, and what the player hears",
+     "go": {
+      "date": "2027-01-01",
+      "words": "By card sv-back-go, 1 Jan 2027: Pieces 1 and 2, then look"
+     },
      "rows": [
       "SV171",
       "SV173-SV175",
