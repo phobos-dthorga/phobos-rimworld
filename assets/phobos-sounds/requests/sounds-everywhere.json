@@ -1,0 +1,1382 @@
+[
+ {
+  "name": "sfx-generator-hall",
+  "title": "Generator hall: a big slow diesel and its alternator",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A very large slow-turning diesel engine driving an alternator in a big hall: deep even thudding of heavy cylinders, a low electric hum beneath it and a soft rush of cooling air. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S282",
+   "item": "Generator hall: a big slow diesel and its alternator (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosFramework_GeneratorHallRunning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It disturbs sleepers in the rules and is silent: the worst mismatch in the audit. Shared by both sizes."
+  }
+ },
+ {
+  "name": "sfx-blast-furnace",
+  "title": "Blast furnace: hot air blown through the charge",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A tall blast furnace at work heard from its foot: a deep continuous rushing roar of hot air blown in through pipes, a low rumble of burning coke inside thick brick, and now and then a soft shifting of the charge. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S283",
+   "item": "Blast furnace: hot air blown through the charge (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_BlastFurnaceBlowing",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows a kiln."
+  }
+ },
+ {
+  "name": "sfx-rotary-kiln",
+  "title": "Rotary kiln: a long steel tube turning on rollers",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A long steel cement kiln turning very slowly on heavy rollers: a low grinding rumble, lumps of stone tumbling softly inside, a slow gear working and a muffled roar of flame at the far end. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S284",
+   "item": "Rotary kiln: a long steel tube turning on rollers (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_RotaryKilnTurning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the lime kiln. Shared by its three sizes."
+  }
+ },
+ {
+  "name": "sfx-works-boiler",
+  "title": "Steam boiler: the fire and the steam",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A coal-fired steam boiler working in a brick boiler house: a low steady roar of fire behind an iron door, water simmering deep inside a steel drum and a faint soft breath of steam. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S285",
+   "item": "Steam boiler: the fire and the steam (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_BoilerFiring",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows another machine. Shared by the works boiler and the boiler house."
+  }
+ },
+ {
+  "name": "sfx-turbine-house",
+  "title": "Steam turbine and generator",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A steam turbine and generator running in a hall, heard through its thick casing: a smooth low hum, a soft deep rush of steam and a slight steady tremble in the floor. Warm and low, no whistle. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S286",
+   "item": "Steam turbine and generator (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_TurbineRunning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the air plant. Night 41's four turbine tries are to be heard beside these."
+  }
+ },
+ {
+  "name": "sfx-open-hearth",
+  "title": "Open hearth: a long flame over molten steel",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A long brick open hearth furnace: a broad soft roar of gas flame sweeping over a bath of molten steel, slow heavy bubbling in the metal and a draught through brick flues. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S287",
+   "item": "Open hearth: a long flame over molten steel (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_OpenHearthFlame",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the kiln's fire."
+  }
+ },
+ {
+  "name": "sfx-steel-converter",
+  "title": "Steel converter: oxygen blown into molten iron",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A steel converter in blow, heard from across a workshop: a thick deep roaring boil of molten iron with gas blown down into it, heavy and rumbling, with soft showers of sparks. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S288",
+   "item": "Steel converter: oxygen blown into molten iron (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_ConverterBlowing",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the kiln's fire."
+  }
+ },
+ {
+  "name": "sfx-reheating-furnace",
+  "title": "Reheating furnace: a hot brick box ticking over",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "An electric reheating furnace full of glowing steel billets: a low warm mains hum, a soft breath of hot air and slow faint ticking of heated brick and steel. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S289",
+   "item": "Reheating furnace: a hot brick box ticking over (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_ReheatingFurnaceGlow",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-roasting-furnace",
+  "title": "Roasting furnace: glowing rods in a brick box",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A small brick electric furnace with glowing rods: a soft low electric buzz, gentle crackling of powder drying out and a faint breath of warm vapour. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S290",
+   "item": "Roasting furnace: glowing rods in a brick box (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_RoastingFurnaceRods",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the kiln's loading sound."
+  }
+ },
+ {
+  "name": "sfx-charcoal-retort",
+  "title": "Charcoal retort: wood baking in an iron pot",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Wood baking in a sealed iron pot over a low fire: muffled creaks and soft cracks of wood inside thick iron, a quiet fire beneath and a slow hiss and bubble of vapour through a pipe. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S291",
+   "item": "Charcoal retort: wood baking in an iron pot (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_RetortBaking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the kiln's unloading sound."
+  }
+ },
+ {
+  "name": "sfx-cement-mill",
+  "title": "Cement mill: steel balls tumbling in a drum",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A big steel drum turning slowly, half full of steel balls that grind stone to powder: a deep dull rolling roar, heavy and muffled, like shingle dragged by a slow sea. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S292",
+   "item": "Cement mill: steel balls tumbling in a drum (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_CementMillTurning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows another machine."
+  }
+ },
+ {
+  "name": "sfx-leaching-tank",
+  "title": "Leaching tank: thick slurry stirred under pressure",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A large closed steel tank of thick slurry being stirred: a slow heavy paddle turning, deep wet swirling and a low gear motor above it. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S293",
+   "item": "Leaching tank: thick slurry stirred under pressure (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_LeachingTankStirring",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows another machine."
+  }
+ },
+ {
+  "name": "sfx-hydride-line",
+  "title": "Hydride line: a small furnace, a lit tube and a hot pot",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A chemist's small production line at work: a soft electric discharge humming low inside a glass tube, a little furnace breathing and a hot pot bubbling slowly. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S294",
+   "item": "Hydride line: a small furnace, a lit tube and a hot pot (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_HydrideLineWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows another machine."
+  }
+ },
+ {
+  "name": "sfx-cage-reactor",
+  "title": "Cage reactor: gas bubbled through a warm liquid",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Gas bubbling gently and evenly through warm liquid in a closed steel vessel: soft round bubbles, a slow stirrer and a small pump ticking quietly. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S295",
+   "item": "Cage reactor: gas bubbled through a warm liquid (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_CageReactorBubbling",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows another machine."
+  }
+ },
+ {
+  "name": "sfx-neutroamine-kettle",
+  "title": "Neutroamine kettle: a cold careful batch",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A steel chemical kettle working slowly on a cold batch: a soft magnetic stirrer, a low pump, faint frost creaks and now and then one slow bubble. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S296",
+   "item": "Neutroamine kettle: a cold careful batch (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_NeutroamineKettleWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows another machine."
+  }
+ },
+ {
+  "name": "sfx-fusor",
+  "title": "Fusor: a wire cage glowing in a vacuum",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A high voltage laboratory device glowing inside a vacuum chamber: a low pure transformer hum with a soft warm flutter in it and a small vacuum pump turning quietly behind. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S297",
+   "item": "Fusor: a wire cage glowing in a vacuum (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_FusorGlowing",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the hydrogen cells."
+  }
+ },
+ {
+  "name": "sfx-heavy-water-plant",
+  "title": "Heavy water plant: gas climbing through two towers",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Two tall steel columns with water trickling down through hundreds of trays and gas bubbling up through it: a broad soft watery rush inside metal and a low circulating pump. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S298",
+   "item": "Heavy water plant: gas climbing through two towers (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_HeavyWaterTowers",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the air separator."
+  }
+ },
+ {
+  "name": "sfx-cell-hall",
+  "title": "Chlorine cells: a hall of brine under current",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A hall of large electrolysis cells: a deep steady mains hum from thick copper bars, with fine soft fizzing and trickling brine beneath it. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S299",
+   "item": "Chlorine cells: a hall of brine under current (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_CellHallWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the hydrogen cell. Shared by the cell room and the cell hall."
+  }
+ },
+ {
+  "name": "sfx-mercury-hall",
+  "title": "Mercury cells: heavy liquid metal running slowly",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Long shallow steel troughs in which heavy liquid metal slides slowly under salt water: a low electric hum, a thick smooth slopping and a slow pump lifting a heavy weight of liquid. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S300",
+   "item": "Mercury cells: heavy liquid metal running slowly (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_MercuryHallWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the hydrogen cell."
+  }
+ },
+ {
+  "name": "sfx-brine-saturator",
+  "title": "Brine saturator: water seeping through salt",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Water running down through a deep bed of wet salt in a tank: soft trickling, grains settling and a small quiet pump. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S301",
+   "item": "Brine saturator: water seeping through salt (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_BrineSaturatorFlow",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-chlorine-absorber",
+  "title": "Chlorine absorber: a wash tower",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A wash tower: liquid sprayed softly down over packed rings inside a plastic-lined column, a steady gentle patter, and a low slow fan drawing air through it. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S302",
+   "item": "Chlorine absorber: a wash tower (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_AbsorberSpray",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-acid-burner",
+  "title": "Acid burner: a quiet flame over falling water",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A tall steady gas flame burning inside a closed graphite column, a soft low flutter, with a film of water running down the walls around it. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S303",
+   "item": "Acid burner: a quiet flame over falling water (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_AcidBurnerFlame",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-cooling-tower",
+  "title": "Cooling tower: warm water falling through air",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A small cooling tower: warm water raining steadily through wooden slats into a basin, with a large slow fan turning above it. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S304",
+   "item": "Cooling tower: warm water falling through air (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_CoolingTowerRain",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-stacker",
+  "title": "Stacker: a bucket wheel digging at a heap",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A bucket wheel turning slowly as it digs into a heap of coal and ore: heavy scoops of stone sliding into steel buckets, a low motor and wheels creeping along a rail. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S305",
+   "item": "Stacker: a bucket wheel digging at a heap (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_StackerDigging",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the gantry."
+  }
+ },
+ {
+  "name": "sfx-travelling-hoist",
+  "title": "Travelling hoist: a beam and its winch in a hall",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "An overhead travelling hoist in a workshop hall: a low electric motor, steel wheels rolling smoothly along a rail and a chain running softly over a drum. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S306",
+   "item": "Travelling hoist: a beam and its winch in a hall (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_HoistTravel",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It borrows the gantry."
+  }
+ },
+ {
+  "name": "sfx-let-down-valve",
+  "title": "Let-down valve: steam easing into a cooler main",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Steam easing through a large insulated valve from one pipe to another: a soft low rushing breath, muffled by thick lagging, and a slight slow creak of warm pipe. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S307",
+   "item": "Let-down valve: steam easing into a cooler main (loop)",
+   "slice": "sfx-s4",
+   "ships_as": "PhobosChemistry_LetDownValveFlow",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-fuel-pump",
+  "title": "Fuel pump: an electric pump moving fuel",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A roadside electric fuel pump running: a low even motor hum with liquid moving smoothly through a pipe. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S308",
+   "item": "Fuel pump: an electric pump moving fuel (loop)",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosFramework_FuelPumpRunning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Both are silent: the fuel pump and the fuel line pump share it."
+  }
+ },
+ {
+  "name": "sfx-water-pump",
+  "title": "Water line pump",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A piston water pump working steadily along a pipeline: slow soft strokes, water surging gently in a wide pipe and a low motor. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S309",
+   "item": "Water line pump (loop)",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosFramework_WaterPumpRunning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-depot-bay",
+  "title": "Depot bay: its pump running",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A vehicle depot's transfer pump running: a sturdy low motor, hose gently shaking on concrete and fluid flowing through it. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S82",
+   "item": "Depot bay: its pump running (loop)",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosFramework_DepotBayPump",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Wanted since 10 Nov 2026 as S82 and never made: it ships under S82."
+  }
+ },
+ {
+  "name": "sfx-dyno-bay",
+  "title": "Dyno bay: rollers and fan at work",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A garage rolling road at work: heavy steel rollers spinning smoothly under tyres, a big soft cooling fan and a few dull clicks of an air tool now and then. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S81",
+   "item": "Dyno bay: rollers and fan at work (loop)",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosFramework_DynoBayRollers",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Wanted since 10 Nov 2026 as S81 and never made: it ships under S81."
+  }
+ },
+ {
+  "name": "sfx-tipping-house",
+  "title": "Tipping house: the home end of a long conveyor",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "The head end of a long mine conveyor: a wide rubber belt running over steel rollers, a low drive motor and stone dropping in soft heavy thuds onto a heap. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S310",
+   "item": "Tipping house: the home end of a long conveyor (loop)",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosIndustry_ConveyorRunning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent. Night 41's four conveyor tries are to be heard beside these."
+  }
+ },
+ {
+  "name": "sfx-loading-chute",
+  "title": "Loading chute: a load sliding into a truck",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A load of sacks and stone sliding down a steel chute and landing in a truck bed: a short rough slide, then a soft heavy thump. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 4 seconds",
+  "art_plan": {
+   "sound": "S311",
+   "item": "Loading chute: a load sliding into a truck",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosVehicles_ChuteDrop",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-sleep-inducer",
+  "title": "Sleep inducer: a slow soft pulse",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A bedside device breathing very slowly: an extremely soft, warm, low tone that swells and fades like a sleeper's breath. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S312",
+   "item": "Sleep inducer: a slow soft pulse (loop)",
+   "slice": "sfx-s5",
+   "ships_as": "PhobosCamp_SleepInducerPulse",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent, and must never wake anybody: the quietest of all."
+  }
+ },
+ {
+  "name": "sfx-radar-turning",
+  "title": "Radar: a large antenna turning",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A large radar antenna turning slowly and evenly on its pedestal outdoors: a low geared motor, a soft swish of air each time round and a faint equipment hum. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S313",
+   "item": "Radar: a large antenna turning (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_RadarTurning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Eight radars are silent. Air search, long range and gap filler share it: the same pedestal drive."
+  }
+ },
+ {
+  "name": "sfx-fire-control-radar",
+  "title": "Fire-control radar: a quick small turn and stop",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A small guided radar dish swinging round quickly and stopping precisely: a short smooth low servo motor and a soft mechanical settle. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 3 seconds",
+  "art_plan": {
+   "sound": "S314",
+   "item": "Fire-control radar: a quick small turn and stop",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_FireControlSlew",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Three guidance radars are silent."
+  }
+ },
+ {
+  "name": "sfx-jammer",
+  "title": "Jammer: power amplifiers flooding the bands",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Big radio power amplifiers working hard in a steel cabinet: strong cooling fans, a thick low mains hum and a dull rough flutter of noise beneath. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S315",
+   "item": "Jammer: power amplifiers flooding the bands (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_JammerWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The barrage and band jammers are silent. The four share it."
+  }
+ },
+ {
+  "name": "sfx-vlf-station",
+  "title": "Very low frequency station: a great coil under power",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A hall with an enormous radio coil under power: a very deep, thick, slow throbbing hum that seems to come from the floor, with a soft breath of cooling air. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S316",
+   "item": "Very low frequency station: a great coil under power (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_VlfTransmitterHum",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Six very low and extremely low frequency stations are silent."
+  }
+ },
+ {
+  "name": "sfx-dish-tracking",
+  "title": "A dish or beam following a satellite",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A dish antenna turning and tilting very slowly to follow something across the sky: a small low gear motor, even and smooth, with faint creaks of its steel frame. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 6 seconds",
+  "art_plan": {
+   "sound": "S317",
+   "item": "A dish or beam following a satellite (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_DishTracking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Tracking beams, bounce array and satellite dish are silent. Night 41's four rotator tries are to be heard beside these."
+  }
+ },
+ {
+  "name": "sfx-microwave-cabinet",
+  "title": "Link cabinet: quiet electronics in a small hut",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A small equipment hut with a steel cabinet of telecommunications gear: a soft fan and a very low quiet hum. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S318",
+   "item": "Link cabinet: quiet electronics in a small hut (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_LinkCabinetHum",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The microwave dishes, the cable hut and the network switch share it."
+  }
+ },
+ {
+  "name": "sfx-line-transformer",
+  "title": "Line transformer: mains hum outdoors",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A large oil-filled power transformer outdoors: a deep smooth steady mains hum, warm and low. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S319",
+   "item": "Line transformer: mains hum outdoors (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_LineTransformerHum",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent. Night 25's three tries (S223) are to be heard beside these."
+  }
+ },
+ {
+  "name": "sfx-desktop-computer",
+  "title": "Desktop computer: fan and an old disk",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "An old beige desktop computer running on a wooden desk: a soft fan and now and then the quiet muffled chatter of a hard disk. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S320",
+   "item": "Desktop computer: fan and an old disk (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_DesktopRunning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-console-watch",
+  "title": "Radar or jamming console: a tube and its fan",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "An old radar operator's console in a dark room: a soft low hum of a glowing tube, a small fan and a dull slow tick at each sweep. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S321",
+   "item": "Radar or jamming console: a tube and its fan (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_ConsoleWatch",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The radar console and the jamming console are silent."
+  }
+ },
+ {
+  "name": "sfx-dazzler",
+  "title": "Satellite dazzler: a laser at work",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A powerful laser on a telescope mount at work: a low steady power supply hum, water cooling running quietly and a slow smooth motor following the sky. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S322",
+   "item": "Satellite dazzler: a laser at work (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_DazzlerFiring",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-great-bowl",
+  "title": "Great bowl: its cabin moving on cables",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A heavy instrument cabin moving slowly on long steel cables high above a huge metal bowl: low winches, deep soft creaks of cable and a wide empty outdoor echo. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S323",
+   "item": "Great bowl: its cabin moving on cables (loop)",
+   "slice": "sfx-s6",
+   "ships_as": "PhobosRadio_GreatBowlCabin",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent. The great dish has night 25's S224."
+  }
+ },
+ {
+  "name": "sfx-submarine-engine",
+  "title": "Strategic submarine: under way on the surface",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A very large submarine under way on the surface, heard from nearby: deep slow throb of steam turbines far inside a thick hull, heavy water parting at the bow and washing along the side. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S324",
+   "item": "Strategic submarine: under way on the surface (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_EngineUnderway",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB96: she uses the sea defaults, while every other vehicle sounds like itself."
+  }
+ },
+ {
+  "name": "sfx-submarine-start",
+  "title": "Strategic submarine: getting under way",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A very large submarine getting under way: pumps waking one after another deep inside a thick hull, a low hum rising gently and water beginning to churn at the stern. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 6 seconds",
+  "art_plan": {
+   "sound": "S325",
+   "item": "Strategic submarine: getting under way",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_EngineStart",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB96."
+  }
+ },
+ {
+  "name": "sfx-submarine-stop",
+  "title": "Strategic submarine: stopping",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A very large submarine stopping: a deep turbine hum winding slowly down, pumps falling quiet and water settling along the hull. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 6 seconds",
+  "art_plan": {
+   "sound": "S326",
+   "item": "Strategic submarine: stopping",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_EngineStop",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB96."
+  }
+ },
+ {
+  "name": "sfx-submarine-diving",
+  "title": "Strategic submarine: going under",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A very large submarine going under, heard from the sea: water closing heavily over a broad deck, a deep soft swirl and a few large slow bubbles, then calm water. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S327",
+   "item": "Strategic submarine: going under",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_Diving",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB96. The ballast tanks have night 44's picks."
+  }
+ },
+ {
+  "name": "sfx-submarine-surfacing",
+  "title": "Strategic submarine: coming up",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A very large submarine coming up through the sea: a deep swell of water lifting, then broad sheets of water pouring off a wide deck and running away. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S328",
+   "item": "Strategic submarine: coming up",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_Surfacing",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB96."
+  }
+ },
+ {
+  "name": "sfx-electrolyser",
+  "title": "Electrolyser: oxygen out of water, aboard",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A submarine's oxygen generator: very fine soft fizzing inside a thick steel vessel, a low electric hum and a small pump. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S329",
+   "item": "Electrolyser: oxygen out of water, aboard (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_ElectrolyserWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-scrubber",
+  "title": "Carbon dioxide scrubber: a fan and a spray",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "An air scrubber aboard a submarine: a steady soft fan moving air through a duct and liquid trickling gently over packing inside a steel casing. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S330",
+   "item": "Carbon dioxide scrubber: a fan and a spray (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_ScrubberWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-air-burner",
+  "title": "Air burner: warm air through a hot bed",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Warm air drawn slowly through a hot bed inside an insulated steel box: a soft low blower and faint ticking of warm metal. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S331",
+   "item": "Air burner: warm air through a hot bed (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_AirBurnerWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-still",
+  "title": "Fresh water still: seawater boiling gently",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A seawater still boiling gently under low pressure: soft muffled boiling inside a steel drum, drops of fresh water falling into a tank and a low pump. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S332",
+   "item": "Fresh water still: seawater boiling gently (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_StillBoiling",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-sauna",
+  "title": "Sauna: hot stones and a ladle of water",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A small wooden sauna: hot stones ticking on an electric stove, warm wood creaking and a soft gentle sizzle of water fading on the stones. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S333",
+   "item": "Sauna: hot stones and a ladle of water (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_SaunaStones",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent, and so is sitting in it."
+  }
+ },
+ {
+  "name": "sfx-rowing-machine",
+  "title": "Gym: a rowing machine",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Someone using a rowing machine: a smooth slow pull, a soft whirr of its flywheel and the seat rolling back along its rail, at an even pace. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S334",
+   "item": "Gym: a rowing machine (loop)",
+   "slice": "sfx-s7",
+   "ships_as": "PhobosSubmarines_RowingMachine",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Working out there is silent."
+  }
+ },
+ {
+  "name": "sfx-combine-engine",
+  "title": "Combine: its engine running",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A large combine harvester's diesel engine running steadily, heard from beside it: a deep even diesel note with a broad cooling fan and belts turning. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S335",
+   "item": "Combine: its engine running (loop)",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_CombineEngine",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The combine has no engine sound."
+  }
+ },
+ {
+  "name": "sfx-combine-threshing",
+  "title": "Combine: cutting and threshing",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A combine harvester cutting ripe wheat: a wide reel sweeping through dry stalks, a heavy drum threshing with a low muffled roar and grain pouring into a tank. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 12 seconds",
+  "art_plan": {
+   "sound": "S336",
+   "item": "Combine: cutting and threshing (loop)",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_CombineThreshing",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Its working sound, over the engine."
+  }
+ },
+ {
+  "name": "sfx-implement-soil",
+  "title": "Cultivator or plough: steel working through soil",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Steel plough blades and tines drawn steadily through damp earth: soft heavy tearing of soil, clods turning over and a few small stones against steel, with no engine. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S337",
+   "item": "Cultivator or plough: steel working through soil (loop)",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_ImplementInSoil",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The plough and both cultivators are silent."
+  }
+ },
+ {
+  "name": "sfx-seed-drill",
+  "title": "Seed drill: seed running down its tubes",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A seed drill rolling slowly over tilled soil: dry seed pattering down many tubes, small discs cutting the earth and a light wheel turning, with no engine. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S338",
+   "item": "Seed drill: seed running down its tubes (loop)",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_SeedDrillWorking",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent."
+  }
+ },
+ {
+  "name": "sfx-chaser-bin",
+  "title": "Chaser bin: grain poured out by an auger",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "Grain pouring from a bin through a big turning auger: a dense dry rushing stream and the low smooth turning of a steel screw. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S339",
+   "item": "Chaser bin: grain poured out by an auger (loop)",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_ChaserBinUnloading",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). It is silent. Night 41's four grain auger tries are to be heard beside these."
+  }
+ },
+ {
+  "name": "sfx-trailer-rattle",
+  "title": "Farm trailer rolling empty",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "An empty flatbed farm trailer rolling slowly along a dirt track: soft rubber tyres, loose wooden boards knocking and a coupling creaking, with no engine. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 8 seconds",
+  "art_plan": {
+   "sound": "S340",
+   "item": "Farm trailer rolling empty (loop)",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_TrailerRolling",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The flatbed trailer is silent."
+  }
+ },
+ {
+  "name": "sfx-tractor-door",
+  "title": "Tractor: cab door",
+  "engine": "sa3-sfx",
+  "seconds": 2,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A tractor's glass cab door closing: a light steel frame swinging shut on a rubber seal with a solid click. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 2 seconds",
+  "art_plan": {
+   "sound": "S141",
+   "item": "Tractor: cab door",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_TractorDoor",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB133, part of S141: it ships under S141."
+  }
+ },
+ {
+  "name": "sfx-tractor-brake",
+  "title": "Tractor: brakes",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A heavy tractor braking gently to a stop on a dirt track: a low soft rub of wet brakes and big tyres settling. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 3 seconds",
+  "art_plan": {
+   "sound": "S341",
+   "item": "Tractor: brakes",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_TractorBrake",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB133, part of S141."
+  }
+ },
+ {
+  "name": "sfx-tractor-out-of-fuel",
+  "title": "Tractor: running out of fuel",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A tractor's diesel engine running out of fuel: it stumbles, slows, gives a few last soft uneven beats and stops. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 5 seconds",
+  "art_plan": {
+   "sound": "S342",
+   "item": "Tractor: running out of fuel",
+   "slice": "sfx-s8",
+   "ships_as": "PhobosFarming_TractorOutOfFuel",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). LB133, part of S141."
+  }
+ },
+ {
+  "name": "sfx-bottle-filling",
+  "title": "Water tap: a bottle filling",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A glass bottle filling from a tap: a soft stream of water, its note rising gently as the bottle fills, then the tap turned off. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 5 seconds",
+  "art_plan": {
+   "sound": "S101",
+   "item": "Water tap: a bottle filling",
+   "slice": "sfx-s9",
+   "ships_as": "PhobosWaterTap_BottleFilling",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Wanted since 10 Nov 2026 as S101 and never made: it ships under S101."
+  }
+ },
+ {
+  "name": "sfx-small-heater",
+  "title": "Tent and camp heater: a small flame",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": true,
+  "prompt": "A small liquid fuel tent heater burning: a soft low blue flame, a quiet flutter and faint ticks of warm thin metal. Steady, no music, no voices. Not harsh, no shrill high notes, no alarm. Length: 10 seconds",
+  "art_plan": {
+   "sound": "S343",
+   "item": "Tent and camp heater: a small flame (loop)",
+   "slice": "sfx-s9",
+   "ships_as": "PhobosCamp_HeaterBurning",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). Both heaters are silent, and they are the same burner."
+  }
+ },
+ {
+  "name": "sfx-letter-radio",
+  "title": "Letter: word that came by radio",
+  "engine": "sa3-sfx",
+  "seconds": 2,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A short gentle radio notification: a soft click of a receiver opening, two warm low tones and a small breath of static fading away. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 2 seconds",
+  "art_plan": {
+   "sound": "S344",
+   "item": "Letter: word that came by radio",
+   "slice": "sfx-s10",
+   "ships_as": "PhobosRadio_LetterByRadio",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The owner, by card, 1 Jan 2027: \"Three soft ones\"."
+  }
+ },
+ {
+  "name": "sfx-letter-post",
+  "title": "Letter: word that came by post",
+  "engine": "sa3-sfx",
+  "seconds": 2,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "An envelope sliding through a letter slot and landing softly on a wooden floor, with one small warm chime of a desk bell. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 2 seconds",
+  "art_plan": {
+   "sound": "S345",
+   "item": "Letter: word that came by post",
+   "slice": "sfx-s10",
+   "ships_as": "PhobosRadio_LetterByPost",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The owner, by card, 1 Jan 2027: \"Three soft ones\"."
+  }
+ },
+ {
+  "name": "sfx-letter-attack-warning",
+  "title": "Letter: warning of a planned attack",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   611,
+   612,
+   613
+  ],
+  "loop": false,
+  "prompt": "A low calm warning: two slow soft beats of a large muffled drum and a deep quiet held note fading away. Serious, not frightening, no siren. Close, dry and clean, no music, no voices. Not loud, no shrill high notes, no alarm. Length: 3 seconds",
+  "art_plan": {
+   "sound": "S346",
+   "item": "Letter: warning of a planned attack",
+   "slice": "sfx-s10",
+   "ships_as": "PhobosFramework_LetterAttackPlanned",
+   "why": "\"I want SFX to be incorporated into everything where appropriate ^ ^\" (the owner, 1 Jan 2027). The owner, by card, 1 Jan 2027: \"Three soft ones\". It must not startle."
+  }
+ }
+]

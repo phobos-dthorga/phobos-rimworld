@@ -112,20 +112,21 @@ These are the agent's suggestions, to be heard in play before they stay.
 
 ### What needs our own
 
-About 70 new sounds: an agent's estimate, for planning a night's run. They take S numbers when they are asked for, not before.
+69 new sounds, **asked for on 2 Jan 2027 as S282 to S346** in `assets/phobos-sounds/requests/sounds-everywhere.json`, three tries each. Each entry names its
+slice and the SoundDef it is for; the depot bay, dyno bay, bottle filling and tractor door keep S82, S81, S101 and S141. The wording is the agent's.
 
 | Slice | What | New sounds |
 | --- | --- | --- |
 | **sfx-s2**, first | Sounds already made (below) | none |
-| **sfx-s4**, second | One each for Chemistry's furnaces, kilns, boilers, mills and halls, its steam, chlorine and heavy water plant, hoist, stacker and let-down valve, and the bone works; one for both generator halls | about 28 |
-| sfx-s5 | Fuel, water and line pumps, depot bay (S82), dyno bay (S81), conveyor, loading chute | about 7 |
-| sfx-s6 | Radar turning, a jammer's hiss, a dish moving, a very low frequency transmitter's hum, the computers | about 11 |
-| sfx-s7 | The submarine: engines, diving, surfacing, and the electrolyser, scrubber, still, burner and sauna (LB96) | about 10 |
-| sfx-s8 | The combine, the trailed implements, and the tractors' doors, brakes and fuel (LB133, S141) | about 9 |
+| **sfx-s4**, second | One each for Chemistry's furnaces, kilns, boilers, mills and halls, its steam, chlorine and heavy water plant, hoist, stacker and let-down valve; one for both generator halls | 26 |
+| sfx-s5 | Fuel, water and line pumps, depot bay (S82), dyno bay (S81), conveyor, loading chute, sleep inducer | 7 |
+| sfx-s6 | Radar turning, a jammer's hiss, a dish moving, a very low frequency transmitter's hum, the computers | 11 |
+| sfx-s7 | The submarine: engines, diving, surfacing, and the electrolyser, scrubber, still, burner, sauna and rowing machine (LB96) | 11 |
+| sfx-s8 | The combine, the trailed implements, and the tractors' doors, brakes and fuel (LB133, S141) | 9 |
 | sfx-s9 | Bottles filling (S101), one small heater | 2 |
 | sfx-s10 | The three letters | 3 |
 
-Four are already written and wait for a run (`requests/heavy-yard-sounds.json`): the arc furnace's arc, the bone works turning, a forging press's strokes
+Four more were written on 31 Dec 2026 and wait for the same run (`requests/heavy-yard-sounds.json`): the arc furnace's arc, the bone works turning, a forging press's strokes
 and a heavy part rolling, which is also the sound of that job. Listen first to night 41's steam turbine, foundry pour, jaw crusher, conveyor and grain auger: they
 were never offered for picking, and may serve in sfx-s4, sfx-s5 and sfx-s8.
 
